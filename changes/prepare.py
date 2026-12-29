@@ -55,7 +55,23 @@ for path in (here/'original').glob('*.js'):
   v='i.experimentalGameplay.enableGameTestFramework&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",""))'
   template="// Añade tus eventos desde Crear o escribe el código aquí.\n"
   s=single(s,v,'('+active+'||i.experimentalGameplay.enableGameTestFramework)&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",'+active+'?'+json.dumps(template)+':""))')
-  s+="\nexport async function mobileBackup(project){return new rn(project.baseDirectory).package(new Set([\"builds\"]))}\n"
+  # Add editable cards to the copy only, outside both game packs. A file with
+  # the same name from a different author must never be silently replaced.
+  s=single(s,"class rn{constructor(e){this.handle=e}async package(e){","class rn{constructor(e){this.handle=e}async package(e,cards){")
+  s=single(s,"},e),new Promise((i,n)=>Ro(t,{level:6}", """},e),(() => {
+   if (!cards) return;
+   const path = "bridge-mobile-cards.json";
+   if (Object.prototype.hasOwnProperty.call(t,path)) {
+    let old;
+    try { old=JSON.parse(new TextDecoder().decode(t[path])) } catch {}
+    if(old?.format!=="bridge-mobile/1")throw Error("El archivo "+path+" ya existe. Cámbiale el nombre para incluir tus fichas.");
+   }
+   t[path]=new TextEncoder().encode(JSON.stringify(cards));
+  })(),new Promise((i,n)=>Ro(t,{level:6}""")
+  s+="""\nexport async function mobileBackup(project,cards){return new rn(project.baseDirectory).package(new Set(["builds"]),cards)}
+export async function mobileOpenCopy(file){return hs({name:file.name,getFile:async()=>file},true)}
+"""
+
   s+='\nexport async function mobileCompile(project){const service=await project.createDashService("production");await service.build();const folder=await project.fileSystem.getDirectoryHandle("builds/dist");return new rn(folder).package()}\n'
  (assets/'assets'/path.name).write_text(s)
 if Path('validator/multi.py').exists() and '--multi' in sys.argv:
