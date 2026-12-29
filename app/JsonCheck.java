@@ -1,4 +1,4 @@
-// GPL-3.0, Bundle Dev Studios
+// GPL-3.0, IMe
 package studio.bundle.bridgeport;
 import java.util.regex.*;
 final class JsonCheck {

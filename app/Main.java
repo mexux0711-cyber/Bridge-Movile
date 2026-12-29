@@ -1,4 +1,4 @@
-// GPL-3.0, Bundle Dev Studios
+// GPL-3.0, IMe
 package studio.bundle.bridgeport;
 import android.app.*;
 import android.os.*;
@@ -34,7 +34,7 @@ public class Main extends Activity {
   super.onCreate(state);
   LinearLayout root=layout(this),bar=new LinearLayout(this);root.addView(bar);
   action(bar,"Info",()->new AlertDialog.Builder(this).setTitle("Bridge Mobile · beta 3")
-   .setMessage("Adaptación no oficial de bridge. 2.7.54 por Bundle Dev Studios. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, gólems y eventos. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
+   .setMessage("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, gólems y eventos. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
    .setPositiveButton("Cerrar",null).setNeutralButton("Código original",(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))).show());
   action(bar,"Crear",()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
   action(bar,"Archivo",()->startActivity(new Intent(this,TextEditor.class)));

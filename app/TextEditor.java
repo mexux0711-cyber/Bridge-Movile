@@ -1,4 +1,4 @@
-// GPL-3.0, Bundle Dev Studios
+// GPL-3.0, IMe
 package studio.bundle.bridgeport;
 import android.app.*;
 import android.content.*;
