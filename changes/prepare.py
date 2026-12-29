@@ -1,6 +1,7 @@
 # IMe, GPL-3.0. Re-run from the root on bridge. 2.7.54.
 from pathlib import Path
 import json, zipfile, subprocess, sys, hashlib
+import bedrock
 from upstream_fixes import fix_entry,fix_locale
 here=Path('changes')
 assets=Path('app/assets')
@@ -14,16 +15,15 @@ groups='blocks items entities biomes effects enchantments dimensions'.split()
 catalog={'tag':'v1.26.70.3','groups':{g:sorted(set(x['name'] for x in json.loads(Path('modern',g).read_text())['data_items'])) for g in groups}}
 (assets/'catalog.json').write_bytes(encode(catalog))
 with zipfile.ZipFile(data) as z,zipfile.ZipFile(here/'updated.zip','w') as w:
+ config=bedrock.targets(json.loads(z.read('packages/minecraftBedrock/formatVersions.json')))
  for f in z.infolist():
   name=f.filename
   raw=fix_entry(name,z.read(f))
-  if name.endswith('/formatVersions.json'):
-   d=json.loads(raw)
-   d['currentStable']='1.26.70'
-   d['formatVersions']+=['1.26.'+str(i) for i in range(30,71,10)]
-   raw=encode(d)
+  if name=='packages/minecraftBedrock/formatVersions.json':
+   raw=encode(config)
   if name=='packages/minecraftBedrock/schemas.json':
    d=json.loads(raw)
+   patterns=bedrock.patch(d,config)
    enums=d['file:///data/packages/minecraftBedrock/schema/general/vanilla/identifiers.json']['definitions']
    for g,k in zip(groups,['block','item','entity','biome']):
     for prefix in ['prefixed_', '' if k=='biome' else 'unprefixed_']:
@@ -35,15 +35,16 @@ with zipfile.ZipFile(data) as z,zipfile.ZipFile(here/'updated.zip','w') as w:
   w.writestr(f,raw)
 subprocess.run([sys.executable,'script-update/patch.py',str(here/'updated.zip'),str(assets/'packages.zip')],check=True)
 size=str((assets/'packages.zip').stat().st_size)
+revision=hashlib.sha256((assets/'packages.zip').read_bytes()).hexdigest()[:16]
 def single(s,old,new):
  assert s.count(old)==1,(old,s.count(old))
  return s.replace(old,new)
 for path in (here/'original').glob('*.js'):
  s=path.read_text()
  assert '1041613' in s and 'savedDataForVersion' in s
- s=s.replace('1041613',size).replace('savedDataForVersion','savedDataForVersionMobile2_'+size)
+ s=s.replace('1041613',size).replace('savedDataForVersion','savedDataForVersionMobile9_'+revision)
  if path.name.startswith('main-'):
-  s=labels.apply(fix_locale(s))
+  s=bedrock.tree_support(labels.apply(fix_locale(s)),patterns)
   toggles=zipfile.ZipFile(data).read("packages/minecraftBedrock/experimentalGameplay.json").decode()
   s=single(s,'c(this,"experimentalToggles",[]);c(this,"projectNameRules"','c(this,"experimentalToggles",'+toggles+');c(this,"projectNameRules"')
   s=single(s,'useLangForManifest:!1,experimentalGameplay:{},uuids:', 'mobileScript:!1,useLangForManifest:!1,experimentalGameplay:{},uuids:')

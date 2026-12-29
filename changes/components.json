@@ -1,0 +1,1588 @@
+{
+  "block": {
+    "components": {
+      "minecraft:block_entity": {
+        "since": "1.26.20",
+        "schema": {
+          "title": "Block Entity",
+          "description": "Store data on each placed block. Use this only in the base components.",
+          "type": "object",
+          "properties": {
+            "dynamic_properties": {
+              "title": "Dynamic Properties",
+              "description": "Let scripts save and read values for each placed block.",
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block/1.26.20/block_entity.json",
+        "baseOnly": true,
+        "stableSince": "1.26.50"
+      },
+      "minecraft:instrument_sound": {
+        "since": "1.26.20",
+        "schema": {
+          "title": "Instrument Sound",
+          "description": "Choose the instrument for a note block touching the top or bottom face. Set at least one face.",
+          "type": "object",
+          "properties": {
+            "up": {
+              "title": "Top Face",
+              "type": "string",
+              "enum": [
+                "note.harp",
+                "note.bd",
+                "note.snare",
+                "note.hat",
+                "note.bassattack",
+                "note.flute",
+                "note.bell",
+                "note.guitar",
+                "note.chime",
+                "note.xylophone",
+                "note.iron_xylophone",
+                "note.cow_bell",
+                "note.didgeridoo",
+                "note.bit",
+                "note.banjo",
+                "note.pling",
+                "note.trumpet",
+                "note.trumpet_exposed",
+                "note.trumpet_weathered",
+                "note.trumpet_oxidized",
+                "note.zombie",
+                "note.skeleton",
+                "note.creeper",
+                "note.enderdragon",
+                "note.witherskeleton",
+                "note.piglin",
+                "note.none"
+              ],
+              "default": "note.harp"
+            },
+            "down": {
+              "title": "Bottom Face",
+              "type": "string",
+              "enum": [
+                "note.harp",
+                "note.bd",
+                "note.snare",
+                "note.hat",
+                "note.bassattack",
+                "note.flute",
+                "note.bell",
+                "note.guitar",
+                "note.chime",
+                "note.xylophone",
+                "note.iron_xylophone",
+                "note.cow_bell",
+                "note.didgeridoo",
+                "note.bit",
+                "note.banjo",
+                "note.pling",
+                "note.trumpet",
+                "note.trumpet_exposed",
+                "note.trumpet_weathered",
+                "note.trumpet_oxidized",
+                "note.zombie",
+                "note.skeleton",
+                "note.creeper",
+                "note.enderdragon",
+                "note.witherskeleton",
+                "note.piglin",
+                "note.none"
+              ],
+              "default": "note.none"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1,
+          "default": {
+            "up": "note.harp"
+          }
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/common/1.26.20/Instrument%20Sound.json",
+        "stableSince": "1.26.40"
+      },
+      "minecraft:sound": {
+        "since": "1.26.20",
+        "schema": {
+          "title": "Sound",
+          "description": "Set the block's sound group. A sound in blocks.json takes priority.",
+          "type": "object",
+          "properties": {
+            "sound": {
+              "title": "Sound Group",
+              "description": "Use a group such as glass, metal or snow.",
+              "type": "string",
+              "maxLength": 256,
+              "examples": [
+                "glass",
+                "metal",
+                "snow"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/common/1.26.20/Sound%20Block%20Component.json",
+        "stableSince": "1.26.50"
+      },
+      "minecraft:enchantment_power_transmitter": {
+        "since": "1.26.60",
+        "schema": {
+          "title": "Enchantment Power Transmitter",
+          "description": "Let a bookshelf power an enchanting table through this block.",
+          "type": "boolean"
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.60/Enchantment%20Power%20Transmitter.json"
+      },
+      "minecraft:neighbor_change": {
+        "since": "1.26.60",
+        "schema": {
+          "title": "Neighbor Change",
+          "description": "Choose which neighbors can trigger a script event when they change.",
+          "type": "object",
+          "properties": {
+            "neighbor_directions": {
+              "title": "Neighbor Directions",
+              "description": "Choose all on its own or select individual directions.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "up",
+                  "down",
+                  "north",
+                  "south",
+                  "east",
+                  "west"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "default": [
+                "all"
+              ],
+              "not": {
+                "minItems": 2,
+                "contains": {
+                  "const": "all"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.60/Neighbor%20Change.json"
+      },
+      "minecraft:vibration_properties": {
+        "since": "1.26.60",
+        "schema": {
+          "title": "Vibration Properties",
+          "description": "Control how this block affects vibrations.",
+          "type": "object",
+          "properties": {
+            "dampen_vibrations": {
+              "title": "Dampen Vibrations",
+              "description": "Silence vibrations that start on this block.",
+              "type": "boolean",
+              "default": false
+            },
+            "occlude_vibrations": {
+              "title": "Occlude Vibrations",
+              "description": "Stop vibrations from crossing this block.",
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.60/Vibration%20Properties.json"
+      },
+      "minecraft:jukebox_playlist_source": {
+        "since": "1.26.70",
+        "schema": {
+          "title": "Jukebox Playlist Source",
+          "description": "Let a jukebox directly below play discs from this block's container. Requires Upcoming Creator Features.",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.70/Jukebox%20Playlist%20Source.json",
+        "experiment": "Upcoming Creator Features"
+      }
+    },
+    "fields": {
+      "minecraft:block_entity": {
+        "container": {
+          "since": "1.26.20",
+          "schema": {
+            "title": "Container",
+            "description": "Store items in the block. Introduced with Upcoming Creator Features in 1.26.50. Cannot be combined with minecraft:crafting_table.",
+            "type": "object",
+            "properties": {
+              "slot_count": {
+                "title": "Number of Slots",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 54
+              },
+              "title": {
+                "title": "Container Title",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "show_ui_on_interaction": {
+                "title": "Open on Interaction",
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "slot_count"
+            ],
+            "default": {
+              "slot_count": 9
+            }
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/common/1.26.20/container.json",
+          "introducedIn": "1.26.50",
+          "experimentalAtIntroduction": true
+        },
+        "entity_storage": {
+          "since": "1.26.60",
+          "schema": {
+            "title": "Entity Storage",
+            "description": "Allow scripts to store serialized entities in this block.",
+            "type": "boolean",
+            "default": false
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.60/block_entity.json"
+        }
+      },
+      "minecraft:flammable": {
+        "lava_flammable": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Lava Flammable",
+            "description": "Choose whether lava can try to start a fire near this block.",
+            "type": "string",
+            "enum": [
+              "always",
+              "never"
+            ],
+            "default": "never"
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/common/1.26.20/Detailed%20Flammable.json"
+        }
+      },
+      "minecraft:geometry": {
+        "culling_shape": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Culling Shape",
+            "description": "Choose a voxel shape for hiding adjacent faces. Set a culling rule too.",
+            "type": "string",
+            "maxLength": 256,
+            "anyOf": [
+              {
+                "enum": [
+                  "minecraft:empty",
+                  "minecraft:unit_cube"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!minecraft:)[a-zA-Z0-9].*[a-zA-Z0-9]$"
+              }
+            ]
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/common/1.26.20/Detailed%20Geometry.json"
+        },
+        "n_way_visual_rotation": {
+          "since": "1.26.40",
+          "schema": {
+            "title": "Visual Rotation",
+            "description": "Choose the state that controls each axis. The collision box stays in place.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "title": "X Axis",
+                "type": "string",
+                "maxLength": 256,
+                "examples": [
+                  "minecraft:cardinal_direction",
+                  "minecraft:sixteen_way_rotation"
+                ]
+              },
+              "y": {
+                "title": "Y Axis",
+                "type": "string",
+                "maxLength": 256,
+                "examples": [
+                  "minecraft:cardinal_direction",
+                  "minecraft:sixteen_way_rotation"
+                ]
+              },
+              "z": {
+                "title": "Z Axis",
+                "type": "string",
+                "maxLength": 256,
+                "examples": [
+                  "minecraft:cardinal_direction",
+                  "minecraft:sixteen_way_rotation"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/common/1.26.20/NWayVisualRotation.json"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "base_time_to_destroy": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Base Mining Time",
+            "description": "Server ticks needed to mine this block with basic equipment. A second normally lasts 20 ticks.",
+            "type": "number",
+            "minimum": 0
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.70/Detailed%20Mining%20Speed.json",
+          "replaces": "seconds_to_destroy",
+          "required": true
+        }
+      }
+    },
+    "traits": {
+      "minecraft:placement_direction": {
+        "enabled_states": {
+          "since": "1.26.40",
+          "appendItems": [
+            "minecraft:sixteen_way_rotation"
+          ],
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:multi_block": {
+        "direction": {
+          "since": "1.26.50",
+          "appendEnum": [
+            "east",
+            "west",
+            "north",
+            "south"
+          ],
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/multi-blocks?view=minecraft-bedrock-stable"
+        }
+      }
+    },
+    "variants": {
+      "minecraft:collision_box": {
+        "since": "1.26.70",
+        "schema": {
+          "title": "Voxel Shape",
+          "description": "Use a shape identifier with the Voxel Shapes experiment.",
+          "type": "string",
+          "maxLength": 256,
+          "anyOf": [
+            {
+              "enum": [
+                "minecraft:empty",
+                "minecraft:unit_cube"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^(?!minecraft:)[a-zA-Z0-9].*[a-zA-Z0-9]$"
+            }
+          ]
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/block_components/1.26.70/Collision%20Box.json",
+        "experiment": "Voxel Shapes",
+        "arrayConstraints": {
+          "minItems": 1,
+          "maxItems": 32
+        }
+      }
+    }
+  },
+  "item": {
+    "components": {
+      "minecraft:kinetic_weapon": {
+        "since": "1.21.130",
+        "schema": {
+          "type": "object",
+          "title": "Kinetic Weapon",
+          "description": "Apply effects as the user moves toward a target while using the item. Add minecraft:use_modifiers to the same item and specify the conditions for each effect you want.",
+          "properties": {
+            "delay": {
+              "title": "Delay",
+              "type": "integer",
+              "default": 0,
+              "description": "How many ticks to wait before checking targets."
+            },
+            "reach": {
+              "type": "object",
+              "title": "Reach",
+              "description": "Minimum and maximum distance to a target in blocks. Solid blocks can stop the attack.",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "title": "Minimum"
+                },
+                "max": {
+                  "type": "number",
+                  "title": "Maximum"
+                }
+              },
+              "additionalProperties": false,
+              "default": {
+                "min": 0,
+                "max": 3
+              }
+            },
+            "creative_reach": {
+              "type": "object",
+              "title": "Creative Reach",
+              "description": "Reach in Creative mode. Leave this out to use the regular reach.",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "title": "Minimum"
+                },
+                "max": {
+                  "type": "number",
+                  "title": "Maximum"
+                }
+              },
+              "additionalProperties": false
+            },
+            "hitbox_margin": {
+              "title": "Hitbox Margin",
+              "type": "number",
+              "default": 0,
+              "description": "Extra room around each target when checking for hits."
+            },
+            "damage_conditions": {
+              "type": "object",
+              "title": "Damage Conditions",
+              "description": "When to deal damage. Omit this group to disable damage.",
+              "properties": {
+                "max_duration": {
+                  "title": "Maximum Duration",
+                  "type": "integer",
+                  "default": -1,
+                  "description": "How long the effect stays active after the delay, in ticks. A negative value keeps it active indefinitely."
+                },
+                "min_speed": {
+                  "title": "Minimum Speed",
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "How fast the user must move in the direction they are looking."
+                },
+                "min_relative_speed": {
+                  "title": "Minimum Relative Speed",
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "How fast the user and target must close the distance along the user's line of sight."
+                }
+              },
+              "additionalProperties": false
+            },
+            "knockback_conditions": {
+              "type": "object",
+              "title": "Knockback Conditions",
+              "description": "When to push targets away. Omit this group to disable knockback.",
+              "properties": {
+                "max_duration": {
+                  "title": "Maximum Duration",
+                  "type": "integer",
+                  "default": -1,
+                  "description": "How long the effect stays active after the delay, in ticks. A negative value keeps it active indefinitely."
+                },
+                "min_speed": {
+                  "title": "Minimum Speed",
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "How fast the user must move in the direction they are looking."
+                },
+                "min_relative_speed": {
+                  "title": "Minimum Relative Speed",
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "How fast the user and target must close the distance along the user's line of sight."
+                }
+              },
+              "additionalProperties": false
+            },
+            "dismount_conditions": {
+              "type": "object",
+              "title": "Dismount Conditions",
+              "description": "When to knock riders off their mounts. Omit this group to keep riders mounted.",
+              "properties": {
+                "max_duration": {
+                  "title": "Maximum Duration",
+                  "type": "integer",
+                  "default": -1,
+                  "description": "How long the effect stays active after the delay, in ticks. A negative value keeps it active indefinitely."
+                },
+                "min_speed": {
+                  "title": "Minimum Speed",
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "How fast the user must move in the direction they are looking."
+                },
+                "min_relative_speed": {
+                  "title": "Minimum Relative Speed",
+                  "type": "number",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "How fast the user and target must close the distance along the user's line of sight."
+                }
+              },
+              "additionalProperties": false
+            },
+            "damage_multiplier": {
+              "title": "Damage Multiplier",
+              "type": "number",
+              "default": 1,
+              "description": "Scale the damage calculated from how fast the user and target move toward each other."
+            },
+            "damage_modifier": {
+              "title": "Damage Modifier",
+              "type": "number",
+              "default": 0,
+              "description": "Amount added after scaling damage, before rounding down."
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/item/1.26.30/minecraft_kinetic_weapon.json"
+      }
+    },
+    "fields": {
+      "minecraft:cooldown": {
+        "type": {
+          "since": "1.21.130",
+          "schema": {
+            "title": "Cooldown Action",
+            "type": "string",
+            "enum": [
+              "use",
+              "attack"
+            ],
+            "default": "use",
+            "description": "Choose which action triggers and shares this cooldown. The other action stays available."
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/item/1.20.50/minecraft_cooldown.json"
+        }
+      },
+      "minecraft:piercing_weapon": {
+        "creative_reach": {
+          "since": "1.21.130",
+          "schema": {
+            "type": "object",
+            "title": "Creative Reach",
+            "description": "Reach in Creative mode. Leave this out to use the regular reach.",
+            "properties": {
+              "min": {
+                "type": "number",
+                "title": "Minimum"
+              },
+              "max": {
+                "type": "number",
+                "title": "Maximum"
+              }
+            },
+            "additionalProperties": false
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/item/1.26.30/minecraft_piercing_weapon.json"
+        }
+      },
+      "minecraft:use_modifiers": {
+        "start_sound": {
+          "since": "1.21.130",
+          "schema": {
+            "title": "Start Sound",
+            "type": "string",
+            "description": "Sound event to play when use begins. Format 1.26.50 and later also supports events from sound_definitions.json."
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/item/1.26.30/minecraft_use_modifiers.json"
+        },
+        "start_using": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Start Using",
+            "type": "string",
+            "enum": [
+              "if_first",
+              "always"
+            ],
+            "default": "if_first",
+            "description": "Choose if_first to let another component, such as a charged shooter, start using the item first. Choose always to restart use every time."
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/item/1.26.30/minecraft_use_modifiers.json"
+        }
+      },
+      "minecraft:projectile": {
+        "minimum_critical_power": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Minimum Critical Power",
+            "type": "number",
+            "default": -1,
+            "description": "Minimum launch power needed for a critical hit. Set a negative value to disable critical hits."
+          },
+          "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.70.3/metadata/json_schemas/server/item/1.26.70/item%20minecraft_projectile.json"
+        }
+      }
+    }
+  },
+  "entity": {
+    "components": {
+      "minecraft:air_drag_modifier": {
+        "since": "1.26.30",
+        "schema": {
+          "title": "Air Drag Modifier",
+          "type": "object",
+          "description": "Change how strongly air slows this entity down.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "Use 1 for normal air drag, 0 for none and 2 for twice as much."
+            }
+          }
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+      },
+      "minecraft:apply_knockback_rules": {
+        "since": "1.26.30",
+        "schema": {
+          "title": "Apply Knockback Rules",
+          "type": "object",
+          "description": "Choose how this entity knocks targets back.",
+          "properties": {
+            "presets": {
+              "type": "array",
+              "description": "Set knockback strength and direction for matching targets.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "description": "Select which targets this rule affects."
+                  },
+                  "horizontal_power": {
+                    "type": "number",
+                    "description": "Push the target horizontally."
+                  },
+                  "vertical_power": {
+                    "type": "number",
+                    "description": "Push the target up or down."
+                  },
+                  "vertical_velocity_cap": {
+                    "type": "number",
+                    "description": "Limit the target's upward speed after the hit."
+                  },
+                  "check_if_target_is_immersed_in_water": {
+                    "type": "boolean",
+                    "description": "Only apply this rule to targets fully underwater."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+      },
+      "minecraft:bounciness": {
+        "since": "1.26.30",
+        "schema": {
+          "title": "Bounciness",
+          "type": "object",
+          "description": "Choose how much the entity bounces on contact.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "Use 0 to stop bouncing or 1 to keep all the energy of the impact."
+            }
+          }
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+      },
+      "minecraft:not_pickable_from_inside": {
+        "since": "1.26.40",
+        "schema": {
+          "title": "Not Pickable From Inside",
+          "type": "object",
+          "description": "Let players aim through the entity when their viewpoint is inside its collision box.",
+          "properties": {}
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+      },
+      "minecraft:can_stand_on_powder_snow": {
+        "since": "1.26.50",
+        "schema": {
+          "title": "Can Stand On Powder Snow",
+          "type": "object",
+          "description": "Let the entity walk on powder snow without sinking.",
+          "properties": {}
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+      },
+      "minecraft:freezing_immune": {
+        "since": "1.26.50",
+        "schema": {
+          "title": "Freezing Immune",
+          "type": "object",
+          "description": "Prevent freezing from building up. The Freezing effect can still appear.",
+          "properties": {}
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+      },
+      "minecraft:freezing_vulnerable": {
+        "since": "1.26.50",
+        "schema": {
+          "title": "Freezing Vulnerable",
+          "type": "object",
+          "description": "Increase the damage this entity takes from freezing.",
+          "properties": {}
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+      },
+      "minecraft:block_movement_slowdown_immunity": {
+        "since": "1.26.50",
+        "schema": {
+          "title": "Block Movement Slowdown Immunity",
+          "type": "object",
+          "description": "Choose which blocks the entity can move through without slowing down.",
+          "properties": {
+            "blocks": {
+              "type": "array",
+              "description": "List blocks to ignore, such as minecraft:web.",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "states": {
+                        "type": "object"
+                      },
+                      "tags": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+      },
+      "minecraft:can_stand_on_brittle_ice": {
+        "since": "1.26.70",
+        "schema": {
+          "title": "Can Stand On Brittle Ice",
+          "type": "object",
+          "description": "Let the entity stand on brittle ice without cracking it.",
+          "properties": {}
+        },
+        "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+      },
+      "minecraft:behavior.receive_love": {
+        "since": "1.26.30",
+        "schema": {
+          "type": "object",
+          "title": "Receive Love",
+          "description": "Let a villager pause so another villager can breed with it. This goal only works on villagers.",
+          "properties": {
+            "control_flags": {
+              "type": "array",
+              "title": "Control Flags",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "jump",
+                  "look",
+                  "move"
+                ]
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "title": "Priority",
+              "description": "Lower numbers take precedence when goals compete."
+            }
+          }
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.30.5/behavior_pack/entities/villager_v2.json"
+      },
+      "minecraft:behavior.target_when_pushed": {
+        "since": "1.26.30",
+        "schema": {
+          "type": "object",
+          "title": "Target When Pushed",
+          "description": "Target another mob when it pushes this one.",
+          "properties": {
+            "control_flags": {
+              "type": "array",
+              "title": "Control Flags",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "jump",
+                  "look",
+                  "move"
+                ]
+              }
+            },
+            "entity_types": {
+              "title": "Entity Types",
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "filters": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "filters": {
+                      "type": "object"
+                    }
+                  }
+                }
+              ]
+            },
+            "percent_chance": {
+              "type": "number",
+              "title": "Percent Chance",
+              "description": "Use 100 to target the other mob after every matching push."
+            },
+            "priority": {
+              "type": "integer",
+              "title": "Priority",
+              "description": "Lower numbers take precedence when goals compete."
+            }
+          }
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.30.5/behavior_pack/entities/iron_golem.json"
+      },
+      "minecraft:behavior.sonic_boom": {
+        "since": "1.26.30",
+        "schema": {
+          "type": "object",
+          "title": "Sonic Boom",
+          "description": "Charge and fire a long-distance sonic attack.",
+          "properties": {
+            "attack_cooldown": {
+              "type": "number",
+              "title": "Attack Cooldown"
+            },
+            "attack_damage": {
+              "type": "number",
+              "title": "Attack Damage"
+            },
+            "attack_range_horizontal": {
+              "type": "number",
+              "title": "Attack Range Horizontal"
+            },
+            "attack_range_vertical": {
+              "type": "number",
+              "title": "Attack Range Vertical"
+            },
+            "attack_sound": {
+              "type": "string",
+              "title": "Attack Sound"
+            },
+            "charge_sound": {
+              "type": "string",
+              "title": "Charge Sound"
+            },
+            "control_flags": {
+              "type": "array",
+              "title": "Control Flags",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "jump",
+                  "look",
+                  "move"
+                ]
+              }
+            },
+            "duration": {
+              "type": "number",
+              "title": "Duration"
+            },
+            "duration_until_attack_sound": {
+              "type": "number",
+              "title": "Duration Until Attack Sound"
+            },
+            "knockback_height_cap": {
+              "type": "number",
+              "title": "Knockback Height Cap"
+            },
+            "knockback_horizontal_strength": {
+              "type": "number",
+              "title": "Knockback Horizontal Strength"
+            },
+            "knockback_vertical_strength": {
+              "type": "number",
+              "title": "Knockback Vertical Strength"
+            },
+            "priority": {
+              "type": "integer",
+              "title": "Priority",
+              "description": "Lower numbers take precedence when goals compete."
+            },
+            "speed_multiplier": {
+              "type": "number",
+              "title": "Speed Multiplier"
+            }
+          }
+        },
+        "source": "https://github.com/Mojang/bedrock-samples/blob/v1.26.30.5/behavior_pack/entities/warden.json"
+      }
+    },
+    "fields": {
+      "minecraft:area_attack": {
+        "use_self_as_damage_source": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Use Self As Damage Source",
+            "type": "boolean",
+            "description": "Credit this entity with damage from its area attack, allowing targets to retaliate."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:behavior.pickup_items": {
+        "stop_if_holding_item": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Stop If Holding Item",
+            "type": "boolean",
+            "default": false,
+            "description": "Skip a new item when the mob already holds one in the same preferred slot."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:leashable": {
+        "unleash_on_removal": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Unleash On Removal",
+            "type": "boolean",
+            "default": true,
+            "description": "Release the entity from its leash when this component is removed."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:leashable_to": {
+        "unleash_on_removal": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Unleash On Removal",
+            "type": "boolean",
+            "default": true,
+            "description": "Release other entities leashed to this one when the component is removed."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:pushable_by_entity": {
+        "presets": {
+          "since": "1.26.30",
+          "schema": {
+            "title": "Presets",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filters": {
+                  "type": "object"
+                },
+                "push_mode": {
+                  "type": "string",
+                  "enum": [
+                    "default",
+                    "legacy_boat",
+                    "legacy_minecart",
+                    "none",
+                    "ball"
+                  ]
+                },
+                "strength_multiplier": {
+                  "type": "number"
+                },
+                "min_distance": {
+                  "type": "number"
+                },
+                "max_distance": {
+                  "type": "number"
+                },
+                "push_scale_self": {
+                  "type": "number"
+                },
+                "push_scale_other": {
+                  "type": "number"
+                },
+                "kick_speed_scale": {
+                  "type": "number"
+                },
+                "min_kick_speed": {
+                  "type": "number"
+                },
+                "max_kick_speed": {
+                  "type": "number"
+                },
+                "vertical_kick_multiplier": {
+                  "type": "number"
+                },
+                "play_sound": {
+                  "type": "boolean"
+                },
+                "play_sound_cooldown_in_seconds": {
+                  "type": "number"
+                },
+                "play_sound_impulse_threshold": {
+                  "type": "number"
+                }
+              }
+            },
+            "description": "Choose which entities can push this one and how each push works."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.30?view=minecraft-bedrock-stable"
+        },
+        "presets.require_collision_overlap": {
+          "since": "1.26.40",
+          "schema": {
+            "type": "boolean",
+            "title": "Require Collision Overlap",
+            "default": true,
+            "description": "Only push when the two entities’ collision boxes overlap."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:apply_knockback_rules": {
+        "presets": {
+          "since": "1.26.40",
+          "schema": {
+            "title": "Presets",
+            "type": "array",
+            "description": "Choose how much motion the target keeps and which direction the hit pushes it.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filter": {
+                  "type": "object",
+                  "description": "Select which targets this rule affects."
+                },
+                "horizontal_power": {
+                  "type": "number",
+                  "description": "Push the target horizontally."
+                },
+                "vertical_power": {
+                  "type": "number",
+                  "description": "Push the target up or down."
+                },
+                "vertical_velocity_cap": {
+                  "type": "number",
+                  "description": "Limit the target's upward speed after the hit."
+                },
+                "check_if_target_is_immersed_in_water": {
+                  "type": "boolean",
+                  "description": "Only apply this rule to targets fully underwater."
+                },
+                "knockback_mode": {
+                  "type": "string",
+                  "enum": [
+                    "relative_horizontal",
+                    "hit_direction"
+                  ]
+                },
+                "slowdown_scale": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:behavior.beg": {
+        "look_time": {
+          "since": "1.26.40",
+          "schema": {
+            "title": "Look Time",
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            },
+            "description": "Set the shortest and longest time the mob looks at its target."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:behavior.float_wander": {
+        "float_duration": {
+          "since": "1.26.40",
+          "schema": {
+            "title": "Float Duration",
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            },
+            "description": "Set the shortest and longest time the entity floats."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:behavior.ranged_attack": {
+        "attack_interval": {
+          "since": "1.26.40",
+          "schema": {
+            "title": "Attack Interval",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ],
+            "description": "Set the time between ranged attacks in seconds."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        },
+        "attack_range": {
+          "since": "1.26.50",
+          "schema": {
+            "title": "Attack Range",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ],
+            "description": "Set the minimum and maximum attack distance."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+        },
+        "in_range_movement_mode": {
+          "since": "1.26.50",
+          "schema": {
+            "title": "In Range Movement Mode",
+            "type": "string",
+            "enum": [
+              "hold_position",
+              "follow_target"
+            ],
+            "description": "Choose whether to stay put or keep following a target within range."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+        }
+      },
+      "minecraft:projectile": {
+        "should_bounce": {
+          "since": "1.26.40",
+          "schema": {
+            "title": "Should Bounce",
+            "type": "string",
+            "enum": [
+              "no",
+              "if_invulnerable",
+              "if_no_damage_dealt"
+            ],
+            "description": "Choose when a projectile rebounds from its target."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.40?view=minecraft-bedrock-stable"
+        },
+        "on_hit.impact_damage.scale_damage_with_difficulty": {
+          "since": "1.26.70",
+          "schema": {
+            "type": "boolean",
+            "title": "Scale Damage With Difficulty",
+            "default": true,
+            "description": "Adjust the damage players take from projectiles fired by mobs to match the world difficulty."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "on_hit.impact_damage.death_message_override": {
+          "since": "1.26.70",
+          "schema": {
+            "type": "string",
+            "title": "Death Message Override",
+            "description": "Use a translation key for deaths caused by this hit. %1$s names the victim and %2$s names the shooter or the unowned projectile."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        }
+      },
+      "minecraft:teleport": {
+        "teleports_on_projectile_hit": {
+          "since": "1.26.50",
+          "schema": {
+            "title": "Teleports On Projectile Hit",
+            "type": "boolean",
+            "default": false,
+            "description": "Try to teleport away from incoming projectiles."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+        },
+        "projectile_filter": {
+          "since": "1.26.50",
+          "schema": {
+            "title": "Projectile Filter",
+            "type": "object",
+            "description": "Choose which incoming projectiles can trigger teleportation."
+          },
+          "source": "https://learn.microsoft.com/en-us/minecraft/creator/documents/update1.26.50?view=minecraft-bedrock-stable"
+        },
+        "target_teleport_distance": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Target Teleport Distance",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ],
+            "description": "Choose how far the entity moves toward its target."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "target_teleport_offset": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Target Teleport Offset",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                }
+              }
+            ],
+            "description": "Allow a random offset on each axis when moving toward a target."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "on_teleport_sound": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "On Teleport Sound",
+            "type": "string",
+            "description": "Name a sound event to play after teleporting. Use undefined for silence."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "can_teleport_into_liquid": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Can Teleport Into Liquid",
+            "type": "boolean",
+            "default": false,
+            "description": "Allow teleportation into liquid blocks."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        }
+      },
+      "minecraft:trail": {
+        "replaceable_blocks": {
+          "since": "1.26.60",
+          "until": "1.26.70",
+          "schema": {
+            "title": "Replaceable Blocks",
+            "type": "array",
+            "description": "Choose the blocks the trail can replace.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "states": {
+                      "type": "object"
+                    },
+                    "tags": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-60-changelog"
+        },
+        "radius": {
+          "since": "1.26.60",
+          "until": "1.26.70",
+          "schema": {
+            "title": "Radius",
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 16,
+            "description": "Set the square placement radius. Use -1 for the older corner pattern."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-60-changelog"
+        },
+        "force_replace_matched_blocks": {
+          "since": "1.26.60",
+          "until": "1.26.70",
+          "schema": {
+            "title": "Force Replace Matched Blocks",
+            "type": "boolean",
+            "default": false,
+            "description": "Allow the trail to replace matching blocks even if normal placement checks fail."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-60-changelog"
+        },
+        "shape": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Shape",
+            "type": "string",
+            "enum": [
+              "corners",
+              "square",
+              "circle"
+            ],
+            "description": "Select the horizontal pattern of trail blocks."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "extent": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Extent",
+            "type": "integer",
+            "maximum": 16,
+            "description": "Limit the placement distance from the center of the trail."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "offset": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Offset",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                }
+              }
+            ],
+            "description": "Move the placement center relative to the entity."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "placement_filter": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Placement Filter",
+            "type": "object",
+            "description": "Set conditions the entity has to meet before leaving a trail."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "placement_checks": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Placement Checks",
+            "type": "string",
+            "enum": [
+              "none",
+              "block",
+              "standard"
+            ],
+            "description": "Choose the placement checks for each position."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "placement_conditions": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Placement Conditions",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "y_offset": {
+                  "type": "integer"
+                },
+                "block_types": {
+                  "type": "array",
+                  "description": "List blocks to ignore, such as minecraft:web.",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "states": {
+                            "type": "object"
+                          },
+                          "tags": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "description": "Require matching blocks at specific heights before placing a trail block."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        },
+        "place_only_on_block_position_change": {
+          "since": "1.26.70",
+          "schema": {
+            "title": "Place Only On Block Position Change",
+            "type": "boolean",
+            "default": false,
+            "description": "Only place blocks when the entity lands or enters a different block."
+          },
+          "source": "https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-70-changelog"
+        }
+      }
+    }
+  }
+}
