@@ -1,4 +1,4 @@
-// Bundle Dev Studios - Android integration, GPL-3.0
+// IMe - Android integration, GPL-3.0
 Object.defineProperty(navigator,'userAgentData',{value:undefined});
 const originalClick = HTMLAnchorElement.prototype.click;
 HTMLAnchorElement.prototype.click = function(){

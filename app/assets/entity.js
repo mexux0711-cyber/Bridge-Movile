@@ -1,4 +1,4 @@
-// Bridge Mobile · Bundle Dev Studios · GPL-3.0
+// Bridge Mobile · IMe · GPL-3.0
 // https://learn.microsoft.com/minecraft/creator/documents/introductiontoaddentity
 // Vanilla resource paths, without copies of the images.
 (() => {

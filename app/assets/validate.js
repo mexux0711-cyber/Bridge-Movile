@@ -1,4 +1,4 @@
-// Bridge Mobile, Bundle Dev Studios. GPL-3.0.
+// Bridge Mobile, IMe. GPL-3.0.
 // Reference: https://learn.microsoft.com/minecraft/creator/reference/content/addonsreference/packmanifest
 // Read-only. The caller supplies parsed manifests and a pack-relative file checker.
 globalThis.validatePacks = async function validatePacks(packs) {

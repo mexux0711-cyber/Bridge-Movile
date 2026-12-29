@@ -1,4 +1,4 @@
-// Bundle Dev Studios · GPL-3.0
+// IMe · GPL-3.0
 // Keys checked against the vanilla terrain_texture and item_texture atlases in
 // Mojang/bedrock-samples v1.21.130.3 and v1.26.70.3. Colors are UI hints only.
 (() => {

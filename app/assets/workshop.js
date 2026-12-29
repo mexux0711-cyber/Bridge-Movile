@@ -1,4 +1,4 @@
-// Android creator workshop for bridge. 2.7.54 — GPL-3.0, Bundle Dev Studios
+// Android creator workshop for bridge. 2.7.54 — GPL-3.0, IMe
 (() => {
 'use strict';
 const labels={blocks:'Bloques',items:'Objetos',entities:'Entidades',biomes:'Biomas',effects:'Efectos',enchantments:'Encantamientos',dimensions:'Dimensiones'};
