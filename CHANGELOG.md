@@ -1,6 +1,6 @@
 # Superior Bridge changelog
 
-## 2.7.54-beta15 · Android `versionCode` 16 · Review
+## 2.7.54-beta15 · Android `versionCode` 16 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15)
 
 - Separate development app IDs, signing and deployment authorities. Keep production data and the release certificate.
 - Add [native startup recovery](android-recovery/README.md), safe launch, backup export and optional reduced effects. Keep the standalone file editor available if WebView fails.

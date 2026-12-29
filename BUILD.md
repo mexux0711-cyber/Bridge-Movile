@@ -1,6 +1,6 @@
 # Build and test Superior Bridge for Android
 
-**Android Beta 15 · review** · `2.7.54-beta15` · Android `versionCode` 16. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 15 · pre-release** · `2.7.54-beta15` · Android `versionCode` 16. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 

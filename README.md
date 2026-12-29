@@ -6,19 +6,19 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-## Beta 15 · Installation and recovery review
+## Android Beta 15 · Installation and recovery
 
-[Compatibility report](installation/README.md) · [Release notes](installation/RELEASE.md)
+**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) · [Windows x64 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-**[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md) · [Optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
+`2.7.54-beta15` · `versionCode` 16 · 16,511,777 bytes · [SHA-256](installation/RELEASE.md)
 
-The universal Android candidate uses the existing application identity, signing certificate and storage. Back up projects and private templates first and update in place. No installer code has established what happened on the reported Galaxy A17 5G. The public download below remains Beta 14 during review.
+Requires Android 8 or later and a compatible WebView to open the editor. If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
 
-## Android Beta 14 · Minecraft Live Sync
+**[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Download optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instructions](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-**[Download the signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) · [Windows x64 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+The Galaxy A17 5G installation report remains open. [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
 
-Superior Bridge `2.7.54-beta14` (Android `versionCode` 15) requires Android 8 or later and an up-to-date Android System WebView. It keeps the package ID `app.ime.bridgemobile`, project storage and backup formats used by Bridge Mobile.
+## Minecraft Live Sync
 
 Save your work and open **Projects → Link to Minecraft**. Review the compiled packs and UUIDs before the first sync. If Android blocks folder access, use **Quick Deploy** and check the import message in Minecraft. [Live Sync guide](quality/LIVE-SYNC.md) · [Tests and limits](quality/LIVE-RESULTS.md) · [Screenshots](evidence/live-sync/README.md)
 
@@ -28,7 +28,7 @@ Open **Create → Review → Project Diagnostics**. Check the suggested edits be
 
 [Bedrock validation](quality/RELEASE.md) · [Using the new tools](quality/GUIDE.md) · [Beta 13 test archive](quality/RESULTS.md) · [Component changes](changes/BEDROCK.md)
 
-**Updating from Beta 9 through Beta 13?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
+**Updating from Beta 9 through Beta 14?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
 
 [Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [Visual identity](brand/README.md) · [GPL v3](LICENSE)
 
@@ -59,7 +59,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 14. Betas 9 through 14 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 15. Betas 9 through 15 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -124,7 +124,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Superior Bridge Beta 14**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 15**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |

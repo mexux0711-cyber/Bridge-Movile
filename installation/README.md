@@ -4,7 +4,13 @@
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
 
-## Final repeat on the signed APK
+## Published Beta 15
+
+[Signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk) · [Release notes](RELEASE.md) · [Optional Windows diagnostic ZIP](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip)
+
+The [release checks on main](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52628112854) exercised the same signed file as the review. See the [release matrix](RELEASE-MATRIX.md) for the individual results, including network status. For the four simulated 16 KB guests, the release check starts installation after an additional 120 seconds of system boot observation. The [first run](MAIN-BLOCKED.md), [full repeat](REPEAT-BLOCKED.md) and [Android 16 retry](ISOLATED-BLOCKED.md) failed at the earlier timing. The [first sampled run](SAMPLED-BLOCKED.md) also required retries for an Android 15 process exit and an interrupted Android 17 UI automation check. Those results remain relevant to low-memory devices. A [separate project test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52628112853) retained the project, Spanish language and target version across both the update and same-version installation. [Memory stress findings](MEMORY.md) remain separate from the installer results.
+
+## Final review repeat on the signed APK
 
 The [final per-image report](FINAL-MATRIX.md) and [GitHub run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52622706188) passed on all 16 virtual devices. Each completed a clean install, same-version reinstall, install after removing a test copy and seven historical updates. **112 updates** retained the checked Package Manager metadata. The editor opened on 10 images. Six images reached native recovery only. Connectivity was confirmed off on 14 images and remained unconfirmed on API 26 and the 37.2 image. No process exits were recorded in this run.
 

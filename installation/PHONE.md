@@ -18,7 +18,7 @@ Before dismissing the message, tap **Details** or **More info** if offered. Writ
 
 For the [Beta 14 report](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) only, the file is `SuperiorBridge-2.7.54-beta14.apk`, **16,495,393 bytes**. Its [file SHA-256](public.json) is `d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81`. Each release has its own values.
 
-The Beta 15 candidate is **16,511,777 bytes**. Check its [exact SHA-256](RELEASE.md).
+The [Beta 15 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk) is **16,511,777 bytes**. Check its [exact SHA-256](RELEASE.md).
 
 ## 3. Match the message
 
@@ -44,4 +44,4 @@ Send the following short report to the maintainers. [GitHub issues](https://gith
 - Approximate free internal space. Note any managed profile or security warning without naming the organization.
 - Stage of failure and exact message or code. If no code appeared, say so.
 
-Exclude account names, device identifiers, personal paths, project files and full logs. **A computer is optional.** If the owner later permits USB diagnostics and device policy allows them, the [PC diagnostic tool](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics) has a read-only mode. It cannot guarantee recovery of a past installer error.
+Exclude account names, device identifiers, personal paths, project files and full logs. **A computer is optional.** If the owner later permits USB diagnostics and device policy allows them, the [PC diagnostic tool](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics) has a read-only mode. It cannot guarantee recovery of a past installer error. [Download the Windows ZIP](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip).

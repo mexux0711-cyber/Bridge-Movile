@@ -1,13 +1,13 @@
 # Superior Bridge roadmap
 
-## Android Beta 15 · Installation review
+## Android Beta 15 · Installation and recovery · Released
 
 - [x] Separate development builds and add native startup recovery.
 - [x] Check signed release bytes against the public history and add emulator tests.
 - [ ] Reproduce the Galaxy A17 5G installation report or obtain its exact installer status with consent.
 - [ ] Verify ARM hardware, 16 KB kernels, retail installers, low-memory behavior and persisted folder grants on physical devices.
 - [ ] Evaluate AAPT2 and a target SDK change independently of this compatibility fix.
-- [ ] Review the [test report](installation/README.md) before a public release.
+- [x] Review the [test report](installation/README.md) and publish [Beta 15](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) with the [optional Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip).
 
 ## Minecraft Live Sync · Android Beta 14 · Released
 
