@@ -1,0 +1,178 @@
+[
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta9",
+    "code": 9,
+    "size": 16011426,
+    "sha256": "65c1128a9615fb52bb6908f3137b1b27d0d3d6f5c4485ea89f699928f157f229",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 0,
+    "entries": 212,
+    "dexBytes": 48824,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 30,
+    "resourcesSHA256": "230edb0a138c8d5bfdd51203771b3dd03c2e805d4b51bcfbf6d21e849580632f",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta10",
+    "code": 10,
+    "size": 16056735,
+    "sha256": "e87dd524f5025cc48be1e8526ceaed3baed6991fc378a366964cc2f4c827a304",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 0,
+    "entries": 216,
+    "dexBytes": 48824,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 30,
+    "resourcesSHA256": "230edb0a138c8d5bfdd51203771b3dd03c2e805d4b51bcfbf6d21e849580632f",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta10",
+    "code": 11,
+    "size": 16106370,
+    "sha256": "1e5a85d572d5e397861df68a8d437ea46c4213f86c88678649403b18c349aa78",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 0,
+    "entries": 223,
+    "dexBytes": 61488,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 30,
+    "resourcesSHA256": "230edb0a138c8d5bfdd51203771b3dd03c2e805d4b51bcfbf6d21e849580632f",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta11",
+    "code": 12,
+    "size": 16106370,
+    "sha256": "cb667c4c41744eb71729c2526fe63d5de955df4f20e22576932aaf46aa7ee7dc",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 0,
+    "entries": 223,
+    "dexBytes": 61488,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 30,
+    "resourcesSHA256": "230edb0a138c8d5bfdd51203771b3dd03c2e805d4b51bcfbf6d21e849580632f",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta12",
+    "code": 13,
+    "size": 13885374,
+    "sha256": "8df4ae13a85d978ff281211035bce7d57ab6bb0cab71bedcdd32a29c82423e11",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 0,
+    "entries": 214,
+    "dexBytes": 61496,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 22,
+    "resourcesSHA256": "948a6fe4561fc58f5120517c6ddf3c30c7708d303aab8510b379d29d14275c8e",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta13",
+    "code": 14,
+    "size": 16450014,
+    "sha256": "c3e7ca483ce44be93ea60d62b011c564d0941cbb97aa72847953cec0b889d06b",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 0,
+    "entries": 222,
+    "dexBytes": 61496,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 22,
+    "resourcesSHA256": "948a6fe4561fc58f5120517c6ddf3c30c7708d303aab8510b379d29d14275c8e",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta14",
+    "code": 15,
+    "size": 16495393,
+    "sha256": "d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 1,
+    "entries": 227,
+    "dexBytes": 89900,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 22,
+    "resourcesSHA256": "948a6fe4561fc58f5120517c6ddf3c30c7708d303aab8510b379d29d14275c8e",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta15",
+    "code": 16,
+    "size": 16511777,
+    "sha256": "02ae1a7344576238cdbb385ed5641cd4fa44b9a8bdba18934efcc13542dd5df7",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 1,
+    "entries": 227,
+    "dexBytes": 111880,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 22,
+    "resourcesSHA256": "948a6fe4561fc58f5120517c6ddf3c30c7708d303aab8510b379d29d14275c8e",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
+  }
+]

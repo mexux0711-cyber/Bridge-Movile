@@ -173,13 +173,27 @@ public class Main extends Activity {
   low=startup.getBoolean("reduced",suggestLow);
   mode=state==null?Recovery.NORMAL:state.getInt("nextBoot",Recovery.NORMAL);
   nextMode=mode;
-  if(startup.getInt("attempts",0)>=2){
+  int attempts=startup.getInt("attempts",0);
+  // A fatal native provider failure cannot be caught by a Java exception
+  // handler. On the next user launch keep WebView out of the recovery UI.
+  if(attempts>0&&Build.VERSION.SDK_INT>=30&&lastNativeCrash(am)){
+   showRecovery("PREVIOUS_NATIVE_CRASH");
+   return;
+  }
+  if(attempts>=2){
    showRecovery("INTERRUPTED_STARTS");
    return;
   }
   markStart();
   try{startEditor(state);}
   catch(RuntimeException|LinkageError error){lost("WEBVIEW_INIT "+error.getClass().getSimpleName());}
+ }
+ private boolean lastNativeCrash(ActivityManager am){
+  try{
+   List<ApplicationExitInfo> exits=am.getHistoricalProcessExitReasons(getPackageName(),0,1);
+   return !exits.isEmpty()&&getPackageName().equals(exits.get(0).getProcessName())
+    &&exits.get(0).getReason()==ApplicationExitInfo.REASON_CRASH_NATIVE;
+  }catch(RuntimeException unavailable){return false;}
  }
  private void markStart(){
   if(!started){
@@ -212,7 +226,15 @@ public class Main extends Activity {
   int token=++generation;
   if(!foreground||ready||web==null)return;
   timer.postDelayed(timeout,low?Recovery.SLOW_TIMEOUT:Recovery.TIMEOUT);
-  if(finished)timer.post(()->probe(token));
+  if(finished)timer.post(()->{
+   if(token!=generation||web==null||ready)return;
+   // Keep this first script parseable even on the Android 8 factory WebView.
+   try{web.evaluateJavascript(Recovery.CAPABLE,result->{
+    if(token!=generation||web==null||ready)return;
+    if("true".equals(result))probe(token);
+    else showRecovery("WEBVIEW_FEATURES");
+   });}catch(RuntimeException error){showRecovery("EDITOR_PROBE");}
+  });
  }
  private void probe(int token){
   if(token!=generation||web==null||ready)return;

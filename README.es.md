@@ -8,6 +8,12 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
+## Beta 15 · Instalación y recuperación en revisión
+
+**[Ayuda para instalar desde el teléfono](installation/PHONE.es.md)** · [English](installation/PHONE.md) · [Recuperación del editor](android-recovery/README.md) · [Diagnóstico opcional en Windows](https://github.com/mexux0711-cyber/Bridge-PC/tree/a13cab7cc53513ae998f4033927dafa3bb55ad82/android-diagnostics)
+
+La APK universal conserva el identificador de la aplicación, la firma y el almacenamiento. Antes de actualizar sobre la versión existente, guarda copias de tus proyectos y plantillas privadas. La causa del fallo del Galaxy A17 5G sigue pendiente de confirmar. Durante la revisión la descarga pública sigue siendo la beta 14.
+
 ## Android beta 14 · Minecraft Live Sync
 
 **[Descargar la APK firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) · [Windows x64 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)

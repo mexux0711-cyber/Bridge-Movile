@@ -10,7 +10,7 @@ dest = here.parent / 'build/incoming'
 dest.mkdir(exist_ok=True, parents=True)
 candidate = json.loads((here/'candidate.json').read_text())
 history = json.loads((here/'public.json').read_text())
-rows = history[-2:] if candidate.get('baseline') else (history[-1:] if candidate.get('smoke') else history) + [candidate]
+rows = history + [candidate]
 for entry in rows:
     path = dest / f"{int(entry['code'])}.apk"
     args = ['curl', '--proto', '=https', '--retry', '4', '-fsSL', '-o', str(path)]

@@ -26,7 +26,7 @@ def packaged(apk):
         for language, message in row.items():
             assert toolbar[language][key] == message, (language, key)
     for marker in ['RENDERER_CRASH', 'WEBVIEW_INIT', 'Lapp/ime/bridgemobile/Recovery;',
-                   'STARTUP_TIMEOUT', '__sbBoot', 'bridge.startup', 'Superior Bridge ✓']:
+                   'STARTUP_TIMEOUT', 'PREVIOUS_NATIVE_CRASH', 'WEBVIEW_FEATURES', 'import(location.origin+', '__sbBoot', 'bridge.startup', 'Superior Bridge ✓']:
         assert marker.encode('utf8') in dex, marker
     print('Recovery labels and DEX markers passed')
 

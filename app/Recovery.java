@@ -46,9 +46,12 @@ final class Recovery {
  // onPageFinished also fires for blank error pages. Wait for the real app
  // instance, initial project selection (including its empty state), workshop
  // and a laid out root before asking Android for a visual state callback.
+ // evaluateJavascript has no reliable referring module URL on Android. Resolve
+ // both dynamic imports against the editor origin, including on a fresh install.
+ static final String CAPABLE="typeof Object.hasOwn==='function'&&typeof WebAssembly==='object'";
  static final String PROBE="(()=>{"+
   "if(!window.__sbBoot){window.__sbBoot={state:0};"+
-  "import('/"+MODULE+"').then(async({A})=>{const app=await A.getApp();"+
+  "import(location.origin+'/"+MODULE+"').then(async({A})=>{const app=await A.getApp();"+
   "await app.projectManager.projectReady.fired;window.__sbBoot.app=app;window.__sbBoot.state=1"+
   "}).catch(()=>{window.__sbBoot.state=-1})}"+
   "const state=window.__sbBoot.state;if(state!==1)return state;"+
@@ -63,7 +66,7 @@ final class Recovery {
  static String backup(int i){
   return "(()=>{const s=window.__sbBoot,pr=s.list["+i+"];"+
    "if(!pr||!s.app.projects.includes(pr)||window.workshopBusy())return false;"+
-   "(async()=>{const {mobileBackup}=await import('/"+MODULE+"');"+
+   "(async()=>{const {mobileBackup}=await import(location.origin+'/"+MODULE+"');"+
    "const data=await mobileBackup(pr,CreationFiles.backupCards(pr));"+
    "const a=document.createElement('a');a.download=pr.name+'.brproject';"+
    "a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));"+

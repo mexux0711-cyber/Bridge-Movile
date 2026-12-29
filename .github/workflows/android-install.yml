@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 12
       matrix:
         image: ${{ fromJSON(needs.prepare.outputs.images) }}
     runs-on: ubuntu-latest
@@ -41,13 +41,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u installation/fetch.py
-      - name: Trace WebView only on an isolated test application
-        if: matrix.image != '26;default;x86'
+      - name: Build Linux development package and verify signed Windows input
+        if: matrix.image == '37.0;default;x86_64'
         run: |
           python3 -X utf8 bootstrap.py
-          python3 installation/dev_probe.py
           bash build.sh --local
           python3 installation/test_verify.py
+      - name: Check out the optional PC tool at its tested revision
+        if: matrix.image == '37.0;default;x86_64'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mexux0711-cyber/Bridge-PC
+          ref: a13cab7cc53513ae998f4033927dafa3bb55ad82
+          persist-credentials: false
+          path: build/pc
+          sparse-checkout: android-diagnostics
+      - if: matrix.image == '37.0;default;x86_64'
+        run: dotnet build build/pc/android-diagnostics/AndroidCheck.csproj -c Release -o /tmp/check
       - name: Boot an isolated Android virtual device
         run: bash installation/boot.sh
       - name: Exercise Package Manager and start the app

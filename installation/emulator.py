@@ -6,6 +6,7 @@ import re
 import subprocess
 import shutil
 import time
+import retention
 
 PACKAGE = 'app.ime.bridgemobile'
 HERE = Path(__file__).resolve().parent
@@ -58,7 +59,7 @@ def uninstall():
     require('Success' in adb('uninstall', PACKAGE), 'Failed to reset disposable fixture')
 
 
-def launch(name):
+def launch(name, restart=0):
     shell('rm', '-f', '/sdcard/qa.xml', check=False)
     result = shell('am', 'start', '-W', '-n', PACKAGE+'/.Main')
     print(result)
@@ -72,6 +73,13 @@ def launch(name):
         except subprocess.TimeoutExpired:
             continue
         ui = shell('cat', '/sdcard/qa.xml', check=False)
+        if PACKAGE not in ui and not shell('pidof', PACKAGE, check=False):
+            crash = adb('logcat', '-b', 'crash', '-d', check=False)
+            (OUT/(name+'-crash.txt')).write_text(crash[-16000:])
+            record('process-exit', case=name, attempt=restart+1)
+            if restart < 2:
+                return launch(name, restart+1)
+            break
         if (cfg.get('baseline') and PACKAGE in ui) or 'Superior Bridge ✓' in ui or 'Superior Bridge · Recovery' in ui:
             break
         time.sleep(3)
@@ -83,9 +91,33 @@ def launch(name):
     require(PACKAGE in ui and shell('pidof', PACKAGE, check=False), 'App not visible')
     ready = 'Superior Bridge ✓' in ui
     recovery = 'Superior Bridge · Recovery' in ui
-    record('launch', case=name, editor=ready, recovery=recovery, webview='android.webkit.WebView' in ui)
+    failures = re.findall(r'(?:INTERRUPTED_STARTS|PREVIOUS_NATIVE_CRASH|STARTUP_TIMEOUT|WEBVIEW_[A-Z_]+|EDITOR_[A-Z_]+|RENDERER_[A-Z_]+)', ui)
+    record('launch', case=name, editor=ready, recovery=recovery, webview='android.webkit.WebView' in ui,
+           issues=sorted(set(failures)))
     require(cfg.get('baseline') or ready or recovery, 'Neither editor nor recovery available')
     return ready
+
+
+def storage():
+    # Reserve blocks on the disposable /data volume only and leave at least
+    # 128 MiB free. Never create a large file on a personal device.
+    raw = shell('df', '-k', '/data').splitlines()[-1].split()
+    available = int(raw[3])//1024
+    reserve = available - 144
+    if not 0 < reserve <= 6400:
+        record('storage', result='Skipped: unexpected volume size', freeMiB=available)
+        return
+    fixture = '/data/local/tmp/sbqa-storage-fixture'
+    try:
+        shell('fallocate', '-l', str(reserve*1024*1024), fixture)
+        result = adb('install', str(INPUT/f'{CODE}.apk'), check=False)
+        record('storage', result=result[-300:], freeMiB=144)
+    finally:
+        shell('rm', '-f', fixture)
+    if 'Success' in result:
+        uninstall()
+    install(CODE)
+    record('storage-retry', installed=True)
 
 
 def run():
@@ -110,15 +142,12 @@ def run():
     print(shell('ip', 'route', check=False)[:400])
     dev = Path('build/SuperiorBridge-dev.apk')
     if dev.is_file():
-        print(adb('install', str(dev)))
-        print(shell('am', 'start', '-W', '-n', PACKAGE+'.dev/'+PACKAGE+'.Main'))
-        time.sleep(20)
-        shell('uiautomator', 'dump', '/sdcard/dev.xml', check=False)
-        (OUT/'dev.xml').write_text(shell('cat', '/sdcard/dev.xml', check=False))
-        (OUT/'dev.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
-        print(adb('logcat', '-d', '-s', 'SBStartup:I', 'chromium:E', check=False)[-3500:])
-        shell('am', 'force-stop', PACKAGE+'.dev')
+        require('Success' in adb('install', str(dev)), 'Dev package installation failed')
+        require(PACKAGE+'.dev.deploy' in shell('dumpsys', 'package', PACKAGE+'.dev'), 'Dev provider absent')
     fresh = install(CODE)
+    if dev.is_file():
+        require(shell('pm', 'path', PACKAGE+'.dev').startswith('package:'), 'Dev package replaced')
+        record('coexistence', dev=True)
     if Path('/tmp/check/AndroidCheck.dll').exists():
         report = subprocess.check_output(['dotnet', '/tmp/check/AndroidCheck.dll', '--adb',
                    shutil.which('adb'), '--serial', 'emulator-5554', '--owner-approved'], text=True)
@@ -138,6 +167,9 @@ def run():
     uninstall()
     for old in sorted(int(p.stem) for p in INPUT.glob('*.apk') if int(p.stem) < CODE):
         before = install(old)
+        preference = old == previous and os.environ['IMAGE'] == '37.0;default;x86_64'
+        if preference:
+            retention.set_language(shell, OUT)
         after = install(CODE, True)
         require(before == after, 'Data directory or installation time changed during update')
         require(before['uid'] or before['first'] or before['inode'], 'Missing Package Manager identity')
@@ -145,8 +177,14 @@ def run():
         if old == previous or (ready and os.environ['IMAGE'].startswith('35;default;')):
             launched = launch('from-'+str(old))
             require(launched or not ready, 'Editor failed after update')
+            if preference:
+                retention.verify_language(shell, OUT)
+                (OUT/'workshop.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+                record('preference', language='es', workshop=True)
         uninstall()
-    record('complete', code=CODE)
+    if os.environ['IMAGE'] == '36;default;x86_64':
+        storage()
+    record('complete', code=CODE, sha256=cfg['sha256'])
 
 
 if __name__ == '__main__':
