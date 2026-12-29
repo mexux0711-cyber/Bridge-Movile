@@ -2,6 +2,8 @@
 from copy import deepcopy
 import json
 from unittest import TestCase, main
+from unittest.mock import patch
+import emulator
 from release import validate, promotion_payload
 from verify import HERE, HISTORY
 from report import summarize
@@ -24,6 +26,15 @@ class Gate(TestCase):
                        size=row['size'], digest='sha256:'+row['sha256']) for row in HISTORY]
         self.args = [self.config, binary, draft, runs, jobs, [dict(assets=assets, draft=False, tag_name='archive')],
                      (HERE/'RELEASE.md').read_text(encoding='utf8')]
+
+    def test_boot_sampling_does_not_touch_the_package(self):
+        with patch.object(emulator, 'shell', return_value='MemTotal: 2532296 kB') as read, \
+                patch.object(emulator.time, 'sleep') as sleep, patch.object(emulator, 'record') as record:
+            emulator.sample_boot()
+            self.assertEqual([i.args[0] for i in sleep.call_args_list], [30] * 4)
+            self.assertEqual([i.kwargs['seconds'] for i in record.call_args_list], [0, 30, 60, 90, 120])
+            self.assertEqual({i.args for i in read.call_args_list},
+                             {('cat', '/proc/meminfo'), ('cat', '/proc/pressure/memory')})
 
     def test_approval_preconditions(self):
         validate(*self.args)

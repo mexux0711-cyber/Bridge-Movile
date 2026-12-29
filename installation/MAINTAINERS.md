@@ -17,6 +17,12 @@ Each device job gets its own ephemeral AVD. Never run these emulator scripts on 
 
 The job uploads only synthetic test evidence. [report.py](report.py) produces a compatibility report and fails for missing results, startup exits, incomplete upgrades, required editor failures or absent cross-platform checks. Download and extract all `android-*` artifacts into separate subfolders and run `python installation/report.py PATH report.md` to repeat locally. Keep the original failed result alongside a later successful run. Generic virtual devices do not cover vendor installers, work policies or ARM hardware.
 
+### First launch and system startup
+
+A newly provisioned 16 KB Google APIs image can exhaust memory during initial system startup. The installation matrix samples guest RAM and memory pressure for a fixed 120 seconds **before** installing anything on those images. A reading never selects or skips a trial. The initial process observation, launch checks, emulator RAM and editor requirements remain the same. If network routes disagree before and after sampling, offline use remains unconfirmed.
+
+The [early startup probes](../.github/workflows/android-startup.yml) still install immediately after the standard boot checks. Run them to measure startup during provisioning and keep negative observations in [the memory report](MEMORY.md). Neither timing establishes a real device memory minimum.
+
 ## Approval and publication
 
 No workflow publishes a release. After maintainer approval, integrate the reviewed sources into both main branches. Run the complete matrix, the [Android project update](../.github/workflows/android-project.yml) and shared quality checks at that exact main commit. Keep a clean checkout. With an ephemeral `GH_TOKEN` provided by the maintainer's credential manager, the default command is read-only.

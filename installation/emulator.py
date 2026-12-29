@@ -171,8 +171,24 @@ def guard():
     print(shell('ip', 'route', check=False)[:400])
 
 
+def sample_boot():
+    # Measure a fixed window before installation on a newly provisioned AVD.
+    # No app is installed yet. Do not select a run based on memory readings.
+    for seconds in range(0, 121, 30):
+        if seconds:
+            time.sleep(30)
+        info = shell('cat', '/proc/meminfo', check=False)
+        record('guest-boot', seconds=seconds, memory=info.splitlines()[:3],
+               pressure=shell('cat', '/proc/pressure/memory', check=False)[:250])
+
+
 def run():
     guard()
+    if 'ps16k' in os.environ['IMAGE']:
+        sample_boot()
+        route = shell('ip', 'route', 'get', '1.1.1.1', check=False)
+        record('pre-install-route', route=route[:120], offline='unreachable' in route.lower())
+        require(PACKAGE not in shell('pm', 'list', 'packages', PACKAGE), 'Test requires a clean install')
     dev = Path('build/SuperiorBridge-dev.apk')
     if dev.is_file():
         require('Success' in adb('install', str(dev)), 'Dev package installation failed')

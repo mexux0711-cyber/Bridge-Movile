@@ -44,7 +44,8 @@ def summarize(config, history, directory):
             if event['editor']:
                 return 'editor'
             return 'recovery '+','.join(event.get('issues', [])) if event['recovery'] else 'failed'
-        offline = any(e['offline'] for e in of('network'))
+        routes = of('network') + of('pre-install-route')
+        offline = bool(routes) and all(e['offline'] for e in routes)
         ready = state('clean') == state(last) == 'editor'
         provider = next((w.split('): ')[-1].strip('()') for w in device['webview']
                          if 'package' in w), 'unreported')

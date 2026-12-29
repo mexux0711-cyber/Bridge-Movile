@@ -3,7 +3,7 @@
   "asset": 967661245,
   "sha256": "02ae1a7344576238cdbb385ed5641cd4fa44b9a8bdba18934efcc13542dd5df7",
   "size": 16511777,
-  "observation": "Track the initial app process before attaching UI Automator",
+  "observation": "Measure 120 seconds of 16 KB guest startup before installation, then track the initial app process before UI Automator",
   "images": [
     "37.0;default;x86_64",
     "36;default;x86_64",
