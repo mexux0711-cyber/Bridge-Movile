@@ -126,7 +126,7 @@ def storage():
         remaining = int(shell('df', '-k', '/data').splitlines()[-1].split()[3])//1024
         require(0 < remaining < 200, 'Unexpected space after allocation')
         result = adb('install', str(INPUT/f'{CODE}.apk'), check=False)
-        record('storage', result=result[-300:], freeMiB=remaining)
+        record('storage', result=result[:750], freeMiB=remaining)
     finally:
         shell('rm', '-f', fixture)
     if 'Success' in result:
@@ -135,7 +135,7 @@ def storage():
     record('storage-retry', installed=True)
 
 
-def run():
+def guard():
     require(os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('RUNNER_ENVIRONMENT') == 'github-hosted'
             and os.getenv('ANDROID_SERIAL') == 'emulator-5554', 'Requires an isolated GitHub runner')
     require(shell('getprop', 'ro.kernel.qemu') == '1' or shell('getprop', 'ro.boot.qemu') == '1', 'AVD only')
@@ -155,6 +155,10 @@ def run():
     route = shell('ip', 'route', 'get', '1.1.1.1', check=False)
     record('network', route=route[:120], offline='unreachable' in route.lower())
     print(shell('ip', 'route', check=False)[:400])
+
+
+def run():
+    guard()
     dev = Path('build/SuperiorBridge-dev.apk')
     if dev.is_file():
         require('Success' in adb('install', str(dev)), 'Dev package installation failed')
