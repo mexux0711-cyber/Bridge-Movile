@@ -1,0 +1,60 @@
+# Compilar Bridge Mobile
+
+## Entorno
+
+Usa Linux x86_64 con Java 21 (incluido keytool), Python 3.10 o superior, Bash, curl, unzip y zip. Para las pruebas también necesitarás Node.js 20 o superior, Playwright para Python y un ejecutable Chromium. Ejecuta los comandos desde la raíz del repositorio.
+
+## Preparación y firma local
+
+```bash
+python3 bootstrap.py
+bash build.sh
+```
+
+La primera orden prepara las herramientas y descarga los archivos enumerados en [dependencies.json](dependencies.json). Verifica SHA-256 antes de usarlos. Los tipos de Script API se descargan de npm con el registro de integridad de [script-update/sources.json](script-update/sources.json). Si una URL deja de servir los bytes esperados, revisa el origen antes de modificar el registro. Para regenerar los archivos con los mismos datos locales puedes volver a ejecutar la preparación.
+
+El compilador solicita una contraseña de al menos seis caracteres en la terminal. En la primera ejecución crea una clave local en `sign.p12`. Conserva esa clave de forma privada para actualizar tus propias compilaciones. Una firma distinta impide instalar tu compilación sobre otra ya instalada. Exporta los proyectos antes de retirar una versión.
+
+El resultado se guarda en `BridgeMobile-beta3.apk`. El último paso comprueba la firma con apksigner. Las diferencias entre claves y marcas de tiempo hacen que dos compilaciones puedan tener distintos hashes.
+
+## Estructura
+
+| Ruta | Función |
+| --- | --- |
+| [app/Main.java](app/Main.java) | WebView, controles nativos, selección de archivos y exportación |
+| [app/TextEditor.java](app/TextEditor.java) | Editor independiente con borradores y validación JSON |
+| [app/assets/workshop.js](app/assets/workshop.js) | Proyectos, revisión y catálogo |
+| [app/assets/creator-ui.js](app/assets/creator-ui.js) | Interfaz del asistente |
+| [app/assets/creation-files.js](app/assets/creation-files.js) | Preparación de cambios, comprobaciones y restauración |
+| [app/assets](app/assets) | Generadores de bloques, objetos, entidades y eventos |
+| [changes/prepare.py](changes/prepare.py) | Adaptaciones sobre los módulos exactos de bridge. v2.7.54 |
+| [validator/multi.py](validator/multi.py) | Soporte de proyectos múltiples e importaciones |
+| [v3](v3) | Traducción al español y pruebas de generadores |
+
+Para adaptar otra versión de bridge, comprueba las API internas y los módulos importados por el taller. Actualiza los parches y las pruebas antes de cambiar las versiones fijadas. No edites los archivos generados por la preparación.
+
+## Pruebas
+
+Las primeras pruebas son locales y funcionan antes de descargar los recursos del editor.
+
+```bash
+node validator/test.cjs
+node checks3.cjs
+for f in v3/*.cjs; do node "$f"; done
+```
+
+Tras la preparación, instala Playwright en tu entorno de Python y crea un enlace llamado `chrome` en la raíz que apunte al ejecutable de Chromium. Si ya existe ese archivo, comprueba primero su destino.
+
+```bash
+ln -s "$(command -v chromium)" chrome
+bash run-test ui3.py
+bash run-test undo3.py
+bash run-test suite.py
+CHROME="$PWD/chrome" bash script-update/test-offline.sh
+```
+
+Se usan proyectos ficticios en Chromium. Las pruebas inspeccionan los archivos del ZIP exportado, simulan la recepción de datos en Android y comprueban la restauración de cambios. Para la prueba opcional de migración, coloca los APK de las betas 2 y 3 en la raíz y ejecuta `python3 migration.py`.
+
+## Prueba en un teléfono
+
+Crea y guarda un proyecto de prueba. Comprueba el teclado, la rotación, el botón Atrás y la recuperación de borradores. Exporta un archivo con el selector del sistema, vuelve a abrir una copia y verifica que los cambios se conservan. Comprueba el resultado en un mundo de prueba de Minecraft.

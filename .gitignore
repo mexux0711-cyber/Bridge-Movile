@@ -1,0 +1,41 @@
+# Local keys, personal settings and credentials
+secret
+.env
+.env.*
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+local.properties
+*.properties.local
+# Generated Android artifacts
+*.apk
+*.idsig
+*.aab
+/bin/
+/build/
+# Verified build inputs
+/app/assets/assets/*
+!/app/assets/assets/ServiceWorker-c4173ca5.js
+/app/assets/img/
+/app/res/drawable/icon.png
+/app/assets/packages.zip
+/app/assets/catalog.json
+/modern/*
+!/modern/license.md
+/changes/original/
+/changes/*.zip
+/script-update/types/
+*.part
+# Local testing
+*.log
+__pycache__/
+*.pyc
+/.venv/
+/chrome
+/*.png
+*.brproject
+*.mcpack
+*.mcaddon

@@ -1,0 +1,5 @@
+#!/bin/bash
+python3 -m http.server 8311 --bind 127.0.0.1 --directory app/assets >serve.log 2>&1 & pid=$!
+trap 'kill "$pid"' EXIT
+sleep 0.5
+python3 -u "$1"

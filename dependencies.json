@@ -1,0 +1,686 @@
+{
+ "app/assets/assets/Input-c62f736c.js": {
+  "sha256": "fd3cce9a411af0426ac5e222bdbca3d735a9221376a2a6367ea6c6d48359eb15",
+  "url": "https://editor.bridge-core.app/assets/Input-c62f736c.js"
+ },
+ "app/assets/assets/Output-136991b2.js": {
+  "sha256": "a7d46c79c1fb803d40e0c2405814fa40646c4f02380111ae6150b45d94da9859",
+  "url": "https://editor.bridge-core.app/assets/Output-136991b2.js"
+ },
+ "app/assets/assets/RevealInFileExplorer-52377fe9.js": {
+  "sha256": "b658d81b953aebed5c84dd3064e344364db753377660ff83b03590fc994761e7",
+  "url": "https://editor.bridge-core.app/assets/RevealInFileExplorer-52377fe9.js"
+ },
+ "app/assets/assets/TauriFs-bc8d01c1.js": {
+  "sha256": "1ce58fe945c970569b39f006b0b17dd6e11243a7ffea9740e03032ad3123bf5f",
+  "url": "https://editor.bridge-core.app/assets/TauriFs-bc8d01c1.js"
+ },
+ "app/assets/assets/TauriUpdater-2711e743.js": {
+  "sha256": "dba3b5ae572997f9d7dd287905d548cbd12ae452d6a71fa8b7db929c0c196ca3",
+  "url": "https://editor.bridge-core.app/assets/TauriUpdater-2711e743.js"
+ },
+ "app/assets/assets/Terminal-125b5d9d.js": {
+  "sha256": "a8fabf6b358f133d2b57c6dae4a08e585c2aafd757f9b9ba6ce91977abe29dd2",
+  "url": "https://editor.bridge-core.app/assets/Terminal-125b5d9d.js"
+ },
+ "app/assets/assets/Terminal-4663be1e.css": {
+  "sha256": "4663be1ee740458efdc4278861b72be249a9db3844389a799b468cdd474b173e",
+  "url": "https://editor.bridge-core.app/assets/Terminal-4663be1e.css"
+ },
+ "app/assets/assets/Worker-d24ac3bf.js": {
+  "sha256": "48aaf4401a0f60d0d220a538c272d7637c248cf28bf3d7c043dd7c1bec1bc243",
+  "url": "https://editor.bridge-core.app/assets/Worker-d24ac3bf.js"
+ },
+ "app/assets/assets/abap-ffbe9c82.js": {
+  "sha256": "89764f74cf01a00a93f86a7e4df4cee290dfb0f6e6dd32fea42331ee940bac63",
+  "url": "https://editor.bridge-core.app/assets/abap-ffbe9c82.js"
+ },
+ "app/assets/assets/apex-38989e74.js": {
+  "sha256": "a3493cc01552d11b33fab23e913c5d1eb2721aa803f303add5f8531e44a751dd",
+  "url": "https://editor.bridge-core.app/assets/apex-38989e74.js"
+ },
+ "app/assets/assets/azcli-714c239b.js": {
+  "sha256": "8bc167ba039eaaa7ea029284c9335ff3d6e6e4bdec3f51f4c8b2c5a43e72ab8a",
+  "url": "https://editor.bridge-core.app/assets/azcli-714c239b.js"
+ },
+ "app/assets/assets/bat-7eb152e5.js": {
+  "sha256": "9c9e594f121e8bb4e7af11ffa8e17c595ecba9a884338cd3ec64b356d60c0234",
+  "url": "https://editor.bridge-core.app/assets/bat-7eb152e5.js"
+ },
+ "app/assets/assets/bicep-80731f71.js": {
+  "sha256": "6de38f706a4b32ab55b69d8cd652443e31dbf47bf03b933ed5a4ba6ed37b919d",
+  "url": "https://editor.bridge-core.app/assets/bicep-80731f71.js"
+ },
+ "app/assets/assets/cameligo-91a865e0.js": {
+  "sha256": "6682685d648267a0536b90f93d150cd592598ec6cf1e2b563bd8cbf91c6e9bf5",
+  "url": "https://editor.bridge-core.app/assets/cameligo-91a865e0.js"
+ },
+ "app/assets/assets/clojure-7e0f8eaa.js": {
+  "sha256": "f2c314373f22c1cb2f142dc7b9588fa346c4a6c7cbf712c95675caf5b3edf857",
+  "url": "https://editor.bridge-core.app/assets/clojure-7e0f8eaa.js"
+ },
+ "app/assets/assets/codicon-c99115f8.ttf": {
+  "sha256": "c99115f8718bd1784dc894b712362bd1cef78b9c9d2f90397f26d1ea46f35235",
+  "url": "https://editor.bridge-core.app/assets/codicon-c99115f8.ttf"
+ },
+ "app/assets/assets/coffee-af1c6ca9.js": {
+  "sha256": "41caa43c80877e0cd7b2c0c9d808c7f3bd845b0e9a76f55b0d8e1ecae6375cb9",
+  "url": "https://editor.bridge-core.app/assets/coffee-af1c6ca9.js"
+ },
+ "app/assets/assets/cpp-d3907575.js": {
+  "sha256": "801b177fe1028fde0cbc2b98d6119da8586ea005f4511e6b83a1f70d02ec9d8a",
+  "url": "https://editor.bridge-core.app/assets/cpp-d3907575.js"
+ },
+ "app/assets/assets/csharp-d087d64c.js": {
+  "sha256": "bc59c4fdc7e79333e5df8ad70e44df840a995bc298ee793b75b32438ef05fdf1",
+  "url": "https://editor.bridge-core.app/assets/csharp-d087d64c.js"
+ },
+ "app/assets/assets/csp-13ea92a6.js": {
+  "sha256": "3f7650ab803fe5f179db3ba6d9a408dea1d9d3ca48db2424ce68333c66397f1d",
+  "url": "https://editor.bridge-core.app/assets/csp-13ea92a6.js"
+ },
+ "app/assets/assets/css-e979702d.js": {
+  "sha256": "cf0d2254f8891760d061119b6efd55b8dd16c4194b89364d2e371c909c45c811",
+  "url": "https://editor.bridge-core.app/assets/css-e979702d.js"
+ },
+ "app/assets/assets/css.worker-f02a10f2.js": {
+  "sha256": "0ee078eb824a6e9117780115395ef84ba55c313d7c18b58622bf9bec5c1bc500",
+  "url": "https://editor.bridge-core.app/assets/css.worker-f02a10f2.js"
+ },
+ "app/assets/assets/cssMode-be1609af.js": {
+  "sha256": "23558bdb342c316295f9972b2302a80ad3313c64a556d63dd2cf38d1d6e3b83a",
+  "url": "https://editor.bridge-core.app/assets/cssMode-be1609af.js"
+ },
+ "app/assets/assets/dart-0a096fe0.js": {
+  "sha256": "273d19f0dbb727492ac12cfb2fef2281cfbbf105c1babb299baee62f97640736",
+  "url": "https://editor.bridge-core.app/assets/dart-0a096fe0.js"
+ },
+ "app/assets/assets/de-d528a2cc.js": {
+  "sha256": "559daf95f5c9ef0c53058dc2f45e43bcda0bb269f8a7dcfdb2fad8336bcff9af",
+  "url": "https://editor.bridge-core.app/assets/de-d528a2cc.js"
+ },
+ "app/assets/assets/dialog-ca789501.js": {
+  "sha256": "c1f8c5df53ab375a0ffaad503f4e4ccfca6494c7dc1571b0287265a725fd3269",
+  "url": "https://editor.bridge-core.app/assets/dialog-ca789501.js"
+ },
+ "app/assets/assets/dockerfile-af4eb422.js": {
+  "sha256": "1062f3b6fe3e7db256147422e56316404290e95724d53937630d09b15fa723b4",
+  "url": "https://editor.bridge-core.app/assets/dockerfile-af4eb422.js"
+ },
+ "app/assets/assets/ecl-8f5b983c.js": {
+  "sha256": "abecf0a483432f1f58c8257e54939f594abcc44252e9b3c30408b7b64aff0d9e",
+  "url": "https://editor.bridge-core.app/assets/ecl-8f5b983c.js"
+ },
+ "app/assets/assets/editor-40d7aca4.css": {
+  "sha256": "40d7aca4b5b7f0b6c66ba957c149e8a576f5597d42ed7aca255ed4dc766776a1",
+  "url": "https://editor.bridge-core.app/assets/editor-40d7aca4.css"
+ },
+ "app/assets/assets/editor.main-c14c3b31.js": {
+  "sha256": "f2e3925e72a74b6c1b41a20eda78c157ed5b23d7f342ffa29f05a25697c0172f",
+  "url": "https://editor.bridge-core.app/assets/editor.main-c14c3b31.js"
+ },
+ "app/assets/assets/editor.worker-356c7594.js": {
+  "sha256": "d7f5e060649151242512a302e806a8057ef9c348b7fe6aeaef4a136e11cb77a0",
+  "url": "https://editor.bridge-core.app/assets/editor.worker-356c7594.js"
+ },
+ "app/assets/assets/elixir-2325ed05.js": {
+  "sha256": "81478e7aad45338cf6783690494efa5084a78133c9c027ea5809d7cd6fa69afa",
+  "url": "https://editor.bridge-core.app/assets/elixir-2325ed05.js"
+ },
+ "app/assets/assets/flow9-47a350b0.js": {
+  "sha256": "a4987f4de3a8b85c5af6accd350665849bf3b840ad040aa5fc1a553b39eb2297",
+  "url": "https://editor.bridge-core.app/assets/flow9-47a350b0.js"
+ },
+ "app/assets/assets/freemarker2-38bbc9c5.js": {
+  "sha256": "2f786d872fa0810e0b9c56d47c23b6a159c66160f397276d6b870200259d89f3",
+  "url": "https://editor.bridge-core.app/assets/freemarker2-38bbc9c5.js"
+ },
+ "app/assets/assets/fs-1a173fa5.js": {
+  "sha256": "ea6290eaa6484301a8ea6e0eefd276ff6311a03fcfec15871dfad0746bf3d390",
+  "url": "https://editor.bridge-core.app/assets/fs-1a173fa5.js"
+ },
+ "app/assets/assets/fs-3629dd80.js": {
+  "sha256": "dc6231723f9dd013172ea62b0b4d09694e320ffe2f6079e01e520183f9632f59",
+  "url": "https://editor.bridge-core.app/assets/fs-3629dd80.js"
+ },
+ "app/assets/assets/fs-8e6f1f69.js": {
+  "sha256": "2540db737ec3e6d7ae914ab6704d254bdfda5fa8d61436d1f893c9c0436d7e97",
+  "url": "https://editor.bridge-core.app/assets/fs-8e6f1f69.js"
+ },
+ "app/assets/assets/fsharp-de5183ae.js": {
+  "sha256": "a085bdf669c9a4baff67317aef0a062b4684bc8c3817f7a115465c7ce450d23c",
+  "url": "https://editor.bridge-core.app/assets/fsharp-de5183ae.js"
+ },
+ "app/assets/assets/getBridgeFolderPath-1db08436.js": {
+  "sha256": "1aafefa2883965438a35fd1abafc56554c37fb90c71352894a83ced14ef88706",
+  "url": "https://editor.bridge-core.app/assets/getBridgeFolderPath-1db08436.js"
+ },
+ "app/assets/assets/getBridgeFolderPath-751cebf0.js": {
+  "sha256": "60bc2392e24cd98a1d6d006a3e4c17b197840ebb95d29de39215b3e4f8ac523c",
+  "url": "https://editor.bridge-core.app/assets/getBridgeFolderPath-751cebf0.js"
+ },
+ "app/assets/assets/getBridgeFolderPath-f203f37c.js": {
+  "sha256": "5868244704e40b523a4232a92a1a481b048849e7af81e0f3505d4134414aec12",
+  "url": "https://editor.bridge-core.app/assets/getBridgeFolderPath-f203f37c.js"
+ },
+ "app/assets/assets/go-a9169306.js": {
+  "sha256": "2482febfd4f2a74d815302a6dbfe9a1c75178b061ca8d066b1bd5d058faddd7f",
+  "url": "https://editor.bridge-core.app/assets/go-a9169306.js"
+ },
+ "app/assets/assets/graphql-e84c0b6e.js": {
+  "sha256": "cf010f0bd4917c35329213d3205842a6ea54883df078b424d683785ecaf29f7f",
+  "url": "https://editor.bridge-core.app/assets/graphql-e84c0b6e.js"
+ },
+ "app/assets/assets/handlebars-2fd3a5f3.js": {
+  "sha256": "4a10577e72b93c1d1db33960b40bb2086fac5f08a842a9e476b8d1f48671b725",
+  "url": "https://editor.bridge-core.app/assets/handlebars-2fd3a5f3.js"
+ },
+ "app/assets/assets/hcl-3a006f6b.js": {
+  "sha256": "73035d74be075cbcc0ac58de9f68763067f4cf07649779cf8437b44f58299834",
+  "url": "https://editor.bridge-core.app/assets/hcl-3a006f6b.js"
+ },
+ "app/assets/assets/html-9c23387d.js": {
+  "sha256": "141d20bd760904a32db624b9c81b1fe261552be35e62ff6c0c72e774e0b42f4a",
+  "url": "https://editor.bridge-core.app/assets/html-9c23387d.js"
+ },
+ "app/assets/assets/html.worker-edeff0ff.js": {
+  "sha256": "de85c4ea77caec3bd1b412f5c4d012b9558cb780f04fb75fc0ca640b334ad5c9",
+  "url": "https://editor.bridge-core.app/assets/html.worker-edeff0ff.js"
+ },
+ "app/assets/assets/htmlMode-e59c4a82.js": {
+  "sha256": "1f6456c02cf601969609a55b0a7eeda679c2aea8a345b0c1cb0a70d0022a5dfb",
+  "url": "https://editor.bridge-core.app/assets/htmlMode-e59c4a82.js"
+ },
+ "app/assets/assets/index-b4d99291.css": {
+  "sha256": "b4d99291f74ee86c1942ba64f29f463b70c831d72e853cea1eb8393f18d20082",
+  "url": "https://editor.bridge-core.app/assets/index-b4d99291.css"
+ },
+ "app/assets/assets/ini-53b87513.js": {
+  "sha256": "3a85f647fccf3d831b796cfac55f9a8d6dcf176248d824ef2f5e0b1ef7b0bc88",
+  "url": "https://editor.bridge-core.app/assets/ini-53b87513.js"
+ },
+ "app/assets/assets/ja-d023fb8f.js": {
+  "sha256": "122f5d3fd06bf405e6eb8649b23b9bd63d46e22cb5bfa052b9ae87dc56d007ac",
+  "url": "https://editor.bridge-core.app/assets/ja-d023fb8f.js"
+ },
+ "app/assets/assets/java-58c1a618.js": {
+  "sha256": "0bab3eb7886d01918b040b5ccc0af66347acfa3b84a3d374a996a036aecb261d",
+  "url": "https://editor.bridge-core.app/assets/java-58c1a618.js"
+ },
+ "app/assets/assets/javascript-0c519d28.js": {
+  "sha256": "446bfd4e3df004e7f16f8e382f452cfed7555157e9c1ac0342dc6335b7c67787",
+  "url": "https://editor.bridge-core.app/assets/javascript-0c519d28.js"
+ },
+ "app/assets/assets/json.worker-f2d70086.js": {
+  "sha256": "ede0bcbe64bae0756eb73d7062e0f45fcbdafcce1cd5084caf1953e97abadc66",
+  "url": "https://editor.bridge-core.app/assets/json.worker-f2d70086.js"
+ },
+ "app/assets/assets/jsonMode-5db44831.js": {
+  "sha256": "43ce0afc9faa48c465c229828bf4e29f75854315194fbfce288c87a8e63da497",
+  "url": "https://editor.bridge-core.app/assets/jsonMode-5db44831.js"
+ },
+ "app/assets/assets/jsoncParser-9d3282e2.js": {
+  "sha256": "29a6a1855e0f0dda664bd67473a1646d19cd78bba3fe2510f01f198518f95f7c",
+  "url": "https://editor.bridge-core.app/assets/jsoncParser-9d3282e2.js"
+ },
+ "app/assets/assets/julia-5f2fc018.js": {
+  "sha256": "8a887192b278336b7a85950713ca884c531d29a5137a07a066811610a5dd275f",
+  "url": "https://editor.bridge-core.app/assets/julia-5f2fc018.js"
+ },
+ "app/assets/assets/ko-b29c069d.js": {
+  "sha256": "6940f31f28714e470a43385005acb8da11d5b94da87a4c54df8e68ea72c0bf6c",
+  "url": "https://editor.bridge-core.app/assets/ko-b29c069d.js"
+ },
+ "app/assets/assets/kotlin-2e32535a.js": {
+  "sha256": "d09fac86edb9eebab5911742379c98856ecc3ee338ea07604b051e52d00e367e",
+  "url": "https://editor.bridge-core.app/assets/kotlin-2e32535a.js"
+ },
+ "app/assets/assets/less-00089e91.js": {
+  "sha256": "6ad7bd33cff340caa3b490503136b83152c730e480b5ab4ed3387e1a704337e6",
+  "url": "https://editor.bridge-core.app/assets/less-00089e91.js"
+ },
+ "app/assets/assets/lexon-22a22ba3.js": {
+  "sha256": "30ebfa0abee2677533973cb6d1b05b3965c1865b1af56ca7be413df1abe37e77",
+  "url": "https://editor.bridge-core.app/assets/lexon-22a22ba3.js"
+ },
+ "app/assets/assets/liquid-5e89b64c.js": {
+  "sha256": "f3ee70bfdc1364a3fbbbcc066a76488a4fc6ff98bc065c1a2fb830a33b8c1c6f",
+  "url": "https://editor.bridge-core.app/assets/liquid-5e89b64c.js"
+ },
+ "app/assets/assets/lua-04a273a9.js": {
+  "sha256": "06d5ca260e804d6b53bffa8300eaf1ea5141283144f734f163a242ca0f5ad518",
+  "url": "https://editor.bridge-core.app/assets/lua-04a273a9.js"
+ },
+ "app/assets/assets/lz-string-c89ae53f.js": {
+  "sha256": "6b64b34ff04b3a142b76fac2d7175f91a2a969324cfbba0a970ed12901e30098",
+  "url": "https://editor.bridge-core.app/assets/lz-string-c89ae53f.js"
+ },
+ "app/assets/assets/m3-b6e0b0fd.js": {
+  "sha256": "f69c4f645d3edac0a0d2441332cae953d7919198a835686385ac29357742391f",
+  "url": "https://editor.bridge-core.app/assets/m3-b6e0b0fd.js"
+ },
+ "app/assets/assets/markdown-a4831c3f.js": {
+  "sha256": "f92c7cefa19805b7532c451088e5b0d2df70fe2213effe8987b92cad571ca405",
+  "url": "https://editor.bridge-core.app/assets/markdown-a4831c3f.js"
+ },
+ "app/assets/assets/materialdesignicons-webfont-61e8aba5.ttf": {
+  "sha256": "61e8aba5a4e981fe22cf7c8e8bcdbea00476e75c62c37f01bf7ee33361d68428",
+  "url": "https://editor.bridge-core.app/assets/materialdesignicons-webfont-61e8aba5.ttf"
+ },
+ "app/assets/assets/materialdesignicons-webfont-662fefa8.woff2": {
+  "sha256": "662fefa8f2f8a95c18588d21774789c107c64e771cbe65a69af46291c4311afc",
+  "url": "https://editor.bridge-core.app/assets/materialdesignicons-webfont-662fefa8.woff2"
+ },
+ "app/assets/assets/materialdesignicons-webfont-a5928a0d.woff": {
+  "sha256": "a5928a0d5c2f624e46f98d9b15c2f60045377f7c594dd78a1759132ea3b463eb",
+  "url": "https://editor.bridge-core.app/assets/materialdesignicons-webfont-a5928a0d.woff"
+ },
+ "app/assets/assets/mips-daa25bd4.js": {
+  "sha256": "ff910ec54a7fc206e9b29ebe21051c48677a28a3821d6a85e19a3a19baa24ab7",
+  "url": "https://editor.bridge-core.app/assets/mips-daa25bd4.js"
+ },
+ "app/assets/assets/model-viewer.es-f1f892b6.js": {
+  "sha256": "8bff784f83c18f2e2dcb6c810eede3560d07bb7e77a70557be0e142219860e43",
+  "url": "https://editor.bridge-core.app/assets/model-viewer.es-f1f892b6.js"
+ },
+ "app/assets/assets/msdax-c6fa6f2f.js": {
+  "sha256": "e0d01efea1273dd39c2f659a124026daea393eba26a7d06b213ae90ea9320357",
+  "url": "https://editor.bridge-core.app/assets/msdax-c6fa6f2f.js"
+ },
+ "app/assets/assets/mysql-56030266.js": {
+  "sha256": "83223f379b549722f3f81873a40dcd08ad1560181ada5eec711f24f82172e4fa",
+  "url": "https://editor.bridge-core.app/assets/mysql-56030266.js"
+ },
+ "app/assets/assets/nl-d2fbf706.js": {
+  "sha256": "a4bbabf65f4e5ced63fe0770c62bf900f6e31fc535200de1f8051904226bedb1",
+  "url": "https://editor.bridge-core.app/assets/nl-d2fbf706.js"
+ },
+ "app/assets/assets/objective-c-9e968999.js": {
+  "sha256": "8f09f1e7412309ee722c976af35b927fa3cdd7d7490ccb10fdda69058cf832c6",
+  "url": "https://editor.bridge-core.app/assets/objective-c-9e968999.js"
+ },
+ "app/assets/assets/pascal-e017ea4d.js": {
+  "sha256": "a1425ee2d48405a43a66e50315dfa18c6f37bc28d24e3d758a2c68d2167230e8",
+  "url": "https://editor.bridge-core.app/assets/pascal-e017ea4d.js"
+ },
+ "app/assets/assets/pascaligo-bf7e3de8.js": {
+  "sha256": "1012524dd3b8736000eba589965147659f5eb65d067cc5c568a47a79487deafe",
+  "url": "https://editor.bridge-core.app/assets/pascaligo-bf7e3de8.js"
+ },
+ "app/assets/assets/path-64a22cad.js": {
+  "sha256": "a4bac0755a50a591b08692cf878271db42c444abbfaaa0601b71d0b689dc1445",
+  "url": "https://editor.bridge-core.app/assets/path-64a22cad.js"
+ },
+ "app/assets/assets/path-6bc95112.js": {
+  "sha256": "66ba4de108f4a3a44b2c833a858fcbf8e42b3b0ae0c833f03147a81b8d21abb1",
+  "url": "https://editor.bridge-core.app/assets/path-6bc95112.js"
+ },
+ "app/assets/assets/path-7a26435b.js": {
+  "sha256": "40443d627304be6c3fcb4a9941cd1032988b6cb0aa7b16de88a01f27d7f81e15",
+  "url": "https://editor.bridge-core.app/assets/path-7a26435b.js"
+ },
+ "app/assets/assets/perl-2762c71f.js": {
+  "sha256": "e52ee4b895ccb75a3765eea8d044a7adabca11fff32a8cb7a245491e7f5ffa37",
+  "url": "https://editor.bridge-core.app/assets/perl-2762c71f.js"
+ },
+ "app/assets/assets/pgsql-cb741fab.js": {
+  "sha256": "b97e42d7b4983809cbc3fb7d074d430b7dfc35786b37c93e101bc828a2795d55",
+  "url": "https://editor.bridge-core.app/assets/pgsql-cb741fab.js"
+ },
+ "app/assets/assets/php-df365951.js": {
+  "sha256": "b0d2c49be16c8e48d0140992363ecab7e1816da481bca309e97f7dc6236cf62f",
+  "url": "https://editor.bridge-core.app/assets/php-df365951.js"
+ },
+ "app/assets/assets/pla-6c133053.js": {
+  "sha256": "0f0cb9e1f0ae8d0382ccd8ee107499404e91b2bac28441ccc915f9987e4533dc",
+  "url": "https://editor.bridge-core.app/assets/pla-6c133053.js"
+ },
+ "app/assets/assets/postiats-b245e70f.js": {
+  "sha256": "454aaf9652d68350d69dcc4c7be80a62c0c383b80f8e08ee4bc059764143d688",
+  "url": "https://editor.bridge-core.app/assets/postiats-b245e70f.js"
+ },
+ "app/assets/assets/powerquery-6b7a9cc4.js": {
+  "sha256": "a9e895dac2a46e980bcb8f6567499bcb0666d7ffea28fec0fc6b6e5f2e7021ef",
+  "url": "https://editor.bridge-core.app/assets/powerquery-6b7a9cc4.js"
+ },
+ "app/assets/assets/powershell-50bb8773.js": {
+  "sha256": "e05b7ff14f38afb7eb435b4a5ab1e3c5e5be1058d9690c7e7f6299505b5df141",
+  "url": "https://editor.bridge-core.app/assets/powershell-50bb8773.js"
+ },
+ "app/assets/assets/protobuf-c49b6d53.js": {
+  "sha256": "6a18dba23687cc914d17c5636d5b3d4ddbb70df624a1d8691842b4b8aad4e730",
+  "url": "https://editor.bridge-core.app/assets/protobuf-c49b6d53.js"
+ },
+ "app/assets/assets/pug-409e523c.js": {
+  "sha256": "b6096d8511fbdd9bd70b5d581db50078fccb7b3cb6613f01eb3e52a834fabfb7",
+  "url": "https://editor.bridge-core.app/assets/pug-409e523c.js"
+ },
+ "app/assets/assets/python-7491026e.js": {
+  "sha256": "abcb22959becfa0b35135d431532edffda480b136c5d9f132f1fc1f6580da34a",
+  "url": "https://editor.bridge-core.app/assets/python-7491026e.js"
+ },
+ "app/assets/assets/qsharp-9951b04a.js": {
+  "sha256": "1768925ee7ef807cc3ab10e047573a9a75a58ed1e889c9c5928bb02b358637ac",
+  "url": "https://editor.bridge-core.app/assets/qsharp-9951b04a.js"
+ },
+ "app/assets/assets/r-c34a576e.js": {
+  "sha256": "816b5032145f369f2719a26c9e608bdea5a134b1ba8d1892c501720843e42217",
+  "url": "https://editor.bridge-core.app/assets/r-c34a576e.js"
+ },
+ "app/assets/assets/razor-304a5486.js": {
+  "sha256": "700bb4d6f4fa878fa47b152777768ac622ab88f65a3d073c02c9ec63f873ea6d",
+  "url": "https://editor.bridge-core.app/assets/razor-304a5486.js"
+ },
+ "app/assets/assets/redis-1a5ba628.js": {
+  "sha256": "2336d7f39776956ea870b94e68099f92cebf7c9c1bf41ebb0454a57caae01639",
+  "url": "https://editor.bridge-core.app/assets/redis-1a5ba628.js"
+ },
+ "app/assets/assets/redshift-39be2a89.js": {
+  "sha256": "330b993bd64cbf4cb5c0048f719ada5dd7ea7dbc618ce60c854717079c6214a3",
+  "url": "https://editor.bridge-core.app/assets/redshift-39be2a89.js"
+ },
+ "app/assets/assets/restructuredtext-4a10ef1d.js": {
+  "sha256": "396188a1ab8a41c4ca7fc6977be509aeea67caffca8ed926fb403e6019f8814d",
+  "url": "https://editor.bridge-core.app/assets/restructuredtext-4a10ef1d.js"
+ },
+ "app/assets/assets/ru-eb1520fd.js": {
+  "sha256": "ed62bd9ea41f61b6e7f78ab76e6c1411df4fc009a02b0ba578fa06432db8ba7d",
+  "url": "https://editor.bridge-core.app/assets/ru-eb1520fd.js"
+ },
+ "app/assets/assets/ruby-944f56a1.js": {
+  "sha256": "684dcd17a7289c743cb832b4b7c207b8de902da37b0c6d00855f0f3aa9a89c42",
+  "url": "https://editor.bridge-core.app/assets/ruby-944f56a1.js"
+ },
+ "app/assets/assets/rust-b0440aa9.js": {
+  "sha256": "e8c4649b274fa96262141cdfc906e8099abcedae7510ebd5efd052d3dc586aef",
+  "url": "https://editor.bridge-core.app/assets/rust-b0440aa9.js"
+ },
+ "app/assets/assets/sb-f3b34295.js": {
+  "sha256": "ebcac7e4794ce123c40f74c9d6e6e09f9b93d804423d71dd7e067aa7c19cc207",
+  "url": "https://editor.bridge-core.app/assets/sb-f3b34295.js"
+ },
+ "app/assets/assets/scala-7c17b334.js": {
+  "sha256": "672c095bd071afefeb78be7d5fb176f30e343768229b6d1e522994b50fc0ddec",
+  "url": "https://editor.bridge-core.app/assets/scala-7c17b334.js"
+ },
+ "app/assets/assets/scheme-f75b8a9a.js": {
+  "sha256": "5e82a7a85a5fcaa7b0d6710677b009e09fb5b04637ed06919842cc4f90fce72e",
+  "url": "https://editor.bridge-core.app/assets/scheme-f75b8a9a.js"
+ },
+ "app/assets/assets/scss-833c0e23.js": {
+  "sha256": "5cac6ae63eed60205dfaa82ae12dfbd10850b6cd8fea812f5e28913dd4fce4a7",
+  "url": "https://editor.bridge-core.app/assets/scss-833c0e23.js"
+ },
+ "app/assets/assets/shell-2fe6d34a.js": {
+  "sha256": "3a309431549a7b27bd032361ccdb273fb0228ee840aa2cf4ff54e520483e02d6",
+  "url": "https://editor.bridge-core.app/assets/shell-2fe6d34a.js"
+ },
+ "app/assets/assets/shell-fe999acd.js": {
+  "sha256": "6a0a0a916f78ccb8513d07ca1f5218b59980ccfeba6c8fa92db220007e2bf9ba",
+  "url": "https://editor.bridge-core.app/assets/shell-fe999acd.js"
+ },
+ "app/assets/assets/solidity-62f35cba.js": {
+  "sha256": "a6fd10257d9be0cb357051722a18ae347beed6857f6e0ff0c5a6da25159cadae",
+  "url": "https://editor.bridge-core.app/assets/solidity-62f35cba.js"
+ },
+ "app/assets/assets/sophia-94cd0024.js": {
+  "sha256": "22e5f6781b7947aaec38ba90d62481e30f903a91a76aae33bb04b04f41b4c3c1",
+  "url": "https://editor.bridge-core.app/assets/sophia-94cd0024.js"
+ },
+ "app/assets/assets/sparql-23f0115e.js": {
+  "sha256": "284f50cb15c109467b788a8b9274d780d5b8ebcc1c4756f27793892fda7011b8",
+  "url": "https://editor.bridge-core.app/assets/sparql-23f0115e.js"
+ },
+ "app/assets/assets/sql-9ac813b8.js": {
+  "sha256": "dc86866f51f9a6216edaa28b24537e5a749e616634e27f1b54b444362bc33c89",
+  "url": "https://editor.bridge-core.app/assets/sql-9ac813b8.js"
+ },
+ "app/assets/assets/st-4d0d15a1.js": {
+  "sha256": "258c4ca1d54c60ef9b967ab416a29e6beaf6436b703a623b8d186e06c80f105b",
+  "url": "https://editor.bridge-core.app/assets/st-4d0d15a1.js"
+ },
+ "app/assets/assets/swift-bc5aaa52.js": {
+  "sha256": "36ab8d6424288b733dafb4c99aad1cfc37a008885d4c31e1adbb0c72d3a6cdd4",
+  "url": "https://editor.bridge-core.app/assets/swift-bc5aaa52.js"
+ },
+ "app/assets/assets/systemverilog-416dd7b8.js": {
+  "sha256": "dc37d4b5f0ca0eed8b03f7a36b54d8b0672e453881422421f9498e486f8e6a98",
+  "url": "https://editor.bridge-core.app/assets/systemverilog-416dd7b8.js"
+ },
+ "app/assets/assets/tcl-838585b9.js": {
+  "sha256": "7aa9b63f38f79ea7594dc01ab709aec1565e1deffd1219b6a4e7fc1dfb28098d",
+  "url": "https://editor.bridge-core.app/assets/tcl-838585b9.js"
+ },
+ "app/assets/assets/ts.worker-84318135.js": {
+  "sha256": "eee704b51f0d9e96744d0e4445c70ef7a57ebea83658d0531f49f64b8b84e878",
+  "url": "https://editor.bridge-core.app/assets/ts.worker-84318135.js"
+ },
+ "app/assets/assets/tsMode-e257de2f.js": {
+  "sha256": "c38e99d222ca0f2582c71fa974f523d9ba760dd325be9aa0f1428ca240fab0c4",
+  "url": "https://editor.bridge-core.app/assets/tsMode-e257de2f.js"
+ },
+ "app/assets/assets/twig-1b470482.js": {
+  "sha256": "0ba5af449e58e9552910cfa491c72ef2efc24aeb1e305cbf48f8b94512c15e16",
+  "url": "https://editor.bridge-core.app/assets/twig-1b470482.js"
+ },
+ "app/assets/assets/typescript-4b83b2fb.js": {
+  "sha256": "51bb8064a5f59f2f24c3667900b25c197785ff635dabcab1a26bcc302fc44dd3",
+  "url": "https://editor.bridge-core.app/assets/typescript-4b83b2fb.js"
+ },
+ "app/assets/assets/vb-2f676a0c.js": {
+  "sha256": "c58e144d1296654978b340026c66c483044599a2dd1e92b1b324852380bcb11c",
+  "url": "https://editor.bridge-core.app/assets/vb-2f676a0c.js"
+ },
+ "app/assets/assets/vendor-a518cb42.css": {
+  "sha256": "a518cb42e564a45f16779c49e65183857dc1c1e918de871732751b221c26f5b0",
+  "url": "https://editor.bridge-core.app/assets/vendor-a518cb42.css"
+ },
+ "app/assets/assets/vendor-c4bd9d6f.js": {
+  "sha256": "b1495f0919821bb3a082758fee596bb67848f6dd847824066438501803bc10e3",
+  "url": "https://editor.bridge-core.app/assets/vendor-c4bd9d6f.js"
+ },
+ "app/assets/assets/vueTemplateCompiler-32bde326.js": {
+  "sha256": "b4be2c44df0317166351cd5ac1be447a9f22957e4411ecdcf76915ad497febb9",
+  "url": "https://editor.bridge-core.app/assets/vueTemplateCompiler-32bde326.js"
+ },
+ "app/assets/assets/wasm-web_bg-06dd64a1.wasm": {
+  "sha256": "06dd64a1a0434a8f56fc3cef64bd9ae9911cb077c0387792800f98274084c5ac",
+  "url": "https://editor.bridge-core.app/assets/wasm-web_bg-06dd64a1.wasm"
+ },
+ "app/assets/assets/window-15c9e021.js": {
+  "sha256": "b58b18b49ea134377d08108ca3487305dad80a43f498a6f29dade19b6902857c",
+  "url": "https://editor.bridge-core.app/assets/window-15c9e021.js"
+ },
+ "app/assets/assets/wintersky.esm-44dfc27e.js": {
+  "sha256": "b28ea0ec3d315912fdd860a9cc4c348dd3da7a82d5f259743066a330c173280d",
+  "url": "https://editor.bridge-core.app/assets/wintersky.esm-44dfc27e.js"
+ },
+ "app/assets/assets/workbox-window.prod.es5-295a6886.js": {
+  "sha256": "c935c792520fc294b8ab35cff08b9357f22aac6895b3532135811efab894ee74",
+  "url": "https://editor.bridge-core.app/assets/workbox-window.prod.es5-295a6886.js"
+ },
+ "app/assets/assets/xml-f5d03d93.js": {
+  "sha256": "5db85ec23438a128a345f7e059ba09b31bf564c46961da6f66f4b1b9b0e4860b",
+  "url": "https://editor.bridge-core.app/assets/xml-f5d03d93.js"
+ },
+ "app/assets/assets/yaml-e83d14b1.js": {
+  "sha256": "22636351a3a72403549ea5d367bca86d0258ceddabe85f3951cda746b9b2444d",
+  "url": "https://editor.bridge-core.app/assets/yaml-e83d14b1.js"
+ },
+ "app/assets/assets/zh-CN-42a28b06.js": {
+  "sha256": "1f18e9725fee2860703894dba560cfd6f6a3da18a589a3b4dc23561562be7483",
+  "url": "https://editor.bridge-core.app/assets/zh-CN-42a28b06.js"
+ },
+ "app/assets/assets/zh-TW-7fc035e6.js": {
+  "sha256": "7780edbe55bf47b48be1ee395089ce434c071f778d30743c6163a967f113673c",
+  "url": "https://editor.bridge-core.app/assets/zh-TW-7fc035e6.js"
+ },
+ "app/assets/img/icons/android-chrome-192x192.png": {
+  "sha256": "701e810a26f91a57abcd5c2636edc967477b030dd8a2a4bf9a0ca8d71df7b989",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/android-chrome-192x192.png"
+ },
+ "app/assets/img/icons/android-chrome-512x512.png": {
+  "sha256": "dd35a02fe089354db5a739d98dbcc86e868059d722117f976d3b1e77ad18ef98",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/android-chrome-512x512.png"
+ },
+ "app/assets/img/icons/android-chrome-maskable-192x192.png": {
+  "sha256": "85e7983219ff99668df2c89634ac691dcfd5785f8289607853ff411915ff9a12",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/android-chrome-maskable-192x192.png"
+ },
+ "app/assets/img/icons/android-chrome-maskable-512x512.png": {
+  "sha256": "94798ac8e16d75185d884d27a9d554786bd90a04e91dfd2bc51fc8408494173c",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/android-chrome-maskable-512x512.png"
+ },
+ "app/assets/img/icons/apple-touch-icon-152x152.png": {
+  "sha256": "b12362e92b3a81994c1846fc06e0589eb6a5c2c941dfef727b7a1ddcfc62b9ac",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/apple-touch-icon-152x152.png"
+ },
+ "app/assets/img/icons/favicon-16x16.png": {
+  "sha256": "b83af7df983bcc26ae0761db72e47326421e892bbe5040167cde627d6ccf85b3",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/favicon-16x16.png"
+ },
+ "app/assets/img/icons/favicon-32x32.png": {
+  "sha256": "593df1070a52dd54b23adbb32fe4de7cfec755e55046dbe424fe559ae584ab9b",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/favicon-32x32.png"
+ },
+ "app/assets/img/icons/favicon.svg": {
+  "sha256": "6fbfcf23d2a3a0f5239a6decbe677463823c48da5eb168e93d4f13a8b23666fd",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/favicon.svg"
+ },
+ "app/assets/img/icons/msapplication-icon-144x144.png": {
+  "sha256": "4a3f2a9dc3f4f4f71c002a80f4b05df686473c32ab0eb502a4ead788c6699489",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/msapplication-icon-144x144.png"
+ },
+ "app/assets/img/icons/nightly/android-chrome-192x192.png": {
+  "sha256": "12237b87248586884875cfa2b302ac71b38d22411be26a4860ac3e95cc5314e2",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/android-chrome-192x192.png"
+ },
+ "app/assets/img/icons/nightly/android-chrome-512x512.png": {
+  "sha256": "a7eacc79d60fd1a1d96f1093cf57475b69083954e7a095b18b75aac86b0e7613",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/android-chrome-512x512.png"
+ },
+ "app/assets/img/icons/nightly/android-chrome-maskable-192x192.png": {
+  "sha256": "8ecc7ec8c596927d2f71a1c08ce62a94a91da6d674343fa835d839540c8746ba",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/android-chrome-maskable-192x192.png"
+ },
+ "app/assets/img/icons/nightly/android-chrome-maskable-512x512.png": {
+  "sha256": "e57e678f552cc0b5e45e3ad639730d025617e940ff3a176af6ae5bc9cb48b687",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/android-chrome-maskable-512x512.png"
+ },
+ "app/assets/img/icons/nightly/apple-touch-icon-152x152.png": {
+  "sha256": "59091dce9020c5d7861bb41ecd745359a25279f21c8829e764f1037d1f4f29f8",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/apple-touch-icon-152x152.png"
+ },
+ "app/assets/img/icons/nightly/favicon-16x16.png": {
+  "sha256": "f1700ee29eab554c1f33f1850eb52a3262f15c1491793d74a0ece4270c4db5cd",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/favicon-16x16.png"
+ },
+ "app/assets/img/icons/nightly/favicon-32x32.png": {
+  "sha256": "10cb879e6fbaab659d04d061d350754d4b53e4d806fa7db5a7adaaf76bc4a0e8",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/favicon-32x32.png"
+ },
+ "app/assets/img/icons/nightly/favicon.svg": {
+  "sha256": "eca065f6ce5f0dd1a23ba509a73253399adc1c111fcf66a345c38d8282c22a14",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/favicon.svg"
+ },
+ "app/assets/img/icons/nightly/msapplication-icon-144x144.png": {
+  "sha256": "6d044f2094c2697d3d97ffa205e54a3a960cac7788623cbca41224b255ca6a28",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/msapplication-icon-144x144.png"
+ },
+ "app/assets/img/icons/nightly/safari-pinned-tab.svg": {
+  "sha256": "6fbfcf23d2a3a0f5239a6decbe677463823c48da5eb168e93d4f13a8b23666fd",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/nightly/safari-pinned-tab.svg"
+ },
+ "app/assets/img/icons/safari-pinned-tab.svg": {
+  "sha256": "6fbfcf23d2a3a0f5239a6decbe677463823c48da5eb168e93d4f13a8b23666fd",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/safari-pinned-tab.svg"
+ },
+ "app/assets/img/install-screenshots/narrow/screenshot-1.png": {
+  "sha256": "38d301b9b7c182381e4bb9c91c3792d81727e6cc20a78b3c03666827a79e2f41",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/install-screenshots/narrow/screenshot-1.png"
+ },
+ "app/assets/img/install-screenshots/narrow/screenshot-2.png": {
+  "sha256": "837cdf0bda52a5c378d71b40ecfcbff8b2b0aeb46ba1a45afe623f27142426c3",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/install-screenshots/narrow/screenshot-2.png"
+ },
+ "app/assets/img/install-screenshots/narrow/screenshot-3.png": {
+  "sha256": "6baff013b0540445b6079fb03a0c57eed8aef4ee969c3cc0ec821afaa7f5ea3d",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/install-screenshots/narrow/screenshot-3.png"
+ },
+ "app/assets/img/install-screenshots/wide/screenshot-1.png": {
+  "sha256": "c84e1b3a373b85a744cd9a4a319ab9613d8a972398b4b33098c4990072890e6d",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/install-screenshots/wide/screenshot-1.png"
+ },
+ "app/assets/img/install-screenshots/wide/screenshot-2.png": {
+  "sha256": "d878a8df77c279f4f4d7ef3d9680d0a8b767d9f7f8ce4043ba91b4acc5b409e5",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/install-screenshots/wide/screenshot-2.png"
+ },
+ "app/assets/img/social-preview-rounded.png": {
+  "sha256": "8916a0c3754fed124ed461ee49497a404899ab39fe0bc33007f7b9198b80e36c",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/social-preview-rounded.png"
+ },
+ "app/assets/img/social-preview.png": {
+  "sha256": "0593905ca86161e7efbc0ad3bc7f3d3a3f4b4202096f2a19ca80c6e9db9dcf94",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/social-preview.png"
+ },
+ "app/res/drawable/icon.png": {
+  "sha256": "701e810a26f91a57abcd5c2636edc967477b030dd8a2a4bf9a0ca8d71df7b989",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/v2.7.54/public/img/icons/android-chrome-192x192.png"
+ },
+ "bin/api.jar": {
+  "sha256": "4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b",
+  "url": "https://raw.githubusercontent.com/Sable/android-platforms/master/android-35/android.jar"
+ },
+ "bin/ecj.jar": {
+  "sha256": "97c566b120009c203a2fc8b291f4a9adbc171cf1ccb70f06f6b4e1828c00ce8e",
+  "url": "https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar"
+ },
+ "bin/tools.zip": {
+  "sha256": "bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88",
+  "url": "https://dl.google.com/android/repository/build-tools_r35_linux.zip"
+ },
+ "changes/dev.zip": {
+  "sha256": "eff18d97c7e7d52346ebe297ac4bc61863e6e517f9f848ee89c9feb380ddf7e4",
+  "url": "https://raw.githubusercontent.com/bridge-core/editor/e701d172cd292d0e87364ea48b2d96d76ce15620/public/packages.zip"
+ },
+ "changes/original/Main-7292a767.js": {
+  "sha256": "96ad1b0a0b0d87e655c40a584e9890f5a4e8bd630d296ce28609603a957887b6",
+  "url": "https://editor.bridge-core.app/assets/Main-7292a767.js"
+ },
+ "changes/original/Service-8bb3f4a7.js": {
+  "sha256": "6f266132083e3264e6d4296baf1ad6d73c6feafdb879a84d31a42ef19bb4e439",
+  "url": "https://editor.bridge-core.app/assets/Service-8bb3f4a7.js"
+ },
+ "changes/original/main-eeb31a7b.js": {
+  "sha256": "66b9e77d9046c4de2a45eaf9b956db5d0d81db01da1c0d634b176647a3738414",
+  "url": "https://editor.bridge-core.app/assets/main-eeb31a7b.js"
+ },
+ "modern/biomes": {
+  "sha256": "02e4ee700ce476745ae27d4d0b1042caff6c94f634889a2a011993cde77d966c",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-biomes.json"
+ },
+ "modern/blocks": {
+  "sha256": "9705cfb069268d2d31bcb65316c86192d7574a0f4f6d9177616b170c6737716e",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-blocks.json"
+ },
+ "modern/dimensions": {
+  "sha256": "e369bbfe3c740e89d046447013cc19e4f6fac3381e54c9997179a2cbe4bf95a7",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-dimensions.json"
+ },
+ "modern/effects": {
+  "sha256": "4826f01458adcef2168348bf38c40cee58b60cc536aa7b3c0a47fbb852d2213d",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-effects.json"
+ },
+ "modern/enchantments": {
+  "sha256": "20ea2758987541b10e6c3dfcc5ad9f3883cd1b4141f4d3ef2e7cf7ad691b6eea",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-enchantments.json"
+ },
+ "modern/entities": {
+  "sha256": "cabdabebfd54a9d407ae3dd577acb87c799934d882065f118e6471c53d81e25c",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-entities.json"
+ },
+ "modern/items": {
+  "sha256": "dabfa57e5f607236d6c555a53ff243fa1575cdece1843cc7cd2f9a652b850790",
+  "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/v1.26.70.3/metadata/vanilladata_modules/mojang-items.json"
+ }
+}
