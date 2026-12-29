@@ -11,7 +11,7 @@ IMe and hirxs maintain the same form adapter for Android and Windows. Use a Beha
 ```mcfunction
 /scoreboard objectives add coins dummy
 /scoreboard players set @s coins 20
-/scriptevent sb:shop
+/scriptevent sb:shop open
 ```
 
 The spyglass is an optional item-use trigger. Clear **Use item** to keep only the script event. A command issued from a server console without a player source does not select a viewer. The script never grants seed money, creates an objective or changes a pack UUID on its own.
@@ -22,7 +22,7 @@ The server reads the current player's score and uses the price and item in the g
 
 Choose **Settings menu**. Switch off Music and watch Volume become unavailable. Change Volume and read the updated percentage. The three controls remember each player's choices in dynamic properties named `sb:<interface>.<control>`. Music and difficulty are example preferences for your addon. They do not alter client audio or world difficulty. Back up the world before changing persistent control IDs.
 
-Deploy and use `/scriptevent sb:settings` or the snowball trigger. Change a value, close the screen and reopen it. Verify the value survives. Repeat with another player to check isolation. A copied form gets a new ID and a different settings namespace.
+Deploy and use [the script event command](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/scriptevent?view=minecraft-bedrock-stable) `/scriptevent sb:settings open` or the snowball trigger. Change a value, close the screen and reopen it. Verify the value survives. Repeat with another player to check isolation. A copied form gets a new ID and a different settings namespace.
 
 ## Choose a version
 
