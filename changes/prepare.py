@@ -1,0 +1,62 @@
+# IMe, GPL-3.0. Re-run from the root on bridge. 2.7.54.
+from pathlib import Path
+import json, zipfile, subprocess, sys, hashlib
+from upstream_fixes import fix_entry,fix_locale
+here=Path('changes')
+assets=Path('app/assets')
+sys.path.insert(0,'v3')
+import labels
+labels.build(assets)
+data=here/'dev.zip'
+assert hashlib.sha256(data.read_bytes()).hexdigest()=='eff18d97c7e7d52346ebe297ac4bc61863e6e517f9f848ee89c9feb380ddf7e4'
+def encode(o):return json.dumps(o,separators=(',',':'),ensure_ascii=False).encode()
+groups='blocks items entities biomes effects enchantments dimensions'.split()
+catalog={'tag':'v1.26.70.3','groups':{g:sorted(set(x['name'] for x in json.loads(Path('modern',g).read_text())['data_items'])) for g in groups}}
+(assets/'catalog.json').write_bytes(encode(catalog))
+with zipfile.ZipFile(data) as z,zipfile.ZipFile(here/'updated.zip','w') as w:
+ for f in z.infolist():
+  name=f.filename
+  raw=fix_entry(name,z.read(f))
+  if name.endswith('/formatVersions.json'):
+   d=json.loads(raw)
+   d['currentStable']='1.26.70'
+   d['formatVersions']+=['1.26.'+str(i) for i in range(30,71,10)]
+   raw=encode(d)
+  if name=='packages/minecraftBedrock/schemas.json':
+   d=json.loads(raw)
+   enums=d['file:///data/packages/minecraftBedrock/schema/general/vanilla/identifiers.json']['definitions']
+   for g,k in zip(groups,['block','item','entity','biome']):
+    for prefix in ['prefixed_', '' if k=='biome' else 'unprefixed_']:
+     seq=enums[prefix+k+'_identifiers']['enum']
+     add={i if prefix=='prefixed_' else i.split(':')[1] for i in catalog['groups'][g]}-set(seq)
+     print(prefix+k,len(add),'new IDs')
+     seq.extend(sorted(add))
+   raw=encode(d)
+  w.writestr(f,raw)
+subprocess.run([sys.executable,'script-update/patch.py',str(here/'updated.zip'),str(assets/'packages.zip')],check=True)
+size=str((assets/'packages.zip').stat().st_size)
+def single(s,old,new):
+ assert s.count(old)==1,(old,s.count(old))
+ return s.replace(old,new)
+for path in (here/'original').glob('*.js'):
+ s=path.read_text()
+ assert '1041613' in s and 'savedDataForVersion' in s
+ s=s.replace('1041613',size).replace('savedDataForVersion','savedDataForVersionMobile2_'+size)
+ if path.name.startswith('main-'):
+  s=labels.apply(fix_locale(s))
+  toggles=zipfile.ZipFile(data).read("packages/minecraftBedrock/experimentalGameplay.json").decode()
+  s=single(s,'c(this,"experimentalToggles",[]);c(this,"projectNameRules"','c(this,"experimentalToggles",'+toggles+');c(this,"projectNameRules"')
+  s=single(s,'useLangForManifest:!1,experimentalGameplay:{},uuids:', 'mobileScript:!1,useLangForManifest:!1,experimentalGameplay:{},uuids:')
+  v='t("v-switch",{attrs:{inset:"",dense:"",label:i.t("windows.createProject.bdsProject")}'
+  s=single(s,v,'''i.state.createOptions.packs.includes("behaviorPack")&&i.state.createOptions.targetVersion==="1.26.70"&&!i.state.createOptions.experimentalGameplay.enableGameTestFramework?t("v-switch",{attrs:{inset:"",dense:"",label:"Script API estable · Server 2.12.0 + UI 2.4.0"},model:{value:i.state.createOptions.mobileScript,callback:function(n){e.$set(i.state.createOptions,"mobileScript",n)},expression:"state.createOptions.mobileScript"}}):e._e(),'''+v)
+  active='i.mobileScript&&i.targetVersion==="1.26.70"&&!i.experimentalGameplay.enableGameTestFramework'
+  v='this.type==="data"&&i.experimentalGameplay.enableGameTestFramework&&'
+  s=single(s,v,'this.type==="data"&&'+active+'&&(n.modules.push({type:"script",language:"javascript",uuid:$(),entry:"scripts/main.js",version:[1,0,0]}),n.dependencies??=[],n.dependencies.push({module_name:"@minecraft/server",version:"2.12.0"},{module_name:"@minecraft/server-ui",version:"2.4.0"}));'+v)
+  v='i.experimentalGameplay.enableGameTestFramework&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",""))'
+  template="// Añade tus eventos desde Crear o escribe el código aquí.\n"
+  s=single(s,v,'('+active+'||i.experimentalGameplay.enableGameTestFramework)&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",'+active+'?'+json.dumps(template)+':""))')
+  s+="\nexport async function mobileBackup(project){return new rn(project.baseDirectory).package(new Set([\"builds\"]))}\n"
+  s+='\nexport async function mobileCompile(project){const service=await project.createDashService("production");await service.build();const folder=await project.fileSystem.getDirectoryHandle("builds/dist");return new rn(folder).package()}\n'
+ (assets/'assets'/path.name).write_text(s)
+if Path('validator/multi.py').exists() and '--multi' in sys.argv:
+ subprocess.run([sys.executable,'validator/multi.py',str(assets/'assets'/'main-eeb31a7b.js')],check=True)
