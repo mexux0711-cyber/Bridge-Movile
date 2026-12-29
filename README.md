@@ -8,7 +8,9 @@ Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting rec
 
 ## Beta 15 · Installation and recovery review
 
-**[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md) · [Optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/tree/a13cab7cc53513ae998f4033927dafa3bb55ad82/android-diagnostics)
+[Compatibility report](installation/README.md) · [Release notes](installation/RELEASE.md)
+
+**[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md) · [Optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
 The universal Android candidate uses the existing application identity, signing certificate and storage. Back up projects and private templates first and update in place. No installer code has established what happened on the reported Galaxy A17 5G. The public download below remains Beta 14 during review.
 

@@ -1,5 +1,7 @@
 # Superior Bridge para Android · Guía para creadores
 
+**Beta 15 en revisión.** [Ayuda si Android rechaza la instalación](installation/PHONE.es.md). Si la aplicación ya está instalada, desliza la barra superior hasta **Recuperación** para consultar WebView, exportar un diagnóstico o iniciar en modo seguro.
+
 [**Android beta 14 · 2.7.54-beta14**](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) · [Project Diagnostics & Content Log Analyzer (EN)](quality/GUIDE.md)
 
 [English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md) · [Configuración del addon](#configuración-del-addon) · [Importar y reparar scripts](#importar-y-reparar-scripts)

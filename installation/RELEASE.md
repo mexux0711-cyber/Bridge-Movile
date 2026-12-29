@@ -15,9 +15,9 @@ SHA-256 `02ae1a7344576238cdbb385ed5641cd4fa44b9a8bdba18934efcc13542dd5df7`
 
 ## Updating safely
 
-Save your work, back up your projects and export private templates first. Open the APK to update the existing installation. Keep Android security protections enabled. If installation fails, note the exact message and use [phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md) or the [optional Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/tree/a13cab7cc53513ae998f4033927dafa3bb55ad82/android-diagnostics).
+Save your work, back up your projects and export private templates first. Open the APK to update the existing installation. Keep Android security protections enabled. If installation fails, note the exact message and use [phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md) or the [optional Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics).
 
-An updated, compatible WebView is essential for editing. The Galaxy A17 5G report is still under investigation. No result on a generic emulator establishes the cause on that phone.
+An updated, compatible WebView is essential for editing. In 16 KB emulator stress tests we observed intermittent startup failures including low-memory kills. See the [stress test record](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/MEMORY.md). The Galaxy A17 5G report is still under investigation. No result on a generic emulator establishes the cause on that phone.
 
 ## Español
 

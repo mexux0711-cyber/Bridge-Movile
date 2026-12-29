@@ -49,12 +49,13 @@ jobs:
           python3 installation/compare.py
           bash build.sh --local
           python3 installation/test_verify.py
+          python3 installation/test_release.py
       - name: Check out the optional PC tool at its tested revision
         if: matrix.image == '37.0;default;x86_64'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: mexux0711-cyber/Bridge-PC
-          ref: a13cab7cc53513ae998f4033927dafa3bb55ad82
+          ref: bd8e6184788945dfe31ea5184812d67e999c571e
           persist-credentials: false
           path: build/pc
           sparse-checkout: android-diagnostics

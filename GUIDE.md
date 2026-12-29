@@ -40,6 +40,8 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 ## Install or update
 
+**Beta 15 review.** [Installation help on a phone](installation/PHONE.md) · [Help in Spanish](installation/PHONE.es.md). If the app installs and the editor fails to load, use [Recovery](android-recovery/README.md). Swipe the toolbar sideways to reach the button. Try safe mode without reopening the last project, then save a backup if the project is readable. Resetting startup attempts leaves the project intact. The download below is the current public version.
+
 **Superior Bridge 2.7.54 Beta 14** (`versionCode` 15) adds Minecraft Live Sync and Quick Deploy. Your projects and backups keep their existing formats.
 
 You need Android 8 or later and an up-to-date Android System WebView. Download [`SuperiorBridge-2.7.54-beta14.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk) from the [Beta 14 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14).

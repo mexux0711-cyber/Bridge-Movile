@@ -18,6 +18,8 @@ Antes de cerrar el aviso, toca **Detalles** o **Más información** si aparece e
 
 Solo para el caso de la [beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14), el archivo es `SuperiorBridge-2.7.54-beta14.apk` y ocupa **16.495.393 bytes**. Su [SHA-256](public.json) es `d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81`. Cada versión tiene sus propios valores.
 
+La candidata de la beta 15 pesa **16.511.777 bytes**. Consulta su [SHA-256 exacto](RELEASE.md). No utilices el tamaño redondeado para identificar la versión.
+
 ## 3. Busca el mensaje que recibiste
 
 - **El teléfono pregunta qué aplicación puede instalar el archivo.** Android comprueba la aplicación que abre la APK, por ejemplo Mis archivos o el navegador. Si el teléfono es tuyo, confías en la descarga verificada y las normas del dispositivo lo permiten, revisa el aviso **Instalar aplicaciones desconocidas** solo para esa aplicación. Retira el permiso temporal al terminar. [Android explica los riesgos de las fuentes externas](https://support.google.com/pixelphone/answer/7391672?hl=es).
@@ -42,4 +44,4 @@ Envía al equipo un informe breve. Los [informes en GitHub](https://github.com/m
 - Espacio interno libre aproximado. Indica si hay un perfil administrado o un aviso de seguridad sin identificar a la organización.
 - Momento del fallo y mensaje o código exacto. Si no apareció ningún código, indícalo.
 
-Omite cuentas, identificadores del teléfono, rutas personales, proyectos y registros completos. **El PC es opcional.** Si el propietario autoriza el diagnóstico por USB y las normas del dispositivo lo permiten, la [herramienta para PC](https://github.com/mexux0711-cyber/Bridge-PC/tree/a13cab7cc53513ae998f4033927dafa3bb55ad82/android-diagnostics) tiene un modo de solo lectura. Puede que no logre recuperar un error anterior.
+Omite cuentas, identificadores del teléfono, rutas personales, proyectos y registros completos. **El PC es opcional.** Si el propietario autoriza el diagnóstico por USB y las normas del dispositivo lo permiten, la [herramienta para PC](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics) tiene un modo de solo lectura. Puede que no logre recuperar un error anterior.

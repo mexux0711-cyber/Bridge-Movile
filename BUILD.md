@@ -1,10 +1,10 @@
 # Build and test Superior Bridge for Android
 
-**Android Beta 14 · pre-release** · `2.7.54-beta14` · Android `versionCode` 15. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 15 · review** · `2.7.54-beta15` · Android `versionCode` 16. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-[Superior Bridge Beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) retains the Beta 13 package ID, storage paths and signing certificate. [Download the signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta15.apk) and compare its SHA-256 with the [release checksums](quality/LIVE-RESULTS.md).
+[Superior Bridge Beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) retains the Beta 13 package ID, storage paths and signing certificate. [Download the previous signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk) and compare its SHA-256 with the [release checksums](quality/LIVE-RESULTS.md).
 
 ## Requirements
 
@@ -59,7 +59,7 @@ Every public Android update, including a fix, gets a new numbered beta, its own 
 
 1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. Beta 14 uses 15. Beta 15 uses 16.
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
-3. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
+3. Use the [installation gate](installation/MAINTAINERS.md) on the reviewed main revision. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
 [Superior Bridge for Windows](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/BUILD.md#release-policy) uses a separate workflow. Update the current Windows release in place. Keep only the latest verified installer and portable ZIP, and link to the source commit used to build them.
 

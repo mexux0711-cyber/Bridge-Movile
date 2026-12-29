@@ -1,0 +1,69 @@
+# Android Beta 15 · Installation and startup review
+
+[Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
+
+**The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Final repeat on the signed APK
+
+The [final per-image report](FINAL-MATRIX.md) and [GitHub run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52622706188) passed on all 16 virtual devices. Each completed a clean install, same-version reinstall, install after removing a test copy and seven historical updates. **112 updates** retained the checked Package Manager metadata. The editor opened on 10 images. Six images reached native recovery only. Connectivity was confirmed off on 14 images and remained unconfirmed on API 26 and the 37.2 image. No process exits were recorded in this run.
+
+The APK remained byte-identical to the [earlier blocked run](RESULTS.md). On the simulated 16 KB images the repeat tracked the process for 40 seconds before attaching UI Automator to reduce measurement overhead. A process exit still fails the check. [Separate stress tests](MEMORY.md) showed real low-memory terminations and an intermittent native crash. The successful repeat does not resolve these risks.
+
+## What changed in the package
+
+| Public or candidate build | Code | APK bytes | DEX bytes | Providers |
+|---|---:|---:|---:|---:|
+| Beta 12 | 13 | 13,885,374 | 61,496 | 0 |
+| Beta 13 | 14 | 16,450,014 | 61,496 | 0 |
+| Beta 14 | 15 | 16,495,393 | 89,900 | 1 |
+| Beta 15 candidate | 16 | 16,511,777 | 111,880 | 1 |
+
+The [static record](audit.json) covers all seven [historical public files](public.json) including both Beta 10 builds, plus this candidate. Beta 15 adds 16,384 APK bytes over Beta 14. It retains Android 8 as the minimum and API 35 as both compile and target SDK. The change from 12 to 13 primarily expanded editor data and scripts. The change to 14 added native Live Sync code, the game package query and Quick Deploy provider. Beta 15 changes the version fields, Android startup handling, translations and the authority lookup for development builds. No pack format or add-on generation rule changed.
+
+- All eight archives verified with the same certificate (`2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`), v2/v3 signatures, alignment and a single DEX 038. No native library, ABI-specific split or separate installation file was present. See [verification code](verify.py).
+- Betas 12–15 have byte-identical uncompressed resource tables, 22 stored ZIP entries and adaptive launcher resources. AAPT decoded the compiled manifest, resources and both icon XML files. Android 13+ has a monochrome layer. The manifest declares no required sensor or special hardware. AAPT infers basic touchscreen emulation.
+- Production keeps `app.ime.bridgemobile`, its existing WebView origin and data, disabled system backup, no cleartext traffic, hardware acceleration and the Internet permission. Only Main is exported. Its launcher and content document filters remain in place. TextEditor stays private.
+- Beta 14 introduced one private provider at `app.ime.bridgemobile.deploy`. Quick Deploy hands out individual temporary read grants. The tested updates retained the provider, including when the Linux development build was installed alongside production. A different package claiming the same authority on a particular phone remains possible. Check ownership before drawing a conclusion.
+- The old Linux local build used the production ID with a separate key. This could block an official update on a device that had installed that build. Test installations now use `app.ime.bridgemobile.dev`, a private development key and `app.ime.bridgemobile.dev.deploy` on both hosts. No evidence shows that the Galaxy owner used a test key.
+- Windows signed the candidate. Linux independently rebuilt the unsigned production layout and a separate signed test app. The [Linux comparison](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52621245331/job/162836187600) found matching manifest, resource table, DEX bytes and entry layout. Differences in ZIP metadata or signatures can still change the entire file hash.
+
+## Real installations and limitations
+
+Read the [earlier per-image report](RESULTS.md) alongside the [workflow](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52621245331). Tests only modified disposable GitHub-hosted emulators. Before installation the runner checked byte count and SHA-256, disabled guest connectivity and recorded the network route. It exercised a fresh installation, same-code replacement, installation following removal of the previous test fixture and each public APK upgraded individually. It checked the Package Manager path, code, registered authority and continuity of available UID, first-install time and data-directory inode fields. This is separate from reading project contents.
+
+A launcher result requires a running foreground app and UI evidence. The editor check waits for project readiness, the workshop, a laid-out root and an Android visual callback. Recovery counts as an accessible native interface only. On Android 17, the API 37 AVD switched Beta 14 to Spanish, upgraded, confirmed the selection and opened the workshop. The initial [Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/tree/a13cab7cc53513ae998f4033927dafa3bb55ad82/android-diagnostics) also ran as a .NET CLI against that authorized virtual device and reported the correct profile, authority owner and code. The [final Windows revision](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics) also interprets the observed storage message when a code is absent. It passed 201 offline checks with simulated ADB and WinForms. The normal PC editor still runs independently.
+
+The Android 16 default image had approximately 144 MiB free after reserving temporary test blocks. Package Manager returned an installation-volume exception. Installation succeeded after removing only the fixture. A [repeat of the storage check](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52622706188/job/162841328887) recorded “Requested internal only, but not enough space” without an INSTALL_FAILED code. This is a test condition, not a recommended storage threshold.
+
+In the [first full run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52620284965), Android 10's system process ran out of heap during fixture setup, and a Quickstep system dialog obscured Android 16. The retest set a realistic Android 10 VM heap and waited for first boot and Quickstep. It never dismissed an app crash or an Android security prompt. An earlier experimental build also mistook a relative dynamic import failure in WebView for a failed editor. The signed candidate resolves both module loads against the editor origin.
+
+### What worked and what remains open
+
+The [earlier matrix](RESULTS.md) recorded **16 fresh installations, 16 same-version replacements, 16 installs after removing a test fixture and 112 in-place upgrades**. The last figure is 16 images times seven actual APKs. It does not represent 112 different phones. The standard API 35 image additionally opened the editor after every historical upgrade. The 38.0-beta2 simulator reported API 37, so there is no claim of coverage of a final API 38 release.
+
+The first full compatibility report blocked distribution. In the API 35 Google APIs 16 KB guest the process exited and the editor came up after relaunch. In the corresponding API 36 guest Android stopped the renderer and the recovery screen remained accessible. An [independent cold-start investigation](MEMORY.md) recorded low-memory kills as well as an intermittent native crash. Android 8 through Android 12 images shipped with either no provider or one too old for required JavaScript features. They reached recovery. Android 12L and newer default images reached the editor. These are observations of the listed system images and WebView versions. An up-to-date supported WebView is necessary across all Android releases.
+
+### Opening an existing project
+
+In the [project retention test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52621825167), the Android 17 emulator created “Mi primer add-on” from the Moon Gem example on the actual Beta 14 APK. The test reopened the Projects panel after updating in place to Beta 15 and again after reinstalling Beta 15. It verified the active project name, target 1.26.70, Spanish preference and Package Manager identity each time. The test reads the user interface without accessing private files. Byte-level pack checks run separately in the browser.
+
+| Beta 14 | After upgrading | Reinstalled Beta 15 |
+|---|---|---|
+| ![Original project](screens/project-before.png) | ![Updated](screens/project-after.png) | ![Same version](screens/project-reinstall.png) |
+
+## Recovery and project checks
+
+- [Native recovery](../android-recovery/README.md) checks WebView and handles initialization errors, foreground timeouts, interrupted starts and lost renderers. Safe start suppresses project and tab restore for that session. The recovery panel only resets temporary startup attempts. Backups require an accessible project and working WebView. No code removes projects, templates, preferences or grants.
+- JVM checks cover the low-memory policy at 2, 3, 4, 6, 8 and 12 GiB. Browser tests on the final APK exercised normal, safe and missing-module paths, selected project restoration, reversible reduced effects, backup without activation and UTF-8/CRLF preservation. These tests do not measure physical memory, sustained heat or graphics-driver behavior.
+- A same-profile upgrade in desktop Chromium using Beta 14 and Beta 15 packaged assets retained pack hashes, four editable cards and a private template. Both transfer directions with Windows r5 retained scripts, editable nodes, settings and backup data. The packaged comparison matched 631 entries, eight code assets and three test suites. Android Live Sync, recovery and permission-loss checks passed on the host.
+- Earlier paired compiler tests twice surfaced a transient missing Chromium `.crswap` file on the unchanged Windows r5 build. An isolated trace and the final paired run passed, including 15 output files, incremental compilation and a rename. The race remains unconfirmed and needs follow-up if it recurs.
+- No physical Android, ARMv7, ARM64, 64-bit-only ARM, ARM 16 KB kernel, Samsung Remote Test Lab, real OEM installer, Android Go hardware, archived package, managed profile or retail Minecraft result was obtained. Persisted file grants and large-project behavior under actual memory pressure remain device checks. Do not clear data or uninstall a user's app to reproduce an emulator procedure.
+
+## Captured emulator screens
+
+Unmodified screenshots from [the signed candidate run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52620284965). The Android 8 image had no WebView provider.
+
+| Android 17 fresh start | Spanish workshop after update | Android 8 fallback | Android 15 after update, 16 KB |
+|---|---|---|---|
+| ![Editor](screens/android17-editor.png) | ![Workshop](screens/android17-after-update.png) | ![Recovery](screens/android8-no-webview.png) | ![16 KB](screens/android15-16k-after-update.png) |

@@ -24,6 +24,8 @@ Recovery runs **after Android installs the APK**. For a package installer error,
 
 ## Memory and graphics
 
+On Android 11 and later a recorded native failure during a pending start can trigger recovery on the next attempt. `PREVIOUS_NATIVE_CRASH` reports a process exit and does not identify the faulty library. `WEBVIEW_FEATURES` means that the page lacks Object.hasOwn or WebAssembly.
+
 **Reduce effects and release idle cache in the background** is available in Recovery. The default uses [Android's low-RAM classification](https://developer.android.com/reference/android/app/ActivityManager#isLowRamDevice()) or at most 3 GiB reported physical RAM. A manual choice persists. The editor reduces animations, shadows, blur and smooth scrolling without changing the project or theme.
 
 The host responds to [Android memory callbacks](https://developer.android.com/topic/performance/memory-management). Under pressure, or when the UI becomes hidden in reduced mode, it asks the existing Live Sync compiler to discard its idle worker and output cache. Active native transfers and busy workshop operations are guarded. The next build may need a full compile. Hardware acceleration remains enabled because [Chromium documents extra memory costs and missing features in software drawing](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/software_draw_deprecated.md). No RAM tier guarantees a specific maximum project size.
@@ -39,4 +41,3 @@ python android-recovery/check.py SuperiorBridge-beta15.apk
 The test reads DEX markers and all 16 recovery labels, checks the Java RAM policy at 2, 3, 4, 6, 8 and 12 GiB, validates safe-mode hooks and runs the exact page scripts against the packaged assets in an isolated offline browser profile. It creates a project, reopens in safe mode, extracts a backup without activation, verifies UTF-8 and CRLF bytes, toggles effects, exercises the idle-cache request, checks ordinary restoration and tests detection of a missing editor module. The Android file picker boundary is simulated. Passing a directory of extracted assets instead skips package-specific checks.
 
 These checks passed on the Beta 15 candidate with SHA-256 `02ae1a7344576238cdbb385ed5641cd4fa44b9a8bdba18934efcc13542dd5df7` using desktop Edge and the JVM. This test does not measure RAM on a phone or exercise Package Manager. Separately verify native startup, provider loss, renderer termination, permission loss, actual low-memory conditions and large projects on authorized Android devices or disposable emulators. Compare saved project contents and language after updates and recovery. Retain backups and avoid clearing user data.
-

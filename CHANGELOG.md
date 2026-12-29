@@ -1,5 +1,12 @@
 # Superior Bridge changelog
 
+## 2.7.54-beta15 · Android `versionCode` 16 · Review
+
+- Separate development app IDs, signing and deployment authorities. Keep production data and the release certificate.
+- Add [native startup recovery](android-recovery/README.md), safe launch, backup export and optional reduced effects. Keep the standalone file editor available if WebView fails.
+- Check the final APK and run fresh installs and upgrades on isolated emulators. See the [installation review](installation/README.md).
+- Document the unresolved Samsung report in [phone support](installation/PHONE.md). The [optional Windows tool](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics) can interpret a specific installer code.
+
 ## 2.7.54-beta14 · Android `versionCode` 15 · 29 December 2026
 
 [Download the Beta 14 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk) · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) · [Verification results](quality/LIVE-RESULTS.md)

@@ -10,7 +10,9 @@ Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://gith
 
 ## Beta 15 · Instalación y recuperación en revisión
 
-**[Ayuda para instalar desde el teléfono](installation/PHONE.es.md)** · [English](installation/PHONE.md) · [Recuperación del editor](android-recovery/README.md) · [Diagnóstico opcional en Windows](https://github.com/mexux0711-cyber/Bridge-PC/tree/a13cab7cc53513ae998f4033927dafa3bb55ad82/android-diagnostics)
+[Informe de compatibilidad](installation/README.md) · [Notas de la versión](installation/RELEASE.md)
+
+**[Ayuda para instalar desde el teléfono](installation/PHONE.es.md)** · [English](installation/PHONE.md) · [Recuperación del editor](android-recovery/README.md) · [Diagnóstico opcional en Windows](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
 La APK universal conserva el identificador de la aplicación, la firma y el almacenamiento. Antes de actualizar sobre la versión existente, guarda copias de tus proyectos y plantillas privadas. La causa del fallo del Galaxy A17 5G sigue pendiente de confirmar. Durante la revisión la descarga pública sigue siendo la beta 14.
 
