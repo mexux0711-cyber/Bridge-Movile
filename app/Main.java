@@ -142,8 +142,8 @@ public class Main extends Activity {
   super.onCreate(state);
   root=layout(this);
   bar=new Bar(root);
-  action(bar,"Info",()->show(dialog(this,dark).setTitle("Bridge Mobile · beta 5")
-   .setMessage("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Nodos puedes conectar condiciones y acciones, probar cada rama y generar el código del evento. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
+  action(bar,"Info",()->show(dialog(this,dark).setTitle("Bridge Mobile · beta 6")
+   .setMessage("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Nodos, usa la lupa para encontrar pasos y Probar para simular una habilidad. Los borradores quedan en este dispositivo. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
    .setPositiveButton("Cerrar",null).setNeutralButton("Código original",(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   action(bar,"Crear",()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
   action(bar,"Archivo",()->startActivity(new Intent(this,TextEditor.class)));
