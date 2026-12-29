@@ -6,6 +6,18 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## In review · Android Beta 13
+
+This checkout builds `2.7.54-beta13` (Android `versionCode` 14). The candidate is awaiting approval. The downloads below still point to **Android Beta 12**.
+
+Save your files, then open **Create → Review → Project Diagnostics**. Check the suggested edits before applying a fix. For example, a block in format 1.26.20 or later needs a tag list such as `["dr:wood"]`. The same component on an item or biome keeps its nested list.
+
+**Content Log Analyzer** can group repeated messages and help find the affected file. **Bedrock definitions** lets you review signed data updates without replacing the app.
+
+[Candidate notes](quality/RELEASE.md) · [Using the new tools](quality/GUIDE.md) · [Checks and limits](quality/RESULTS.md) · [Component changes](changes/BEDROCK.md)
+
+## Public download · Android Beta 12
+
 **Bridge Mobile is now Superior Bridge.** Android Beta 12 (`2.7.54-beta12`, `versionCode` 13) brings a new icon and red highlights to the light and dark themes. The app keeps its package ID `app.ime.bridgemobile`, project storage and backup formats.
 
 **[Download Superior Bridge Beta 12 for Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) · Android 8 or later with an up-to-date Android System WebView

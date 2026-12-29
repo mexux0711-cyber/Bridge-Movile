@@ -1,5 +1,7 @@
 # Build and test Superior Bridge for Android
 
+**Review candidate** · `2.7.54-beta13` · Android `versionCode` 14. See [candidate notes](quality/RELEASE.md) and [shared editor verification](#shared-editor-verification). Wait for approval before changing GitHub releases.
+
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
 [Superior Bridge Beta 12](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) is the Android release that renames Bridge Mobile. The package ID, storage paths and signing requirements are unchanged. [Download the official APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk) to compare it with a local build.
@@ -25,15 +27,37 @@ bash build.sh
 
 Beta 9 starts a separate installation under `app.ime.bridgemobile`. Its public signing certificate has SHA-256 fingerprint `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
 
-The build writes **`SuperiorBridge-beta12.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta12` and `versionCode` to `13`. Different signing keys or timestamps can produce different APK hashes.
+The signed build writes **`SuperiorBridge-beta13.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta13` and `versionCode` to `14`. Different signing keys or timestamps can produce different APK hashes.
 
 For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
+
+## Shared editor verification
+
+Use Node.js 22 or newer for the full quality suite. Run these checks after preparing the assets and before distributing a candidate. Each application includes a local copy of the editor and [reviewed definitions](changes/BEDROCK.md). The second checkout is needed only for the peer comparison. Keep both checkouts on the corresponding review branches.
+
+```sh
+python3 quality/shared.py
+python3 quality/shared.py --peer ../Bridge-PC
+python3 changes/test_routing.py
+node beta9.cjs
+node changes/bedrock-test.cjs
+node quality/test.mjs
+node quality/definitions-test.cjs
+```
+
+With both local builds available, substitute their actual paths in the following command. This checks the code and editor package inside each archive and runs the real JSON worker and diagnostics suites against the extracted resources.
+
+```sh
+python3 changes/test-packaged.py SuperiorBridge-beta13.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r4-portable.zip
+```
+
+See [candidate results](quality/RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
 
 ## Release policy
 
 Every public Android update, including a fix, gets a new numbered beta, its own Git tag and a new GitHub pre-release. Keep previous releases and downloads available.
 
-1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, and Beta 12 uses 13.
+1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and the Beta 13 candidate uses 14.
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
 3. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
@@ -41,7 +65,7 @@ Every public Android update, including a fix, gets a new numbered beta, its own 
 
 ## Windows checks
 
-From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. This path accepts only unsigned or release builds. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. The verified release APK is distributed as `SuperiorBridge-2.7.54-beta12.apk`.
+From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. This path accepts only unsigned or release builds. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. The signed candidate is written to `SuperiorBridge-beta13.apk`. Keep Beta 12 as the public download until approval.
 
 ## Source map
 
@@ -133,7 +157,7 @@ The tests use sample projects in Chromium. They inspect exported ZIP files, simu
 
 ## Upgrade tests
 
-Use `python3 upgrade10.py /path/to/BridgeMobile-2.7.54-beta11.apk /path/to/SuperiorBridge-beta12.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
+Use `python3 upgrade10.py /path/to/SuperiorBridge-2.7.54-beta12.apk /path/to/SuperiorBridge-beta13.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
 
 To test moving between distinct installations, run `python3 transfer9.py BridgeMobile-beta9.apk BridgeMobile-beta8.apk`. It exports a project and a private template from Beta 8, restores both into a fresh browser profile using the new assets, reloads and compares the results. The Android file picker is simulated.
 
@@ -154,3 +178,18 @@ Save your edits before switching languages. Tap **Language** in the Android tool
 ## Script imports
 
 See [how detection works](changes/SCRIPT-DETECTION.md) and [how to repeat the checks](changes/SCRIPT-VERIFICATION.md).
+
+## Cross-platform review checks
+
+Run with locally built artifacts from the two review branches. Supply the APK first and the Windows portable ZIP second. The installer comparison uses the actual Windows setup file.
+
+```sh
+python quality/artifacts.py APP.apk PORTABLE.zip SETUP.exe
+python quality/browser.py APP.apk PORTABLE.zip
+python changes/test_script_api.py APP.apk PORTABLE.zip
+python changes/test_portable.py APP.apk PORTABLE.zip
+python changes/test_pack_import.py APP.apk PORTABLE.zip
+node quality/bench.mjs
+```
+
+See [performance and compatibility](quality/RESULTS.md) for the comparison method and device checks.

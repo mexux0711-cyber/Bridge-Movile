@@ -1,5 +1,7 @@
 # Superior Bridge para Android · Guía para creadores
 
+[**Android Beta 13 · 2.7.54-beta13 · Review candidate**](README.es.md) · [Project Diagnostics & Content Log Analyzer (EN)](quality/GUIDE.md)
+
 [English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md) · [Configuración del addon](#configuración-del-addon) · [Importar y reparar scripts](#importar-y-reparar-scripts)
 
 Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). **IMe** y **hirxs** forman el equipo de desarrollo. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)

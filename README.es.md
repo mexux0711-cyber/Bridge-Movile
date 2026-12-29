@@ -8,6 +8,18 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
+## En revisión · Android beta 13
+
+Esta rama prepara la versión `2.7.54-beta13` de Android (`versionCode` 14). La publicación sigue pendiente de aprobación. Las descargas de abajo corresponden a la versión pública.
+
+Guarda los archivos y abre **Crear → Revisar → Diagnóstico del proyecto**. Revisa cada cambio antes de aplicarlo. Por ejemplo, los bloques con formato 1.26.20 o posterior usan una lista como `["dr:wood"]`. Los objetos y biomas conservan la lista dentro de un objeto.
+
+El **Analizador de registros** agrupa mensajes repetidos y ayuda a localizar el archivo afectado. En **Definiciones de Bedrock** puedes revisar actualizaciones de datos firmadas sin reinstalar la aplicación.
+
+En inglés · [Notas de la versión candidata](quality/RELEASE.md) · [Guía de herramientas](quality/GUIDE.md) · [Pruebas y límites](quality/RESULTS.md) · [Cambios en componentes](changes/BEDROCK.md)
+
+## Descarga pública · Android beta 12
+
 **Bridge Mobile ahora se llama Superior Bridge.** La beta 12 para Android (`2.7.54-beta12`, `versionCode` 13) estrena un icono y detalles en rojo en los temas claro y oscuro. Conserva el identificador `app.ime.bridgemobile`, la ubicación de los proyectos y los formatos de las copias de seguridad.
 
 **[Descargar Superior Bridge beta 12 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)

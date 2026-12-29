@@ -120,6 +120,13 @@ jobs:
             git commit -m "Review Mojang Bedrock metadata changes"
             git push origin "HEAD:refs/heads/$branch"
           fi
-          gh pr create --draft --head "$branch" --base main \
+          # Some repositories disallow bot-created PRs. Leave a reviewable branch
+          # and an actionable comparison even when the API declines draft creation.
+          review_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          echo "[Review changes and open a draft]($review_url)" >> "$GITHUB_STEP_SUMMARY"
+          if ! gh pr create --draft --head "$branch" --base main \
             --title "Review Mojang Bedrock definitions" \
-            --body "Inspect bedrock/review/REVIEW.md, diff.json and bedrock/AUDIT.md. This draft contains data and reports only. Review both clients and test a Minecraft world before approving a separate signed update."
+            --body "Inspect bedrock/review/REVIEW.md, diff.json and bedrock/AUDIT.md. This draft contains data and reports only. Review both clients and test a Minecraft world before approving a separate signed update."; then
+            echo "::warning::Draft PR unavailable. Review the prepared branch at $review_url"
+            echo "GitHub declined draft creation. See the workflow log for details." >> "$GITHUB_STEP_SUMMARY"
+          fi

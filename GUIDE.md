@@ -1,5 +1,18 @@
 # Superior Bridge for Android · Creator guide
 
+## Checking a project before export · Android Beta 13 candidate
+
+These tools are available in the [review build](quality/RELEASE.md). The public Android Beta 12 download predates them.
+
+1. Save all open files and keep a separate `.brproject` backup. Export personal templates separately if you plan to move to another device.
+2. Choose **Create → Review → Project Diagnostics**. Open a result to review its file, location and suggested change. A compatibility warning means you should check the project against the target Minecraft version.
+3. For a timer range in a 1.26.50 entity, compare `[2,5]` with `{"min":2,"max":5}`. A fixed number of seconds can stay as it is. Close affected tabs and approve only the changes you want. The next repair replaces the previous diagnostics undo point.
+4. Check the saved project again. After testing the add-on in Minecraft, paste or import the log in **Content Log Analyzer**. A possible match needs confirmation.
+
+See the [step-by-step guide](quality/GUIDE.md), [component migration notes](changes/BEDROCK.md) and [definition update guide](quality/UPDATES.md).
+
+## Workshop guide
+
 [Project home](README.md) · [Español](LEEME.md) · [Beta 12 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.

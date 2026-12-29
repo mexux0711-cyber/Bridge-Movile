@@ -1,5 +1,15 @@
 # Superior Bridge roadmap
 
+## Android Beta 13 · In review
+
+- [x] Correct the [versioned component rules](changes/BEDROCK.md) and test the packaged JSON worker and shared generation logic.
+- [x] Compare the Android and Windows editor packages and record [definition differences](bedrock/AUDIT.md).
+- [ ] Review the [diagnostics, migration and log workflow](quality/GUIDE.md) against the [test results and limits](quality/RESULTS.md).
+- [ ] Install over Beta 12 on an Android device and verify project storage, language selection, file access and undo.
+- [ ] Try a migrated project and its restored backup in a disposable Bedrock world. Confirm timer events and block tags in game.
+- [ ] Review upstream differences before approving any [definition update](quality/UPDATES.md).
+- [ ] Approve the [candidate](quality/RELEASE.md) before changing public downloads.
+
 ## Superior Bridge · Beta 12
 
 - [x] Release [Superior Bridge for Android 2.7.54-beta12](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) (`versionCode` 13) with the new name and visual identity.
