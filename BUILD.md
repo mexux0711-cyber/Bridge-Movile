@@ -15,7 +15,7 @@ La primera orden prepara las herramientas y descarga los archivos enumerados en 
 
 El compilador solicita una contraseña de al menos seis caracteres en la terminal. En la primera ejecución crea una clave local en `sign.p12`. Conserva esa clave de forma privada para actualizar tus propias compilaciones. Una firma distinta impide instalar tu compilación sobre otra ya instalada. Exporta los proyectos antes de retirar una versión.
 
-El resultado se guarda en `BridgeMobile-beta3.apk`. El último paso comprueba la firma con apksigner. Las diferencias entre claves y marcas de tiempo hacen que dos compilaciones puedan tener distintos hashes.
+El resultado se guarda en `BridgeMobile-beta4.apk`. El último paso comprueba la firma con apksigner. Las diferencias entre claves y marcas de tiempo hacen que dos compilaciones puedan tener distintos hashes.
 
 ## Estructura
 
@@ -24,7 +24,9 @@ El resultado se guarda en `BridgeMobile-beta3.apk`. El último paso comprueba la
 | [app/Main.java](app/Main.java) | WebView, controles nativos, selección de archivos y exportación |
 | [app/TextEditor.java](app/TextEditor.java) | Editor independiente con borradores y validación JSON |
 | [app/assets/workshop.js](app/assets/workshop.js) | Proyectos, revisión y catálogo |
-| [app/assets/creator-ui.js](app/assets/creator-ui.js) | Interfaz del asistente |
+| [creator-ui.js](app/assets/creator-ui.js) y [workshop.css](app/assets/workshop.css) | Interfaz del asistente y temas de bridge |
+| [pixel-art.js](app/assets/pixel-art.js) y [art-files.js](app/assets/art-files.js) | Editor táctil y registro de las texturas en el paquete |
+| [recipes.js](app/assets/recipes.js) | Mesa de trabajo y generación de recetas |
 | [app/assets/creation-files.js](app/assets/creation-files.js) | Preparación de cambios, comprobaciones y restauración |
 | [app/assets](app/assets) | Generadores de bloques, objetos, entidades y eventos |
 | [changes/prepare.py](changes/prepare.py) | Adaptaciones sobre los módulos exactos de bridge. v2.7.54 |
@@ -50,10 +52,11 @@ ln -s "$(command -v chromium)" chrome
 bash run-test ui3.py
 bash run-test undo3.py
 bash run-test suite.py
+bash run-test beta4.py
 CHROME="$PWD/chrome" bash script-update/test-offline.sh
 ```
 
-Se usan proyectos ficticios en Chromium. Las pruebas inspeccionan los archivos del ZIP exportado, simulan la recepción de datos en Android y comprueban la restauración de cambios. Para la prueba opcional de migración, coloca los APK de las betas 2 y 3 en la raíz y ejecuta `python3 migration.py`.
+Se usan proyectos ficticios en Chromium. Las pruebas inspeccionan los archivos del ZIP exportado, simulan la recepción de datos en Android y comprueban la restauración de cambios. La prueba de la beta 4 dibuja, guarda, exporta y restaura una copia en un perfil nuevo. Prueba ambos temas. Para comprobar la migración de los recursos web, guarda `BridgeMobile-beta3.apk` y `BridgeMobile-beta4.apk` en la raíz y ejecuta `python3 migration.py`. Esta prueba usa Chromium y deja la instalación real para la comprobación en el teléfono.
 
 ## Prueba en un teléfono
 

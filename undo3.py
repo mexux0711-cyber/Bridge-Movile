@@ -6,6 +6,7 @@ source+="""
  def go(s):p.get_by_role("button",name=s,exact=True).click()
  go("Inicio rápido")
  p.get_by_role('textbox',name='Nombre del proyecto').fill("Jardín")
+ p.get_by_text("Ajustes del proyecto (opcional)",exact=True).click()
  p.get_by_role("checkbox",name="Permitir eventos con Script API").uncheck()
  go("Crear proyecto")
  p.locator(".option").filter(has_text="Evento").click()

@@ -18,5 +18,5 @@ zipalign -f 4 build/base.apk build/aligned.apk
 if [ ! -f sign.p12 ]; then
  keytool -genkeypair -storepass:env KEY_PASS -keystore sign.p12 -alias mobile -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Bridge Mobile Unofficial Test"
 fi
-apksigner sign --ks sign.p12 --ks-pass env:KEY_PASS --out BridgeMobile-beta3.apk build/aligned.apk
-apksigner verify --verbose BridgeMobile-beta3.apk
+apksigner sign --ks sign.p12 --ks-pass env:KEY_PASS --out BridgeMobile-beta4.apk build/aligned.apk
+apksigner verify --verbose BridgeMobile-beta4.apk
