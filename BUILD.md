@@ -37,7 +37,7 @@ Every public Android update, including a fix, gets a new numbered beta, its own 
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
 3. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
-[Superior Bridge for Windows](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/BUILD.md#release-policy) uses a separate workflow. Update its current Windows release in place, keeping prior downloads and linking each revision to the source that built it.
+[Superior Bridge for Windows](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/BUILD.md#release-policy) uses a separate workflow. Update the current Windows release in place. Keep only the latest verified installer and portable ZIP, and link to the source commit used to build them.
 
 ## Windows checks
 
