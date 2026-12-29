@@ -5,7 +5,7 @@ set -eu
 test -c /dev/kvm
 sudo chown "$USER" /dev/kvm
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
-pkg="system-images;$IMAGE"
+pkg="system-images;android-$IMAGE"
 "$tools/sdkmanager" --channel=3 --install "emulator" "platform-tools" "$pkg" >build/sdk.log || { tail -c 1200 build/sdk.log; exit 1; }
 echo no | "$tools/avdmanager" create avd -n sbqa -k "$pkg" --device pixel
 mkdir -p build/evidence
