@@ -1,6 +1,8 @@
 # Superior Bridge roadmap
 
-## Minecraft Live Sync · Android Beta 14 review
+## Minecraft Live Sync · Android Beta 14 · Released
+
+- [x] Publish [Android Beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) and update [Windows Beta 1 to r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1).
 
 - [x] Add isolated Dash compilation, guarded writes and project-specific controls on both platforms.
 - [ ] Verify the device and in-game checks in [the test record](quality/LIVE-RESULTS.md) with a disposable world before relying on hot reload.

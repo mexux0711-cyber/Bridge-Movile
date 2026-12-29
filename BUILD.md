@@ -1,10 +1,10 @@
 # Build and test Superior Bridge for Android
 
-**Android Beta 14 · review build** · `2.7.54-beta14` · Android `versionCode` 15. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 14 · pre-release** · `2.7.54-beta14` · Android `versionCode` 15. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-[Superior Bridge Beta 13](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) keeps the package ID, storage paths and signing requirements from Beta 12. The public release stays at Beta 13 during review.
+[Superior Bridge Beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) retains the Beta 13 package ID, storage paths and signing certificate. [Download the signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk) and compare its SHA-256 with the [release checksums](quality/LIVE-RESULTS.md).
 
 ## Requirements
 
@@ -33,7 +33,7 @@ For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.
 
 ## Shared editor verification
 
-Use Node.js 22 or newer for the full quality suite. Run these checks after preparing the assets and before distributing a candidate. Each application includes a local copy of the editor and [reviewed definitions](changes/BEDROCK.md). The second checkout is needed only for the peer comparison. For this release use the [paired revisions](quality/RESULTS.md) or the corresponding snapshots of `main`.
+Use Node.js 22 or newer for the full quality suite. Run these checks after preparing the assets and before distributing a candidate. Each application includes a local copy of the editor and [reviewed definitions](changes/BEDROCK.md). The second checkout is needed only for the peer comparison. For this release use the [paired revisions](quality/LIVE-RESULTS.md) or the corresponding snapshots of `main`.
 
 ```sh
 python3 quality/shared.py
@@ -51,13 +51,13 @@ With both local builds available, substitute their actual paths in the following
 python3 changes/test-packaged.py SuperiorBridge-beta14.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r5-portable.zip
 ```
 
-See [verification results](quality/RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
+See [verification results](quality/LIVE-RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
 
 ## Release policy
 
 Every public Android update, including a fix, gets a new numbered beta, its own Git tag and a new GitHub pre-release. Keep previous releases and downloads available.
 
-1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. This branch uses 15.
+1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. Beta 14 uses 15.
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
 3. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
@@ -194,7 +194,7 @@ node quality/bench.mjs
 
 See [performance and compatibility](quality/RESULTS.md) for the comparison method and device checks.
 
-## Live Sync checks for this branch
+## Live Sync checks
 
 Run `python android-sync/check.py` for the JVM and channel tests. Pass a signed APK as a positional argument to check DEX and packaged assets too. See [Android checks](android-sync/README.md).
 

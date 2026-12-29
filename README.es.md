@@ -8,19 +8,21 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-## Android beta 13
+## Android beta 14 · Minecraft Live Sync
 
-**[Descargar la APK firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Windows x64](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
+**[Descargar la APK firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta14/SuperiorBridge-2.7.54-beta14.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) · [Windows x64 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
 
-Superior Bridge `2.7.54-beta13` (`versionCode` 14) requiere Android 8 o superior con Android System WebView actualizado. Conserva el identificador `app.ime.bridgemobile` de Bridge Mobile, la ubicación de los proyectos y el formato de las copias de seguridad.
+Superior Bridge `2.7.54-beta14` (`versionCode` 15) requiere Android 8 o superior con Android System WebView actualizado. Conserva el identificador `app.ime.bridgemobile` de Bridge Mobile, la ubicación de los proyectos y el formato de las copias de seguridad.
 
-Guarda los archivos y abre **Crear → Revisar → Diagnóstico del proyecto**. Revisa cada cambio antes de aplicarlo. Por ejemplo, los bloques con formato 1.26.20 o posterior usan una lista como `["dr:wood"]`. Los objetos y biomas conservan la lista dentro de un objeto.
+Guarda los archivos y abre **Proyectos → Vincular con Minecraft**. Revisa los paquetes compilados y sus UUID antes de sincronizar. Si Android bloquea el acceso a las carpetas, usa **Quick Deploy** y comprueba el mensaje de importación dentro de Minecraft. [Guía de Live Sync en inglés](quality/LIVE-SYNC.md) · [Pruebas y límites](quality/LIVE-RESULTS.md) · [Capturas](evidence/live-sync/README.md)
+
+Abre **Crear → Revisar → Diagnóstico del proyecto**. Revisa cada cambio antes de aplicarlo. Por ejemplo, los bloques con formato 1.26.20 o posterior usan una lista como `["dr:wood"]`. Los objetos y biomas conservan la lista dentro de un objeto.
 
 El **Analizador de registros** agrupa mensajes repetidos y ayuda a localizar el archivo afectado. En **Definiciones de Bedrock** puedes revisar actualizaciones de datos firmadas sin reinstalar la aplicación.
 
-En inglés · [Novedades](quality/RELEASE.md) · [Guía de herramientas](quality/GUIDE.md) · [Pruebas y límites](quality/RESULTS.md) · [Cambios en componentes](changes/BEDROCK.md)
+En inglés · [Validación de Bedrock](quality/RELEASE.md) · [Guía de herramientas](quality/GUIDE.md) · [Pruebas de la beta 13](quality/RESULTS.md) · [Cambios en componentes](changes/BEDROCK.md)
 
-**¿Tienes instalada alguna de las betas 9 a 12?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
+**¿Tienes instalada alguna de las betas 9 a 13?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
 
 [Guía para creadores](LEEME.md)
 
@@ -49,7 +51,7 @@ Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre *
 
 ## Beta 9 · Sugerencias de componentes
 
-**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 13. Las betas 9 a 13 comparten firma e identificador (`app.ime.bridgemobile`).
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 14. Las betas 9 a 14 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -120,7 +122,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Superior Bridge beta 13**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Superior Bridge beta 14**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

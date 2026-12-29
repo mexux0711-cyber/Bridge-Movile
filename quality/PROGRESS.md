@@ -2,9 +2,9 @@
 
 IMe and hirxs maintain both projects. The approved [Android Beta 13 and Windows Beta 1 r4 builds](RELEASE.md) shipped on 29 December 2026. Keep the Android package, certificate, Windows profile, installation and workspace identifiers unchanged.
 
-## Live Sync follow-up · Android Beta 14
+## Minecraft Live Sync · Android Beta 14 and Windows Beta 1 r5
 
-Implementation and test procedures are tracked in [Live Sync](LIVE-SYNC.md), [Dash](compile.md) and [the review record](LIVE-RESULTS.md). The earlier public builds and their signed data channel remain separate.
+Implementation and test procedures are tracked in [Live Sync](LIVE-SYNC.md), [Dash](compile.md) and [the test record](LIVE-RESULTS.md). [Android Beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) has a separate pre-release. [Windows r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) replaces the r4 downloads in place. Signed definition updates still require separate approval.
 
 ## Baseline and scope
 

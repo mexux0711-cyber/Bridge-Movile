@@ -1,8 +1,10 @@
 # Minecraft Live Sync
 
-**Superior Bridge for Android Beta 14 and Windows Beta 1 r5** · Review builds · IMe and hirxs
+**Superior Bridge for Android Beta 14 and Windows Beta 1 r5** · Pre-releases · IMe and hirxs
 
-[Compiler and watch behavior](compile.md) · [Android storage and Quick Deploy](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/live-sync-beta14/android-sync/README.md) · [Windows configuration](https://github.com/mexux0711-cyber/Bridge-PC/blob/review/live-sync-r5/desktop/LIVE.md) · [Verification](LIVE-RESULTS.md)
+[Android Beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) · [Windows Beta 1 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+
+[Compiler and watch behavior](compile.md) · [Android storage and Quick Deploy](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta14/android-sync/README.md) · [Windows configuration](https://github.com/mexux0711-cyber/Bridge-PC/blob/6ecfc886317dcca2fcf4a35319e3eb2ac147aa9d/desktop/LIVE.md) · [Verification](LIVE-RESULTS.md)
 
 ## First test
 
