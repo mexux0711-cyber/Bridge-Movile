@@ -1,12 +1,12 @@
 'use strict';
 // Bridge Mobile / GPL-3.0. Workshop screens rendered in bridge's local WebView.
-globalThis.installCreator = ({main,dialog,root,el,button,status,copy,project,show,close,importButton,getApp})=>{
-const F=CreationFiles, E=MobileEvents;
+globalThis.installCreator = ({main,dialog,root,el,button,status,copy,project,show,close,importButton,catalog,getApp})=>{
+const F=CreationFiles;
 const types={
  block:['Bloque','Material, luz y dureza','Cristal lunar','#0073ff'],
  item:['Objeto','Diseño y brillo','Gema solar','#ff5252'],
  entity:['Gólem','Vida y movimiento','Guardián de cobre','#4caf50'],
- script:['Evento','Causa y efecto','Bienvenida','#fb8c00'],
+ script:['Evento','Guiado o por nodos','Bienvenida','#fb8c00'],
  recipe:['Receta','Elige los ingredientes y el resultado','Gema de la luna','#0073ff']
 };
 const drawings={
@@ -16,10 +16,17 @@ const drawings={
  script:'<path fill="currentColor" d="M14 3h16L22 16h10L12 38l5-17H8z"/>',
  recipe:'<path d="M5 5h30v30H5zM15 5v30M25 5v30M5 15h30M5 25h30" fill="none" stroke="currentColor" stroke-width="3"/>'
 };
-let back=null,busy=false;
+let back=null,busy=false,editor;
+const returnTo=new WeakMap();
+const newEvents=new WeakMap();
+function sessions(pr){
+ if(!newEvents.has(pr))newEvents.set(pr,new Set());
+ return newEvents.get(pr);
+}
+function leaveEditor(){editor?.destroy();editor=null}
 const projectDrafts=new WeakMap();
 function screen(previous){
- back=previous;main.replaceChildren();main.scrollTop=0;status('');
+ leaveEditor();back=previous;main.replaceChildren();main.scrollTop=0;status('');
  if(back)button(main,'‹  Volver',back,'crumb');
 }
 function symbol(parent,k,color){
@@ -36,7 +43,7 @@ function check(box,label,value,update){
  el(row,'span',label);n.onchange=()=>update(n.checked);return n;
 }
 function combo(box,label,options,value,update){
- const row=el(box,'label','','field');el(row,'span',label);const n=el(row,'select','');
+ const row=el(box,'label','','field');el(row,'span',label);const n=el(row,'select','');n.setAttribute('aria-label',label);
  for(const x of options)n.add(new Option(x.label,x.id));
  n.value=String(value);n.onchange=()=>update(n.value);return n;
 }
@@ -159,7 +166,27 @@ function start(){
  button(main,'Inicio rápido',quick);
  note('La exportación usa los archivos guardados y conserva la versión del paquete.');
 }
-function configure(k,pr,old=null,draft=null){
+function nodes(){
+ screen(null);
+ const pr=project();
+ const drafts=pr?[...sessions(pr)]:[];
+ MobileFlowUI.templates({main,el,button,pr,drafts,resume:draft=>configure('script',pr,null,draft,'canvas'),create:()=>show('Crear').then(()=>quick()),open:async(key,material,old)=>{
+  await F.entryPoint(pr);
+  if(!dialog.open||!main.querySelector('.flow-templates'))return;
+  if(old)configure('script',pr,old,null,'canvas');
+  else fromTemplate(pr,key,material);
+ }});
+}
+function fromTemplate(pr,key,material){
+ const draft=FlowModel.template(key,material);
+ const label=draft.name;
+ const taken=new Set([...F.records(pr).filter(r=>r.kind==='script').map(r=>r.options.slug),...[...sessions(pr)].map(o=>o.slug)]);
+ for(let i=2;taken.has(autoId(draft.name));i++)draft.name=label.slice(0,40)+' '+i;
+ draft.slug=autoId(draft.name);
+ draft.namespace=F.slug(pr.config.get().namespace)||'taller';
+ configure('script',pr,null,draft,'canvas');
+}
+function configure(k,pr,old=null,draft=null,mode=null){
  same(pr);screen(start);
  if(!projectDrafts.has(pr))projectDrafts.set(pr,new Map());
  const drafts=projectDrafts.get(pr);
@@ -169,6 +196,24 @@ function configure(k,pr,old=null,draft=null){
  const o=draft||drafts.get(key)||(old?JSON.parse(JSON.stringify(old)):{name:'',slug:'',namespace:F.slug(pr.config.get().namespace)||'taller',texture:textures[0]?.id,
   light:7,seconds:1.5,stack:64,shiny:false,health:20,speed:0.2,event:'spawn',action:'message',amount:1,message:'¡Bienvenido!',...(isRecipe?MobileRecipes.defaults(pr):{})});
  drafts.set(key,o);
+ if(isScript){
+  if(!old)sessions(pr).add(o);
+  if(mode==='canvas'&&root.querySelector('nav .active')?.textContent==='Nodos')returnTo.set(o,nodes);
+  if(!returnTo.has(o))returnTo.set(o,start);
+  const exit=returnTo.get(o);
+  const duplicate=()=>{
+   const name=o.name.slice(0,41)+' copia';
+   configure('script',pr,null,{...JSON.parse(JSON.stringify(o)),name,slug:autoId(name)});
+  };
+  editor=MobileFlowUI.open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,duplicate,exit,mode,
+   review:()=>protect(async()=>{
+    same(pr);status('Comprobando las conexiones y los archivos…');
+    const plan=await F.plan(pr,k,o,old);
+    confirmPlan(k,pr,o,old,plan,key);
+   })
+  });
+  back=()=>editor?.back();return;
+ }
  center('1 DE 2   /   '+(old?'EDITAR ':'')+title.toUpperCase());
  const sample=el(main,'div','','sample');
  const icon=symbol(sample,k,types[k][3]), artPreview=el(sample,'span','','thumb'), txt=el(sample,'div','','long'), label=el(txt,'b',''),hint=el(txt,'span','','meta');
@@ -182,11 +227,11 @@ function configure(k,pr,old=null,draft=null){
    icon.style.color=t?.color||types[k][3];
    icon.style.filter=k==='block'?'drop-shadow(0 0 '+o.light*.65+'px '+t.color+')':k==='item'&&o.shiny?'drop-shadow(0 0 8px #af88e6)':'none';
    label.textContent=o.name.trim()||types[k][2];
-   hint.textContent=isRecipe?MobileRecipes.summary(o):isScript?E.events.find(e=>e.id===o.event).label+' · '+(o.action==='xp'?'+'+o.amount+' XP':o.message):(o.art?'Tu textura':t.label)+' · '+(k==='block'?'Luz '+o.light:k==='item'?'Pilas de '+o.stack:o.health+' de vida');
+   hint.textContent=isRecipe?MobileRecipes.summary(o):(o.art?'Tu textura':t.label)+' · '+(k==='block'?'Luz '+o.light:k==='item'?'Pilas de '+o.stack:o.health+' de vida');
  };
- const name=field(main,isRecipe?'Nombre de la receta':isScript?'Nombre del evento':'Nombre en el juego',o.name,v=>{o.name=v;if(!manual){o.slug=autoId(v);idInput.value=o.slug}redraw()});
+ const name=field(main,isRecipe?'Nombre de la receta':'Nombre en el juego',o.name,v=>{o.name=v;if(!manual){o.slug=autoId(v);idInput.value=o.slug}redraw()});
  name.placeholder='Ej. '+types[k][2];
- if(!isScript&&!isRecipe){
+ if(!isRecipe){
   appearance=el(main,'div','');
   combo(appearance,isEntity?'Material del gólem':'Apariencia',textures,o.texture,v=>{o.texture=v;redraw()});
   el(appearance,'p','El color es orientativo. Se usará la textura del juego.','slim');
@@ -203,15 +248,6 @@ function configure(k,pr,old=null,draft=null){
  }else if(isEntity){
   range('Vida',o,'health',1,200,1,' puntos',redraw);
   combo(main,'Movimiento',[{id:0,label:'Quieto'},{id:0.1,label:'Paseo lento'},{id:0.2,label:'Paseo normal'},{id:0.35,label:'Paseo rápido'}],o.speed,v=>o.speed=Number(v));
- }else{
-  const effect=()=>{details.replaceChildren();
-   if(o.action==='xp')combo(details,'Puntos por activación',Array.from({length:20},(_,i)=>({id:i+1,label:String(i+1)})),o.amount,v=>{o.amount=Number(v);redraw()});
-   else field(details,'Texto para el jugador',o.message,v=>{o.message=v;redraw()},130);
-   el(details,'p','Se aplica al jugador cada vez que ocurre el evento.','slim');redraw()
-  };
-  combo(main,'Cuando ocurra…',E.events,o.event,v=>{o.event=v;redraw()});
-  combo(main,'Haz lo siguiente',E.actions,o.action,v=>{o.action=v;effect()});
-  const details=el(main,'div','');effect();
  }
  redraw();
  const advanced=extra(old?'Identificador fijo':'Editar identificador (opcional)');
@@ -234,11 +270,21 @@ function confirmPlan(k,pr,o,old,plan,key){
  screen(()=>configure(k,pr,old,o));center('2 DE 2   /   REVISIÓN');
  el(main,'h3',o.name,'long');note(k==='script'?'Evento para '+pr.displayName:plan.id+' · '+pr.displayName);
  if(o.art){const pic=el(main,'div','','sample');MobileArt.preview(el(pic,'span','','thumb'),o);el(pic,'span','Tu textura · 16 × 16 píxeles')}
- info(k==='recipe'?MobileRecipes.summary(o):k==='script'?E.events.find(e=>e.id===o.event).label+' · '+E.actions.find(e=>e.id===o.action).label+' · '+(o.action==='xp'?o.amount+' XP':o.message):
+ info(k==='recipe'?MobileRecipes.summary(o):k==='script'?FlowModel.summary(o):
    k==='entity'?'Gólem de un bloque de altura. Incluye huevo de aparición y '+(o.speed?'animación al caminar.':'posición fija.'):
    k==='block'?'Bloque de construcción. Emite '+o.light+' de luz y tarda '+o.seconds+' s en romperse como base.':
    'Objeto con pilas de '+o.stack+(o.shiny?' y brillo.':' sin brillo.'));
- const changes=extra('Ver archivos ('+plan.ops.length+')');
+ if(k==='script'){
+  button(main,'Probar recorrido',()=>{
+   const parent=el(main,'div','','card');
+   main.querySelector('.preview-steps').replaceWith(parent);
+   const names=MobileFlowUI.materialNames(MobileFlowUI.assets(pr));
+   MobileFlowPreview.render({parent,flow:o.flow,el,button,describe:n=>FlowModel.describe(o.flow,n,names),close:()=>confirmPlan(k,pr,o,old,plan,key)});
+  },'block preview-steps');
+  if(plan.unverified?.length)info('Comprueba estos identificadores antes de probar el evento. No aparecen en el catálogo ni en las fichas del proyecto. '+plan.unverified.join(', '));
+  if(!plan.ops.length)note('Solo se modificará la ficha del evento. El código no cambia.');
+ }
+ const changes=extra('Ver archivos ('+plan.ops.length+')');changes.hidden=!plan.ops.length;
  for(const op of plan.ops){
   const line=el(changes,'details','');
   el(line,'summary',(op.before===null?'Nuevo':op.after===null?'Eliminar':'Actualizar')+' · '+op.path);
@@ -253,12 +299,16 @@ function confirmPlan(k,pr,o,old,plan,key){
    const warning=await F.commit(pr,plan.ops);
    let recorded=true;
    try{F.remember(pr,k,o)}catch{recorded=false}
+   if(k==='script')sessions(pr).delete(o);
    drafts.delete(key);screen(start);center('GUARDADO EN '+pr.displayName.toUpperCase());
    el(main,'h3',o.name,'signal long');
    if(k==='recipe'){
     info(MobileRecipes.summary(o));
     note('Activa el add-on en un mundo y combina los ingredientes en una mesa de trabajo.');
-   }else if(k==='script')info('Activa el paquete y prueba el evento en el mundo. '+E.events.find(e=>e.id===o.event).label+' se aplicará la acción.');
+   }else if(k==='script'){
+    info(FlowModel.summary(o)+'. Activa el paquete y prueba el evento en un mundo.');
+    if(FlowModel.root(o.flow).event==='sneak'&&o.flow.nodes.some(n=>n.type==='item'))note('Con el objeto elegido en la mano principal, pulsa Agacharse.');
+   }
    else{
     note('Activa el add-on y prueba este comando en un mundo con trucos.');
     const cmd=(k==='entity'?'/summon ':'/give @s ')+plan.id+(k==='entity'?'':' 1');
@@ -268,6 +318,10 @@ function confirmPlan(k,pr,o,old,plan,key){
     const text='Fabricar '+o.name.slice(0,38);
     const recipe={...MobileRecipes.defaults(pr),name:text,slug:autoId(text),namespace:o.namespace,result:plan.id,labels:{[plan.id]:o.name}};
     configure('recipe',pr,null,recipe);
+   });
+   if(k==='item'||k==='block')button(main,k==='item'?'Crear habilidad para '+o.name:'Crear evento al romper '+o.name,async()=>{
+    await F.entryPoint(pr);same(pr);
+    fromTemplate(pr,k==='item'?'gem':'gift',{id:plan.id,name:o.name});
    });
    button(main,'Exportar .mcaddon',()=>exportAddon(pr),'primary block');
    button(main,'Crear otra cosa',start);
@@ -283,5 +337,5 @@ function confirmPlan(k,pr,o,old,plan,key){
  }));
 }
 dialog.addEventListener('cancel',e=>{if(busy||back){e.preventDefault();if(!busy)back()}});
-return {start,quick,protect,exportAddon,locked:()=>busy,onBack:()=>{if(busy)return true;if(!back)return false;back();return true},reset:()=>back=null};
+return {start,nodes,quick,protect,exportAddon,locked:()=>busy,onBack:()=>{if(busy)return true;if(!back)return false;back();return true},reset:()=>{leaveEditor();back=null}};
 };

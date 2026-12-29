@@ -1,0 +1,353 @@
+// Bridge Mobile · IMe · GPL-3.0. Script API stable @minecraft/server 2.12.0.
+// See https://learn.microsoft.com/minecraft/creator/scriptapi/minecraft/server/worldafterevents
+(() => {
+'use strict';
+
+const signals = {
+  spawn:    ['playerSpawn', 'player'],
+  break:    ['playerBreakBlock', 'player'],
+  use:      ['itemUse', 'source'],
+  hit:      ['entityHitEntity', 'damagingEntity'],
+  interact: ['playerInteractWithBlock', 'player'],
+  hurt:     ['entityHurt', 'hurtEntity'],
+  sneak:    ['playerButtonInput', 'player']
+};
+const conditions = new Set(['item','block','tag','night','health','crouch','cooldown','compare']);
+const actions = new Set(['message','bar','xp','effect','sound','particle','give','wait','change','addTag','removeTag']);
+const effects = ['night_vision','speed','strength','regeneration','jump_boost','invisibility','slow_falling','fire_resistance'];
+const sounds = ['random.orb','random.levelup','note.pling','random.pop'];
+const particles = ['minecraft:basic_flame_particle','minecraft:heart_particle','minecraft:totem_particle'];
+const validId = s => typeof s === 'string' && /^n[0-9]{1,5}$/.test(s);
+const text = (s,n) => typeof s === 'string' && !!s.trim() && s.length <= n;
+const matches = (s,re) => typeof s === 'string' && re.test(s);
+const integer = (x,a,b) => Number.isInteger(x) && x >= a && x <= b;
+const literal = s => JSON.stringify(s).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+function fail(message,node) {
+  const error = new Error(message);
+  if (validId(node?.id)) error.nodeId = node.id;
+  throw error;
+}
+function ports(n) {
+  if (n?.type === 'repeat') return ['body','next'];
+  return conditions.has(n?.type) ? ['next','otherwise'] : ['next'];
+}
+function checkFields(n) {
+  const {type,value,amount,seconds} = n;
+  const check = (ok,msg) => { if (!ok) fail(msg,n) };
+  switch (type) {
+    case 'event':
+      check(typeof n.event === 'string' && Object.hasOwn(signals,n.event),'Elige cuándo se activa el evento.');
+      break;
+    case 'message': case 'bar':
+      check(text(n.message,130),'Escribe el mensaje para el jugador en un máximo de 130 caracteres.');
+      break;
+    case 'item': case 'block': case 'give':
+      check(matches(value,/^[a-z0-9_.-]{1,128}:[a-z0-9_./-]{1,128}$/),
+        type === 'block' ? 'Elige un bloque o escribe su ID, por ejemplo minecraft:stone.' : 'Elige un objeto o escribe su ID, por ejemplo minecraft:diamond.');
+      if (type === 'give') check(integer(amount,1,64),'Elige entre 1 y 64 objetos.');
+      break;
+    case 'tag': case 'addTag': case 'removeTag':
+      check(matches(value,/^[a-zA-Z0-9_.:-]{1,64}$/),'La etiqueta admite hasta 64 letras sin tildes, números, puntos, guiones o dos puntos.');
+      break;
+    case 'night': case 'crouch': break;
+    case 'health':
+      check(Number.isFinite(amount) && amount >= 1 && amount <= 1000,'Elige entre 1 y 1000 puntos de vida.');
+      break;
+    case 'cooldown':
+      check(integer(seconds,1,3600),'El tiempo de reutilización debe ser de 1 a 3600 segundos enteros.');
+      break;
+    case 'change': case 'compare':
+      check(matches(n.key,/^[a-z][a-z0-9_]{0,31}$/),'Empieza la variable con una letra y usa hasta 32 minúsculas sin tildes, números o guion bajo.');
+      check((type === 'compare' ? ['gte','lte','eq'] : ['set','add','sub','mul']).includes(n.op),'Elige la operación de la variable.');
+      check(integer(amount,-1000000,1000000),'Usa un número entero entre −1 000 000 y 1 000 000.');
+      break;
+    case 'xp':
+      check(integer(amount,1,20),'Elige entre 1 y 20 puntos de experiencia.');
+      break;
+    case 'effect':
+      check(effects.includes(value),'Elige el efecto que recibirá el jugador.');
+      check(integer(seconds,1,600),'El efecto debe durar de 1 a 600 segundos enteros.');
+      check(integer(n.level,1,5),'Elige un nivel de efecto del 1 al 5.');
+      break;
+    case 'sound':
+      check(sounds.includes(value),'Elige un sonido de la lista.');
+      break;
+    case 'particle':
+      check(particles.includes(value),'Elige una partícula de la lista.');
+      break;
+    case 'wait':
+      check(integer(seconds,1,60),'Elige una espera de 1 a 60 segundos enteros.');
+      break;
+    case 'repeat':
+      check(integer(amount,2,10),'Elige entre 2 y 10 repeticiones.');
+      break;
+    case 'call':
+      check(validId(n.key),'Elige una secuencia de acciones.');
+      break;
+    default: fail('Este nodo no está disponible. Elige otro.',n);
+  }
+  return true;
+}
+function validate(flow) {
+  if (flow?.v !== 1 || !Array.isArray(flow.nodes)) fail('Abre un evento válido o elige una plantilla.');
+  const {nodes,functions=[]} = flow;
+  if (!nodes.length || nodes.length > 40) fail('Cada evento admite de 1 a 40 nodos.');
+  if (!Array.isArray(functions) || functions.length > 8) fail('Cada evento admite hasta 8 secuencias propias.');
+  const groups = new Map(), map = new Map();
+  for (const f of functions) {
+    if (!validId(f?.id) || groups.has(f.id) || !text(f.name,56)) fail('Dale un nombre de hasta 56 caracteres a cada secuencia y evita identificadores repetidos.');
+    if (!Array.isArray(f.steps) || !integer(f.steps.length,1,8)) fail('Una secuencia necesita de 1 a 8 acciones.');
+    for (const step of f.steps) {
+      if (!actions.has(step?.type) || step.type === 'wait' || ['next','body','otherwise'].some(p=>step[p]!=null))
+        fail('Dentro de una secuencia usa solo acciones consecutivas, sin esperas ni conexiones.');
+      checkFields(step);
+    }
+    groups.set(f.id,f.steps);
+  }
+  let root;
+  for (const n of nodes) {
+    if (!validId(n?.id) || map.has(n.id)) fail('Cada nodo necesita un identificador único.',n);
+    if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) fail('Vuelve a colocar el nodo en el lienzo.',n);
+    map.set(n.id,n);
+    checkFields(n);
+    if (n.type === 'event') {
+      if (root) fail('Solo puede haber un inicio. Crea otro evento para usar dos.',n);
+      root = n;
+    }
+    if (n.type === 'call' && !groups.has(n.key)) fail('Selecciona una secuencia que exista en este evento.',n);
+  }
+  if (!root) fail('Añade un inicio al evento.');
+  for (const n of nodes) {
+    const allowed = ports(n);
+    for (const p of ['next','otherwise','body']) {
+      if (n[p] == null) continue;
+      if (!allowed.includes(p)) fail('Hay una conexión que no corresponde a este nodo. Vuelve a conectarlo.',n);
+      if (!map.has(n[p])) fail('La conexión apunta a un nodo que ya no existe. Elige otro destino.',n);
+    }
+    if (n.type === 'event' && !n.next) fail('Conecta el inicio con una acción o una condición.',n);
+    if (n.type === 'block' && !['break','interact'].includes(root.event))
+      fail('Para comprobar un bloque, elige romper un bloque o interactuar con él al inicio.',n);
+    if (n.type === 'repeat' && !n.body) fail('Conecta la acción que quieres repetir.',n);
+    if (conditions.has(n.type) && !n.next && !n.otherwise) fail('Conecta al menos una salida de la condición, Sí o No.',n);
+  }
+
+  // Each component tracks the worst possible cost of one path. Memoize
+  // joins so a graph with many diamonds does not require exponential work.
+  const active = new Set(), owners = new Map(), memo = new Map();
+  function visit(id,owner) {
+    if (id == null) return [0,0,0];
+    const n = map.get(id);
+    if (active.has(id)) fail('El recorrido vuelve a un nodo anterior. Quita esa conexión y usa Repetir.',n);
+    if (memo.has(id)) {
+      if (owners.get(id) !== owner) fail('La parte que se repite debe terminar sin conectarse al resto. Usa la otra salida para continuar.',n);
+      return memo.get(id);
+    }
+    active.add(id);
+    owners.set(id,owner);
+    const cost = [1,0,0]; // executed nodes, item count, seconds waiting
+    const steps = n.type === 'call' ? groups.get(n.key) : [n];
+    if (n.type === 'call') cost[0] += steps.length;
+    for (const s of steps) {
+      if (s.type === 'give') cost[1] += s.amount;
+      if (s.type === 'wait') cost[2] += s.seconds;
+    }
+    if (n.type === 'repeat') {
+      if (owner) fail('Termina una repetición antes de iniciar otra.',n);
+      const body = visit(n.body,n.id);
+      body.forEach((value,i)=>{ cost[i] += value*n.amount });
+    }
+    const yes = visit(n.next,owner), no = visit(n.otherwise,owner);
+    yes.forEach((value,i)=>{ cost[i] += Math.max(value,no[i]) });
+    active.delete(id);
+    memo.set(id,cost);
+    return cost;
+  }
+  const [steps,items,seconds] = visit(root.id,null);
+  for (const n of nodes) if (!memo.has(n.id)) fail('Hay un nodo suelto. Conéctalo al inicio o elimínalo.',n);
+  if (!nodes.some(n=>n.type === 'call' || (actions.has(n.type) && n.type !== 'wait')))
+    fail('Añade una acción para que el evento tenga un resultado.');
+  if (steps > 400) fail('Reduce las repeticiones o las llamadas. Un evento admite hasta 400 pasos por activación.');
+  if (items > 256) fail('Reduce las entregas a un máximo de 256 objetos por activación.');
+  if (seconds > 600) fail('Reduce las esperas a un máximo de 10 minutos por activación.');
+  return true;
+}
+
+function build(o) {
+  validate(o?.flow);
+  const {nodes,functions=[]} = o.flow;
+  const root = nodes.find(n=>n.type === 'event');
+  const [signal,source] = signals[root.event];
+  const groups = functions.filter(f=>nodes.some(n=>n.type==='call' && n.key===f.id));
+  const types = new Set([...nodes,...groups.flatMap(f=>f.steps)].map(n=>n.type));
+  const has = type => types.has(type);
+  const timed = has('wait') || has('cooldown');
+  const variable = has('change') || has('compare');
+  if (variable && !matches(o.namespace,/^[a-z][a-z0-9_]{0,47}$/)) fail('Comprueba el prefijo del proyecto para guardar las variables.');
+  const itemSource = {
+    break: 'event.itemStackBeforeBreak',
+    interact: 'event.beforeItemStack',
+    use: 'event.itemStack'
+  }[root.event];
+  const imports = ['world'];
+  if (root.event === 'sneak') imports.push('InputButton','ButtonState');
+  if (source === 'damagingEntity' || source === 'hurtEntity') imports.push('Player');
+  if (has('item') && !itemSource) imports.push('EquipmentSlot');
+  if (has('give')) imports.push('ItemStack');
+  if (timed) imports.push('system');
+
+  // Only fixed syntax, checked numbers, internal node IDs and JSON string
+  // literals reach the generated source. The game never evaluates user code.
+  const lines = ['import { '+imports.join(', ')+' } from "@minecraft/server";',''];
+  const emit = (...args) => lines.push(...args);
+  const key = n => literal(o.namespace+':flow.'+n.key);
+  function action(n) {
+    switch (n.type) {
+      case 'message': return 'player.sendMessage('+literal(n.message)+');';
+      case 'bar': return 'player.onScreenDisplay.setActionBar('+literal(n.message)+');';
+      case 'xp': return 'player.addExperience('+n.amount+');';
+      case 'effect': return 'player.addEffect('+literal('minecraft:'+n.value)+', '+(n.seconds*20)+', { amplifier: '+(n.level-1)+' });';
+      case 'sound': return 'player.playSound('+literal(n.value)+');';
+      case 'particle': return 'player.dimension.spawnParticle('+literal(n.value)+', player.location);';
+      case 'addTag': case 'removeTag': return 'player.'+n.type+'('+literal(n.value)+');';
+      case 'give': return 'give(player, '+literal(n.value)+', '+n.amount+');';
+      case 'call': return 'task_'+n.key+'(player);';
+      case 'change': {
+        const op = {add:'+',sub:'-',mul:'*'}[n.op];
+        const expr = n.op === 'set' ? String(n.amount) : 'readNumber(player, '+key(n)+') '+op+' ('+n.amount+')';
+        return 'player.setDynamicProperty('+key(n)+', Math.max(-1000000, Math.min(1000000, '+expr+')));';
+      }
+      default: fail('Falta elegir la acción.',n);
+    }
+  }
+  function test(n) {
+    switch (n.type) {
+      case 'item': return 'itemId === '+literal(n.value);
+      case 'block': return 'blockId === '+literal(n.value);
+      case 'crouch': return 'player.isSneaking';
+      case 'night': return 'isNight()';
+      case 'tag': return 'player.hasTag('+literal(n.value)+')';
+      case 'health': return 'player.getComponent("minecraft:health")?.currentValue <= '+n.amount;
+      case 'compare': return 'readNumber(player, '+key(n)+') '+({gte:'>=',lte:'<=',eq:'==='}[n.op])+' '+n.amount;
+      case 'cooldown': return 'ready(session, '+literal(n.id)+', '+(n.seconds*20)+')';
+      default: fail('Falta elegir la condición.',n);
+    }
+  }
+  if (has('night')) emit(
+    'function isNight() {',
+    '  const time = world.getTimeOfDay();',
+    '  return time >= 13000 && time < 23000;',
+    '}','');
+  if (variable) emit(
+    'function readNumber(player, key) {',
+    '  const value = player.getDynamicProperty(key);',
+    '  return Number.isFinite(value) ? value : 0;',
+    '}','');
+  if (has('give')) emit(
+    'function give(player, id, amount) {',
+    '  while (amount > 0) {',
+    '    const stack = new ItemStack(id, 1);',
+    '    const size = Math.min(amount, stack.maxAmount);',
+    '    stack.amount = size;',
+    '    const extra = player.addItem(stack);',
+    '    if (extra) player.dimension.spawnItem(extra, player.location);',
+    '    amount -= size;',
+    '  }',
+    '}','');
+  if (timed) {
+    emit('const sessions = new Map();',
+      'world.afterEvents.playerLeave.subscribe(({ playerId }) => {');
+    if (has('wait')) emit('  for (const handle of sessions.get(playerId)?.pending ?? []) system.clearRun(handle);');
+    emit('  sessions.delete(playerId);','});','');
+  }
+  if (has('cooldown')) emit(
+    'function ready(session, key, ticks) {',
+    '  const now = system.currentTick;',
+    '  if (now < session.until.get(key)) return false;',
+    '  session.until.set(key, now + ticks);',
+    '  return true;',
+    '}','');
+  for (const f of groups) {
+    emit('// '+literal(f.name),'function task_'+f.id+'(player) {');
+    for (const step of f.steps) emit('  '+action(step));
+    emit('}','');
+  }
+  emit('world.afterEvents.'+signal+'.subscribe(event => {');
+  if (root.event==='spawn') emit('  if (!event.initialSpawn) return;');
+  if (root.event==='interact') emit('  if (!event.isFirstEvent) return;');
+  if (root.event==='sneak') emit('  if (event.button !== InputButton.Sneak || event.newButtonState !== ButtonState.Pressed) return;');
+  if (imports.includes('Player')) {
+    // Capture the narrowed Player type for the delayed callback as well.
+    emit('  const actor = event.'+source+';',
+         '  if (!(actor instanceof Player)) return;',
+         '  const player = actor;');
+  } else emit('  const player = event.'+source+';');
+  emit('  if (!player.isValid) return;');
+  // Snapshot the original item/block while the event is available, before
+  // any delayed operation. Player state such as health stays live.
+  if (has('item')) {
+    const held = itemSource || 'player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)';
+    emit('  const itemId = '+held+'?.typeId;');
+  }
+  if (has('block')) emit('  const blockId = '+(root.event==='break'?'event.brokenBlockPermutation.type.id':'event.block.typeId')+';');
+  if (timed) {
+    const fields = [has('wait') && 'pending: new Set()',has('cooldown') && 'until: new Map()'].filter(Boolean);
+    emit('  let session = sessions.get(player.id);',
+      '  if (!session) {',
+      '    session = { '+fields.join(', ')+' };',
+      '    sessions.set(player.id, session);',
+      '  }');
+    if (has('wait')) emit('  if (session.pending.size >= 16) return;');
+  }
+  // Use an explicit program counter. A delay can resume inside a repeat
+  // without polling, scheduling a tick loop or growing the JS call stack.
+  emit('  let node = '+literal(root.next)+';');
+  if (has('repeat')) emit('  let loop = null;');
+  emit('  function run() {',
+       '    if (!player.isValid) return;',
+       '    try {',
+       '      while (node'+(has('repeat')?' || loop':'')+') {');
+  if (has('repeat')) emit(
+    '        if (!node) {',
+    '          if (--loop.remaining > 0) node = loop.body;',
+    '          else { node = loop.after; loop = null; }',
+    '          continue;',
+    '        }');
+  emit('        switch (node) {');
+  const line = s => emit('            '+s);
+  for (const n of nodes) {
+    if (n === root) continue;
+    const next = literal(n.next ?? null);
+    emit('          case '+literal(n.id)+': {');
+    if (conditions.has(n.type)) {
+      line('node = '+test(n)+' ? '+next+' : '+literal(n.otherwise ?? null)+';');
+    } else if (n.type === 'repeat') {
+      line('loop = { remaining: '+n.amount+', body: '+literal(n.body)+', after: '+next+' };');
+      line('node = loop.body;');
+    } else if (n.type === 'wait') {
+      line('node = '+next+';');
+      line('const handle = system.runTimeout(() => {');
+      line('  session.pending.delete(handle);');
+      line('  run();');
+      line('}, '+(n.seconds*20)+');');
+      line('session.pending.add(handle);');
+      line('return;');
+    } else {
+      line(action(n));
+      line('node = '+next+';');
+    }
+    if (n.type !== 'wait') line('break;');
+    emit('          }');
+  }
+  emit('          default: return;',
+       '        }',
+       '      }',
+       '    } catch (error) {',
+       '      console.warn("[Bridge Mobile] Nodo " + node + " · " + error);',
+       '    }',
+       '  }',
+       '  run();',
+       '});','');
+  return lines.join('\n');
+}
+globalThis.MobileFlowEngine = {build,validate,ports,checkFields};
+})();

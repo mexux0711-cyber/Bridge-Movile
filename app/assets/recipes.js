@@ -283,5 +283,5 @@ function render({main,el,button,pr,o,redraw}){
  }
  refresh();
 }
-globalThis.MobileRecipes={build,render,summary,defaults,validateProject};
+globalThis.MobileRecipes={vanilla,build,render,summary,defaults,validateProject};
 })();

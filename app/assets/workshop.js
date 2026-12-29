@@ -14,7 +14,7 @@ function syncTheme(){
 }
 new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['class']});
 syncTheme();
-root.innerHTML=`<link rel="stylesheet" href="/workshop.css">
+root.innerHTML=`<link rel="stylesheet" href="/workshop.css"><link rel="stylesheet" href="/flow-editor.css"><link rel="stylesheet" href="/flow-canvas.css">
 <dialog aria-label="Taller de creación"><header><div>Taller de creación</div><button id="close" aria-label="Cerrar" title="Cerrar">×</button></header>
 <nav></nav><main></main><footer role="status"></footer></dialog>`;
 const $=s=>root.querySelector(s), dialog=$('dialog'), main=$('main'), footer=$('footer');
@@ -244,8 +244,8 @@ async function dataPage(token){
  p('Para nuevos proyectos con Behavior Pack y objetivo 1.26.70, elige Script API estable. Desactiva GameTest experimental para mostrar la opción.');
  p('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y plantillas forman parte de la APK.');
 }
-const creator=installCreator({main,dialog,root,el,button,status,copy,project,show,close,importButton,getApp:()=>app});
-const tabs={'Crear':creator.start,'Proyectos':projects,'Revisar':review,'IDs':lookup,'Datos':dataPage};
+const creator=installCreator({main,dialog,root,el,button,status,copy,project,show,close,importButton,catalog,getApp:()=>app});
+const tabs={'Crear':creator.start,'Nodos':creator.nodes,'Proyectos':projects,'Revisar':review,'IDs':lookup,'Datos':dataPage};
 async function show(tab,freshImport=false){
  if(creator.locked())return;
  creator.reset();currentTab=tab;
@@ -256,7 +256,7 @@ async function show(tab,freshImport=false){
   if(b.textContent===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  let recovered=0;
- if(project()&&(tab==='Crear'||tab==='Proyectos')){
+ if(project()&&(tab==='Crear'||tab==='Nodos'||tab==='Proyectos')){
   try{recovered=await CreationFiles.recover(project(),freshImport)}catch{recovered=-1}
  }
  if(generation!==token||!dialog.open)return;
@@ -265,7 +265,10 @@ async function show(tab,freshImport=false){
   if(generation===token&&recovered)status(recovered>0?'Fichas recuperadas de tu copia · '+recovered:'No se pudieron leer las fichas del taller. Los archivos se conservan.');
  }catch(e){if(token===generation)status(e.message)}
 }
-for(const tab of Object.keys(tabs))button($('nav'),tab,()=>show(tab),'');
+for(const tab of Object.keys(tabs)){
+ const b=button($('nav'),tab,()=>show(tab),'');
+ if(tab==='Nodos')b.setAttribute('aria-label','Editor de nodos');
+}
 dialog.onclose=()=>{creator.reset();generation++};
 window.closeWorkshop=()=>{if(!dialog.open)return false;if(creator.onBack())return true;close();return true};
 window.openWorkshop=async preferred=>{
