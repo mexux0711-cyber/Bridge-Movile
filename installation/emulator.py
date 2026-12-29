@@ -64,7 +64,21 @@ def launch(name, restart=0):
     result = shell('am', 'start', '-W', '-n', PACKAGE+'/.Main')
     print(result)
     require('Status: ok' in result, 'Activity did not start')
-    time.sleep(7)
+    # Keep UI Automator out of the cold WebView startup window. Starting
+    # another Java process on a constrained guest can move the memory peak.
+    # Track process continuity during this period instead of sleeping blindly.
+    cold = 40 if 'ps16k' in os.environ['IMAGE'] else 7
+    pid = shell('pidof', PACKAGE, check=False)
+    for _ in range(cold):
+        time.sleep(1)
+        if not pid or shell('pidof', PACKAGE, check=False) != pid:
+            record('process-exit', case=name, attempt=restart+1)
+            dump = shell('dumpsys', 'activity', 'exit-info', PACKAGE, check=False)
+            print(dump[:1800])
+            (OUT/(name+'-exit.txt')).write_text(dump[:12000])
+            if restart < 2:
+                return launch(name, restart+1)
+            raise RuntimeError('Startup process failed repeatedly')
     ui = ''
     end = time.monotonic()+120
     while time.monotonic() < end:

@@ -65,7 +65,8 @@ def summarize(config, history, directory):
         storage |= bool(of('storage-retry'))
         coexistence |= bool(of('coexistence'))
         rows[image] = [api, device['abi'], device['page'], provider, 'yes' if offline else 'unconfirmed',
-                       str(len(old))+'/'+str(len(all_old)), state('clean'), state(last), 'yes' if complete else 'no']
+                       str(len(old))+'/'+str(len(all_old)), state('clean'), state(last), str(len(of('process-exit'))),
+                       'yes' if complete else 'no']
     if not REQUIRED <= passed or set(rows) != set(config['images']):
         errors.append('Missing required Android coverage')
     if not any(row[2] == '16384' and row[6] == 'editor' for row in rows.values()):
@@ -80,8 +81,8 @@ def summarize(config, history, directory):
              'Only disposable x86 and x86_64 emulators were used. The 16 KB variants simulate the user space page size. '
              'Recovery means the native support interface opened. It does not qualify as an editor start. '
              'An upgrade count measures Package Manager replacements that retained the checked installation metadata.',
-             '', '| SDK image | API | ABI | Page bytes | WebView | Offline | Upgrades | Clean start | Latest update | Complete |',
-             '|---|---|---|---|---|---|---|---|---|---|']
+             '', '| SDK image | API | ABI | Page bytes | WebView | Offline | Upgrades | Clean start | Latest update | Exits | Complete |',
+             '|---|---|---|---|---|---|---|---|---|---|---|']
     for name, row in sorted(rows.items()):
         lines.append('| '+' | '.join([name] + row)+' |')
     lines += ['', *['- '+k+' · '+('passed' if v else 'unverified') for k,v in checks.items()]]
