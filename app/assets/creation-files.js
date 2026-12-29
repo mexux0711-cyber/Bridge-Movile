@@ -1,4 +1,4 @@
-// Bridge Mobile beta 3. GPL-3.0. Validate and preview all writes before committing them.
+// Bridge Mobile beta 4. GPL-3.0. Validate and preview all writes before committing them.
 (() => {
 'use strict';
 const fail=m=>{throw Error(m)};
@@ -16,12 +16,18 @@ function root(pr,kind){
  return rel;
 }
 function target(pr){const v=String(pr.config.get().targetVersion||'').split('.').map(Number);return v[0]===1&&(v[1]>21||v[1]===21&&v[2]>=130)}
-async function read(fs,path){
+async function read(fs,path,binary=false){
  if(!await fs.fileExists(path))return null;
  const file=await fs.readFile(path);
  if(file.size>1024*1024)fail('El archivo '+path+' es demasiado grande para editarlo aquí.');
+ if(binary)return new Uint8Array(await file.arrayBuffer());
  return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
 }
+function sameFile(a,b){
+ if(a===b)return true;
+ return a instanceof Uint8Array&&b instanceof Uint8Array&&a.length===b.length&&a.every((x,i)=>x===b[i]);
+}
+const readOp=(fs,op)=>read(fs,op.path,op.before instanceof Uint8Array||op.after instanceof Uint8Array);
 async function quick(app,{name,namespace,author,scripts}){
  name=name.trim();author=author.trim();
  if(!name||name.length>50||/[\/\\:*?"<>|~\x00-\x1f#=]/.test(name)||name.endsWith('.')||name.startsWith('.'))fail('Escribe un nombre sencillo, sin símbolos de archivo.');
@@ -46,7 +52,15 @@ function output(kind,o){
  if(!o.name.trim()||o.name.length>56||/[\r\n\x00-\x1f#=]/.test(o.name))fail('Escribe un nombre sin saltos de línea, # o =.');
  const options={...o,id:o.namespace+':'+o.slug};
  if(kind==='script')return {['BP/scripts/taller_'+o.slug+'.js']:MobileEvents.build(options)};
- const raw=kind==='entity'?MobileEntity.build(options):{['BP/'+kind+'s/'+o.slug+'.json']:BedrockBasics[kind].build(options)};
+ let raw;
+ if(kind==='entity')raw=MobileEntity.build(options);
+ else if(kind==='recipe')raw={['BP/recipes/'+o.slug+'.json']:MobileRecipes.build(options)};
+ else {
+  if(kind!=='item'&&kind!=='block')fail('Elige una plantilla del taller.');
+  const data=BedrockBasics[kind].build(options);
+  if(o.art){MobileArt.validate(o,kind);ArtFiles.apply(kind,options,data)}
+  raw={['BP/'+kind+'s/'+o.slug+'.json']:data};
+ }
  return Object.fromEntries(Object.entries(raw).map(([key,data])=>[key,JSON.stringify(data,null,2)+'\n']));
 }
 async function getManifest(pr,key){
@@ -70,7 +84,8 @@ async function plan(pr,kind,o,old){
  if(!target(pr))fail('Se necesita un proyecto con objetivo 1.21.130 o posterior. Elige Inicio rápido para crear uno compatible.');
  const fs=pr.fileSystem, paths={BP:root(pr,'BP'),RP:root(pr,'RP')};
  await getManifest(pr,'BP');
- if(kind==='entity')await getManifest(pr,'RP');
+ if(kind==='entity'||o.art||old?.art)await getManifest(pr,'RP');
+ if(kind==='recipe')await MobileRecipes.validateProject(pr,o);
  if(old&&(old.slug!==o.slug||old.namespace!==o.namespace))fail('El ID se conserva al editar una creación.');
  const next=output(kind,o), prior=old?output(kind,old):{};
  const ops=[];
@@ -78,14 +93,14 @@ async function plan(pr,kind,o,old){
  const id=o.namespace+':'+o.slug;
  const mainPath=resolve(Object.keys(next)[0]);
  if(!old&&kind!=='script'){
-  for(const group of kind==='entity'?['entities']:['items','blocks']){
+  for(const group of kind==='entity'?['entities']:kind==='recipe'?['recipes']:['items','blocks']){
    const dir=paths.BP+'/'+group;
    if(!await fs.directoryExists(dir))continue;
    for(const f of await fs.readFilesFromDir(dir)){
     if(!/\.json$/i.test(f.name))continue;
     let obj;
     try{obj=await fs.readJSON(f.path)}catch{continue}
-    for(const key of ['minecraft:block','minecraft:item','minecraft:entity']){
+    for(const key of kind==='recipe'?Object.keys(obj||{}).filter(k=>k.startsWith('minecraft:recipe_')):['minecraft:block','minecraft:item','minecraft:entity']){
      if(obj?.[key]?.description?.identifier===id)fail('El ID '+id+' ya aparece en '+f.path+'. Cambia el nombre o el ID.');
     }
    }
@@ -99,6 +114,7 @@ async function plan(pr,kind,o,old){
   }
   if(before!==after)ops.push({path,before,after});
  }
+ if((kind==='block'||kind==='item')&&(o.art||old?.art))await ArtFiles.plan({pr,kind,o,old,ops,paths,read});
  if(kind==='entity'){
   const path=paths.RP+'/texts/en_US.lang';
   const before=await read(fs,path);
@@ -136,7 +152,7 @@ async function plan(pr,kind,o,old){
 async function verify(pr,ops){
  for(const op of ops){
   if(op.before!==null&&await pr.getFileTab(await pr.fileSystem.getFileHandle(op.path)))fail('Guarda y cierra la pestaña '+op.path+' antes de seguir.');
-  if(await read(pr.fileSystem,op.path)!==op.before)fail('Cambió '+op.path+'. Vuelve a revisar los archivos.');
+  if(!sameFile(await readOp(pr.fileSystem,op),op.before))fail('Cambió '+op.path+'. Vuelve a revisar los archivos.');
  }
 }
 async function commit(pr,ops){
@@ -145,16 +161,16 @@ async function commit(pr,ops){
  const touched=[];
  try{
   for(const op of ops){
-   if(await read(fs,op.path)!==op.before)fail('El archivo cambió durante el guardado.');
+   if(!sameFile(await readOp(fs,op),op.before))fail('El archivo cambió durante el guardado.');
    touched.push(op);
    if(op.after===null)await fs.unlink(op.path);else await fs.writeFile(op.path,op.after);
-   if(await read(fs,op.path)!==op.after)fail('No se pudo comprobar '+op.path);
+   if(!sameFile(await readOp(fs,op),op.after))fail('No se pudo comprobar '+op.path);
   }
  }catch(e){
   let failed=[];
   for(const op of touched.reverse()){
    try{if(op.before===null)await fs.unlink(op.path);else await fs.writeFile(op.path,op.before);
-    if(await read(fs,op.path)!==op.before)failed.push(op.path)
+    if(!sameFile(await readOp(fs,op),op.before))failed.push(op.path)
    }catch{failed.push(op.path)}
   }
   if(failed.length)fail('Revisa estos archivos, no se pudieron restaurar todos. '+failed.join(', '));
@@ -167,11 +183,50 @@ async function commit(pr,ops){
  return '';
 }
 const key=pr=>'workshop.v3.'+pr.name+'.'+(pr.bpUuid||'local');
-function records(pr){try{const a=JSON.parse(localStorage.getItem(key(pr)));return Array.isArray(a)?a:[]}catch{return []}}
+function records(pr){
+ try{
+  const a=JSON.parse(localStorage.getItem(key(pr)));
+  return Array.isArray(a)?a.filter(r=>r?.options&&typeof r.options.name==='string'&&valid(r.options.slug)&&valid(r.options.namespace)).slice(0,100):[];
+ }catch{return []}
+}
 function remember(pr,kind,options){
- const rows=records(pr).filter(x=>x.kind!==kind||x.options.slug!==options.slug);
+ const rows=records(pr).filter(x=>x.kind!==kind||x.options.slug!==options.slug||x.options.namespace!==options.namespace);
  localStorage.setItem(key(pr),JSON.stringify([{kind,options},...rows].slice(0,100)));
 }
 function restore(pr,rows){localStorage.setItem(key(pr),JSON.stringify(rows))}
-globalThis.CreationFiles={target,root,slug,valid,quick,restore,entryPoint,plan,commit,records,remember};
+// The mobile backup stores only editable cards. Never run code from a card or
+// let an imported card change a pack file. Existing projects keep their local edits.
+const cardsName='bridge-mobile-cards.json';
+function backupCards(pr){
+ const rows=records(pr);
+ if(!rows.length&&localStorage.getItem(key(pr))===null)return null;
+ return {format:'bridge-mobile/1',rows};
+}
+async function recover(pr,freshImport=false){
+ if(!root(pr,'BP'))return 0;
+ // The importer rejects duplicate names. A key left after deleting a previous
+ // installation of this project must not hide cards in a newly opened backup.
+ if(!freshImport&&localStorage.getItem(key(pr))!==null)return 0;
+ const data=await read(pr.fileSystem,cardsName);
+ if(!data)return 0;
+ const saved=JSON.parse(data);
+ if(saved?.format!=='bridge-mobile/1'||!Array.isArray(saved.rows))return 0;
+ const rows=[];
+ for(const r of saved.rows.slice(0,100)){
+  try{
+   const {kind,options:o}=r;
+   if(!['entity','block','item','script','recipe'].includes(kind)||typeof o?.name!=='string'||
+     typeof o.slug!=='string'||typeof o.namespace!=='string'||!valid(o.slug)||!valid(o.namespace))continue;
+   if(o.art&&(typeof o.art!=='string'||!['item','block'].includes(kind)))continue;
+   if(kind==='recipe'&&(!Array.isArray(o.grid)||o.grid.length!==9))continue;
+   if(JSON.stringify(o).length>8000)continue;
+   const [path,expected]=Object.entries(output(kind,o))[0];
+   if(await read(pr.fileSystem,path.replace(/^BP\//,root(pr,'BP')+'/'))!==expected)continue;
+   rows.push({kind,options:o});
+  }catch{/* One incompatible card must not prevent the rest from reopening. */}
+ }
+ restore(pr,rows);
+ return rows.length;
+}
+globalThis.CreationFiles={backupCards,cardsName,recover,target,root,slug,valid,quick,restore,entryPoint,plan,commit,records,remember};
 })();

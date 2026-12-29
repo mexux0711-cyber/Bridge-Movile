@@ -7,30 +7,15 @@ const storageKey='bridge.mobile.catalog.2';
 const host=document.createElement('div');
 document.body.append(host);
 const root=host.attachShadow({mode:'open'});
-root.innerHTML=`<style>
-*{box-sizing:border-box}
-dialog{background:#101b2b;color:#ecf4ff;border:1px solid #31465e;border-radius:18px;padding:0;width:min(96vw,560px);height:min(94vh,740px);max-height:96vh;max-width:96vw;overflow:hidden;margin:auto;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#030914ad}
-header,nav,.line{display:flex;align-items:center;gap:7px}
-header{padding:13px 14px 9px}header div{flex:1}strong{font-size:19px}small{display:block;color:#90bddc;font-size:12px;letter-spacing:.04em}
-button,select,input{font:inherit;min-height:42px;border-radius:10px;border:1px solid #364c67;background:#1b2c43;color:inherit;padding:8px 11px;max-width:100%;text-align:left}
-button{cursor:pointer}button:disabled{opacity:.65}button:active{background:#305376}button:focus-visible,select:focus,input:focus{outline:2px solid #58d5de}
-nav{padding:2px 12px 10px;border-bottom:1px solid #31465e;gap:4px}
-nav button{flex:1;font-size:14px;text-align:center;padding:7px 3px;border:0;background:none;color:#adc2dc}
-nav .active,.primary{background:#8ae2e0;color:#062429;font-weight:650}
-main{padding:14px;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1}
-h3{margin:15px 0 8px;font-size:15px}h3:first-child{margin-top:0}
-p{margin:6px 0 12px;color:#c1cfe2;font-size:14px}
-.block{display:block;width:100%;margin-bottom:7px;overflow-wrap:anywhere}
-.meta{color:#92abc6;font:12px/1.5 system-ui,sans-serif;display:block}
-.card{padding:11px;background:#192a40;border-radius:12px;margin-bottom:8px;overflow-wrap:anywhere}
-input,select{width:100%;margin-bottom:8px;background:#071626}
-.id{font:13px/1.5 monospace}.error{color:#ffadad}.warning{color:#ffda91}.info{color:#91cfff}
-footer{background:#204052;padding:9px 16px;font-size:13px}footer:empty{display:none}
-@media(max-height:440px){header{padding:4px 12px}header small{display:none}nav{padding-bottom:4px}main{padding:8px 12px}}
-</style>
-<dialog aria-label="Taller de creación"><header><div><small>BRIDGE MOBILE  /  BETA 3</small><strong>Taller de creación</strong></div><button id="close">Cerrar</button></header>
+function syncTheme(){
+ const dark=document.body.classList.contains('dark');
+ host.toggleAttribute('data-dark',dark);
+ window.AndroidExport?.theme?.(dark);
+}
+new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['class']});
+syncTheme();
+root.innerHTML=`<link rel="stylesheet" href="/workshop.css">
+<dialog aria-label="Taller de creación"><header><div>Taller de creación</div><button id="close" aria-label="Cerrar" title="Cerrar">×</button></header>
 <nav></nav><main></main><footer role="status"></footer></dialog>`;
 const $=s=>root.querySelector(s), dialog=$('dialog'), main=$('main'), footer=$('footer');
 let app, currentTab, generation=0;
@@ -45,7 +30,7 @@ function button(parent,text,fn,cls='block'){
  return b;
 }
 function close(){dialog.close()}
-$('#close').onclick=close;
+$('#close').onclick=()=>{if(!creator.locked())close()};
 function project(){return app.isNoProjectSelected?null:app.project}
 function requireSaved(){
  const pr=project();
@@ -56,13 +41,33 @@ async function backup(){
  const pr=requireSaved();
  status('Preparando una copia de los archivos guardados…');
  const {mobileBackup}=await import('/assets/main-eeb31a7b.js');
- const bytes=await mobileBackup(pr);
+ const bytes=await mobileBackup(pr,CreationFiles.backupCards(pr));
  const a=document.createElement('a');a.download=pr.name+'.brproject';a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
  a.click();URL.revokeObjectURL(a.href);
  status('Elige dónde guardar la copia en Android.');
 }
+function importButton(parent){
+ const picker=el(parent,'input','');picker.type='file';picker.hidden=true;
+ // Use the generic Android document picker: some providers mark .brproject as ZIP.
+ picker.onchange=async()=>{
+  const file=picker.files?.[0];picker.value='';
+  if(!file||!parent.isConnected||!dialog.open)return;
+  if(!/\.brproject$/i.test(file.name)){status('Elige una copia que termine en .brproject.');return}
+  try{
+   await creator.protect(async()=>{
+    const active=project(), {mobileOpenCopy}=await import('/assets/main-eeb31a7b.js');
+    status('Abriendo la copia…');
+    await mobileOpenCopy(file);
+    if(!project()||project()===active)throw Error('No se abrió la copia. Comprueba que sea válida y tenga un nombre de proyecto diferente.');
+   });
+   await show('Crear',true);
+  }catch(e){status(e.message||'No se pudo abrir la copia.')}
+ };
+ button(parent,'Abrir copia .brproject',()=>picker.click());
+}
 function projects(){
  button(main,"Inicio rápido",()=>{show('Crear').then(()=>creator.quick())},'primary block');
+ importButton(main);
  button(main,'+  Nuevo proyecto',()=>{close();app.windows.createProject.open()},'block');
  const active=project();
  if(active){
@@ -70,8 +75,8 @@ function projects(){
   const card=el(main,'div',active.displayName,'card');
   el(card,'div','Objetivo '+(active.config.get().targetVersion||'sin definir'),'meta');
   button(main,'Exportar .mcaddon',()=>creator.exportAddon(active));
-  button(main,'Guardar copia .brproject',backup);
-  p('Guarda tus cambios antes de hacer una copia o cambiar de proyecto.');
+  button(main,'Guardar copia .brproject',()=>creator.protect(backup));
+  p('Guarda primero los archivos abiertos. La copia incluye las fichas del taller y los dibujos guardados. El .mcaddon sirve para jugar.');
  }
  h('Mis proyectos · '+app.projects.length);
  if(!app.projects.length)p('Crea un proyecto con un paquete de comportamiento o de recursos. Los proyectos quedan en este dispositivo.');
@@ -239,26 +244,38 @@ async function dataPage(token){
  p('Para nuevos proyectos con Behavior Pack y objetivo 1.26.70, elige Script API estable. Desactiva GameTest experimental para mostrar la opción.');
  p('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y plantillas forman parte de la APK.');
 }
-const creator=installCreator({main,dialog,root,el,button,status,copy,project,show,close,getApp:()=>app});
+const creator=installCreator({main,dialog,root,el,button,status,copy,project,show,close,importButton,getApp:()=>app});
 const tabs={'Crear':creator.start,'Proyectos':projects,'Revisar':review,'IDs':lookup,'Datos':dataPage};
-async function show(tab){
+async function show(tab,freshImport=false){
  if(creator.locked())return;
  creator.reset();currentTab=tab;
  const token=++generation;
  status('');main.replaceChildren();main.scrollTop=0;
- for(const b of $('nav').children)b.className=b.textContent===tab?'active':'';
- try{await tabs[tab](token)}catch(e){if(token===generation)status(e.message)}
+ for(const b of $('nav').children){
+  b.className=b.textContent===tab?'active':'';
+  if(b.textContent===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ }
+ let recovered=0;
+ if(project()&&(tab==='Crear'||tab==='Proyectos')){
+  try{recovered=await CreationFiles.recover(project(),freshImport)}catch{recovered=-1}
+ }
+ if(generation!==token||!dialog.open)return;
+ try{
+  await tabs[tab](token);
+  if(generation===token&&recovered)status(recovered>0?'Fichas recuperadas de tu copia · '+recovered:'No se pudieron leer las fichas del taller. Los archivos se conservan.');
+ }catch(e){if(token===generation)status(e.message)}
 }
 for(const tab of Object.keys(tabs))button($('nav'),tab,()=>show(tab),'');
 dialog.onclose=()=>{creator.reset();generation++};
 window.closeWorkshop=()=>{if(!dialog.open)return false;if(creator.onBack())return true;close();return true};
 window.openWorkshop=async preferred=>{
  if(dialog.open){if(!creator.locked())close();return}
- dialog.showModal();main.replaceChildren();status('Abriendo el taller…');
+ syncTheme();dialog.showModal();main.replaceChildren();status('Abriendo el taller…');
  try{
   const {A}=await import('/assets/main-eeb31a7b.js');app=await A.getApp();
   await app.projectManager.projectReady.fired;
   if(dialog.open)await show(preferred||currentTab||'Proyectos');
  }catch{status('Espera a que termine de cargar bridge y vuelve a abrir el taller.')}
 };
+
 })();
