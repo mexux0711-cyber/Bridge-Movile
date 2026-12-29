@@ -130,7 +130,7 @@ async function review(token){
   });
  }
  button(main,tr('Volver a revisar'),()=>show('Revisar'));
- h(tr('Bloques y objetos'));
+ h(tr('Bloques, objetos y entidades'));
  p(tr('Busca componentes antiguos, ID repetidos y archivos que no se pueden leer. Las versiones antiguas pueden seguir funcionando.'));
  const findings=el(main,'div','');
  button(main,tr('Comprobar compatibilidad'),async()=>{
@@ -141,7 +141,7 @@ async function review(token){
   if(!active()||!result)return;
   status('');let visible=0;
   const {total,findings:problems}=result;
-  el(findings,'p',total?total+tr(' archivos revisados · ')+problems.length+tr(' con avisos'):tr('No hay archivos de bloque u objeto.'));
+  el(findings,'p',total?total+tr(' archivos revisados · ')+problems.length+tr(' con avisos'):tr('No hay archivos de bloques, objetos o entidades.'));
   function more(){
    for(const issue of problems.slice(visible,visible+12)){
     const card=el(findings,'div','','card');
@@ -244,7 +244,7 @@ async function dataPage(token){
  },'primary block');
  if(c!==builtin)button(main,tr('Restaurar catálogo incluido'),()=>{localStorage.removeItem(storageKey);return show('Datos')});
  h(tr('Datos del editor'));
- p(tr('Objetivos hasta 1.26.70. Esquemas base de bridge hasta 1.26.20, ampliados con identificadores de 1.26.70. Las reglas de componentes nuevos pueden faltar.'));
+ p(tr('Los componentes se sugieren según el formato del archivo. En versiones posteriores a 1.26.70 verás las últimas sugerencias disponibles. Pueden faltar novedades.'));
  p(tr('Para nuevos proyectos con Behavior Pack y objetivo 1.26.70, elige Script API estable. Desactiva GameTest experimental para mostrar la opción.'));
  p(tr('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y ejemplos incluidos forman parte de la APK. Actualiza la galería desde Crear → Plantillas → Comunidad.'));
 }

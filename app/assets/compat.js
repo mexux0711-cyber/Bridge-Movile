@@ -15,14 +15,17 @@ function inspect(doc,type){
  const id=data?.description?.identifier;
  if(!id||typeof id!=='string')notes.push(tr('Falta un identificador en description.identifier.'));
  const [major,minor,patch]=String(doc.format_version).split('.').map(Number);
- const newer=major===1&&(minor>26||minor===26&&patch>=70);
+ const numeric=/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(doc.format_version);
+ const future=numeric&&(major>1||major===1&&(minor>26||minor===26&&patch>70));
+ const newer=future||doc.format_version==='1.26.70';
+ if(future)notes.push(tr('Este formato es más reciente. Se muestran sugerencias de 1.26.70. Prueba los cambios en Minecraft.'));
  const all=[data.components,...(Array.isArray(data.permutations)?data.permutations.map(x=>x?.components):[])];
  for(const components of all){
   if(!components||typeof components!=='object')continue;
   for(const k of Object.keys(components)){
-   if(Object.prototype.hasOwnProperty.call(rules[type],k))notes.push(k+tr(' es antiguo o interno. ')+rules[type][k]);
+   if(Object.prototype.hasOwnProperty.call(rules[type]||{},k))notes.push(k+tr(' es antiguo o interno. ')+rules[type][k]);
    if(type==='block'&&newer&&k==='minecraft:destructible_by_mining'&&components[k]?.seconds_to_destroy!==undefined)
-    notes.push(tr('A partir del formato 1.26.70 revisa seconds_to_destroy. El nuevo nombre es base_time_to_destroy.'));
+    notes.push(tr('En 1.26.70 usa base_time_to_destroy en ticks en lugar de seconds_to_destroy. Un segundo equivale a 20 ticks.'));
   }
  }
  return [...new Set(notes)];
@@ -32,8 +35,8 @@ async function scan(pr,active,progress){
  if(!folder)throw Error(tr('Este proyecto no tiene un paquete de comportamiento local.'));
  const findings=[],seen=new Map();
  let total=0;
- for(const type of ['block','item']){
-  const dir=folder+'/'+type+'s';
+ for(const type of ['block','item','entity']){
+  const dir=folder+'/'+(type==='entity'?'entities':type+'s');
   if(!await fs.directoryExists(dir))continue;
   for(const {name,path} of await fs.readFilesFromDir(dir)){
    if(!active())return;
@@ -43,8 +46,9 @@ async function scan(pr,active,progress){
    try{doc=await fs.readJSON(path)}catch{findings.push({path,notes:[tr('No se pudo leer este JSON. Revisa las comas y las llaves.')]});continue}
    const notes=inspect(doc,type), id=doc?.['minecraft:'+type]?.description?.identifier;
    if(id&&typeof id==='string'){
-    if(seen.has(id))notes.push(tr('El ID ')+id+tr(' también se usa en ')+seen.get(id)+'.');
-    else seen.set(id,path);
+    const key=type+"/"+id;
+    if(seen.has(key))notes.push(tr('El ID ')+id+tr(' también se usa en ')+seen.get(key)+'.');
+    else seen.set(key,path);
    }
    if(notes.length)findings.push({path,notes});
   }
