@@ -1,9 +1,15 @@
 // Bridge Mobile. GPL-3.0. Validate and preview all writes before committing them.
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 const fail=m=>{throw Error(m)};
 function slug(value){
- return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,48);
+ const text=String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,48);
+ // A name written entirely in another script still needs a stable Bedrock ID.
+ // Leave all previously valid IDs alone, including names that mix scripts.
+ if(text||!/[\p{L}\p{N}]/u.test(value||''))return text;
+ return ('id_'+Array.from(value.normalize('NFC')).filter(c=>/[\p{L}\p{N}]/u.test(c))
+  .map(c=>c.codePointAt(0).toString(36)).join('_')).slice(0,48);
 }
 function valid(s){
  return /^[a-z][a-z0-9_]{0,47}$/.test(s)&&!(/^(?:aux|con|nul|prn|com\d|lpt\d|minecraft|__proto__|constructor|prototype)$/.test(s));
@@ -19,7 +25,7 @@ function target(pr){const v=String(pr.config.get().targetVersion||'').split('.')
 async function read(fs,path,binary=false){
  if(!await fs.fileExists(path))return null;
  const file=await fs.readFile(path);
- if(file.size>(path===cardsName?6:1)*1024*1024)fail('El archivo '+path+' es demasiado grande para editarlo aquí.');
+ if(file.size>(path===cardsName?6:1)*1024*1024)fail(tr('El archivo ')+path+tr(' es demasiado grande para editarlo aquí.'));
  if(binary)return new Uint8Array(await file.arrayBuffer());
  return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
 }
@@ -30,26 +36,26 @@ function sameFile(a,b){
 const readOp=(fs,op)=>read(fs,op.path,op.before instanceof Uint8Array||op.after instanceof Uint8Array);
 async function quick(app,{name,namespace,author,scripts}){
  name=name.trim();author=author.trim();
- if(!name||name.length>50||/[\/\\:*?"<>|~\x00-\x1f#=]/.test(name)||name.endsWith('.')||name.startsWith('.'))fail('Escribe un nombre sencillo, sin símbolos de archivo.');
- if(!valid(namespace))fail('El prefijo debe comenzar por una letra. Usa letras minúsculas, números o guion bajo.');
+ if(!name||name.length>50||/[\/\\:*?"<>|~\x00-\x1f#=]/.test(name)||name.endsWith('.')||name.startsWith('.'))fail(tr('Escribe un nombre sencillo, sin símbolos de archivo.'));
+ if(!valid(namespace))fail(tr('El prefijo debe comenzar por una letra. Usa letras minúsculas, números o guion bajo.'));
  const win=app.windows.createProject;
- if(win.isVisible||win.state?.isVisible)fail('Cierra primero el formulario de proyecto de bridge.');
+ if(win.isVisible||win.state?.isVisible)fail(tr('Cierra primero el formulario de proyecto de bridge.'));
  const orig=win.state.createOptions;
  const flags=[];
  try{
   win.state.createOptions={...win.getDefaultOptions(),name,namespace,author:author||namespace,
    description:name,targetVersion:'1.26.70',mobileScript:!!scripts,rpAsBpDependency:true};
   for(const f of win.packCreateFiles){flags.push([f,f.isActive]);f.isActive=false}
-  if(await win.createProject()===false)fail('Elige otro nombre para el proyecto.');
-  if(app.project.name!==name)fail('Selecciona el proyecto recién creado en Proyectos.');
+  if(await win.createProject()===false)fail(tr('Elige otro nombre para el proyecto.'));
+  if(app.project.name!==name)fail(tr('Selecciona el proyecto recién creado en Proyectos.'));
  }finally{
   for(const [f,val] of flags)f.isActive=val;
   win.state.createOptions=orig;
  }
 }
 function output(kind,o){
- if(!valid(o.slug)||!valid(o.namespace))fail('Usa un identificador de hasta 48 caracteres que comience por una letra minúscula. Se admiten números y guion bajo.');
- if(!o.name.trim()||o.name.length>56||/[\r\n\x00-\x1f#=]/.test(o.name))fail('Escribe un nombre sin saltos de línea, # o =.');
+ if(!valid(o.slug)||!valid(o.namespace))fail(tr('Usa un identificador de hasta 48 caracteres que comience por una letra minúscula. Se admiten números y guion bajo.'));
+ if(!o.name.trim()||o.name.length>56||/[\r\n\x00-\x1f#=]/.test(o.name))fail(tr('Escribe un nombre sin saltos de línea, # o =.'));
  const options={...o,id:o.namespace+':'+o.slug};
  if(kind==='script'){
   let code;
@@ -68,7 +74,7 @@ function output(kind,o){
  if(kind==='entity')raw=MobileEntity.build(options);
  else if(kind==='recipe')raw={['BP/recipes/'+o.slug+'.json']:MobileRecipes.build(options)};
  else {
-  if(kind!=='item'&&kind!=='block')fail('Elige una plantilla del taller.');
+  if(kind!=='item'&&kind!=='block')fail(tr('Elige una plantilla del taller.'));
   const data=BedrockBasics[kind].build(options);
   if(o.art){MobileArt.validate(o,kind);ArtFiles.apply(kind,options,data)}
   raw={['BP/'+kind+'s/'+o.slug+'.json']:data};
@@ -76,20 +82,20 @@ function output(kind,o){
  return Object.fromEntries(Object.entries(raw).map(([key,data])=>[key,JSON.stringify(data,null,2)+'\n']));
 }
 async function getManifest(pr,key){
- const path=root(pr,key);if(!path)fail('Falta el paquete de '+(key==='BP'?'comportamiento':'recursos')+'. Puedes empezar con un proyecto rápido.');
- try{return await pr.fileSystem.readJSON(path+'/manifest.json')}catch{fail('Revisa el manifiesto de '+path+' antes de continuar.')}
+ const path=root(pr,key);if(!path)fail(tr('Falta el paquete de ')+(key==='BP'?tr('comportamiento'):tr('recursos'))+tr('. Puedes empezar con un proyecto rápido.'));
+ try{return await pr.fileSystem.readJSON(path+'/manifest.json')}catch{fail(tr('Revisa el manifiesto de ')+path+tr(' antes de continuar.'))}
 }
 async function entryPoint(pr){
  const m=await getManifest(pr,'BP');
- if(!Array.isArray(m?.modules)||!m.modules.every(x=>x?.type)||m.dependencies!==undefined&&!Array.isArray(m.dependencies))fail('Comprueba los módulos y dependencias en Revisar.');
+ if(!Array.isArray(m?.modules)||!m.modules.every(x=>x?.type)||m.dependencies!==undefined&&!Array.isArray(m.dependencies))fail(tr('Comprueba los módulos y dependencias en Revisar.'));
  const module=m.modules.find(x=>x.type==='script');
  if(!module&&m.format_version===2&&m.modules.some(x=>x.type==='data')&&!m.modules.some(x=>x.type==='javascript')&&
     pr.config.get().targetVersion==='1.26.70'&&!m.dependencies?.some(x=>x?.module_name)){
-  if(await pr.fileSystem.fileExists(root(pr,'BP')+'/scripts/main.js'))fail('Ya hay un archivo principal. Vincúlalo en el manifiesto antes de crear eventos.');
+  if(await pr.fileSystem.fileExists(root(pr,'BP')+'/scripts/main.js'))fail(tr('Ya hay un archivo principal. Vincúlalo en el manifiesto antes de crear eventos.'));
   return null;
  }
- if(!module||!m.dependencies?.some(d=>d?.module_name==='@minecraft/server'&&d.version==='2.12.0'))fail('Elige un proyecto con Script API estable 2.12.0. Puedes crear uno en Inicio rápido.');
- if(!/^scripts\/[a-z0-9_-]+\.js$/i.test(module.entry))fail('El archivo inicial debe estar directamente en scripts y terminar en .js.');
+ if(!module||!m.dependencies?.some(d=>d?.module_name==='@minecraft/server'&&d.version==='2.12.0'))fail(tr('Elige un proyecto con Script API estable 2.12.0. Puedes crear uno en Inicio rápido.'));
+ if(!/^scripts\/[a-z0-9_-]+\.js$/i.test(module.entry))fail(tr('El archivo inicial debe estar directamente en scripts y terminar en .js.'));
  return root(pr,'BP')+'/'+module.entry;
 }
 // Only project materials registered with the workshop have predictable paths.
@@ -110,23 +116,23 @@ async function references(pr,flow,inventory){
   }
   const saved=custom.get(id);
   if(!saved){unknown.add(id);continue}
-  if(n.type==='block'&&saved.kind!=='block')fail('«'+saved.options.name+'» es un objeto. Elige un bloque para esa condición.');
+  if(n.type==='block'&&saved.kind!=='block')fail('«'+saved.options.name+tr('» es un objeto. Elige un bloque para esa condición.'));
   if(checked.has(id))continue;
   const file=root(pr,'BP')+'/'+saved.kind+'s/'+saved.options.slug+'.json';
   let doc;
   try{doc=await pr.fileSystem.readJSON(file)}catch{}
-  if(doc?.['minecraft:'+saved.kind]?.description?.identifier!==id)fail('No encuentro «'+saved.options.name+'» en el proyecto. Cambia la selección en el evento o restaura su archivo.');
+  if(doc?.['minecraft:'+saved.kind]?.description?.identifier!==id)fail(tr('No encuentro «')+saved.options.name+tr('» en el proyecto. Cambia la selección en el evento o restaura su archivo.'));
   checked.add(id);
  }
  return [...unknown];
 }
 async function plan(pr,kind,o,old,inventory){
- if(!target(pr))fail('Se necesita un proyecto con objetivo 1.21.130 o posterior. Elige Inicio rápido para crear uno compatible.');
+ if(!target(pr))fail(tr('Se necesita un proyecto con objetivo 1.21.130 o posterior. Elige Inicio rápido para crear uno compatible.'));
  const fs=pr.fileSystem, paths={BP:root(pr,'BP'),RP:root(pr,'RP')};
  await getManifest(pr,'BP');
  if(kind==='entity'||o.art||old?.art)await getManifest(pr,'RP');
  if(kind==='recipe')await MobileRecipes.validateProject(pr,o);
- if(old&&(old.slug!==o.slug||old.namespace!==o.namespace))fail('El ID se conserva al editar una creación.');
+ if(old&&(old.slug!==o.slug||old.namespace!==o.namespace))fail(tr('El ID se conserva al editar una creación.'));
  const next=output(kind,o), prior=old?output(kind,old):{};
  const unverified=kind==='script'&&o.flow?await references(pr,o.flow,inventory):[];
  const ops=[];
@@ -142,7 +148,7 @@ async function plan(pr,kind,o,old,inventory){
     let obj;
     try{obj=await fs.readJSON(f.path)}catch{continue}
     for(const key of kind==='recipe'?Object.keys(obj||{}).filter(k=>k.startsWith('minecraft:recipe_')):['minecraft:block','minecraft:item','minecraft:entity']){
-     if(obj?.[key]?.description?.identifier===id)fail('El ID '+id+' ya aparece en '+f.path+'. Cambia el nombre o el ID.');
+     if(obj?.[key]?.description?.identifier===id)fail(tr('El ID ')+id+tr(' ya aparece en ')+f.path+tr('. Cambia el nombre o el ID.'));
     }
    }
   }
@@ -150,8 +156,8 @@ async function plan(pr,kind,o,old,inventory){
  for(const key of new Set([...Object.keys(next),...Object.keys(prior)])){
   const path=resolve(key), before=await read(fs,path), after=next[key]??null;
   if(before!==(prior[key]??null)){
-   if(!old)fail('Ya existe '+path+'. Cambia el nombre o el ID para conservarlo.');
-   fail('El archivo '+path+' cambió fuera del asistente. Se conserva intacto. Crea una copia con otro nombre.');
+   if(!old)fail(tr('Ya existe ')+path+tr('. Cambia el nombre o el ID para conservarlo.'));
+   fail(tr('El archivo ')+path+tr(' cambió fuera del asistente. Se conserva intacto. Crea una copia con otro nombre.'));
   }
   if(before!==after)ops.push({path,before,after});
  }
@@ -164,7 +170,7 @@ async function plan(pr,kind,o,old,inventory){
    const lines=after.split('\n');
    const i=lines.findIndex(line=>line.trimStart().startsWith(key));
    if(i>=0){
-    if(!old||lines[i].replace(/\r$/,'')!==key+prefix+old.name)fail('Ya hay una traducción personalizada en '+path+'. Se conserva intacta.');
+    if(!old||lines[i].replace(/\r$/,'')!==key+prefix+old.name)fail(tr('Ya hay una traducción personalizada en ')+path+tr('. Se conserva intacta.'));
     lines[i]=key+prefix+o.name+(lines[i].endsWith('\r')?'\r':'');after=lines.join('\n');
    }else after+=(after&&!after.endsWith('\n')?'\n':'')+key+prefix+o.name+'\n';
   }
@@ -173,27 +179,27 @@ async function plan(pr,kind,o,old,inventory){
  if(kind==='script'){
   const entry=await entryPoint(pr);
   const path=entry||paths.BP+'/scripts/main.js';
-  if(path===mainPath)fail('Elige otro nombre. Ese archivo ya inicia el proyecto.');
+  if(path===mainPath)fail(tr('Elige otro nombre. Ese archivo ya inicia el proyecto.'));
   const before=await read(fs,path);
-  if(before===null&&entry)fail('No se encontró '+path+'. Comprueba la ruta en Revisar.');
+  if(before===null&&entry)fail(tr('No se encontró ')+path+tr('. Comprueba la ruta en Revisar.'));
   const line='import "./taller_'+o.slug+'.js";';
   if(!entry){
    const manifest=paths.BP+'/manifest.json',raw=await read(fs,manifest);
    let m;
-   try{m=JSON.parse(raw)}catch{fail('El manifiesto incluye comentarios o sintaxis especial. Configura el módulo de script manualmente para conservarlos.')}
+   try{m=JSON.parse(raw)}catch{fail(tr('El manifiesto incluye comentarios o sintaxis especial. Configura el módulo de script manualmente para conservarlos.'))}
    m.modules.push({type:'script',language:'javascript',uuid:crypto.randomUUID(),entry:'scripts/main.js',version:[1,0,0]});
    m.dependencies??=[];m.dependencies.push({module_name:'@minecraft/server',version:'2.12.0'});
    ops.push({path,before:null,after:line+'\n'},{path:manifest,before:raw,after:JSON.stringify(m,null,2)+'\n'});
   }else if(!before.split(/\r?\n/).some(s=>s.trim()===line))ops.push({path,before,after:before+(before&&!before.endsWith('\n')?'\n':'')+line+'\n'});
  }
- if(!ops.length&&!(kind==='script'&&o.flow&&old&&JSON.stringify(old)!==JSON.stringify(o)))fail('No hay cambios pendientes.');
+ if(!ops.length&&!(kind==='script'&&o.flow&&old&&JSON.stringify(old)!==JSON.stringify(o)))fail(tr('No hay cambios pendientes.'));
  await verify(pr,ops);
  return {ops,mainPath,id,unverified,activate:ops.some(x=>x.path.endsWith('/manifest.json'))};
 }
 async function verify(pr,ops){
  for(const op of ops){
-  if(op.before!==null&&await pr.getFileTab(await pr.fileSystem.getFileHandle(op.path)))fail('Guarda y cierra la pestaña '+op.path+' antes de seguir.');
-  if(!sameFile(await readOp(pr.fileSystem,op),op.before))fail('Cambió '+op.path+'. Vuelve a revisar los archivos.');
+  if(op.before!==null&&await pr.getFileTab(await pr.fileSystem.getFileHandle(op.path)))fail(tr('Guarda y cierra la pestaña ')+op.path+tr(' antes de seguir.'));
+  if(!sameFile(await readOp(pr.fileSystem,op),op.before))fail(tr('Cambió ')+op.path+tr('. Vuelve a revisar los archivos.'));
  }
 }
 async function commit(pr,ops){
@@ -203,10 +209,10 @@ async function commit(pr,ops){
  const touched=[];
  try{
   for(const op of ops){
-   if(!sameFile(await readOp(fs,op),op.before))fail('El archivo cambió durante el guardado.');
+   if(!sameFile(await readOp(fs,op),op.before))fail(tr('El archivo cambió durante el guardado.'));
    touched.push(op);
    if(op.after===null)await fs.unlink(op.path);else await fs.writeFile(op.path,op.after);
-   if(!sameFile(await readOp(fs,op),op.after))fail('No se pudo comprobar '+op.path);
+   if(!sameFile(await readOp(fs,op),op.after))fail(tr('No se pudo comprobar ')+op.path);
   }
  }catch(e){
   let failed=[];
@@ -215,13 +221,13 @@ async function commit(pr,ops){
     if(!sameFile(await readOp(fs,op),op.before))failed.push(op.path)
    }catch{failed.push(op.path)}
   }
-  if(failed.length)fail('Revisa estos archivos, no se pudieron restaurar todos. '+failed.join(', '));
-  fail('No se guardó la creación. Comprueba el espacio disponible.');
+  if(failed.length)fail(tr('Revisa estos archivos, no se pudieron restaurar todos. ')+failed.join(', '));
+  fail(tr('No se guardó la creación. Comprueba el espacio disponible.'));
  }
  try{
   await pr.updateFiles(ops.filter(o=>o.after!==null).map(o=>pr.absolutePath(o.path)));
   pr.app.packExplorer.refresh();
- }catch{return 'Se guardó. Si no aparece, vuelve a abrir el proyecto.'}
+ }catch{return tr('Se guardó. Si no aparece, vuelve a abrir el proyecto.')}
  return '';
 }
 const key=pr=>'workshop.v3.'+pr.name+'.'+(pr.bpUuid||'local');

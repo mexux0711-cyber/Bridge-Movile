@@ -2,28 +2,29 @@
 // Bedrock crafting table recipes. See Microsoft Learn, recipe_shaped and recipe_shapeless.
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 const vanilla = new Map([
- ['iron_ingot','Lingote de hierro','c4d3e3'],['amethyst_shard','Fragmento de amatista','b69cf3'],
- ['gold_ingot','Lingote de oro','f8cd45'],['diamond','Diamante','4ee3dd'],
- ['emerald','Esmeralda','52d590'],['copper_ingot','Lingote de cobre','ee956c'],
- ['redstone','Polvo de redstone','f35f61'],['stick','Palo','bc845d'],
- ['oak_log','Tronco de roble','916b4b'],['oak_planks','Tablas de roble','dbb882'],
- ['stone','Piedra','9daeba'],['cobblestone','Roca','87959c'],
- ['sand','Arena','e7d79d'],['glass','Vidrio','bcebf9'],
- ['coal','Carbón','718097'],['charcoal','Carbón vegetal','7f7574'],
- ['leather','Cuero','c07a46'],['feather','Pluma','e3f4fa'],
- ['string','Hilo','d4e8f5'],['flint','Sílex','7e8aa5'],
- ['paper','Papel','dce8e9'],['book','Libro','b68163'],
- ['gunpowder','Pólvora','8c8b8e'],['glowstone_dust','Polvo de piedra luminosa','ffd260'],
- ['blaze_powder','Polvo de blaze','f49c31'],['ender_pearl','Perla de Ender','4fbaa6',16],
- ['lapis_lazuli','Lapislázuli','5b8dfb'],['quartz','Cuarzo del Nether','faf1e3'],
- ['obsidian','Obsidiana','8272b1'],['netherite_ingot','Lingote de netherita','93879c'],
- ['clay_ball','Bola de arcilla','b7c7e4'],['slime_ball','Bola de slime','86db6f'],
- ['honeycomb','Panal de abeja','f2a347'],['bone','Hueso','eeefdd'],
- ['apple','Manzana','eb6862'],['golden_apple','Manzana dorada','f4cd5d'],
- ['sugar','Azúcar','e3e7eb'],['wheat','Trigo','dac95e'],
- ['bread','Pan','dda960'],['carrot','Zanahoria','ff9841'],
- ['torch','Antorcha','fee591'],['chest','Cofre','d99846']
+ ['iron_ingot',tr('Lingote de hierro'),'c4d3e3'],['amethyst_shard',tr('Fragmento de amatista'),'b69cf3'],
+ ['gold_ingot',tr('Lingote de oro'),'f8cd45'],['diamond',tr('Diamante'),'4ee3dd'],
+ ['emerald',tr('Esmeralda'),'52d590'],['copper_ingot',tr('Lingote de cobre'),'ee956c'],
+ ['redstone',tr('Polvo de redstone'),'f35f61'],['stick',tr('Palo'),'bc845d'],
+ ['oak_log',tr('Tronco de roble'),'916b4b'],['oak_planks',tr('Tablas de roble'),'dbb882'],
+ ['stone',tr('Piedra'),'9daeba'],['cobblestone',tr('Roca'),'87959c'],
+ ['sand',tr('Arena'),'e7d79d'],['glass',tr('Vidrio'),'bcebf9'],
+ ['coal',tr('Carbón'),'718097'],['charcoal',tr('Carbón vegetal'),'7f7574'],
+ ['leather',tr('Cuero'),'c07a46'],['feather',tr('Pluma'),'e3f4fa'],
+ ['string',tr('Hilo'),'d4e8f5'],['flint',tr('Sílex'),'7e8aa5'],
+ ['paper',tr('Papel'),'dce8e9'],['book',tr('Libro'),'b68163'],
+ ['gunpowder',tr('Pólvora'),'8c8b8e'],['glowstone_dust',tr('Polvo de piedra luminosa'),'ffd260'],
+ ['blaze_powder',tr('Polvo de blaze'),'f49c31'],['ender_pearl',tr('Perla de Ender'),'4fbaa6',16],
+ ['lapis_lazuli',tr('Lapislázuli'),'5b8dfb'],['quartz',tr('Cuarzo del Nether'),'faf1e3'],
+ ['obsidian',tr('Obsidiana'),'8272b1'],['netherite_ingot',tr('Lingote de netherita'),'93879c'],
+ ['clay_ball',tr('Bola de arcilla'),'b7c7e4'],['slime_ball',tr('Bola de slime'),'86db6f'],
+ ['honeycomb',tr('Panal de abeja'),'f2a347'],['bone',tr('Hueso'),'eeefdd'],
+ ['apple',tr('Manzana'),'eb6862'],['golden_apple',tr('Manzana dorada'),'f4cd5d'],
+ ['sugar',tr('Azúcar'),'e3e7eb'],['wheat',tr('Trigo'),'dac95e'],
+ ['bread',tr('Pan'),'dda960'],['carrot',tr('Zanahoria'),'ff9841'],
+ ['torch',tr('Antorcha'),'fee591'],['chest',tr('Cofre'),'d99846']
 ].map(([slug,name,color,stack=64])=>['minecraft:'+slug,{name,color:'#'+color,stack}]));
 const customId = /^(?!minecraft:)[a-z][a-z0-9_]{0,47}:[a-z][a-z0-9_]{0,47}$/;
 const iron='minecraft:iron_ingot', crystal='minecraft:amethyst_shard';
@@ -55,22 +56,22 @@ function totals(grid){
 }
 function summary(o){
  const n=o.grid.filter(Boolean).length;
- if(!n)return 'Añade ingredientes a la mesa.';
- return (o.mode==='shaped'?'Con patrón':'Sin patrón')+' · '+n+(n===1?' casilla':' casillas')+
+ if(!n)return tr('Añade ingredientes a la mesa.');
+ return (o.mode==='shaped'?tr('Con patrón'):tr('Sin patrón'))+' · '+n+(n===1?tr(' casilla'):tr(' casillas'))+
   ' → '+o.count+' × '+label(o,o.result);
 }
 function checkInputs(o){
- if(!['shaped','shapeless'].includes(o.mode))throw Error('Elige si importa la posición de los ingredientes.');
- if(!Array.isArray(o.grid)||o.grid.length!==9)throw Error('Usa la mesa de tres filas y tres columnas.');
+ if(!['shaped','shapeless'].includes(o.mode))throw Error(tr('Elige si importa la posición de los ingredientes.'));
+ if(!Array.isArray(o.grid)||o.grid.length!==9)throw Error(tr('Usa la mesa de tres filas y tres columnas.'));
  const valid=id=>typeof id==='string'&&(vanilla.has(id)||customId.test(id));
- for(const id of o.grid)if(id!==null&&!valid(id))throw Error('Elige un ingrediente de la lista en cada casilla ocupada.');
- if(!o.grid.some(Boolean))throw Error('Toca una casilla para añadir el primer ingrediente.');
- if(!valid(o.result))throw Error('Elige el objeto o bloque que quieres fabricar.');
+ for(const id of o.grid)if(id!==null&&!valid(id))throw Error(tr('Elige un ingrediente de la lista en cada casilla ocupada.'));
+ if(!o.grid.some(Boolean))throw Error(tr('Toca una casilla para añadir el primer ingrediente.'));
+ if(!valid(o.result))throw Error(tr('Elige el objeto o bloque que quieres fabricar.'));
  const max=vanilla.get(o.result)?.stack||64;
- if(!Number.isInteger(o.count)||o.count<1||o.count>max)throw Error('Elige una cantidad entre 1 y '+max+'.');
+ if(!Number.isInteger(o.count)||o.count<1||o.count>max)throw Error(tr('Elige una cantidad entre 1 y ')+max+'.');
 }
 function build(o){
- if(typeof o.id!=='string'||!customId.test(o.id))throw Error('Elige otro nombre para la receta.');
+ if(typeof o.id!=='string'||!customId.test(o.id))throw Error(tr('Elige otro nombre para la receta.'));
  checkInputs(o);
  const counts=totals(o.grid);
  const recipe={description:{identifier:o.id},tags:['crafting_table']};
@@ -97,7 +98,7 @@ async function validateProject(pr,o){
  for(const id of new Set([...o.grid,o.result])){
   if(!id||vanilla.has(id))continue;
   const r=custom.get(id);
-  const missing='No encuentro «'+(r?.name||label(o,id))+'» en este proyecto. Selecciona otro material o vuelve a crearlo en el taller.';
+  const missing=tr('No encuentro «')+(r?.name||label(o,id))+tr('» en este proyecto. Selecciona otro material o vuelve a crearlo en el taller.');
   if(!r)throw Error(missing);
   let doc;
   const path=CreationFiles.root(pr,'BP')+'/'+r.kind+'s/'+r.slug+'.json';
@@ -105,8 +106,8 @@ async function validateProject(pr,o){
   if(doc?.description?.identifier!==id)throw Error(missing);
   if(id===o.result){
    const max=r.kind==='item'?(doc.components?.['minecraft:max_stack_size']??64):64;
-   if(!Number.isInteger(max)||max<1||max>64)throw Error('Revisa el tamaño de pila del objeto que vas a fabricar.');
-   if(o.count>max)throw Error('Reduce la cantidad de «'+r.name+'» a '+max+' como máximo.');
+   if(!Number.isInteger(max)||max<1||max>64)throw Error(tr('Revisa el tamaño de pila del objeto que vas a fabricar.'));
+   if(o.count>max)throw Error(tr('Reduce la cantidad de «')+r.name+tr('» a ')+max+tr(' como máximo.'));
   }
  }
 }
@@ -184,10 +185,10 @@ function render({main,el,button,pr,o,redraw}){
    panel.replaceChildren();
    const top=row(panel);
    el(top,'b',title,'craftLabel');
-   action(top,'Cerrar lista',()=>{panel.hidden=true;trigger.focus()});
+   action(top,tr('Cerrar lista'),()=>{panel.hidden=true;trigger.focus()});
    const search=el(panel,'input','');
-   search.type='search';search.placeholder='Busca por nombre o por ID';
-   search.setAttribute('aria-label','Buscar material');
+   search.type='search';search.placeholder=tr('Busca por nombre o por ID');
+   search.setAttribute('aria-label',tr('Buscar material'));
    const list=el(panel,'div','','craftList');
    const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
    function filter(){
@@ -195,18 +196,18 @@ function render({main,el,button,pr,o,redraw}){
     let last='';
     for(const [id,r] of choices){
      if(!normalize(r.name+' '+id).includes(normalize(search.value)))continue;
-     const heading=r.kind?'Mis creaciones':'Minecraft';
+     const heading=r.kind?tr('Mis creaciones'):tr('Minecraft');
      if(last!==heading)el(list,'small',last=heading);
      const b=action(list,'',()=>{
       panel.hidden=true;choose(id);trigger.focus({preventScroll:true});
       trigger.scrollIntoView({block:'nearest'});
      });
-     b.setAttribute('aria-label','Elegir '+r.name);
+     b.setAttribute('aria-label',tr('Elegir ')+r.name);
      mark(b,id);const txt=el(b,'div',r.name);
      if(r.kind)el(txt,'small',id);
-     if(id===current())el(b,'small','Actual');
+     if(id===current())el(b,'small',tr('Actual'));
     }
-    if(!last)el(list,'p','No hay coincidencias. Prueba con «hierro» o el nombre de un objeto que hayas creado.');
+    if(!last)el(list,'p',tr('No hay coincidencias. Prueba con «hierro» o el nombre de un objeto que hayas creado.'));
    }
    search.oninput=filter;filter();
    panel.scrollIntoView({block:'nearest'});
@@ -221,38 +222,38 @@ function render({main,el,button,pr,o,redraw}){
    el(text,'small',title,'meta');
   };
  }
- el(area,'b','1. ¿Qué quieres fabricar?');
- const showResult=picker(area,'Cambiar resultado',()=>o.result,id=>{
+ el(area,'b',tr('1. ¿Qué quieres fabricar?'));
+ const showResult=picker(area,tr('Cambiar resultado'),()=>o.result,id=>{
   o.result=id;o.count=Math.min(o.count,choices.get(id).stack);refresh();
  });
  const amount=row(area);
- const title=el(amount,'label','Cantidad','craftLabel');
+ const title=el(amount,'label',tr('Cantidad'),'craftLabel');
  title.htmlFor='craft-quantity';
  const less=action(amount,'−',()=>step(-1),'craftStep');
- less.setAttribute('aria-label','Reducir cantidad');
+ less.setAttribute('aria-label',tr('Reducir cantidad'));
  const qty=el(amount,'select','','craftQty');qty.id=title.htmlFor;
- qty.setAttribute('aria-label','Cantidad resultante');
+ qty.setAttribute('aria-label',tr('Cantidad resultante'));
  qty.onchange=()=>{o.count=Number(qty.value);refresh()};
  const more=action(amount,'+',()=>step(1),'craftStep');
- more.setAttribute('aria-label','Aumentar cantidad');
+ more.setAttribute('aria-label',tr('Aumentar cantidad'));
  function step(delta){
   const count=Math.max(1,Math.min(o.count+delta,choices.get(o.result)?.stack||64));
   if(o.count!==count){o.count=count;refresh()}
  }
- el(area,'b','2. Coloca los ingredientes');
+ el(area,'b',tr('2. Coloca los ingredientes'));
  const controls=row(area);
- const modes=['shaped','shapeless'].map((mode,i)=>action(controls,i?'Sin patrón':'Con patrón',()=>{o.mode=mode;refresh()},'craftTab'));
+ const modes=['shaped','shapeless'].map((mode,i)=>action(controls,i?tr('Sin patrón'):tr('Con patrón'),()=>{o.mode=mode;refresh()},'craftTab'));
  const hint=el(area,'p','','slim');
- const showBrush=picker(area,'Cambiar ingrediente',()=>brush,id=>{brush=id;refresh()});
- el(area,'p','Toca una casilla para colocar el ingrediente. Toca el mismo material otra vez para quitarlo.','slim');
+ const showBrush=picker(area,tr('Cambiar ingrediente'),()=>brush,id=>{brush=id;refresh()});
+ el(area,'p',tr('Toca una casilla para colocar el ingrediente. Toca el mismo material otra vez para quitarlo.'),'slim');
  const grid=el(area,'div','','craftGrid');
- grid.setAttribute('role','group');grid.setAttribute('aria-label','Mesa de trabajo');
+ grid.setAttribute('role','group');grid.setAttribute('aria-label',tr('Mesa de trabajo'));
  const cells=o.grid.map((_,i)=>action(grid,'',()=>{
   saveGrid();o.grid[i]=o.grid[i]===brush?null:brush;refresh();
  }));
  const tools=row(area);
- const undo=action(tools,'Deshacer',()=>{if(history.length){o.grid=history.pop();refresh()}},'craftTab');
- action(tools,'Vaciar mesa',()=>{if(o.grid.some(Boolean)){saveGrid();o.grid.fill(null);refresh()}},'craftTab');
+ const undo=action(tools,tr('Deshacer'),()=>{if(history.length){o.grid=history.pop();refresh()}},'craftTab');
+ action(tools,tr('Vaciar mesa'),()=>{if(o.grid.some(Boolean)){saveGrid();o.grid.fill(null);refresh()}},'craftTab');
  const balance=el(area,'div','','craftSum');
  balance.setAttribute('aria-live','polite');
  function saveGrid(){
@@ -267,18 +268,18 @@ function render({main,el,button,pr,o,redraw}){
    for(let i=1;i<=max;i++)qty.add(new Option(i,i));
   }
   qty.value=String(o.count);
-  title.textContent='Cantidad · máx. '+max;
+  title.textContent=tr('Cantidad · máx. ')+max;
   less.setAttribute('aria-disabled',String(o.count<=1));
   more.setAttribute('aria-disabled',String(o.count>=max));
   undo.setAttribute('aria-disabled',String(!history.length));
   modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(o.mode===(i?'shapeless':'shaped'))));
-  hint.textContent=o.mode==='shaped'?'En la mesa de trabajo, conserva la forma del dibujo.':'En la mesa de trabajo, coloca los ingredientes en cualquier orden.';
+  hint.textContent=o.mode==='shaped'?tr('En la mesa de trabajo, conserva la forma del dibujo.'):tr('En la mesa de trabajo, coloca los ingredientes en cualquier orden.');
   cells.forEach((b,i)=>{
    const id=o.grid[i];b.replaceChildren();b.className=id?'':'empty';
    if(id){mark(b,id);el(b,'span',materialName(id))}else b.textContent='+';
-   b.setAttribute('aria-label','Casilla '+(i+1)+' · '+(id?materialName(id):'Vacía'));
+   b.setAttribute('aria-label',tr('Casilla ')+(i+1)+' · '+(id?materialName(id):tr('Vacía')));
   });
-  balance.textContent=o.grid.some(Boolean)?[...totals(o.grid)].map(([id,n])=>n+' × '+materialName(id)).join(' + ')+' → '+o.count+' × '+materialName(o.result):'La mesa está vacía. Añade al menos un ingrediente.';
+  balance.textContent=o.grid.some(Boolean)?[...totals(o.grid)].map(([id,n])=>n+' × '+materialName(id)).join(' + ')+' → '+o.count+' × '+materialName(o.result):tr('La mesa está vacía. Añade al menos un ingrediente.');
   redraw();
  }
  refresh();

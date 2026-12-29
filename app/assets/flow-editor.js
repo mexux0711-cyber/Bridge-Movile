@@ -1,6 +1,7 @@
 // Bridge Mobile · IMe · GPL-3.0. One draft shared by the guided view and the canvas.
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 const M=FlowModel, E=MobileFlowEngine;
 const {get,ports,root,conditions,clone,portName}=M;
 const icons={
@@ -22,13 +23,13 @@ const choices=obj=>Object.entries(obj).map(([id,label])=>({id,label}));
 const numeric=(min,max)=>Array.from({length:max-min+1},(_,i)=>({id:i+min,label:String(i+min)}));
 const normalized=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const tip=(n)=>({
- use:'Se activa al usar con éxito un objeto, como una bola de nieve. Para una gema decorativa, elige «Al pulsar Agacharse» y añade una condición de objeto.',
- sneak:'Cada pulsación cuenta una vez. Para una habilidad, añade la condición «Objeto en la mano».',
- interact:'Cuenta la primera interacción válida con el bloque, por ejemplo al abrir un cofre.',
- spawn:'Solo al entrar al mundo, sin repetir al reaparecer.',
- break:'Puedes elegir qué bloque romper con la condición «Tipo de bloque».',
- hurt:'Se aplica al jugador que recibió el daño.',
- hit:'Se aplica al jugador que golpeó.'
+ use:tr('Se activa al usar con éxito un objeto, como una bola de nieve. Para una gema decorativa, elige «Al pulsar Agacharse» y añade una condición de objeto.'),
+ sneak:tr('Cada pulsación cuenta una vez. Para una habilidad, añade la condición «Objeto en la mano».'),
+ interact:tr('Cuenta la primera interacción válida con el bloque, por ejemplo al abrir un cofre.'),
+ spawn:tr('Solo al entrar al mundo, sin repetir al reaparecer.'),
+ break:tr('Puedes elegir qué bloque romper con la condición «Tipo de bloque».'),
+ hurt:tr('Se aplica al jugador que recibió el daño.'),
+ hit:tr('Se aplica al jugador que golpeó.')
 })[n.event];
 const actions=['message','bar','xp','effect','give','sound','particle','change','addTag','removeTag'];
 const cache=new WeakMap();
@@ -44,11 +45,11 @@ function materialNames(materials){
 }
 function templates({main,el,button,pr,drafts,resume,discard,open,create}){
  const item=pr&&assets(pr).find(a=>a.kind==='item');
- el(main,'strong','Editor de nodos');
- el(main,'p','Elige un ejemplo, toca sus pasos y prueba qué pasaría en el juego.');
+ el(main,'strong',tr('Editor de nodos'));
+ el(main,'p',tr('Elige un ejemplo, toca sus pasos y prueba qué pasaría en el juego.'));
  if(!pr||!CreationFiles.root(pr,'BP')||!CreationFiles.target(pr)){
-  el(main,'p','Necesitas un proyecto con comportamientos. Inicio rápido prepara los paquetes y los eventos.','hint');
-  button(main,'Crear proyecto',create,'block primary');return;
+  el(main,'p',tr('Necesitas un proyecto con comportamientos. Inicio rápido prepara los paquetes y los eventos.'),'hint');
+  button(main,tr('Crear proyecto'),create,'block primary');return;
  }
  const saved=CreationFiles.records(pr).filter(r=>r.kind==='script');
  const group=el(main,'div','','flow-templates');
@@ -58,12 +59,12 @@ function templates({main,el,button,pr,drafts,resume,discard,open,create}){
   const text=el(b,'span','');el(text,'b',title);el(text,'small',hint);
   icon(b,'next').style.color='var(--muted)';return b;
  };
- row('add','Nuevo evento','Elige cuándo empezar y añade el primer paso.',()=>open('empty'),'action');
+ row('add',tr('Nuevo evento'),tr('Elige cuándo empezar y añade el primer paso.'),()=>open('empty'),'action');
  const book=FlowDrafts.book(pr);
- if(book.unread)el(group,'p','No se pudieron leer todos los borradores en este dispositivo. Los archivos del proyecto siguen intactos.','warning');
+ if(book.unread)el(group,'p',tr('No se pudieron leer todos los borradores en este dispositivo. Los archivos del proyecto siguen intactos.'),'warning');
  const groups=[];
  const search=el(group,'input','','flow-search');
- search.type='search';search.placeholder='Buscar eventos y plantillas';
+ search.type='search';search.placeholder=tr('Buscar eventos y plantillas');
  search.setAttribute('aria-label',search.placeholder);
  search.hidden=saved.length+drafts.length<3;
  function category(title){
@@ -74,41 +75,41 @@ function templates({main,el,button,pr,drafts,resume,discard,open,create}){
   groups.at(-1).rows.push({node,label:normalized(node.textContent)});
  }
  if(drafts.length){
-  category('Borradores');
+  category(tr('Borradores'));
   for(const d of drafts){
-   const name=d.o.name||'Evento sin nombre';
+   const name=d.o.name||tr('Evento sin nombre');
    const line=el(group,'div','','flow-draft');
-   const meta=d.local?(d.origin==='null'?'Nuevo':'En edición'):'Solo esta sesión';
+   const meta=d.local?(d.origin==='null'?tr('Nuevo'):tr('En edición')):tr('Solo esta sesión');
    const edit=row('edit',name,meta+' · '+M.summary(d.o),()=>resume(d),'control');
    line.append(edit);
    const remove=button(line,'',()=>{
     if(line.querySelector('.flow-confirm'))return;
     const box=el(line,'div','','flow-confirm');box.setAttribute('role','group');
-    el(box,'span','¿Descartar «'+name+'»? Solo se perderán los cambios del borrador.');
-    const keep=button(box,'Conservar',()=>{box.remove();remove.focus()},'flat');
-    button(box,'Descartar',()=>discard(d),'flat error');
+    el(box,'span',tr('¿Descartar «')+name+tr('»? Solo se perderán los cambios del borrador.'));
+    const keep=button(box,tr('Conservar'),()=>{box.remove();remove.focus()},'flat');
+    button(box,tr('Descartar'),()=>discard(d),'flat error');
     keep.focus();
    },'flat flow-remove');
-   remove.setAttribute('aria-label','Descartar borrador de '+name);icon(remove,'close');
+   remove.setAttribute('aria-label',tr('Descartar borrador de ')+name);icon(remove,'close');
    entry(line);
   }
  }
  const complete=saved.filter(r=>!book.find(r.options));
  if(complete.length){
-  category('Mis eventos');
+  category(tr('Mis eventos'));
   complete.forEach(r=>entry(row('nodes',r.options.name,M.summary(r.options),()=>open(null,null,r.options),'event')));
  }
- category('Plantillas');
- const gem=item?.name||'un fragmento de amatista';
+ category(tr('Plantillas'));
+ const gem=item?.name||tr('un fragmento de amatista');
  for(const [key,ico,label,hint,color,material] of [
-  ['gem','action','Visión nocturna','Pulsa Agacharse con '+gem+' en la mano.','event',item],
-  ['power','time','Habilidad con recarga','Actívala cada 30 segundos o muestra un aviso.','control',item],
-  ['rescue','test','Rescate','Al recibir daño, comprueba la vida y elige entre dos acciones.','test'],
-  ['gift','nodes','Premio al minar','Recibe experiencia por romper piedra.','action'],
-  ['sparks','time','Corazones','Repite un efecto tres veces con pausas.','control'],
-  ['welcome','list','Bienvenida','Saluda al jugador y reproduce un sonido.','action']
+  ['gem','action',tr('Visión nocturna'),tr('Pulsa Agacharse con ')+gem+tr(' en la mano.'),'event',item],
+  ['power','time',tr('Habilidad con recarga'),tr('Actívala cada 30 segundos o muestra un aviso.'),'control',item],
+  ['rescue','test',tr('Rescate'),tr('Al recibir daño, comprueba la vida y elige entre dos acciones.'),'test'],
+  ['gift','nodes',tr('Premio al minar'),tr('Recibe experiencia por romper piedra.'),'action'],
+  ['sparks','time',tr('Corazones'),tr('Repite un efecto tres veces con pausas.'),'control'],
+  ['welcome','list',tr('Bienvenida'),tr('Saluda al jugador y reproduce un sonido.'),'action']
  ])entry(row(ico,label,hint,()=>open(key,material),color));
- const empty=el(group,'p','Sin coincidencias. Busca por nombre o por la acción que quieras crear.');
+ const empty=el(group,'p',tr('Sin coincidencias. Busca por nombre o por la acción que quieras crear.'));
  empty.hidden=true;
  search.oninput=()=>{
   const q=normalized(search.value);
@@ -125,21 +126,21 @@ function outline({main,el,o,pr}){
  const f=o.flow,names=materialNames(assets(pr)),seen=new Set();
  const details=el(main,'details','','flow-outline');
  details.open=f.nodes.length<=6;
- el(details,'summary','Cómo funciona el evento');
+ el(details,'summary',tr('Cómo funciona el evento'));
  function walk(n,route='',depth=0){
   const line=el(details,'div','','flow-path');
   const {color,title,detail}=M.describe(f,n,names);
   line.style.setProperty('--flow-color',color);
   line.style.marginLeft=Math.min(3,depth)*12+'px';
   if(route)el(line,'b',route);
-  if(seen.has(n.id)){el(line,'span','Continúa en el paso '+n.id.slice(1));return}
+  if(seen.has(n.id)){el(line,'span',tr('Continúa en el paso ')+n.id.slice(1));return}
   seen.add(n.id);
   el(line,'span',n.id.slice(1)+' · '+title);
   el(line,'small',detail);
   const split=ports(n).length>1;
   for(const p of ports(n)){
    if(n[p])walk(get(f,n[p]),split?portName(n,p):'',depth+Number(split));
-   else if(conditions.includes(n.type))el(line,'small',portName(n,p)+' · Termina aquí');
+   else if(conditions.includes(n.type))el(line,'small',portName(n,p)+tr(' · Termina aquí'));
   }
  }
  walk(root(f));
@@ -157,9 +158,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  function persist(){
   const result=checkpoint(state.mode,state.manual);
   if(!indicator)return;
-  indicator.textContent={clean:'En el proyecto',saved:'Borrador local',error:'Sin guardar'}[result];
+  indicator.textContent={clean:tr('En el proyecto'),saved:tr('Borrador local'),error:tr('Sin guardar')}[result];
   indicator.classList.toggle('warning',result==='error');
-  if(result==='error')say('No hay espacio para guardar el borrador local. Guarda el evento en tu proyecto antes de cerrar la app.');
+  if(result==='error')say(tr('No hay espacio para guardar el borrador local. Guarda el evento en tu proyecto antes de cerrar la app.'));
  }
  let canvas=null,undoBtn,redoBtn,overlay=null,wrapper,scroller,shut=false;
  const history=()=>{
@@ -205,8 +206,8 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const top=el(box,'header',''),parent=el(box,'div','','flow-panel-content');
   const error=el(box,'div','','flow-panel-error');error.setAttribute('role','alert');
   el(top,'b',title);
-  if(apply)button(top,'Listo',async()=>{try{await apply()}catch(e){error.textContent=e.message}},'primary');
-  iconButton(top,'Cerrar panel','close',dismiss);
+  if(apply)button(top,tr('Listo'),async()=>{try{await apply()}catch(e){error.textContent=e.message}},'primary');
+  iconButton(top,tr('Cerrar panel'),'close',dismiss);
   box.tabIndex=-1;box.focus({preventScroll:true});
   return parent;
  }
@@ -229,21 +230,21 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    const footer=dialog.querySelector('footer');
    if(!node||!footer)return false;
    const fix=(label,fn)=>button(footer,label,()=>{say('');fn()},'flat');
-   if(!M.reachable(flow).has(node.id))fix('Conectar paso',()=>reattach(node));
-   else if(node.type==='event'&&!node.next)fix('Añadir primer paso',()=>add(node.id,'next'));
-   else if(node.type==='repeat'&&!node.body)fix('Añadir acción',()=>add(node.id,'body'));
+   if(!M.reachable(flow).has(node.id))fix(tr('Conectar paso'),()=>reattach(node));
+   else if(node.type==='event'&&!node.next)fix(tr('Añadir primer paso'),()=>add(node.id,'next'));
+   else if(node.type==='repeat'&&!node.body)fix(tr('Añadir acción'),()=>add(node.id,'body'));
    else if(conditions.includes(node.type)&&!node.next&&!node.otherwise){
-    fix('Añadir en Sí',()=>add(node.id,'next'));
-    fix('Añadir en No',()=>add(node.id,'otherwise'));
-   }else fix('Editar paso',()=>edit(node.id));
+    fix(tr('Añadir en Sí'),()=>add(node.id,'next'));
+    fix(tr('Añadir en No'),()=>add(node.id,'otherwise'));
+   }else fix(tr('Editar paso'),()=>edit(node.id));
    return false;
   }
  }
  function reattach(node){
-  const parent=sheet('Conectar paso');
+  const parent=sheet(tr('Conectar paso'));
   const seen=M.reachable(flow);
   const head=flow.nodes.find(t=>!seen.has(t.id)&&M.reachable(flow,t).has(node.id)&&!flow.nodes.some(x=>ports(x).some(p=>x[p]===t.id)))||node;
-  el(parent,'p','¿Después de qué paso debe ir «'+describe(head).title+'»? Elige una salida libre.');
+  el(parent,'p',tr('¿Después de qué paso debe ir «')+describe(head).title+tr('»? Elige una salida libre.'));
   for(const src of flow.nodes){
    if(!seen.has(src.id))continue;
    for(const port of ports(src))if(!src[port]&&M.canLink(flow,src.id,port,head.id)){
@@ -253,12 +254,12 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     },d.color);
    }
   }
-  if(parent.children.length===1)el(parent,'p','No hay una salida compatible. Revisa los pasos de la repetición.');
-  button(parent,'Editar paso suelto',()=>edit(head.id),'flat');
+  if(parent.children.length===1)el(parent,'p',tr('No hay una salida compatible. Revisa los pasos de la repetición.'));
+  button(parent,tr('Editar paso suelto'),()=>edit(head.id),'flat');
  }
  function test(){
   if(!check())return;
-  const parent=sheet('Probar evento');
+  const parent=sheet(tr('Probar evento'));
   MobileFlowPreview.render({parent,flow,el,button,describe,close:hide});
  }
  function option(parent,ico,title,subtitle,fn,color='var(--active)'){
@@ -281,43 +282,43 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   input.onblur=()=>fresh=true;
  }
  function nameForm(parent,data=o){
-  const name=field(parent,'Nombre del evento',data.name,v=>{
+  const name=field(parent,tr('Nombre del evento'),data.name,v=>{
    data.name=v;if(!(data===o?state.manual:data.manual)){data.slug=autoId(v);id.value=data.slug}
   });
-  name.placeholder='Ej. Poder de la gema';
-  const details=el(parent,'details','');el(details,'summary',old?'Identificador fijo':'Editar identificador (opcional)');
-  const ns=field(details,'Prefijo',data.namespace,v=>data.namespace=v,48);
-  const id=field(details,'Identificador',data.slug,v=>{if(data===o)state.manual=true;else data.manual=true;data.slug=v},48);
+  name.placeholder=tr('Ej. Poder de la gema');
+  const details=el(parent,'details','');el(details,'summary',old?tr('Identificador fijo'):tr('Editar identificador (opcional)'));
+  const ns=field(details,tr('Prefijo'),data.namespace,v=>data.namespace=v,48);
+  const id=field(details,tr('Identificador'),data.slug,v=>{if(data===o)state.manual=true;else data.manual=true;data.slug=v},48);
   ns.disabled=id.disabled=!!old;ns.autocapitalize=id.autocapitalize='none';
   if(data===o)for(const input of [name,ns,id])typing(input);
-  if(old&&data===o)button(details,'Duplicar con otro nombre',()=>duplicate(o.name),'flat');
+  if(old&&data===o)button(details,tr('Duplicar con otro nombre'),()=>duplicate(o.name),'flat');
   return {name,details};
  }
  function settings(){
   const data={name:o.name,slug:o.slug,namespace:o.namespace,manual:state.manual};
-  const parent=sheet('Datos del evento',()=>{
+  const parent=sheet(tr('Datos del evento'),()=>{
    data.name=data.name.trim();
-   if(!data.name)throw Error('Escribe un nombre.');
+   if(!data.name)throw Error(tr('Escribe un nombre.'));
    mutate(()=>{o.name=data.name;o.slug=data.slug;o.namespace=data.namespace;state.manual=data.manual});paint();
   });
   const {name}=nameForm(parent,data);
   guard(data);
-  if(old)button(parent,'Duplicar con otro nombre',()=>duplicate(data.name),'flat');
+  if(old)button(parent,tr('Duplicar con otro nombre'),()=>duplicate(data.name),'flat');
   name.focus();
  }
  function pickMaterial(parent,n,notify){
-  const block=n.type==='block', label=block?'Bloque':'Objeto';
+  const block=n.type==='block', label=block?tr('Bloque'):tr('Objeto');
   const selection=el(parent,'div','');
   const manual=el(parent,'details','');
-  el(manual,'summary','Escribir un ID manualmente');
-  const id=field(manual,'ID de '+label.toLowerCase(),n.value,v=>{n.value=v;notify();render()},257);
+  el(manual,'summary',tr('Escribir un ID manualmente'));
+  const id=field(manual,tr('ID de ')+label.toLowerCase(),n.value,v=>{n.value=v;notify();render()},257);
   id.autocapitalize='none';id.spellcheck=false;
   const search=el(parent,'input','','flow-input');
-  search.type='search';search.placeholder='Buscar por nombre o ID';search.setAttribute('aria-label','Buscar '+label.toLowerCase());
+  search.type='search';search.placeholder=tr('Buscar por nombre o ID');search.setAttribute('aria-label',tr('Buscar ')+label.toLowerCase());
   const results=el(parent,'div','');
   const local=materials.filter(m=>!block||m.kind==='block');
   const common=block?['stone','dirt','grass_block','cobblestone','diamond_ore','oak_log','chest','glass','obsidian','gold_block']:['amethyst_shard','diamond','emerald','gold_ingot','apple','stick','iron_ingot','snowball','bread','torch'];
-  const dictionary={dirt:'Tierra',grass_block:'Bloque de césped',diamond_ore:'Mineral de diamante',gold_block:'Bloque de oro',snowball:'Bola de nieve'};
+  const dictionary={dirt:tr('Tierra'),grass_block:tr('Bloque de césped'),diamond_ore:tr('Mineral de diamante'),gold_block:tr('Bloque de oro'),snowball:tr('Bola de nieve')};
   for(const [k,v] of Object.entries(dictionary))names.set('minecraft:'+k,v);
   const ids=new Set(common.map(k=>'minecraft:'+k));
   let limit=9,inventory;
@@ -327,13 +328,13 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    active.setAttribute('role','status');
    const art=local.find(a=>a.id===n.value)?.options;
    if(art?.art)MobileArt.preview(el(active,'i','','flow-asset-preview'),art);
-   el(active,'b',names.get(n.value)||n.value||'Sin elegir');
+   el(active,'b',names.get(n.value)||n.value||tr('Sin elegir'));
    if(n.value.startsWith('minecraft:')&&inventory&&!inventory.includes(n.value))
-    el(selection,'p','No se encontró este ID en el catálogo. Comprueba la escritura y la versión.','warning');
+    el(selection,'p',tr('No se encontró este ID en el catálogo. Comprueba la escritura y la versión.'),'warning');
    results.replaceChildren();
    const q=normalized(search.value);
    let total=0;
-   for(const [title,choices] of [['Mis creaciones',local.map(a=>a.id)],['Minecraft',ids]]){
+   for(const [title,choices] of [[tr('Mis creaciones'),local.map(a=>a.id)],[tr('Minecraft'),ids]]){
     let heading;
     for(const value of choices){
      const name=names.get(value)||value.slice(value.indexOf(':')+1).replaceAll('_',' ');
@@ -346,8 +347,8 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
      if(value===n.value)b.style.boxShadow='inset 0 0 0 2px var(--primary)';
     }
    }
-   if(!total)el(results,'p','Sin coincidencias. Prueba el nombre en inglés o elige Escribir un ID manualmente.');
-   if(total>limit)button(results,'Ver más',()=>{limit+=20;render()},'flat');
+   if(!total)el(results,'p',tr('Sin coincidencias. Prueba el nombre en inglés o elige Escribir un ID manualmente.'));
+   if(total>limit)button(results,tr('Ver más'),()=>{limit+=20;render()},'flat');
   }
   search.oninput=()=>{limit=9;render()};render();
   catalog().then(c=>{
@@ -363,62 +364,62 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   return options.filter(x=>['break','interact',n.event].includes(x.id));
  }
  function triggerHint(n){
-  return flow.nodes.some(x=>x.type==='block')?'Para elegir otros inicios, primero quita la condición «Tipo de bloque».':tip(n);
+  return flow.nodes.some(x=>x.type==='block')?tr('Para elegir otros inicios, primero quita la condición «Tipo de bloque».'):tip(n);
  }
  function params(parent,n){
   const text=s=>el(parent,'p',s,'flow-tip');
   const select=(name,k,map)=>combo(parent,name,choices(map),n[k],v=>n[k]=v);
   function num(label,k,min,max){
    if(max-min<=20)return combo(parent,label,numeric(min,max),n[k],v=>n[k]=Number(v));
-   const input=field(parent,label+' ('+min+' a '+max+')',n[k],v=>n[k]=v===''?NaN:Number(v),10);
+   const input=field(parent,label+' ('+min+tr(' a ')+max+')',n[k],v=>n[k]=v===''?NaN:Number(v),10);
    input.type='number';input.min=min;input.max=max;input.step=1;
   }
   const tag=n.type==='tag'||n.type==='addTag'||n.type==='removeTag';
   if(tag){
-   field(parent,'Etiqueta',n.value,v=>n.value=v.trim(),64);
-   text('Usa el mismo nombre al añadir, comprobar o quitar la etiqueta de un jugador.');
+   field(parent,tr('Etiqueta'),n.value,v=>n.value=v.trim(),64);
+   text(tr('Usa el mismo nombre al añadir, comprobar o quitar la etiqueta de un jugador.'));
   }else switch(n.type){
   case 'event':{
-   const sel=combo(parent,'Cuando ocurra…',eventChoices(n),n.event,v=>n.event=v),hint=text(triggerHint(n));
+   const sel=combo(parent,tr('Cuando ocurra…'),eventChoices(n),n.event,v=>n.event=v),hint=text(triggerHint(n));
    sel.addEventListener('change',()=>hint.textContent=triggerHint(n));break;
   }
-  case 'message':case 'bar':field(parent,'Texto para el jugador',n.message,v=>n.message=v,130);break;
-  case 'xp':num('Puntos por activación','amount',1,20);break;
-  case 'health':num('Vida igual o inferior a','amount',1,1000);text('Dos puntos equivalen a un corazón.');break;
-  case 'repeat':num('Repeticiones','amount',2,10);text('Añade acciones en Repetir. La rama Luego se ejecuta al terminar todas las vueltas.');break;
-  case 'cooldown':num('Segundos de recarga','seconds',1,3600);text('La primera vez sigue Sí. Mientras se recarga, ese jugador seguirá No.');break;
-  case 'wait':num('Esperar en segundos','seconds',1,60);break;
-  case 'effect':select('Efecto','value',M.effects);num('Duración en segundos','seconds',1,600);num('Nivel','level',1,5);break;
-  case 'sound':select('Sonido','value',M.sounds);break;
-  case 'particle':select('Partícula','value',M.particles);break;
+  case 'message':case 'bar':field(parent,tr('Texto para el jugador'),n.message,v=>n.message=v,130);break;
+  case 'xp':num(tr('Puntos por activación'),'amount',1,20);break;
+  case 'health':num(tr('Vida igual o inferior a'),'amount',1,1000);text(tr('Dos puntos equivalen a un corazón.'));break;
+  case 'repeat':num(tr('Repeticiones'),'amount',2,10);text(tr('Añade acciones en Repetir. La rama Luego se ejecuta al terminar todas las vueltas.'));break;
+  case 'cooldown':num(tr('Segundos de recarga'),'seconds',1,3600);text(tr('La primera vez sigue Sí. Mientras se recarga, ese jugador seguirá No.'));break;
+  case 'wait':num(tr('Esperar en segundos'),'seconds',1,60);break;
+  case 'effect':select(tr('Efecto'),'value',M.effects);num(tr('Duración en segundos'),'seconds',1,600);num(tr('Nivel'),'level',1,5);break;
+  case 'sound':select(tr('Sonido'),'value',M.sounds);break;
+  case 'particle':select(tr('Partícula'),'value',M.particles);break;
   case 'compare':case 'change':{
-   field(parent,'Nombre de la variable',n.key,v=>n.key=v.trim(),32).autocapitalize='none';
-   select('Operación','op',n.type==='compare'?{gte:'Mayor o igual a',lte:'Menor o igual a',eq:'Igual a'}:{set:'Fijar en',add:'Sumar',sub:'Restar',mul:'Multiplicar por'});
-   num('Valor','amount',-1000000,1000000);
-   text('Cada jugador empieza en 0. Usa el mismo prefijo y nombre en otros eventos para compartir el valor.');break;
+   field(parent,tr('Nombre de la variable'),n.key,v=>n.key=v.trim(),32).autocapitalize='none';
+   select(tr('Operación'),'op',n.type==='compare'?{gte:tr('Mayor o igual a'),lte:tr('Menor o igual a'),eq:tr('Igual a')}:{set:tr('Fijar en'),add:tr('Sumar'),sub:tr('Restar'),mul:tr('Multiplicar por')});
+   num(tr('Valor'),'amount',-1000000,1000000);
+   text(tr('Cada jugador empieza en 0. Usa el mismo prefijo y nombre en otros eventos para compartir el valor.'));break;
   }
   case 'item':case 'block':case 'give':
-   if(n.type==='give')num('Cantidad','amount',1,64);
-   if(n.type==='item')text('Elige el objeto que el jugador debe llevar en la mano principal.');
+   if(n.type==='give')num(tr('Cantidad'),'amount',1,64);
+   if(n.type==='item')text(tr('Elige el objeto que el jugador debe llevar en la mano principal.'));
    pickMaterial(parent,n,()=>{});break;
-  case 'night':text('Si es de noche, la ejecución sigue la rama Sí. De día, sigue No.');break;
-  case 'crouch':text('Comprueba si el jugador está agachado en ese momento.');break;
+  case 'night':text(tr('Si es de noche, la ejecución sigue la rama Sí. De día, sigue No.'));break;
+  case 'crouch':text(tr('Comprueba si el jugador está agachado en ese momento.'));break;
   }
  }
 
  function compatible(type){
   return type!=='block'||['interact','break'].includes(root(flow).event);
  }
- const synonyms={xp:'xp niveles recompensa',bar:'mensaje hud aviso',item:'sostener llevar equipar objeto',give:'dar obtener recompensa',health:'salud corazones daño',effect:Object.values(M.effects).join(' ')+' poción',sound:'audio música',change:'sumar restar contador multiplicar puntos',compare:'contador valor igual menor mayor',wait:'pausa retraso segundos temporizador',cooldown:'enfriamiento cooldown reutilización temporizador',repeat:'bucle varias veces',particle:'partículas corazones llama',block:'romper minar bloque',crouch:'agacharse',night:'día hora'};
+ const synonyms={xp:tr('xp niveles recompensa'),bar:tr('mensaje hud aviso'),item:tr('sostener llevar equipar objeto'),give:tr('dar obtener recompensa'),health:tr('salud corazones daño'),effect:Object.values(M.effects).join(' ')+tr(' poción'),sound:tr('audio música'),change:tr('sumar restar contador multiplicar puntos'),compare:tr('contador valor igual menor mayor'),wait:tr('pausa retraso segundos temporizador'),cooldown:tr('enfriamiento cooldown reutilización temporizador'),repeat:tr('bucle varias veces'),particle:tr('partículas corazones llama'),block:tr('romper minar bloque'),crouch:tr('agacharse'),night:tr('día hora')};
  function choose(title,groups,onPick){
   const parent=sheet(title);
   const search=el(parent,'input','','flow-input');search.type='search';
-  search.placeholder='Buscar un paso';search.setAttribute('aria-label',search.placeholder);
+  search.placeholder=tr('Buscar un paso');search.setAttribute('aria-label',search.placeholder);
   const filters=el(parent,'div','','flow-filters');
   const list=el(parent,'div','');
   let category='';
-  if(groups.length>1)for(const key of ['','Acciones','Condiciones','Tiempo y repetición']){
-   const tab=button(filters,key==='Tiempo y repetición'?'Tiempo':key||'Todo',()=>{category=key;search.value='';render()},'flat');
+  if(groups.length>1)for(const key of ['',tr('Acciones'),tr('Condiciones'),tr('Tiempo y repetición')]){
+   const tab=button(filters,key===tr('Tiempo y repetición')?tr('Tiempo'):key||tr('Todo'),()=>{category=key;search.value='';render()},'flat');
    tab.dataset.filter=key;
   }
   function render(){
@@ -439,33 +440,33 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
      }
      if(!label)label=el(list,'b',heading,'flow-group');
      option(list,conditions.includes(n.type)?'test':n.type==='call'?'nodes':['wait','repeat'].includes(n.type)?'time':'action',
-      title,n.type==='call'?'Usar secuencia':desc.detail,()=>onPick(n),desc.color);
+      title,n.type==='call'?tr('Usar secuencia'):desc.detail,()=>onPick(n),desc.color);
     }
    }
-   if(!list.childElementCount)el(list,'p','Sin resultados. Prueba otra palabra.');
+   if(!list.childElementCount)el(list,'p',tr('Sin resultados. Prueba otra palabra.'));
   }
   search.oninput=()=>{category='';render()};render();return parent;
  }
  function sequence(key,done){
   const original=flow.functions?.find(f=>f.id===key);
-  const fn=original?clone(original):{id:M.nextId(flow.functions||[]),name:'Mi secuencia',steps:[]};
+  const fn=original?clone(original):{id:M.nextId(flow.functions||[]),name:tr('Mi secuencia'),steps:[]};
   const originalState=JSON.stringify(fn);
   function draw(){
-   const parent=sheet('Secuencia reutilizable',()=>{
+   const parent=sheet(tr('Secuencia reutilizable'),()=>{
     fn.name=fn.name.trim();
-    if(!fn.name||!fn.steps.length)throw Error('Pon un nombre y añade una acción.');
-    if(flow.functions?.some(f=>f.id!==fn.id&&f.name===fn.name))throw Error('Ya hay una secuencia con ese nombre.');
+    if(!fn.name||!fn.steps.length)throw Error(tr('Pon un nombre y añade una acción.'));
+    if(flow.functions?.some(f=>f.id!==fn.id&&f.name===fn.name))throw Error(tr('Ya hay una secuencia con ese nombre.'));
     done(fn);
    });
    guard(fn,originalState);
-   field(parent,'Nombre de la secuencia',fn.name,v=>fn.name=v);
+   field(parent,tr('Nombre de la secuencia'),fn.name,v=>fn.name=v);
    const count=flow.nodes.filter(n=>n.type==='call'&&n.key===key).length;
-   el(parent,'p',original?'Este cambio se aplica a todos sus usos en este evento ('+count+').':'Combina hasta 8 acciones. Podrás usarlas juntas en distintas ramas de este evento.');
+   el(parent,'p',original?tr('Este cambio se aplica a todos sus usos en este evento (')+count+').':tr('Combina hasta 8 acciones. Podrás usarlas juntas en distintas ramas de este evento.'));
    const editStep=(s,i)=>{
     const step=clone(s);
     const view=sheet(M.titles[step.type],()=>{E.checkFields(step);fn.steps[i]=step;draw()});
     params(view,step);
-    guard(step);button(view,'Volver a la secuencia',dismiss,'flat');
+    guard(step);button(view,tr('Volver a la secuencia'),dismiss,'flat');
     overlay.onDismiss=draw;
    };
    fn.steps.forEach((s,i)=>{
@@ -473,11 +474,11 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     const d=describe(s);
     const b=button(row,d.title,()=>editStep(s,i),'');
     el(b,'small',d.detail);
-    if(i)iconButton(row,'Subir acción '+(i+1),'up',()=>{fn.steps.splice(i-1,0,...fn.steps.splice(i,1));draw()});
-    iconButton(row,'Quitar acción '+(i+1),'close',()=>{fn.steps.splice(i,1);draw()});
+    if(i)iconButton(row,tr('Subir acción ')+(i+1),'up',()=>{fn.steps.splice(i-1,0,...fn.steps.splice(i,1));draw()});
+    iconButton(row,tr('Quitar acción ')+(i+1),'close',()=>{fn.steps.splice(i,1);draw()});
    });
-   if(fn.steps.length<8)button(parent,'+ Añadir acción',()=>{
-    choose('Añadir acción',[['Acciones',actions]],n=>editStep(n,fn.steps.length));
+   if(fn.steps.length<8)button(parent,tr('+ Añadir acción'),()=>{
+    choose(tr('Añadir acción'),[[tr('Acciones'),actions]],n=>editStep(n,fn.steps.length));
     overlay.onDismiss=draw;
    },'flow-add');
   }
@@ -485,11 +486,11 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  }
  function add(id,p){
   const n=by(id), occupied=n[p];
-  if(flow.nodes.length>=40){say('Ya hay 40 nodos. Reúne acciones en una secuencia o elimina un paso para añadir otro.');return}
+  if(flow.nodes.length>=40){say(tr('Ya hay 40 nodos. Reúne acciones en una secuencia o elimina un paso para añadir otro.'));return}
   const inside=M.inLoop(flow,id,p);
-  const groups=[['Acciones',actions],['Condiciones',conditions],['Tiempo y repetición',inside?['wait']:['wait','repeat']]];
+  const groups=[[tr('Acciones'),actions],[tr('Condiciones'),conditions],[tr('Tiempo y repetición'),inside?['wait']:['wait','repeat']]];
   const funcs=(flow.functions||[]).map(f=>({type:'call',key:f.id}));
-  if(funcs.length)groups.unshift(['Mis secuencias',funcs]);
+  if(funcs.length)groups.unshift([tr('Mis secuencias'),funcs]);
   function place(payload,fn){
    E.checkFields(payload);
    let created;
@@ -500,34 +501,34 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    });
    paint();focus(created.id);
   }
-  const parent=choose(occupied?'Insertar un paso':'Añadir un paso',groups,n=>{
+  const parent=choose(occupied?tr('Insertar un paso'):tr('Añadir un paso'),groups,n=>{
    if(n.type==='call')place(n);
    else{
     const view=sheet(M.titles[n.type],()=>place(n));
     params(view,n);
-    guard(n);button(view,'Elegir otro paso',dismiss,'flat');
+    guard(n);button(view,tr('Elegir otro paso'),dismiss,'flat');
     overlay.onDismiss=()=>add(id,p);
    }
   });
   if(funcs.length<8){
-   const create=button(parent,'+ Crear secuencia',()=>sequence(null,f=>place({type:'call',key:f.id},f)),'flat');
+   const create=button(parent,tr('+ Crear secuencia'),()=>sequence(null,f=>place({type:'call',key:f.id},f)),'flat');
    parent.insertBefore(create,parent.children[2]);
   }
-  if(inside)el(parent,'p','Dentro de Repetir puedes añadir pausas. Para iniciar otra repetición, usa la salida Luego.','flow-tip');
-  if(funcs.length===8)el(parent,'p','Hay 8 secuencias en este evento. Para crear otra, elimina alguna que ya no uses.');
+  if(inside)el(parent,'p',tr('Dentro de Repetir puedes añadir pausas. Para iniciar otra repetición, usa la salida Luego.'),'flow-tip');
+  if(funcs.length===8)el(parent,'p',tr('Hay 8 secuencias en este evento. Para crear otra, elimina alguna que ya no uses.'));
   const unused=(flow.functions||[]).filter(f=>!flow.nodes.some(x=>x.type==='call'&&x.key===f.id));
   if(unused.length){
    const details=el(parent,'details','');
-   el(details,'summary','Secuencias sin usar ('+unused.length+')');
-   for(const f of unused)button(details,'Eliminar «'+f.name+'»',()=>{
-    mutate(()=>flow.functions.splice(flow.functions.indexOf(f),1));paint();say('Secuencia eliminada. Puedes deshacer el cambio.');
+   el(details,'summary',tr('Secuencias sin usar (')+unused.length+')');
+   for(const f of unused)button(details,tr('Eliminar «')+f.name+'»',()=>{
+    mutate(()=>flow.functions.splice(flow.functions.indexOf(f),1));paint();say(tr('Secuencia eliminada. Puedes deshacer el cambio.'));
    },'flat error');
    parent.insertBefore(details,parent.querySelector('.flow-filters').nextSibling);
   }
   const orphans=flow.nodes.filter(x=>x.type!=='event'&&!M.reachable(flow).has(x.id)&&M.canLink(flow,id,p,x.id));
   if(!occupied&&orphans.length){
    const reconnect=el(parent,'div','');
-   el(reconnect,'b','Pasos sin conectar','flow-group');
+   el(reconnect,'b',tr('Pasos sin conectar'),'flow-group');
    for(const x of orphans)option(reconnect,'nodes',describe(x).title,describe(x).detail,()=>{
     if(connect(id,p,x.id))paint();
    });
@@ -538,13 +539,13 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   try{
    mutate(()=>M.link(flow,id,p,to));
    const detached=flow.nodes.length-M.reachable(flow).size;
-   say(detached?'Hay pasos sin conectar. Une sus entradas o elimínalos antes de guardar.':'');
+   say(detached?tr('Hay pasos sin conectar. Une sus entradas o elimínalos antes de guardar.'):'');
    return true;
   }catch(e){say(e.message);return false}
  }
  function edit(id){
   const node=by(id),n=clone(node);
-  const title=n.type==='event'?'Cuándo se activa':describe(n).title;
+  const title=n.type==='event'?tr('Cuándo se activa'):describe(n).title;
   const parent=sheet(title,()=>{
    E.checkFields(n);
    mutate(()=>{M.update(flow,id,n)});paint();
@@ -554,24 +555,24 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    const fn=flow.functions.find(x=>x.id===n.key);
    el(parent,'b',fn.name);
    for(const s of fn.steps)el(parent,'p',describe(s).title+' · '+describe(s).detail,'flow-tip');
-   button(parent,'Editar secuencia',()=>sequence(fn.id,f=>{
+   button(parent,tr('Editar secuencia'),()=>sequence(fn.id,f=>{
     mutate(()=>Object.assign(fn,f));paint();
    }),'flat');
   }else params(parent,n);
   const links=el(parent,'details','');
-  el(links,'summary','Conexiones');
+  el(links,'summary',tr('Conexiones'));
   for(const p of ports(n)){
    const targets=flow.nodes.filter(t=>M.canLink(flow,id,p,t.id));
-   combo(links,portName(n,p),[{id:'',label:'Terminar aquí'},...targets.map(t=>({id:t.id,label:t.id.slice(1)+' · '+describe(t).title+' · '+describe(t).detail}))],n[p]||'',v=>{
+   combo(links,portName(n,p),[{id:'',label:tr('Terminar aquí')},...targets.map(t=>({id:t.id,label:t.id.slice(1)+' · '+describe(t).title+' · '+describe(t).detail}))],n[p]||'',v=>{
     n[p]=v||null;
    });
   }
   const options=el(parent,'div','','flow-buttons');
-  for(const p of ports(n))button(options,(node[p]?'Insertar':'Añadir')+' · '+portName(n,p),()=>{
+  for(const p of ports(n))button(options,(node[p]?tr('Insertar'):tr('Añadir'))+' · '+portName(n,p),()=>{
    try{E.checkFields(n);mutate(()=>M.update(flow,id,n));paint();add(id,p)}
    catch(e){overlay.querySelector('.flow-panel-error').textContent=e.message}
   },'flat');
-  if(n.type!=='event'&&ports(n).length===1)button(options,'Duplicar paso',()=>{
+  if(n.type!=='event'&&ports(n).length===1)button(options,tr('Duplicar paso'),()=>{
    try{
     E.checkFields(n);
     const {id:ignore,x,y,next,...payload}=n;
@@ -580,9 +581,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     paint();focus(copy.id);
    }catch(e){overlay.querySelector('.flow-panel-error').textContent=e.message}
   },'flat');
-  if(n.type!=='event')button(options,'Eliminar paso',()=>{
+  if(n.type!=='event')button(options,tr('Eliminar paso'),()=>{
    mutate(()=>M.remove(flow,id));paint();
-   say(M.reachable(flow).size!==flow.nodes.length?'Quedan pasos sueltos. Puedes conectarlos o deshacer el cambio.':'Paso eliminado. Puedes deshacer el cambio.');
+   say(M.reachable(flow).size!==flow.nodes.length?tr('Quedan pasos sueltos. Puedes conectarlos o deshacer el cambio.'):tr('Paso eliminado. Puedes deshacer el cambio.'));
   },'flat error');
  }
  function guide(){
@@ -596,19 +597,19 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   };
   function render(parent,n){
    if(seen.has(n.id)){
-    button(parent,'Continuar en '+n.id.slice(1)+' · '+describe(n).title,()=>focus(n.id),'flat');return;
+    button(parent,tr('Continuar en ')+n.id.slice(1)+' · '+describe(n).title,()=>focus(n.id),'flat');return;
    }
    seen.add(n.id);
    const sectionEl=section(parent,n);
    const d=describe(n);
    if(n===trigger){
-    const event=combo(sectionEl,'Cuando ocurra…',eventChoices(n),n.event,v=>{
+    const event=combo(sectionEl,tr('Cuando ocurra…'),eventChoices(n),n.event,v=>{
      mutate(()=>n.event=v);hint.textContent=triggerHint(n);
     });
     const hint=el(sectionEl,'p',triggerHint(n),'flow-tip');
-    event.setAttribute('aria-label','Cuando ocurra…');
+    event.setAttribute('aria-label',tr('Cuando ocurra…'));
    }else if(n===by(trigger.next)&&['bar','message','xp'].includes(n.type)){
-    combo(sectionEl,'Haz lo siguiente',MobileEvents.actions,n.type,type=>{
+    combo(sectionEl,tr('Haz lo siguiente'),MobileEvents.actions,n.type,type=>{
      mutate(()=>{
       const {x,y,id,next}=n;
       const replacement={id,x,y,next,...M.newStep(type)};
@@ -617,28 +618,28 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
      });
      paint();
     });
-    if(n.type==='xp')combo(sectionEl,'Puntos por activación',numeric(1,20),n.amount,v=>mutate(()=>n.amount=Number(v)));
-    else typing(field(sectionEl,'Texto para el jugador',n.message,v=>n.message=v,130));
-    button(sectionEl,'Más opciones',()=>edit(n.id),'flat');
+    if(n.type==='xp')combo(sectionEl,tr('Puntos por activación'),numeric(1,20),n.amount,v=>mutate(()=>n.amount=Number(v)));
+    else typing(field(sectionEl,tr('Texto para el jugador'),n.message,v=>n.message=v,130));
+    button(sectionEl,tr('Más opciones'),()=>edit(n.id),'flat');
    }else{
-    el(sectionEl,'div',n.id.slice(1)+' · '+(conditions.includes(n.type)?'SI SE CUMPLE':n.type==='repeat'?'REPETICIÓN':'ACCIÓN'),'flow-caption');
+    el(sectionEl,'div',n.id.slice(1)+' · '+(conditions.includes(n.type)?tr('SI SE CUMPLE'):n.type==='repeat'?tr('REPETICIÓN'):tr('ACCIÓN')),'flow-caption');
     const b=button(sectionEl,'',()=>edit(n.id),'flow-choice');
     const description=el(b,'span','');el(description,'b',d.title);el(description,'small',d.detail);icon(b,'edit');
    }
    if(n.type==='event'||(by(trigger.next)===n&&ports(n).length===1)){
-    if(n.next)button(sectionEl,n.type==='event'?'+ Insertar condición o acción':'+ Insertar paso',()=>add(n.id,'next'),'flat');
+    if(n.next)button(sectionEl,n.type==='event'?tr('+ Insertar condición o acción'):tr('+ Insertar paso'),()=>add(n.id,'next'),'flat');
    }
    const split=ports(n).length===2;
    for(const p of ports(n)){
     const target=split?el(parent,'div','','flow-branch'):parent;
     if(split)el(target,'b',portName(n,p));
     if(n[p])render(target,by(n[p]));
-    else button(target,split?'+ Añadir en '+portName(n,p):'+ Añadir paso',()=>add(n.id,p),'flow-add');
+    else button(target,split?tr('+ Añadir en ')+portName(n,p):tr('+ Añadir paso'),()=>add(n.id,p),'flow-add');
    }
   }
   render(scroller,trigger);
   if(seen.size!==flow.nodes.length){
-   el(scroller,'h3','Pasos sin conectar','warning');
+   el(scroller,'h3',tr('Pasos sin conectar'),'warning');
    for(const n of flow.nodes)if(!seen.has(n.id))render(scroller,n);
   }
   name.onkeydown=e=>{if(e.key==='Enter')name.blur()};
@@ -652,25 +653,25 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   box.inert=true;
   const prompt=el(panel,'section','','flow-discard');
   prompt.setAttribute('role','alertdialog');prompt.setAttribute('aria-modal','true');
-  prompt.setAttribute('aria-label','Cambios sin confirmar');
-  el(prompt,'b','¿Descartar los cambios de este panel?');
-  el(prompt,'p','Para conservarlos, sigue editando y pulsa Listo.');
+  prompt.setAttribute('aria-label',tr('Cambios sin confirmar'));
+  el(prompt,'b',tr('¿Descartar los cambios de este panel?'));
+  el(prompt,'p',tr('Para conservarlos, sigue editando y pulsa Listo.'));
   panel.abortPrompt=()=>{prompt.remove();box.inert=false;panel.abortPrompt=null;previous?.focus({preventScroll:true})};
-  const keep=button(prompt,'Seguir editando',panel.abortPrompt,'primary block');
-  button(prompt,'Descartar cambios',()=>{hide();done?.()},'flat block error');
+  const keep=button(prompt,tr('Seguir editando'),panel.abortPrompt,'primary block');
+  button(prompt,tr('Descartar cambios'),()=>{hide();done?.()},'flat block error');
   keep.focus();return true;
  }
  function help(){
-  const parent=sheet('Cómo conectar pasos');
+  const parent=sheet(tr('Cómo conectar pasos'));
   for(const [title,detail] of [
-   ['Empieza en Cuando','Toca el primer nodo y elige qué inicia la acción.'],
-   ['Añade con +','Elige una acción, una condición o una espera. Cada salida admite un cable.'],
-   ['Conecta con el dedo','Toca una salida y luego la entrada de otro nodo, o arrastra el cable. Toca una salida ocupada para desconectarla.'],
-   ['Ordena el lienzo','Arrastra los nodos, mueve el fondo o usa dos dedos para cambiar el zoom. Ordenar coloca los pasos de arriba abajo.'],
-   ['Busca un paso','Usa la lupa para encontrar un nodo o conectar una salida con un paso lejano.'],
-   ['Retoma tu borrador','Los cambios del lienzo y de Guiado se guardan en este dispositivo. Confirma cada panel con Listo. Pulsa Revisar cambios y guarda el evento para incluirlo en copias y exportaciones.'],
-   ['Reutiliza acciones','En Añadir un paso, toca Crear secuencia. Ponle nombre y úsala en varias ramas del mismo evento.'],
-   ['Comprueba el resultado','Probar permite explorar las ramas. Revisa y guarda el evento, exporta el add-on y pruébalo en un mundo.']
+   [tr('Empieza en Cuando'),tr('Toca el primer nodo y elige qué inicia la acción.')],
+   [tr('Añade con +'),tr('Elige una acción, una condición o una espera. Cada salida admite un cable.')],
+   [tr('Conecta con el dedo'),tr('Toca una salida y luego la entrada de otro nodo, o arrastra el cable. Toca una salida ocupada para desconectarla.')],
+   [tr('Ordena el lienzo'),tr('Arrastra los nodos, mueve el fondo o usa dos dedos para cambiar el zoom. Ordenar coloca los pasos de arriba abajo.')],
+   [tr('Busca un paso'),tr('Usa la lupa para encontrar un nodo o conectar una salida con un paso lejano.')],
+   [tr('Retoma tu borrador'),tr('Los cambios del lienzo y de Guiado se guardan en este dispositivo. Confirma cada panel con Listo. Pulsa Revisar cambios y guarda el evento para incluirlo en copias y exportaciones.')],
+   [tr('Reutiliza acciones'),tr('En Añadir un paso, toca Crear secuencia. Ponle nombre y úsala en varias ramas del mismo evento.')],
+   [tr('Comprueba el resultado'),tr('Probar permite explorar las ramas. Revisa y guarda el evento, exporta el add-on y pruébalo en un mundo.')]
   ]){el(parent,'b',title);el(parent,'p',detail)}
  }
  function paint(){
@@ -683,26 +684,26 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   dialog.classList.toggle('flow-wide',wide);
   wrapper=el(main,'section','','flow-wrap');
   const bar=el(wrapper,'div','','flow-bar');
-  iconButton(bar,'Volver','back',exit);
+  iconButton(bar,tr('Volver'),'back',exit);
   const title=button(bar,'',settings,'flat flow-name');
   const caption=el(title,'span','','flow-title');
-  el(caption,'span',wide?o.name||'Nombre del evento':'Editar evento');
+  el(caption,'span',wide?o.name||tr('Nombre del evento'):tr('Editar evento'));
   indicator=el(caption,'small','');
-  title.setAttribute('aria-label','Editar nombre del evento');icon(title,'edit');
-  undoBtn=iconButton(bar,'Deshacer','undo',()=>travel(state.past,state.future));
-  redoBtn=iconButton(bar,'Rehacer','redo',()=>travel(state.future,state.past));
-  iconButton(bar,'Ayuda','help',help);
+  title.setAttribute('aria-label',tr('Editar nombre del evento'));icon(title,'edit');
+  undoBtn=iconButton(bar,tr('Deshacer'),'undo',()=>travel(state.past,state.future));
+  redoBtn=iconButton(bar,tr('Rehacer'),'redo',()=>travel(state.future,state.past));
+  iconButton(bar,tr('Ayuda'),'help',help);
   history();
   const tabs=el(wrapper,'div','','flow-tabs');
-  for(const [key,label,ico] of [['guide','Guiado','list'],['canvas','Nodos','nodes']]){
+  for(const [key,label,ico] of [['guide',tr('Guiado'),'list'],['canvas',tr('Nodos'),'nodes']]){
    const b=iconButton(tabs,label,ico,()=>{if(key!==state.mode){state.mode=key;paint()}},true);
    b.setAttribute('aria-pressed',String(key===state.mode));
   }
   if(wide){
    if(flow.nodes.length===1){
     const start=el(wrapper,'div','','flow-start');
-    el(start,'span','Toca Cuando para elegir el inicio. Después, añade una acción.');
-    button(start,'Añadir paso',()=>add(root(flow).id,'next'),'flat');
+    el(start,'span',tr('Toca Cuando para elegir el inicio. Después, añade una acción.'));
+    button(start,tr('Añadir paso'),()=>add(root(flow).id,'next'),'flat');
    }
    const host=el(wrapper,'div','','flow-board-host');
    canvas=MobileFlowCanvas.mount({parent:host,flow,describe,ports,edit,connect,add,
@@ -710,10 +711,10 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     view:state.view,notify:say});
   }else guide();
   const dock=el(wrapper,'div','','flow-dock');
-  iconButton(dock,'Probar','play',test,true);
-  if(wide)iconButton(dock,'Ordenar','organize',()=>{mutate(()=>M.arrange(flow));resetView();paint();canvas.fit()},true);
-  else el(dock,'small',flow.nodes.length+(flow.nodes.length===1?' nodo':' nodos'),'flow-status');
-  reviewButton=button(dock,'Revisar cambios',async()=>{
+  iconButton(dock,tr('Probar'),'play',test,true);
+  if(wide)iconButton(dock,tr('Ordenar'),'organize',()=>{mutate(()=>M.arrange(flow));resetView();paint();canvas.fit()},true);
+  else el(dock,'small',flow.nodes.length+(flow.nodes.length===1?tr(' nodo'):tr(' nodos')),'flow-status');
+  reviewButton=button(dock,tr('Revisar cambios'),async()=>{
    if(!check())return;
    o.name=o.name.trim();
    if(!o.slug&&!state.manual)o.slug=autoId(o.name);
@@ -722,7 +723,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     state.mode='guide';paint();
     const label=scroller.querySelector('input');
     scroller.querySelector('details').open=!!o.name;
-    (o.name?[...scroller.querySelectorAll('details input')].find(n=>!CreationFiles.valid(n.value))||label:label).focus();say(o.name?'Revisa el prefijo y el identificador.':'Escribe un nombre para este evento.');return;
+    (o.name?[...scroller.querySelectorAll('details input')].find(n=>!CreationFiles.valid(n.value))||label:label).focus();say(o.name?tr('Revisa el prefijo y el identificador.'):tr('Escribe un nombre para este evento.'));return;
    }
    await review();
   },'primary');

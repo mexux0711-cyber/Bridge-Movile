@@ -1,6 +1,7 @@
 // Bridge Mobile · IMe · GPL-3.0. Gesture state is separate from the saved graph.
 (() => {
  'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
  const W=208, H=116, MAX_ZOOM=2.5, MIN_ZOOM=0.01, OVERVIEW=.56;
  const svgNS='http://www.w3.org/2000/svg';
  const paths={
@@ -53,8 +54,8 @@
   return n.outputs.length===1?W/2:n.outputs[0]===port?W/4:3*W/4;
  }
  function portName(node,port){
-  if(node.type==='repeat')return port==='body'?'Repetir':'Luego';
-  return port==='otherwise'?'No':'Sí';
+  if(node.type==='repeat')return port==='body'?tr('Repetir'):tr('Luego');
+  return port==='otherwise'?tr('No'):tr('Sí');
  }
  function portColor(n,port){
   if(port==='otherwise')return 'var(--error)';
@@ -83,23 +84,23 @@
   const stage=el(board,'div','fc-stage'),scene=el(stage,'div','fc-scene');
   stage.tabIndex=0;
   stage.setAttribute('role','group');
-  stage.setAttribute('aria-label','Nodos. Toca un nodo para editarlo. Arrastra el fondo para desplazarte o usa dos dedos para ampliar.');
+  stage.setAttribute('aria-label',tr('Nodos. Toca un nodo para editarlo. Arrastra el fondo para desplazarte o usa dos dedos para ampliar.'));
   const wires=vector(scene,'svg',{class:'fc-wires',width:1,height:1,'aria-hidden':true});
   const controls=el(board,'div','fc-tools');
   const readout=el(controls,'span','fc-readout');
-  const find=button(controls,'fc-find','Buscar nodo','find');
-  const zoomOut=button(controls,'','Alejar','minus');
-  const center=button(controls,'fc-fit','Encuadrar todos','fit');
-  const zoomIn=button(controls,'','Acercar','plus');
+  const find=button(controls,'fc-find',tr('Buscar nodo'),'find');
+  const zoomOut=button(controls,'',tr('Alejar'),'minus');
+  const center=button(controls,'fc-fit',tr('Encuadrar todos'),'fit');
+  const zoomIn=button(controls,'',tr('Acercar'),'plus');
   const prompt=el(board,'div','fc-tools fc-prompt');
   prompt.hidden=true;
   const hint=el(prompt,'span');
   hint.setAttribute('role','status');
-  const choose=button(prompt,'fc-find','Elegir destino','find');
-  const cut=button(prompt,'fc-cut','Desconectar');
-  el(cut,'span','fc-cut-label','Desconectar');
-  el(cut,'span','fc-cut-short','Quitar');
-  const stop=button(prompt,'fc-cancel','Cancelar conexión','cancel');
+  const choose=button(prompt,'fc-find',tr('Elegir destino'),'find');
+  const cut=button(prompt,'fc-cut',tr('Desconectar'));
+  el(cut,'span','fc-cut-label',tr('Desconectar'));
+  el(cut,'span','fc-cut-short',tr('Quitar'));
+  const stop=button(prompt,'fc-cancel',tr('Cancelar conexión'),'cancel');
   const nodes=new Map(),lines=[],touches=new Map();
   let width=0,height=0,disposed=false,gesture=null,selection=null,ghost=null,hover=null,menu=null;
   let bounds=null,renderScale=0;
@@ -119,8 +120,8 @@
    const {x,y,scale}=view;
    if(renderScale!==scale){
     renderScale=scale;
-    readout.textContent=scale<OVERVIEW?'Toca un nodo para acercar':
-     nodes.size+(nodes.size===1?' nodo':' nodos')+' · '+Math.round(scale*100)+' %';
+    readout.textContent=scale<OVERVIEW?tr('Toca un nodo para acercar'):
+     nodes.size+(nodes.size===1?tr(' nodo'):tr(' nodos'))+' · '+Math.round(scale*100)+' %';
     board.classList.toggle('fc-overview',scale<OVERVIEW);
     board.classList.toggle('fc-small',scale<.9);
     scene.style.setProperty('--reach',clamp(45/scale,44,57)+'px');
@@ -205,14 +206,14 @@
    const {id,type,x,y}=model;
    const outputs=ports(model);
    const desc=describe(model);
-   const title=desc.title||'Nodo',detail=desc.detail||'';
+   const title=desc.title||tr('Nodo'),detail=desc.detail||'';
    const box=el(scene,'div','fc-node');
    box.dataset.node=id;box.classList.toggle('fc-repeat',type==='repeat');box.style.setProperty('--node-color',desc.color||'var(--active)');
    box.setAttribute('role','group');box.setAttribute('aria-label',title);
    const number=id.replace(/^n/,'');
    const n={id,type,x,y,outputs,box,model,sockets:{},title,detail,number,links:new Map()};
    nodes.set(id,n);
-   const body=button(box,'fc-edit','Editar '+title+(detail?' · '+detail:''));
+   const body=button(box,'fc-edit',tr('Editar ')+title+(detail?' · '+detail:''));
    body.dataset.action='edit';
    const head=el(body,'span','fc-head');
    icon(head,type==='repeat'?'repeat':outputs.length===2?'condition':
@@ -221,7 +222,7 @@
    el(head,'span','fc-number',number).setAttribute('aria-hidden',true);
    if(detail)el(body,'span','fc-detail',detail);
    if(type!=='event'){
-    const input=button(box,'fc-input fc-socket','Entrada de '+title);
+    const input=button(box,'fc-input fc-socket',tr('Entrada de ')+title);
     input.style.setProperty('--port','var(--active)');
     input.dataset.action='input';n.input=input;
    }
@@ -230,12 +231,12 @@
     const slot=el(row,'div','fc-port');
     slot.style.setProperty('--port',portColor(n,port));
     const linked=!!model[port];
-    const caption=outputs.length===1?(linked?'Continuar':'Conectar'):portName(n,port);
-    const output=button(slot,'fc-output fc-socket','Salida '+caption+' de '+title);
+    const caption=outputs.length===1?(linked?tr('Continuar'):tr('Conectar')):portName(n,port);
+    const output=button(slot,'fc-output fc-socket',tr('Salida ')+caption+tr(' de ')+title);
     output.classList.toggle('fc-used',linked);output.textContent=caption;
     output.dataset.port=port;output.dataset.action='output';n.sockets[port]=output;
     if(!linked){
-     const insert=button(slot,'fc-add','Añadir después de '+title+(outputs.length>1?' · '+caption:''),'plus');
+     const insert=button(slot,'fc-add',tr('Añadir después de ')+title+(outputs.length>1?' · '+caption:''),'plus');
      insert.dataset.action='add';insert.dataset.port=port;
     }
    }
@@ -253,7 +254,7 @@
    const linked=FlowModel.reachable(flow);
    for(const n of nodes.values()){
     n.loose=!linked.has(n.id);
-    n.box.setAttribute('aria-label','Paso '+n.number+' · '+n.title+(n.loose?' · Sin conectar':''));
+    n.box.setAttribute('aria-label',tr('Paso ')+n.number+' · '+n.title+(n.loose?tr(' · Sin conectar'):''));
     if(n.loose){
      n.box.classList.add('fc-loose');
      const badge=icon(n.box.querySelector('.fc-head'),'loose');
@@ -261,9 +262,9 @@
     }
     for(const [p,b] of Object.entries(n.sockets)){
      if(n.model[p]||[...nodes.values()].some(t=>canLink(n,p,t)))continue;
-     if(n.outputs.length===1)b.textContent='Añadir paso';
+     if(n.outputs.length===1)b.textContent=tr('Añadir paso');
      b.dataset.action='add';
-     b.title='Añadir paso a '+n.title+(n.outputs.length>1?' · '+portName(n,p):'');
+     b.title=tr('Añadir paso a ')+n.title+(n.outputs.length>1?' · '+portName(n,p):'');
      b.setAttribute('aria-label',b.title);
     }
    }
@@ -283,15 +284,15 @@
   function openMenu(){
    if(menu||gesture)return;
    const s=selection;
-   const title=!s?'Ir a un nodo':s.port?'Elegir destino':'Elegir salida';
+   const title=!s?tr('Ir a un nodo'):s.port?tr('Elegir destino'):tr('Elegir salida');
    menu=el(board,'section','fc-menu');
    menu.setAttribute('role','dialog');menu.setAttribute('aria-label',title);
    menu.tabIndex=-1;stage.inert=true;controls.hidden=true;prompt.hidden=true;
    const top=el(menu,'div','fc-menu-top');
    el(top,'strong','',title);
-   button(top,'','Cerrar búsqueda','cancel').onclick=()=>closeMenu();
+   button(top,'',tr('Cerrar búsqueda'),'cancel').onclick=()=>closeMenu();
    const query=el(menu,'input');
-   query.type='search';query.placeholder='Buscar por nombre o número';
+   query.type='search';query.placeholder=tr('Buscar por nombre o número');
    query.setAttribute('aria-label',query.placeholder);query.autocomplete='off';
    const results=el(menu,'div','fc-results');
    const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -303,10 +304,10 @@
      for(const p of s&&!s.port?n.outputs:[null]){
       if(p&&!canLink(n,p,s.node))continue;
       const label=p&&n.outputs.length===2?' · '+portName(n,p):'';
-      const detail=(n.loose?'Sin conectar · ':'')+n.detail;
+      const detail=(n.loose?tr('Sin conectar · '):'')+n.detail;
       if(/^[0-9]+$/.test(term)?term!==n.number:!fold(n.title+label+' '+detail).includes(term))continue;
       const active=s?.port?s.node.model[s.port]===n.id:p&&n.model[p]===s.node.id;
-      const info=active?'Conexión actual':p&&n.model[p]?'Reemplaza la conexión':'';
+      const info=active?tr('Conexión actual'):p&&n.model[p]?tr('Reemplaza la conexión'):'';
       const caption=n.number+' · '+n.title+label;
       const row=button(results,'fc-result',[caption,detail,info].filter(Boolean).join(' · '));
       el(row,'span','fc-number',n.number).style.color=n.box.style.getPropertyValue('--node-color');
@@ -322,7 +323,7 @@
       };
      }
     }
-    if(!results.childElementCount)el(results,'p','',term?'No hay coincidencias. Prueba con otro nombre.':'No hay conexiones disponibles.');
+    if(!results.childElementCount)el(results,'p','',term?tr('No hay coincidencias. Prueba con otro nombre.'):tr('No hay conexiones disponibles.'));
    }
    query.oninput=draw;
    menu.onkeydown=e=>{
@@ -344,9 +345,9 @@
    closeMenu(false);
    selection=s;
    stage.classList.toggle('fc-linking',!!s);prompt.hidden=!s;controls.hidden=!!s;
-   hint.textContent=s?(s.port?'Toca el destino':'Toca una salida'):'';
+   hint.textContent=s?(s.port?tr('Toca el destino'):tr('Toca una salida')):'';
    cut.hidden=!s?.port||!s.node.model[s.port];
-   choose.title=s?.port?'Elegir destino':'Elegir salida';
+   choose.title=s?.port?tr('Elegir destino'):tr('Elegir salida');
    choose.setAttribute('aria-label',choose.title);
    for(const n of nodes.values()){
     n.box.classList.toggle('fc-marked',s?.node===n);
@@ -365,8 +366,8 @@
    select(null);return true;
   }
   function attach(from,port,to){
-   if(from===to||to&&!to.input){notify('Elige otro nodo como destino.');return}
-   if(to&&!canLink(from,port,to)){hint.textContent='Elige una salida disponible';return}
+   if(from===to||to&&!to.input){notify(tr('Elige otro nodo como destino.'));return}
+   if(to&&!canLink(from,port,to)){hint.textContent=tr('Elige una salida disponible');return}
    select(null);
    if(from.model[port]===to?.id)return;
    // A rejected change may restore a new copy of the graph from undo history.
@@ -378,14 +379,14 @@
     const prev=selection;
     if(prev.node===n&&prev.port===port&&kind!=='edit'&&kind!=='add'){cancel();return}
     if(prev.node!==n&&!candidate(prev,n)){
-     hint.textContent=n.type==='event'&&prev.port?'El inicio no admite entradas':'Elige un paso resaltado';
+     hint.textContent=n.type==='event'&&prev.port?tr('El inicio no admite entradas'):tr('Elige un paso resaltado');
      return;
     }
     if(prev.port&&prev.node!==n){attach(prev.node,prev.port,n);return}
     if(!prev.port&&prev.node!==n){
      const output=port||(n.outputs.length===1?n.outputs[0]:null);
      if(output)attach(n,output,prev.node);
-     else hint.textContent='Elige una de las dos salidas';
+     else hint.textContent=tr('Elige una de las dos salidas');
      return;
     }
    }

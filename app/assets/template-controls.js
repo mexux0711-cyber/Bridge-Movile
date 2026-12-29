@@ -1,10 +1,11 @@
 // Bridge Mobile · IMe · GPL-3.0. Quick settings for a copy of a workshop template.
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 const labels={
- stack:'Objetos por pila',shiny:'Brillo de encantamiento',light:'Luz emitida',seconds:'Tiempo de rotura',
- health:'Vida',speed:'Movimiento',count:'Cantidad que se fabrica',effect:'Efecto',duration:'Duración en segundos',
- level:'Nivel',cooldown:'Segundos de recarga',message:'Mensaje',xp:'Puntos de experiencia',repeat:'Repeticiones'
+ stack:tr('Objetos por pila'),shiny:tr('Brillo de encantamiento'),light:tr('Luz emitida'),seconds:tr('Tiempo de rotura'),
+ health:tr('Vida'),speed:tr('Movimiento'),count:tr('Cantidad que se fabrica'),effect:tr('Efecto'),duration:tr('Duración en segundos'),
+ level:tr('Nivel'),cooldown:tr('Segundos de recarga'),message:tr('Mensaje'),xp:tr('Puntos de experiencia'),repeat:tr('Repeticiones')
 };
 const properties={item:['stack','shiny'],block:['light','seconds'],entity:['health','speed'],recipe:['count']};
 const actions={
@@ -12,11 +13,11 @@ const actions={
  message:{message:'message'},bar:{message:'message'},xp:{xp:'amount'},repeat:{repeat:'amount'}
 };
 function visit(flow,each){
- flow.nodes.forEach((n,i)=>each(n,'paso '+(i+1)));
+ flow.nodes.forEach((n,i)=>each(n,tr('paso ')+(i+1)));
  const groups=flow.functions||[];
  groups.forEach((group,index)=>{
   const name=groups.some(g=>g!==group&&g.name===group.name)?group.name+' ('+(index+1)+')':group.name;
-  group.steps.forEach((n,i)=>each(n,name+' · acción '+(i+1)));
+  group.steps.forEach((n,i)=>each(n,name+tr(' · acción ')+(i+1)));
  });
 }
 function controls(kind,o){
@@ -31,7 +32,7 @@ function keys(kind,o){
  const available=new Set(controls(kind,o).map(x=>x.id));
  return Object.keys(labels).filter(id=>available.has(id)).map(id=>({id,label:labels[id]}));
 }
-const roles={item:'Objeto en la mano',block:'Bloque',give:'Objeto que se entrega',result:'Resultado',ingredient:'Ingrediente'};
+const roles={item:tr('Objeto en la mano'),block:tr('Bloque'),give:tr('Objeto que se entrega'),result:tr('Resultado'),ingredient:tr('Ingrediente')};
 // Bind an ID once, even if it appears in a sequence and in several graph nodes.
 function resources(kind,o){
  const refs=new Map();
@@ -62,10 +63,10 @@ function materials(pr){
 }
 const blocks=new Set(['oak_log','oak_planks','stone','cobblestone','sand','glass','obsidian','torch','chest'].map(s=>'minecraft:'+s));
 const names=new Map(Object.entries({
- dirt:'Tierra',grass_block:'Bloque de césped',diamond_ore:'Mineral de diamante',snowball:'Bola de nieve'
+ dirt:tr('Tierra'),grass_block:tr('Bloque de césped'),diamond_ore:tr('Mineral de diamante'),snowball:tr('Bola de nieve')
 }).map(([key,name])=>['minecraft:'+key,name]));
 for(const kind of ['item','block'])for(const {id,label} of globalThis.BedrockBasics?.[kind]?.textures||[]){
- names.set('minecraft:'+id,id.endsWith('_block')?'Bloque de '+label.toLowerCase():label);
+ names.set('minecraft:'+id,id.endsWith('_block')?tr('Bloque de ')+label.toLowerCase():label);
 }
 function readable(id){
  if(names.has(id))return names.get(id);
@@ -93,7 +94,7 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
   let selected='';
   for(const [key,m] of local){
    if(block&&m.kind!=='block')continue;
-   choices.push({id:key,label:m.name+' · '+(m.kind==='block'?'Bloque':'Objeto')+' del proyecto'});
+   choices.push({id:key,label:m.name+' · '+(m.kind==='block'?tr('Bloque'):tr('Objeto'))+tr(' del proyecto')});
    if(key===id)selected=key;
   }
   for(const [key,m] of vanilla)if(!block||blocks.has(key))choices.push({id:key,label:m.name});
@@ -103,8 +104,8 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
    if(included&&uses.has('item')&&!block&&id==='minecraft:amethyst_shard')
     selected=choices.find(x=>local.get(x.id)?.kind==='item')?.id||id;
   }
-  if(!selected)choices.unshift({id:'',label:block?'Elige un bloque':'Elige un objeto o bloque'});
-  if(kind==='script'&&catalog)choices.push({id:'search',label:'Buscar en el catálogo…'});
+  if(!selected)choices.unshift({id:'',label:block?tr('Elige un bloque'):tr('Elige un objeto o bloque')});
+  if(kind==='script'&&catalog)choices.push({id:'search',label:tr('Buscar en el catálogo…')});
   bindings[id]=selected;
   const role=[...uses].map(key=>roles[key]+(key==='ingredient'&&count>1?' × '+count:'')).join(' · ');
   const label=!selected||refs.some(r=>r!==ref&&[...uses].some(u=>r.uses.has(u)))?role+' · '+title(id):role;
@@ -123,12 +124,12 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
    changed();
   }
   const select=combo(parent,label,choices,selected,choose);
-  const hint=selected?null:el(parent,'div','Elige qué usar en lugar de «'+title(id)+'» en este proyecto.','meta warning');
+  const hint=selected?null:el(parent,'div',tr('Elige qué usar en lugar de «')+title(id)+tr('» en este proyecto.'),'meta warning');
   function search(){
    const box=el(parent,'div','','card');
-   const query=field(box,block?'Buscar un bloque':'Buscar un objeto', '',draw,96);
+   const query=field(box,block?tr('Buscar un bloque'):tr('Buscar un objeto'), '',draw,96);
    query.type='search';
-   query.placeholder=block?'Piedra, stone…':'Diamante, diamond…';
+   query.placeholder=block?tr('Piedra, stone…'):tr('Diamante, diamond…');
    const results=el(box,'div','','');
    let entries;
    const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('_',' ');
@@ -143,15 +144,15 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
      choose(key);
      select.focus();
     });
-    if(!matches.length)el(results,'div','Sin coincidencias. Prueba también en inglés.','meta');
-    else if(matches.length>limit)button(results,'Ver más',()=>draw(null,limit+16),'flat block');
+    if(!matches.length)el(results,'div',tr('Sin coincidencias. Prueba también en inglés.'),'meta');
+    else if(matches.length>limit)button(results,tr('Ver más'),()=>draw(null,limit+16),'flat block');
    }
-   button(box,'Cerrar búsqueda',()=>{box.hidden=true;select.focus()},'flat block');
-   results.textContent='Cargando materiales…';
+   button(box,tr('Cerrar búsqueda'),()=>{box.hidden=true;select.focus()},'flat block');
+   results.textContent=tr('Cargando materiales…');
    catalog().then(data=>{
     entries=data.groups[block?'blocks':'items'].map(key=>({key,text:normalize(title(key)+' '+key)}));
     draw();
-   }).catch(()=>{results.textContent='No se pudo abrir el catálogo. Elige un material de la lista.'});
+   }).catch(()=>{results.textContent=tr('No se pudo abrir el catálogo. Elige un material de la lista.')});
    return {query,box};
   }
  }
@@ -159,7 +160,7 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
 
  const fields=controls(kind,o).filter(x=>template.fields.includes(x.id));
  for(const {id,target,key,where} of fields){
-  let label=target.type==='bar'?'Texto sobre la barra':labels[id];
+  let label=target.type==='bar'?tr('Texto sobre la barra'):labels[id];
   if(fields.filter(x=>x.id===id).length>1)label+=' · '+where;
   const value=target[key];
   function update(v){target[key]=v;changed()}
@@ -167,17 +168,17 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
   if(id==='shiny')check(parent,label,value,update);
   else if(id==='message')field(parent,label,value,update,130);
   else if(id==='effect')combo(parent,label,Object.entries(FlowModel.effects).map(([id,label])=>({id,label})),value,update);
-  else if(id==='speed')combo(parent,label,[{id:0,label:'Quieto'},{id:0.1,label:'Paseo lento'},
-   {id:0.2,label:'Paseo normal'},{id:0.35,label:'Paseo rápido'}],value,number);
+  else if(id==='speed')combo(parent,label,[{id:0,label:tr('Quieto')},{id:0.1,label:tr('Paseo lento')},
+   {id:0.2,label:tr('Paseo normal')},{id:0.35,label:tr('Paseo rápido')}],value,number);
   else if(['stack','level','repeat','xp'].includes(id)){
    const options=id==='stack'?[1,16,64]:Array.from({length:{level:5,repeat:9,xp:20}[id]},(_,i)=>i+(id==='repeat'?2:1));
    combo(parent,label,options.map(id=>({id,label:String(id)})),value,number);
   }else if(['light','seconds','health'].includes(id)){
-   const [min,max,step,suffix]={light:[0,15,1,' / 15'],seconds:[0.1,10,0.1,' s'],health:[1,200,1,' puntos']}[id];
+   const [min,max,step,suffix]={light:[0,15,1,' / 15'],seconds:[0.1,10,0.1,' s'],health:[1,200,1,tr(' puntos')]}[id];
    const row=el(parent,'label','','field'),caption=el(row,'span',''),input=el(row,'input','');
    Object.assign(input,{type:'range',min,max,step,value});
    input.setAttribute('aria-label',label);
-   const show=()=>{caption.textContent=label+' · '+String(input.value).replace('.',',')+suffix};
+   const show=()=>{caption.textContent=label+' · '+(globalThis.BridgeLocale?.number(input.value)??String(input.value).replace('.',','))+suffix};
    input.oninput=()=>{show();number(input.value)};
    show();
   }else{
@@ -188,12 +189,12 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
  }
  function read(){
   for(const {id,uses} of refs)if(!bindings[id])
-   throw Error('Elige un '+(uses.has('block')?'bloque':'objeto o bloque')+' para sustituir «'+title(id)+'».');
+   throw Error(tr('Elige un ')+(uses.has('block')?tr('bloque'):tr('objeto o bloque'))+tr(' para sustituir «')+title(id)+'».');
   if(kind==='recipe'&&(!Number.isInteger(o.count)||o.count<1||o.count>maxCount())){
    const max=maxCount(),name=title(bindings[o.result]);
-   if(!countInput)throw Error('Elige otro resultado que permita fabricar '+o.count+' unidades por pila.');
-   if(max===1)throw Error('Solo se puede fabricar una unidad de «'+name+'» por vez.');
-   throw Error('Elige una cantidad entre 1 y '+max+' para fabricar «'+name+'».');
+   if(!countInput)throw Error(tr('Elige otro resultado que permita fabricar ')+o.count+tr(' unidades por pila.'));
+   if(max===1)throw Error(tr('Solo se puede fabricar una unidad de «')+name+tr('» por vez.'));
+   throw Error(tr('Elige una cantidad entre 1 y ')+max+tr(' para fabricar «')+name+'».');
   }
   if(kind==='script')MobileFlowEngine.validate(o.flow);
   return {template:FlowModel.clone(template),bindings:{...bindings}};

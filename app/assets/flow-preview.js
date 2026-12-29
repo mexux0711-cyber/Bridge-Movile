@@ -2,6 +2,7 @@
 // A dry walk through a validated graph. Never evaluate game scripts or wait in real time.
 (() => {
  'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
  const LIMIT = 400;
  // Recalculate from a private copy on each answer. Changing a decision must
  // never award a second point or consume an extra cooldown in the preview.
@@ -19,38 +20,38 @@
    const changed = {set:amount, add:before + amount, sub:before - amount, mul:before * amount}[op];
    const after = Math.min(1000000, Math.max(-1000000, changed));
    player.values.set(key, after);
-   return key + ' pasa de ' + before + ' a ' + after + (after === changed ? '.' : ' (límite alcanzado).');
+   return key + tr(' pasa de ') + before + tr(' a ') + after + (after === changed ? '.' : tr(' (límite alcanzado).'));
   }
   if (type === 'addTag') {
    const had = player.tags.has(value);
    player.tags.add(value);
-   return had ? 'Ya tenía la etiqueta.' : 'Etiqueta añadida.';
+   return had ? tr('Ya tenía la etiqueta.') : tr('Etiqueta añadida.');
   }
-  if (type === 'removeTag') return player.tags.delete(value) ? 'Etiqueta eliminada.' : 'No tenía la etiqueta.';
+  if (type === 'removeTag') return player.tags.delete(value) ? tr('Etiqueta eliminada.') : tr('No tenía la etiqueta.');
  }
  function decide(player, node, snapshots) {
   const {type, id, key, op, amount, value} = node;
   if (type === 'compare') {
    const actual = player.values.get(key) ?? 0;
    const answer = {gte:actual >= amount, lte:actual <= amount, eq:actual === amount}[op];
-   return {answer, reason:key + ' vale ' + actual + '.'};
+   return {answer, reason:key + tr(' vale ') + actual + '.'};
   }
   if (type === 'tag') {
    const answer = player.tags.has(value);
-   return {answer, reason:answer ? 'Tiene la etiqueta.' : 'Le falta la etiqueta.'};
+   return {answer, reason:answer ? tr('Tiene la etiqueta.') : tr('Le falta la etiqueta.')};
   }
   if (type === 'cooldown') {
    const left = (player.until.get(id) || 0) - player.elapsed;
-   if (left > 0) return {answer:false, reason:'Recarga pendiente de ' + left + ' s.'};
+   if (left > 0) return {answer:false, reason:tr('Recarga pendiente de ') + left + ' s.'};
    player.until.set(id, player.elapsed + node.seconds);
-   return {answer:true, reason:'Disponible. Empieza la recarga de ' + node.seconds + ' s.'};
+   return {answer:true, reason:tr('Disponible. Empieza la recarga de ') + node.seconds + ' s.'};
   }
   // The exported script snapshots the original item and block once. It
   // still checks the live player's health, posture and time after a delay.
   const snapshot = snapshots.get(type);
   if (snapshot && (snapshot.selected || snapshot.excluded.has(value))) {
    return {answer:snapshot.selected === value, reason:type === 'item'
-    ? 'Se comprueba el objeto del inicio.' : 'Se comprueba el bloque del inicio.'};
+    ? tr('Se comprueba el objeto del inicio.') : tr('Se comprueba el bloque del inicio.')};
   }
  }
  function trace(flow, answers = [], previous = null) {
@@ -59,12 +60,12 @@
   const steps = [];
   const root = flow.nodes.find(n => n.type === 'event');
   let id = root?.id;
-  if (!id) throw Error('Elige un evento para iniciar la prueba.');
+  if (!id) throw Error(tr('Elige un evento para iniciar la prueba.'));
   const player = previous ? begin(previous, root.event) : null;
   const snapshots = new Map(['item','block'].map(k => [k,{excluded:new Set()}]));
   let loop = null, seconds = 0, decisions = 0, pending = null, actions = 0;
   function record(node, role) {
-   if (steps.length >= LIMIT) throw Error('El recorrido supera los 400 pasos. Reduce las repeticiones.');
+   if (steps.length >= LIMIT) throw Error(tr('El recorrido supera los 400 pasos. Reduce las repeticiones.'));
    const step = {node, role, time:player?.elapsed ?? seconds, round:loop?.round, rounds:loop?.rounds};
    steps.push(step);
    if (role === 'action') {
@@ -86,7 +87,7 @@
     continue;
    }
    const node = nodes.get(id);
-   if (!node) throw Error('Hay un enlace sin destino. Revisa las conexiones.');
+   if (!node) throw Error(tr('Hay un enlace sin destino. Revisa las conexiones.'));
    if (MobileFlowEngine.ports(node).includes('otherwise')) {
     const auto = player && decide(player, node, snapshots);
     if (!auto && typeof answers[decisions] !== 'boolean') {
@@ -107,13 +108,13 @@
     id = step.answer ? node.next : node.otherwise;
    } else if (node.type === 'repeat') {
     if (loop || !node.body || !Number.isInteger(node.amount) || node.amount < 2 || node.amount > 10)
-     throw Error('Revisa el número de vueltas y las conexiones de Repetir.');
+     throw Error(tr('Revisa el número de vueltas y las conexiones de Repetir.'));
     record(node, 'repeat');
     loop = {round:1, rounds:node.amount, body:node.body, next:node.next};
     id = node.body;
    } else if (node.type === 'call') {
     const fn = functions.get(node.key);
-    if (!fn) throw Error('Falta la función que debe ejecutarse.');
+    if (!fn) throw Error(tr('Falta la función que debe ejecutarse.'));
     record(node, 'call').name = fn.name;
     for (const action of fn.steps) record(action, 'action').inside = true;
     id = node.next;
@@ -160,17 +161,17 @@
   const canSimulate = data || timers || ['item','block'].some(type =>
    nodes.filter(n => n.type === type).length > (repeats ? 0 : 1));
   const playerHint = data
-   ? 'Prueba sin Minecraft. Empiezas sin etiquetas y con variables en 0. Cada activación conserva los cambios.'
+   ? tr('Prueba sin Minecraft. Empiezas sin etiquetas y con variables en 0. Cada activación conserva los cambios.')
    : timers
-    ? 'La habilidad empieza lista. Actívala varias veces para probar la recarga sin entrar al juego.'
-    : 'Prueba sin Minecraft. El objeto y el bloque del inicio se mantienen durante cada activación.';
+    ? tr('La habilidad empieza lista. Actívala varias veces para probar la recarga sin entrar al juego.')
+    : tr('Prueba sin Minecraft. El objeto y el bloque del inicio se mantienen durante cada activación.');
   let starting = null, activation = 1;
   const answers = [];
   const modes = [];
   if (canSimulate) {
    const row = el(page, 'div', '', 'fpButtons fpMode');
    for (const simulate of [false, true]) {
-    const b = button(row, simulate ? 'Simular jugador' : 'Elegir ramas', () => {
+    const b = button(row, simulate ? tr('Simular jugador') : tr('Elegir ramas'), () => {
      if (simulate !== !!starting) reset(simulate);
     }, 'flat');
     modes.push(b);
@@ -212,47 +213,47 @@
    modes.forEach((b,i) => b.setAttribute('aria-pressed', String(Boolean(i) === !!starting)));
    hint.textContent = starting
     ? playerHint
-    : 'Prueba sin ejecutar Minecraft. Elige Sí o No en cada condición. Las esperas se suman al instante.';
+    : tr('Prueba sin ejecutar Minecraft. Elige Sí o No en cada condición. Las esperas se suman al instante.');
    let result;
    try { result = trace(flow, answers, starting); }
    catch (err) {
     el(state, 'p', err.message, 'error');
-    button(state, 'Volver al editor', close, 'flat');
+    button(state, tr('Volver al editor'), close, 'flat');
     return;
    }
    const {steps, seconds, pending, actions, player} = result;
-   const title = el(state, 'div', pending ? 'Decisión ' + (answers.length + 1) + ' · ¿Se cumple?' : 'Fin del recorrido', 'steps');
+   const title = el(state, 'div', pending ? tr('Decisión ') + (answers.length + 1) + tr(' · ¿Se cumple?') : tr('Fin del recorrido'), 'steps');
    title.tabIndex = -1;
-   if (player) el(state, 'small', 'Activación ' + activation + ' · ' + player.elapsed + ' s en total');
+   if (player) el(state, 'small', tr('Activación ') + activation + ' · ' + player.elapsed + tr(' s en total'));
    if (pending) {
-    if (pending.round) el(state, 'small', 'Vuelta ' + pending.round + ' de ' + pending.rounds);
+    if (pending.round) el(state, 'small', tr('Vuelta ') + pending.round + tr(' de ') + pending.rounds);
     point(state, pending.node);
     const row = el(state, 'div', '', 'fpButtons');
-    for (const yes of [true, false]) button(row, yes ? 'Sí' : 'No', () => {
+    for (const yes of [true, false]) button(row, yes ? tr('Sí') : tr('No'), () => {
      answers.push(yes);
      renderPath(true);
     }, yes ? 'primary' : '');
    } else {
     const last = steps[steps.length - 1];
     if (last?.role === 'choice' && !last.round)
-     el(state, 'p', 'La salida «' + (last.answer ? 'Sí' : 'No') + '» termina aquí.');
-    else if (!actions) el(state, 'p', 'Este camino termina sin acciones.');
+     el(state, 'p', tr('La salida «') + (last.answer ? tr('Sí') : tr('No')) + tr('» termina aquí.'));
+    else if (!actions) el(state, 'p', tr('Este camino termina sin acciones.'));
    }
-   el(state, 'p', actions + (actions === 1 ? ' acción' : ' acciones') + ' · ' + seconds + ' s de espera','fpSummary');
+   el(state, 'p', actions + (actions === 1 ? tr(' acción') : tr(' acciones')) + ' · ' + seconds + tr(' s de espera'),'fpSummary');
    if (player && !pending) {
     const row = el(state, 'div', '', 'fpButtons fpPlay');
-    button(row, event === 'spawn' ? 'Volver a entrar' : 'Activar de nuevo', () => replay(result,0), 'primary');
+    button(row, event === 'spawn' ? tr('Volver a entrar') : tr('Activar de nuevo'), () => replay(result,0), 'primary');
     const pauses = [...player.until.values()].map(t => t - player.elapsed).filter(t => t > 0);
     if (pauses.length && event !== 'spawn') {
      const pause = Math.min(...pauses);
-     button(row, 'Esperar ' + pause + ' s y activar', () => replay(result,pause), '');
-    } else if (pauses.length) el(state,'small','Al volver a entrar se reinicia la recarga.');
+     button(row, tr('Esperar ') + pause + tr(' s y activar'), () => replay(result,pause), '');
+    } else if (pauses.length) el(state,'small',tr('Al volver a entrar se reinicia la recarga.'));
    }
    const controls = el(state, 'div', '', 'fpButtons');
-   if (answers.length || player && (!pending || activation > 1)) button(controls, 'Reiniciar', () => reset(!!starting), 'flat');
-   button(controls, 'Volver al editor', close, 'flat');
-   el(path, 'div', 'Recorrido', 'steps');
-   if (steps.length > 6) button(path, 'Ir al último paso', () => end(), 'flat fpEnd');
+   if (answers.length || player && (!pending || activation > 1)) button(controls, tr('Reiniciar'), () => reset(!!starting), 'flat');
+   button(controls, tr('Volver al editor'), close, 'flat');
+   el(path, 'div', tr('Recorrido'), 'steps');
+   if (steps.length > 6) button(path, tr('Ir al último paso'), () => end(), 'flat fpEnd');
    const list = el(path, 'ol', '');
    function end() {
     list.lastElementChild.tabIndex = -1;
@@ -264,28 +265,28 @@
     const row = el(list, 'li', '');
     el(row, 'small', step.time + ' s');
     const col = el(row, 'div', '');
-    if (step.round && step.round !== round) el(col, 'small', 'Vuelta ' + step.round + ' de ' + step.rounds);
+    if (step.round && step.round !== round) el(col, 'small', tr('Vuelta ') + step.round + tr(' de ') + step.rounds);
     round = step.round;
     const box = point(col, step.node, step.name);
     if (step.inside) box.classList.add('fpChild');
     if (step.reason) {
-     const decision = step.role === 'choice' ? (step.answer ? 'Sí' : 'No') + ' · ' : '';
+     const decision = step.role === 'choice' ? (step.answer ? tr('Sí') : tr('No')) + ' · ' : '';
      el(box,'small',decision + step.reason,'fpReason');
     }
     if (step.index !== undefined) {
-     const value = step.answer ? 'Sí' : 'No';
-     const change = button(box, value + ' · Cambiar', () => {
+     const value = step.answer ? tr('Sí') : tr('No');
+     const change = button(box, value + tr(' · Cambiar'), () => {
       answers.length = step.index;
       renderPath(true);
      }, 'flat');
-     change.setAttribute('aria-label', 'Cambiar respuesta ' + (step.index + 1) + ' · ' + value);
+     change.setAttribute('aria-label', tr('Cambiar respuesta ') + (step.index + 1) + ' · ' + value);
     }
    }
    function top() {
     title.focus({preventScroll:true});
     page.scrollIntoView({block:'start'});
    }
-   if (steps.length > 6) button(path, 'Volver arriba', top, 'flat fpEnd');
+   if (steps.length > 6) button(path, tr('Volver arriba'), top, 'flat fpEnd');
    if (focus) top();
   }
   renderPath(false);

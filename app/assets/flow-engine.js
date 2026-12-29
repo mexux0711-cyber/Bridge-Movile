@@ -2,6 +2,7 @@
 // See https://learn.microsoft.com/minecraft/creator/scriptapi/minecraft/server/worldafterevents
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 
 const signals = {
   spawn:    ['playerSpawn', 'player'],
@@ -32,112 +33,112 @@ function ports(n) {
   return conditions.has(n?.type) ? ['next','otherwise'] : ['next'];
 }
 function checkFields(n) {
-  if (!n || typeof n !== 'object') fail('Elige un paso válido.');
+  if (!n || typeof n !== 'object') fail(tr('Elige un paso válido.'));
   const {type,value,amount,seconds} = n;
   const check = (ok,msg) => { if (!ok) fail(msg,n) };
   switch (type) {
     case 'event':
-      check(typeof n.event === 'string' && Object.hasOwn(signals,n.event),'Elige cuándo se activa el evento.');
+      check(typeof n.event === 'string' && Object.hasOwn(signals,n.event),tr('Elige cuándo se activa el evento.'));
       break;
     case 'message': case 'bar':
-      check(text(n.message,130),'Escribe el mensaje para el jugador en un máximo de 130 caracteres.');
+      check(text(n.message,130),tr('Escribe el mensaje para el jugador en un máximo de 130 caracteres.'));
       break;
     case 'item': case 'block': case 'give':
       check(matches(value,/^[a-z0-9_.-]{1,128}:[a-z0-9_./-]{1,128}$/),
-        type === 'block' ? 'Elige un bloque o escribe su ID, por ejemplo minecraft:stone.' : 'Elige un objeto o escribe su ID, por ejemplo minecraft:diamond.');
-      if (type === 'give') check(integer(amount,1,64),'Elige entre 1 y 64 objetos.');
+        type === 'block' ? tr('Elige un bloque o escribe su ID, por ejemplo minecraft:stone.') : tr('Elige un objeto o escribe su ID, por ejemplo minecraft:diamond.'));
+      if (type === 'give') check(integer(amount,1,64),tr('Elige entre 1 y 64 objetos.'));
       break;
     case 'tag': case 'addTag': case 'removeTag':
-      check(matches(value,/^[a-zA-Z0-9_.:-]{1,64}$/),'La etiqueta admite hasta 64 letras sin tildes, números, puntos, guiones o dos puntos.');
+      check(matches(value,/^[a-zA-Z0-9_.:-]{1,64}$/),tr('La etiqueta admite hasta 64 letras sin tildes, números, puntos, guiones o dos puntos.'));
       break;
     case 'night': case 'crouch': break;
     case 'health':
-      check(Number.isFinite(amount) && amount >= 1 && amount <= 1000,'Elige entre 1 y 1000 puntos de vida.');
+      check(Number.isFinite(amount) && amount >= 1 && amount <= 1000,tr('Elige entre 1 y 1000 puntos de vida.'));
       break;
     case 'cooldown':
-      check(integer(seconds,1,3600),'El tiempo de reutilización debe ser de 1 a 3600 segundos enteros.');
+      check(integer(seconds,1,3600),tr('El tiempo de reutilización debe ser de 1 a 3600 segundos enteros.'));
       break;
     case 'change': case 'compare':
-      check(matches(n.key,/^[a-z][a-z0-9_]{0,31}$/),'Empieza la variable con una letra y usa hasta 32 minúsculas sin tildes, números o guion bajo.');
-      check((type === 'compare' ? ['gte','lte','eq'] : ['set','add','sub','mul']).includes(n.op),'Elige la operación de la variable.');
-      check(integer(amount,-1000000,1000000),'Usa un número entero entre −1 000 000 y 1 000 000.');
+      check(matches(n.key,/^[a-z][a-z0-9_]{0,31}$/),tr('Empieza la variable con una letra y usa hasta 32 minúsculas sin tildes, números o guion bajo.'));
+      check((type === 'compare' ? ['gte','lte','eq'] : ['set','add','sub','mul']).includes(n.op),tr('Elige la operación de la variable.'));
+      check(integer(amount,-1000000,1000000),tr('Usa un número entero entre −1 000 000 y 1 000 000.'));
       break;
     case 'xp':
-      check(integer(amount,1,20),'Elige entre 1 y 20 puntos de experiencia.');
+      check(integer(amount,1,20),tr('Elige entre 1 y 20 puntos de experiencia.'));
       break;
     case 'effect':
-      check(effects.includes(value),'Elige el efecto que recibirá el jugador.');
-      check(integer(seconds,1,600),'El efecto debe durar de 1 a 600 segundos enteros.');
-      check(integer(n.level,1,5),'Elige un nivel de efecto del 1 al 5.');
+      check(effects.includes(value),tr('Elige el efecto que recibirá el jugador.'));
+      check(integer(seconds,1,600),tr('El efecto debe durar de 1 a 600 segundos enteros.'));
+      check(integer(n.level,1,5),tr('Elige un nivel de efecto del 1 al 5.'));
       break;
     case 'sound':
-      check(sounds.includes(value),'Elige un sonido de la lista.');
+      check(sounds.includes(value),tr('Elige un sonido de la lista.'));
       break;
     case 'particle':
-      check(particles.includes(value),'Elige una partícula de la lista.');
+      check(particles.includes(value),tr('Elige una partícula de la lista.'));
       break;
     case 'wait':
-      check(integer(seconds,1,60),'Elige una espera de 1 a 60 segundos enteros.');
+      check(integer(seconds,1,60),tr('Elige una espera de 1 a 60 segundos enteros.'));
       break;
     case 'repeat':
-      check(integer(amount,2,10),'Elige entre 2 y 10 repeticiones.');
+      check(integer(amount,2,10),tr('Elige entre 2 y 10 repeticiones.'));
       break;
     case 'call':
-      check(validId(n.key),'Elige una secuencia de acciones.');
+      check(validId(n.key),tr('Elige una secuencia de acciones.'));
       break;
-    default: fail('Este nodo no está disponible. Elige otro.',n);
+    default: fail(tr('Este nodo no está disponible. Elige otro.'),n);
   }
   return true;
 }
 function validate(flow) {
-  if (flow?.v !== 1 || !Array.isArray(flow.nodes)) fail('Abre un evento válido o elige una plantilla.');
+  if (flow?.v !== 1 || !Array.isArray(flow.nodes)) fail(tr('Abre un evento válido o elige una plantilla.'));
   const {nodes,functions=[]} = flow;
-  if (!nodes.length || nodes.length > 40) fail('Cada evento admite de 1 a 40 nodos.');
-  if (!Array.isArray(functions) || functions.length > 8) fail('Cada evento admite hasta 8 secuencias propias.');
+  if (!nodes.length || nodes.length > 40) fail(tr('Cada evento admite de 1 a 40 nodos.'));
+  if (!Array.isArray(functions) || functions.length > 8) fail(tr('Cada evento admite hasta 8 secuencias propias.'));
   const groups = new Map(), map = new Map();
   for (const f of functions) {
-    if (!validId(f?.id) || groups.has(f.id) || !text(f.name,56)) fail('Dale un nombre de hasta 56 caracteres a cada secuencia y evita identificadores repetidos.');
-    if (!Array.isArray(f.steps) || !integer(f.steps.length,1,8)) fail('Una secuencia necesita de 1 a 8 acciones.');
+    if (!validId(f?.id) || groups.has(f.id) || !text(f.name,56)) fail(tr('Dale un nombre de hasta 56 caracteres a cada secuencia y evita identificadores repetidos.'));
+    if (!Array.isArray(f.steps) || !integer(f.steps.length,1,8)) fail(tr('Una secuencia necesita de 1 a 8 acciones.'));
     for (const [i,step] of f.steps.entries()) {
       try {
         if (!actions.has(step?.type) || step.type === 'wait' || ['next','body','otherwise'].some(p=>step[p]!=null))
-          fail('Dentro de una secuencia usa solo acciones consecutivas, sin esperas ni conexiones.');
+          fail(tr('Dentro de una secuencia usa solo acciones consecutivas, sin esperas ni conexiones.'));
         checkFields(step);
       } catch (e) {
         const usage = nodes.find(n=>n?.type === 'call' && n.key === f.id);
-        fail(e.message+' Revisa el paso '+(i+1)+' de «'+f.name+'».',usage);
+        fail(e.message+tr(' Revisa el paso ')+(i+1)+tr(' de «')+f.name+'».',usage);
       }
     }
     groups.set(f.id,f.steps);
   }
   let root;
   for (const n of nodes) {
-    if (!validId(n?.id) || map.has(n.id)) fail('Cada nodo necesita un identificador único.',n);
+    if (!validId(n?.id) || map.has(n.id)) fail(tr('Cada nodo necesita un identificador único.'),n);
     // Very large finite coordinates in an imported graph can swallow a whole
     // node-width offset, preventing automatic placement from ever advancing.
     if (![n.x,n.y].every(v=>Number.isFinite(v) && Math.abs(v) <= 1e9))
-      fail('Pulsa Ordenar en Nodos para volver a colocar los pasos en el lienzo.',n);
+      fail(tr('Pulsa Ordenar en Nodos para volver a colocar los pasos en el lienzo.'),n);
     map.set(n.id,n);
     checkFields(n);
     if (n.type === 'event') {
-      if (root) fail('Solo puede haber un inicio. Crea otro evento para usar dos.',n);
+      if (root) fail(tr('Solo puede haber un inicio. Crea otro evento para usar dos.'),n);
       root = n;
     }
-    if (n.type === 'call' && !groups.has(n.key)) fail('Selecciona una secuencia que exista en este evento.',n);
+    if (n.type === 'call' && !groups.has(n.key)) fail(tr('Selecciona una secuencia que exista en este evento.'),n);
   }
-  if (!root) fail('Añade un inicio al evento.');
+  if (!root) fail(tr('Añade un inicio al evento.'));
   for (const n of nodes) {
     const allowed = ports(n);
     for (const p of ['next','otherwise','body']) {
       if (n[p] == null) continue;
-      if (!allowed.includes(p)) fail('Hay una conexión que no corresponde a este nodo. Vuelve a conectarlo.',n);
-      if (!map.has(n[p])) fail('La conexión apunta a un nodo que ya no existe. Elige otro destino.',n);
+      if (!allowed.includes(p)) fail(tr('Hay una conexión que no corresponde a este nodo. Vuelve a conectarlo.'),n);
+      if (!map.has(n[p])) fail(tr('La conexión apunta a un nodo que ya no existe. Elige otro destino.'),n);
     }
-    if (n.type === 'event' && !n.next) fail('Conecta el inicio con una acción o una condición.',n);
+    if (n.type === 'event' && !n.next) fail(tr('Conecta el inicio con una acción o una condición.'),n);
     if (n.type === 'block' && !['break','interact'].includes(root.event))
-      fail('Para comprobar un bloque, elige romper un bloque o interactuar con él al inicio.',n);
-    if (n.type === 'repeat' && !n.body) fail('Conecta la acción que quieres repetir.',n);
-    if (conditions.has(n.type) && !n.next && !n.otherwise) fail('Conecta al menos una salida de la condición, Sí o No.',n);
+      fail(tr('Para comprobar un bloque, elige romper un bloque o interactuar con él al inicio.'),n);
+    if (n.type === 'repeat' && !n.body) fail(tr('Conecta la acción que quieres repetir.'),n);
+    if (conditions.has(n.type) && !n.next && !n.otherwise) fail(tr('Conecta al menos una salida de la condición, Sí o No.'),n);
   }
 
   // Each component tracks the worst possible cost of one path. Memoize
@@ -147,9 +148,9 @@ function validate(flow) {
   function visit(id,owner) {
     if (id == null) return [0,0,0];
     const n = map.get(id);
-    if (active.has(id)) fail('El recorrido vuelve a un nodo anterior. Quita esa conexión y usa Repetir.',n);
+    if (active.has(id)) fail(tr('El recorrido vuelve a un nodo anterior. Quita esa conexión y usa Repetir.'),n);
     if (memo.has(id)) {
-      if (owners.get(id) !== owner) fail('La parte que se repite debe terminar sin conectarse al resto. Usa la otra salida para continuar.',n);
+      if (owners.get(id) !== owner) fail(tr('La parte que se repite debe terminar sin conectarse al resto. Usa la otra salida para continuar.'),n);
       return memo.get(id);
     }
     active.add(id);
@@ -162,7 +163,7 @@ function validate(flow) {
       if (s.type === 'wait') cost[2] += s.seconds;
     }
     if (n.type === 'repeat') {
-      if (owner) fail('Termina una repetición antes de iniciar otra.',n);
+      if (owner) fail(tr('Termina una repetición antes de iniciar otra.'),n);
       const body = visit(n.body,n.id);
       body.forEach((value,i)=>{ cost[i] += value*n.amount });
     }
@@ -175,12 +176,12 @@ function validate(flow) {
     return cost;
   }
   const [steps,items,seconds] = visit(root.id,null);
-  for (const n of nodes) if (!memo.has(n.id)) fail('Hay un nodo suelto. Conéctalo al inicio o elimínalo.',n);
+  for (const n of nodes) if (!memo.has(n.id)) fail(tr('Hay un nodo suelto. Conéctalo al inicio o elimínalo.'),n);
   if (!nodes.some(n=>n.type === 'call' || (actions.has(n.type) && n.type !== 'wait')))
-    fail('Añade una acción para que el evento tenga un resultado.',map.get(root.next));
-  if (over[0]) fail('Un recorrido puede llegar a '+steps+' pasos. Reduce las repeticiones o secuencias hasta '+limits[0]+' pasos por activación.',over[0]);
-  if (over[1]) fail('Un recorrido puede entregar '+items+' objetos. Reduce las entregas a '+limits[1]+' objetos o menos por activación.',over[1]);
-  if (over[2]) fail('Un recorrido puede acumular '+seconds+' s. Reduce las esperas a un máximo de 10 minutos por activación.',over[2]);
+    fail(tr('Añade una acción para que el evento tenga un resultado.'),map.get(root.next));
+  if (over[0]) fail(tr('Un recorrido puede llegar a ')+steps+tr(' pasos. Reduce las repeticiones o secuencias hasta ')+limits[0]+tr(' pasos por activación.'),over[0]);
+  if (over[1]) fail(tr('Un recorrido puede entregar ')+items+tr(' objetos. Reduce las entregas a ')+limits[1]+tr(' objetos o menos por activación.'),over[1]);
+  if (over[2]) fail(tr('Un recorrido puede acumular ')+seconds+tr(' s. Reduce las esperas a un máximo de 10 minutos por activación.'),over[2]);
   return true;
 }
 
@@ -194,7 +195,7 @@ function build(o) {
   const has = type => types.has(type);
   const timed = has('wait') || has('cooldown');
   const variable = has('change') || has('compare');
-  if (variable && !matches(o.namespace,/^[a-z][a-z0-9_]{0,47}$/)) fail('Comprueba el prefijo del proyecto para guardar las variables.');
+  if (variable && !matches(o.namespace,/^[a-z][a-z0-9_]{0,47}$/)) fail(tr('Comprueba el prefijo del proyecto para guardar las variables.'));
   const itemSource = {
     break: 'event.itemStackBeforeBreak',
     interact: 'event.beforeItemStack',
@@ -228,7 +229,7 @@ function build(o) {
         const expr = n.op === 'set' ? String(n.amount) : 'readNumber(player, '+key(n)+') '+op+' ('+n.amount+')';
         return 'player.setDynamicProperty('+key(n)+', Math.max(-1000000, Math.min(1000000, '+expr+')));';
       }
-      default: fail('Falta elegir la acción.',n);
+      default: fail(tr('Falta elegir la acción.'),n);
     }
   }
   function test(n) {
@@ -241,7 +242,7 @@ function build(o) {
       case 'health': return 'player.getComponent("minecraft:health")?.currentValue <= '+n.amount;
       case 'compare': return 'readNumber(player, '+key(n)+') '+({gte:'>=',lte:'<=',eq:'==='}[n.op])+' '+n.amount;
       case 'cooldown': return 'ready(session, '+literal(n.id)+', '+(n.seconds*20)+')';
-      default: fail('Falta elegir la condición.',n);
+      default: fail(tr('Falta elegir la condición.'),n);
     }
   }
   if (has('night')) emit(

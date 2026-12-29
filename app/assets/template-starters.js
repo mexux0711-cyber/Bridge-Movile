@@ -1,6 +1,7 @@
 // Bridge Mobile · IMe · GPL-3.0. Offline examples and original gallery contributions.
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 
 // Each dot is transparent. The workshop keeps the original pixels editable.
 function sprite(colors,rows){
@@ -95,49 +96,50 @@ function event(key,name,description,level,fields){
  return card('script',key,name,description,{flow},level,fields);
 }
 function list(){
- return [
-  card('item','anillo_solar','Anillo solar','Crea esta joya dorada y elígela en Visión nocturna para usarla en lugar de la amatista.',{
+ const entries=[
+  card('item','anillo_solar',tr('Anillo solar'),tr('Crea esta joya dorada y elígela en Visión nocturna para usarla en lugar de la amatista.'),{
    art:ring,texture:'gold_ingot',stack:1,shiny:true
   }),
-  card('block','farol_nocturno','Farol nocturno','Un farol azul que emite luz de nivel 14 de día y de noche.',{
+  card('block','farol_nocturno',tr('Farol nocturno'),tr('Un farol azul que emite luz de nivel 14 de día y de noche.'),{
    art:lantern,texture:'glowstone',light:14,seconds:1.2
   }),
-  event('gem','Visión nocturna','Elige qué objeto debes tener en la mano al agacharte para ver en la oscuridad.',
+  event('gem',tr('Visión nocturna'),tr('Elige qué objeto debes tener en la mano al agacharte para ver en la oscuridad.'),
    'Básico',['effect','duration','level']),
-  card('entity','explorador_de_amatista','Explorador de amatista','Un pequeño gólem violeta que pasea despacio. Incluye su huevo de aparición.',{
+  card('entity','explorador_de_amatista',tr('Explorador de amatista'),tr('Un pequeño gólem violeta que pasea despacio. Incluye su huevo de aparición.'),{
    texture:'amethyst_block',speed:0.1,health:16
   }),
-  card('recipe','cofre_de_viaje','Cofre de viaje','Pon cuero en las cuatro esquinas y palos en los lados. Deja el centro libre para fabricar un cofre.',{
+  card('recipe','cofre_de_viaje',tr('Cofre de viaje'),tr('Pon cuero en las cuatro esquinas y palos en los lados. Deja el centro libre para fabricar un cofre.'),{
    mode:'shaped',result:'minecraft:chest',count:1,grid:[
     'minecraft:leather','minecraft:stick','minecraft:leather',
     'minecraft:stick',null,'minecraft:stick',
     'minecraft:leather','minecraft:stick','minecraft:leather'
    ]
   }),
-  event('power','Habilidad con recarga','Al agacharte con el objeto elegido recibes un efecto. Si vuelves a intentarlo antes de tiempo, aparece un aviso.',
+  event('power',tr('Habilidad con recarga'),tr('Al agacharte con el objeto elegido recibes un efecto. Si vuelves a intentarlo antes de tiempo, aparece un aviso.'),
    'Intermedio',['effect','duration','level','cooldown']),
-  event('rescue','Rescate','Al recibir daño con tres corazones o menos, recupera vida. Si tienes más, aparece un aviso.',
+  event('rescue',tr('Rescate'),tr('Al recibir daño con tres corazones o menos, recupera vida. Si tienes más, aparece un aviso.'),
    'Intermedio',['effect','duration','level']),
-  card('item','llave_de_jade','Llave de jade','Una llave de jade y latón para aventuras. Elígela en un evento que pida un objeto en la mano.',{
+  card('item','llave_de_jade',tr('Llave de jade'),tr('Una llave de jade y latón para aventuras. Elígela en un evento que pida un objeto en la mano.'),{
    art:key,texture:'emerald',stack:16,shiny:false
   }),
-  event('gift','Premio al minar','Al romper piedra recibes cinco puntos de experiencia. Puedes elegir otro bloque.',
+  event('gift',tr('Premio al minar'),tr('Al romper piedra recibes cinco puntos de experiencia. Puedes elegir otro bloque.'),
    'Básico',['xp']),
-  card('block','baldosa_de_coral','Baldosa de coral','Forma un suelo de rombos en tonos coral y turquesa. El diseño se repite en todas las caras.',{
+  card('block','baldosa_de_coral',tr('Baldosa de coral'),tr('Forma un suelo de rombos en tonos coral y turquesa. El diseño se repite en todas las caras.'),{
    art:coral,texture:'brick',light:0,seconds:1.5
   }),
-  event('sparks','Corazones','Al pulsar Agacharse aparecen tres corazones con una pausa de un segundo entre ellos.',
+  event('sparks',tr('Corazones'),tr('Al pulsar Agacharse aparecen tres corazones con una pausa de un segundo entre ellos.'),
    'Intermedio',['repeat']),
-  card('entity','vigia_de_cobre','Vigía de cobre','Un gólem de cobre que permanece en su sitio. Cambia el movimiento para que pasee.',{
+  card('entity','vigia_de_cobre',tr('Vigía de cobre'),tr('Un gólem de cobre que permanece en su sitio. Cambia el movimiento para que pasee.'),{
    texture:'copper_block',speed:0,health:40
   }),
-  card('recipe','papel_de_bosque','Papel de bosque','Combina un tronco de roble y un panal en cualquier posición para obtener cuatro hojas de papel.',{
+  card('recipe','papel_de_bosque',tr('Papel de bosque'),tr('Combina un tronco de roble y un panal en cualquier posición para obtener cuatro hojas de papel.'),{
    mode:'shapeless',result:'minecraft:paper',count:4,
    grid:[null,null,null,'minecraft:oak_log','minecraft:honeycomb',null,null,null,null]
   }),
-  event('welcome','Bienvenida','Saluda a cada jugador con un mensaje y un sonido al entrar en el mundo.',
+  event('welcome',tr('Bienvenida'),tr('Saluda a cada jugador con un mensaje y un sonido al entrar en el mundo.'),
    'Básico',['message'])
  ];
+ return entries.map(t=>({...t,category:tr(t.category)}));
 }
 
 // These are examples by IMe. The gallery never needs to load executable code.
@@ -176,5 +178,22 @@ function community(){
    {art:sunflower,texture:'gold_block',light:4,seconds:1})
  ];
 }
-globalThis.MobileTemplateStarters={list,community};
+// Compare revisions with the canonical gallery. Translate only exact copies
+// of the offline examples. Author-provided titles and messages are data.
+let originals;
+function present(t){
+ if(!globalThis.BridgeLocale)return t;
+ originals??=new Map(community().map(x=>[x.id,JSON.stringify(x)]));
+ if(originals.get(t.id)!==JSON.stringify(t))return t;
+ const copy=FlowModel.clone(t);
+ copy.name=tr(t.name);copy.options.name=tr(t.options.name);
+ copy.description=tr(t.description);copy.category=tr(t.category);
+ const f=copy.options.flow;
+ for(const fn of f?.functions||[])fn.name=tr(fn.name);
+ for(const n of [...(f?.nodes||[]),...(f?.functions||[]).flatMap(fn=>fn.steps)]){
+  if(n.message)n.message=tr(n.message);
+ }
+ return copy;
+}
+globalThis.MobileTemplateStarters={list,community,present};
 })();

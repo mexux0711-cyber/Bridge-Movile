@@ -1,6 +1,7 @@
 // Bridge Mobile · IMe · GPL-3.0. Portable, declarative workshop templates.
 (() => {
 'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
 const FORMAT='bridge-template/1', MAX_BYTES=96*1024, MIN='1.21.130';
 const params={
  item:['texture','stack','shiny','art'],
@@ -13,7 +14,7 @@ const kinds={item:'Objeto',block:'Bloque',entity:'Gólem',recipe:'Receta',script
 const keys=['format','id','version','kind','name','description','category','level','minVersion','author','license','credits','options','fields'];
 const reserved=['__proto__','prototype','constructor'];
 const fail=message=>{throw Error(message)};
-const malformed=()=>fail('La plantilla contiene campos desconocidos o datos no admitidos.');
+const malformed=()=>fail(tr('La plantilla contiene campos desconocidos o datos no admitidos.'));
 const has=(o,k)=>Object.hasOwn(o,k);
 
 // Accept plain data only. Check descriptors before reading properties, and
@@ -37,29 +38,29 @@ function list(a,max,map){
  return out;
 }
 function text(s,max,required=false){
- if(typeof s!=='string'||s.length>max||required&&!s.trim())fail('Revisa el texto de la plantilla. El límite es de '+max+' caracteres.');
+ if(typeof s!=='string'||s.length>max||required&&!s.trim())fail(tr('Revisa el texto de la plantilla. El límite es de ')+max+' caracteres.');
  // Progress counters such as «3/5» are common in messages.
  const plain=s.replace(/\b(\d+)\/(\d+)\b/g,'$1⁄$2');
  if(/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069\\]|<\s*[!/a-z]|\b(?:javascript|vbscript|file|content|data)\s*:|\/\S|\S\//i.test(plain))
-  fail('Usa texto sencillo sin etiquetas, rutas ni enlaces.');
+  fail(tr('Usa texto sencillo sin etiquetas, rutas ni enlaces.'));
  return s;
 }
 function title(s){
  text(s,56,true);
- if(/[#=]/.test(s))fail('Escribe un nombre sin # ni =.');
+ if(/[#=]/.test(s))fail(tr('Escribe un nombre sin # ni =.'));
  return s.trim();
 }
 function checkKind(kind){
- if(typeof kind!=='string'||!has(params,kind))fail('Elige una plantilla de objeto, bloque, gólem, receta o evento.');
+ if(typeof kind!=='string'||!has(params,kind))fail(tr('Elige una plantilla de objeto, bloque, gólem, receta o evento.'));
 }
 function resource(id){
  if(typeof id!=='string'||!/^[a-z0-9_-][a-z0-9_.-]{0,127}:[a-z0-9_-][a-z0-9_.-]{0,127}$/.test(id)||id.includes('..'))
-  fail('Usa un identificador de recurso como minecraft:stone, sin rutas.');
+  fail(tr('Usa un identificador de recurso como minecraft:stone, sin rutas.'));
  return id;
 }
 function step(n,node){
  record(n);
- if(typeof n.type!=='string'||!has(FlowModel.titles,n.type))fail('El evento contiene un paso desconocido.');
+ if(typeof n.type!=='string'||!has(FlowModel.titles,n.type))fail(tr('El evento contiene un paso desconocido.'));
  const allowed=Object.keys(FlowModel.newStep(n.type));
  if(n.type==='call')allowed.push('key');
  const ports=node?MobileFlowEngine.ports(n):[];
@@ -77,7 +78,7 @@ function step(n,node){
 }
 function graph(flow){
  record(flow,['v','nodes','functions']);
- if(flow.v!==1)fail('Esta versión de evento no es compatible.');
+ if(flow.v!==1)fail(tr('Esta versión de evento no es compatible.'));
  const f={v:1,nodes:list(flow.nodes,40,n=>step(n,true))};
  if(has(flow,'functions'))f.functions=list(flow.functions,8,g=>{
   record(g,['id','name','steps']);
@@ -106,36 +107,36 @@ function options(kind,o){
  if(kind==='recipe')MobileRecipes.build(trial);
  if(kind==='entity'){
   MobileEntity.build(trial);
-  if(![0,0.1,0.2,0.35].includes(out.speed))fail('Elige una de las velocidades del taller para el gólem.');
+  if(![0,0.1,0.2,0.35].includes(out.speed))fail(tr('Elige una de las velocidades del taller para el gólem.'));
  }
  if(kind==='item'||kind==='block'){
   BedrockBasics[kind].build(trial);
   if(kind==='block'&&(out.seconds<0.1||out.seconds>10||!Number.isInteger(out.seconds*10)))
-   fail('Elige un tiempo de rotura de 0,1 a 10 segundos, con un decimal como máximo.');
+   fail(tr('Elige un tiempo de rotura de 0,1 a 10 segundos, con un decimal como máximo.'));
   if(has(out,'art'))MobileArt.validate(out,kind);
  }
  return out;
 }
 function checkSize(s){
  if(s.length>MAX_BYTES||new TextEncoder().encode(s).length>MAX_BYTES)
-  fail('La plantilla supera el límite de 96 KiB.');
+  fail(tr('La plantilla supera el límite de 96 KiB.'));
 }
 function validate(t){
  record(t,keys);
- if(t.format!==FORMAT)fail('Elige un archivo de plantilla compatible con bridge Mobile.');
+ if(t.format!==FORMAT)fail(tr('Elige un archivo de plantilla compatible con bridge Mobile.'));
  checkKind(t.kind);
- if(typeof t.id!=='string'||!/^[a-z0-9_-]{1,80}$/.test(t.id)||reserved.includes(t.id))fail('Usa un ID de plantilla con hasta 80 minúsculas, números y guiones.');
- if(!Number.isSafeInteger(t.version)||t.version<1)fail('La versión de la plantilla debe ser un número entero positivo.');
+ if(typeof t.id!=='string'||!/^[a-z0-9_-]{1,80}$/.test(t.id)||reserved.includes(t.id))fail(tr('Usa un ID de plantilla con hasta 80 minúsculas, números y guiones.'));
+ if(!Number.isSafeInteger(t.version)||t.version<1)fail(tr('La versión de la plantilla debe ser un número entero positivo.'));
  const {description='',category=kinds[t.kind],level='Básico',minVersion=MIN,author='',license='',credits=[],fields=[]}=t;
- if(!['Básico','Intermedio','Avanzado'].includes(level))fail('Elige un nivel de dificultad de la lista.');
- if(typeof minVersion!=='string'||!/^1\.[1-9]\d{0,3}\.(?:0|[1-9]\d{0,3})$/.test(minVersion))fail('Usa una versión de Minecraft como '+MIN+'.');
+ if(!['Básico','Intermedio','Avanzado'].includes(level))fail(tr('Elige un nivel de dificultad de la lista.'));
+ if(typeof minVersion!=='string'||!/^1\.[1-9]\d{0,3}\.(?:0|[1-9]\d{0,3})$/.test(minVersion))fail(tr('Usa una versión de Minecraft como ')+MIN+'.');
  const [,minor,patch]=minVersion.split('.').map(Number);
- if(minor<21||minor===21&&patch<130)fail('La plantilla necesita Minecraft '+MIN+' o posterior.');
+ if(minor<21||minor===21&&patch<130)fail(tr('La plantilla necesita Minecraft ')+MIN+tr(' o posterior.'));
  const quick=list(fields,64,f=>{
-  if(typeof f!=='string'||!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(f)||reserved.includes(f))fail('Revisa los nombres de los ajustes rápidos.');
+  if(typeof f!=='string'||!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(f)||reserved.includes(f))fail(tr('Revisa los nombres de los ajustes rápidos.'));
   return f;
  });
- if(new Set(quick).size!==quick.length)fail('Hay ajustes rápidos repetidos.');
+ if(new Set(quick).size!==quick.length)fail(tr('Hay ajustes rápidos repetidos.'));
  const clean={format:FORMAT,id:t.id,version:t.version,kind:t.kind,name:title(t.name),
   description:text(description,280),category:text(category,40,true).trim(),level,minVersion,
   author:text(author,64).trim(),license:text(license,80).trim(),credits:list(credits,16,c=>text(c,220,true).trim()),
@@ -144,10 +145,10 @@ function validate(t){
  return clean;
 }
 function parse(raw){
- if(typeof raw!=='string')fail('Elige un archivo de plantilla en formato JSON.');
+ if(typeof raw!=='string')fail(tr('Elige un archivo de plantilla en formato JSON.'));
  checkSize(raw);
  let doc;
- try{doc=JSON.parse(raw)}catch{fail('No se pudo leer la plantilla. Comprueba el archivo JSON.')}
+ try{doc=JSON.parse(raw)}catch{fail(tr('No se pudo leer la plantilla. Comprueba el archivo JSON.'))}
  return validate(doc);
 }
 function create(kind,o,meta={}){
@@ -159,7 +160,7 @@ function create(kind,o,meta={}){
  for(const k of params[kind])if(has(o,k)&&o[k]!==undefined)src[k]=o[k];
  if(kind==='script'&&!src.flow){
   if(!['message','bar','xp'].includes(o.action)||o.action==='xp'&&!['number','string'].includes(typeof o.amount))
-   fail('Abre un evento del editor visual para crear tu plantilla.');
+   fail(tr('Abre un evento del editor visual para crear tu plantilla.'));
   src.flow=FlowModel.legacy(o);
  }
  if(src.art==null||src.art==='')delete src.art;
@@ -196,11 +197,11 @@ function materialize(t,settings={}){
  const {name=o.name,namespace='taller',bindings={}}=settings;
  const cleanName=title(name), auto=CreationFiles.slug(cleanName)||kind;
  const slug=settings.slug??(CreationFiles.valid(auto)?auto:(kind+'_'+auto).slice(0,48));
- if(![namespace,slug].every(s=>typeof s==='string'&&CreationFiles.valid(s)))fail('Revisa el prefijo y el identificador de tu nueva creación.');
+ if(![namespace,slug].every(s=>typeof s==='string'&&CreationFiles.valid(s)))fail(tr('Revisa el prefijo y el identificador de tu nueva creación.'));
  record(bindings);
  resources(kind,o,id=>{
   if(has(bindings,id))return resource(bindings[id]);
-  if(!id.startsWith('minecraft:'))fail('Vincula el recurso '+id+' antes de usar la plantilla.');
+  if(!id.startsWith('minecraft:'))fail(tr('Vincula el recurso ')+id+tr(' antes de usar la plantilla.'));
   return id;
  });
  o.name=cleanName;

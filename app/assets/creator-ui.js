@@ -1,13 +1,14 @@
 'use strict';
 // Bridge Mobile / GPL-3.0. Workshop screens rendered in bridge's local WebView.
 globalThis.installCreator = ({main,dialog,root,el,button,status,copy,project,show,close,importButton,catalog,getApp})=>{
+ const tr=globalThis.BridgeLocale?.text||(s=>s);
 const F=CreationFiles;
 const types={
- block:['Bloque','Material, luz y dureza','Cristal lunar','#0073ff'],
- item:['Objeto','Diseño y brillo','Gema solar','#ff5252'],
- entity:['Gólem','Vida y movimiento','Guardián de cobre','#4caf50'],
- script:['Evento','Guiado o por nodos','Bienvenida','#fb8c00'],
- recipe:['Receta','Elige los ingredientes y el resultado','Gema de la luna','#0073ff']
+ block:[tr('Bloque'),tr('Material, luz y dureza'),tr('Cristal lunar'),'#0073ff'],
+ item:[tr('Objeto'),tr('Diseño y brillo'),tr('Gema solar'),'#ff5252'],
+ entity:[tr('Gólem'),tr('Vida y movimiento'),tr('Guardián de cobre'),'#4caf50'],
+ script:[tr('Evento'),tr('Guiado o por nodos'),tr('Bienvenida'),'#fb8c00'],
+ recipe:[tr('Receta'),tr('Elige los ingredientes y el resultado'),tr('Gema de la luna'),'#0073ff']
 };
 const drawings={
  templates:'<path fill="currentColor" d="M3 4h9v32H3zM15 4h7v32h-7zM24 7l7-2 7 29-7 2z"/><path d="M5 12h5m7 0h3M5 28h5m7 0h3" stroke="var(--surface)" stroke-width="2"/>',
@@ -29,7 +30,7 @@ function leaveEditor(){editor?.destroy();editor=null}
 const projectDrafts=new WeakMap();
 function screen(previous){
  leaveEditor();back=previous;main.replaceChildren();main.scrollTop=0;status('');
- if(back)button(main,'‹  Volver',back,'crumb');
+ if(back)button(main,tr('‹  Volver'),back,'crumb');
 }
 function symbol(parent,k,color){
  const s=el(parent,'span','','symbol');s.style.color=color;s.setAttribute('aria-hidden','true');
@@ -52,7 +53,7 @@ function combo(box,label,options,value,update){
 function range(label,o,key,min,max,step,suffix,redraw){
  const row=el(main,'label','','field'), title=el(row,'span',''),n=el(row,'input','');
  n.type='range';n.min=min;n.max=max;n.step=step;n.value=o[key];n.setAttribute('aria-label',label);
- n.oninput=()=>{o[key]=Number(n.value);title.textContent=label+' · '+n.value.replace('.',',')+suffix;redraw()};n.oninput();
+ n.oninput=()=>{o[key]=Number(n.value);title.textContent=label+' · '+(globalThis.BridgeLocale?.number(n.value)??n.value.replace('.',','))+suffix;redraw()};n.oninput();
 }
 function cta(label,fn){return button(el(main,'div','','bottom'),label,fn,'primary block')}
 function note(text){el(main,'p',text,'slim')}
@@ -67,50 +68,50 @@ async function protect(fn){
  controls.forEach(b=>b.disabled=true);
  try{await fn()}finally{busy=false;controls.forEach(b=>b.disabled=false)}
 }
-function same(pr){if(pr!==project())throw Error('El proyecto cambió. Abre de nuevo Crear.')}
+function same(pr){if(pr!==project())throw Error(tr('El proyecto cambió. Abre de nuevo Crear.'))}
 async function exportAddon(pr){
  same(pr);
  await protect(async()=>{
-  status('Compilando los archivos guardados…');
+  status(tr('Compilando los archivos guardados…'));
   try{
    const {mobileCompile}=await import('/assets/main-eeb31a7b.js');
    const bytes=await mobileCompile(pr);
    if(!bytes?.length||bytes.length<25)throw Error();
    const a=document.createElement('a');a.download=pr.name+'.mcaddon';
    a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));a.click();URL.revokeObjectURL(a.href);
-   status('Elige dónde guardar el add-on en Android.');
-  }catch{throw Error('No se pudo exportar. Abre Revisar y comprueba los archivos del proyecto.')}
+   status(tr('Elige dónde guardar el add-on en Android.'));
+  }catch{throw Error(tr('No se pudo exportar. Abre Revisar y comprueba los archivos del proyecto.'))}
  });
 }
 function quick(example=false,ready){
- screen(ready||start);head('Inicio rápido');
- note(example?'Crea una gema y decide cómo fabricarla. Puedes cambiar el nombre del proyecto.':'Elige un nombre. El taller prepara las carpetas y conecta los dos paquetes por ti.');
+ screen(ready||start);head(tr('Inicio rápido'));
+ note(example?tr('Crea una gema y decide cómo fabricarla. Puedes cambiar el nombre del proyecto.'):tr('Elige un nombre. El taller prepara las carpetas y conecta los dos paquetes por ti.'));
  const data={name:'',author:'',namespace:'',scripts:true};
  let touched=false;
- const name=field(main,'Nombre del proyecto','',v=>{
+ const name=field(main,tr('Nombre del proyecto'),'',v=>{
   data.name=v;if(!touched){data.namespace=autoId(v);ns.value=data.namespace}refresh();
- },50);name.placeholder='Ej. Islas de cristal';
- const more=extra('Ajustes del proyecto (opcional)');
- const ns=field(more,'Prefijo de tus creaciones','',v=>{touched=true;data.namespace=v;refresh()},48);
+ },50);name.placeholder=tr('Ej. Islas de cristal');
+ const more=extra(tr('Ajustes del proyecto (opcional)'));
+ const ns=field(more,tr('Prefijo de tus creaciones'),'',v=>{touched=true;data.namespace=v;refresh()},48);
  ns.autocapitalize='none';ns.spellcheck=false;
  const sample=el(more,'div','','meta long');
- function refresh(){sample.textContent='Así se verá un ID en el juego · '+(data.namespace||'islas_de_cristal')+':gema'}
+ function refresh(){sample.textContent=tr('Así se verá un ID en el juego · ')+(data.namespace||'islas_de_cristal')+':gema'}
  refresh();
- field(more,'Autor (opcional)','',v=>data.author=v,44).placeholder='Tu nombre o el de tu equipo';
- check(more,'Permitir eventos con Script API',true,v=>data.scripts=v);
- el(more,'p','Objetivo 1.26.70. Si no indicas autor, se usará el prefijo.','slim');
- if(example){name.value='Mi primer add-on';name.oninput()}
- else if(!ready)button(main,'Usar un ejemplo',()=>quick(true),'flat');
- cta('Crear proyecto',()=>protect(async()=>{
-  status('Preparando tu proyecto…');
+ field(more,tr('Autor (opcional)'),'',v=>data.author=v,44).placeholder=tr('Tu nombre o el de tu equipo');
+ check(more,tr('Permitir eventos con Script API'),true,v=>data.scripts=v);
+ el(more,'p',tr('Objetivo 1.26.70. Si no indicas autor, se usará el prefijo.'),'slim');
+ if(example){name.value=tr('Mi primer add-on');name.oninput()}
+ else if(!ready)button(main,tr('Usar un ejemplo'),()=>quick(true),'flat');
+ cta(tr('Crear proyecto'),()=>protect(async()=>{
+  status(tr('Preparando tu proyecto…'));
   if(!F.valid(data.namespace))more.open=true;
   await F.quick(getApp(),data);
   if(example){
    const pr=project();
-   configure('item',pr,null,{name:'Gema lunar',namespace:data.namespace,slug:'gema_lunar',texture:'amethyst_shard',stack:16,shiny:true});
-   status('Personaliza la gema o toca Revisar cambios para continuar.');
+   configure('item',pr,null,{name:tr('Gema lunar'),namespace:data.namespace,slug:'gema_lunar',texture:'amethyst_shard',stack:16,shiny:true});
+   status(tr('Personaliza la gema o toca Revisar cambios para continuar.'));
   }else if(ready)ready();
-  else{start();status('Proyecto creado. Elige qué quieres añadir.')}
+  else{start();status(tr('Proyecto creado. Elige qué quieres añadir.'))}
  }));
 }
 function autoId(v){
@@ -121,39 +122,39 @@ function start(){
  screen(null);
  const pr=project();
  if(!pr){
-  head('Tu primer add-on');
+  head(tr('Tu primer add-on'));
   const steps=el(main,'ol','','mobile-guide');
-  for(const [title,hint] of [['Crea un proyecto','Solo necesitas un nombre.'],['Elige qué añadir','Dibuja un objeto o diseña un bloque.'],['Pruébalo en Minecraft','Exporta tu add-on y abre el archivo.']]){
+  for(const [title,hint] of [[tr('Crea un proyecto'),tr('Solo necesitas un nombre.')],[tr('Elige qué añadir'),tr('Dibuja un objeto o diseña un bloque.')],[tr('Pruébalo en Minecraft'),tr('Exporta tu add-on y abre el archivo.')]]){
    const li=el(steps,'li','');el(li,'span',String(steps.children.length));
    const caption=el(li,'div','');el(caption,'b',title);el(caption,'small',hint);
   }
-  button(main,'Inicio rápido',quick,'primary block');
-  button(main,'Seguir un ejemplo · Gema lunar',()=>quick(true));
-  button(main,'Plantillas',()=>templates.open());
+  button(main,tr('Inicio rápido'),quick,'primary block');
+  button(main,tr('Seguir un ejemplo · Gema lunar'),()=>quick(true));
+  button(main,tr('Plantillas'),()=>templates.open());
   importButton(main);
-  if(getApp().projects.length)button(main,'Abrir mis proyectos',()=>show('Proyectos'));
+  if(getApp().projects.length)button(main,tr('Abrir mis proyectos'),()=>show('Proyectos'));
   return;
  }
  const row=el(main,'div','','job'), name=el(row,'div','');
- el(name,'small','PROYECTO ACTUAL');el(name,'b',pr.displayName);
- button(row,'Cambiar',()=>show('Proyectos'),'');
+ el(name,'small',tr('PROYECTO ACTUAL'));el(name,'b',pr.displayName);
+ button(row,tr('Cambiar'),()=>show('Proyectos'),'');
  if(!F.root(pr,'BP')||!F.target(pr)){
-  info('Para usar las plantillas necesitas un paquete de comportamiento y un objetivo de 1.21.130 o posterior. Puedes seguir editando tu proyecto en bridge.');
-  button(main,'Inicio rápido',quick,'primary block');button(main,'Plantillas',()=>templates.open());return
+  info(tr('Para usar las plantillas necesitas un paquete de comportamiento y un objetivo de 1.21.130 o posterior. Puedes seguir editando tu proyecto en bridge.'));
+  button(main,tr('Inicio rápido'),quick,'primary block');button(main,tr('Plantillas'),()=>templates.open());return
  }
  const unfinished=book(pr).list();
  if(unfinished.length){
   const total=unfinished.length;
-  button(main,total===1?'Retomar borrador · '+(unfinished[0].o.name||'Evento sin nombre'):'Ver borradores de eventos ('+total+')',()=>{
+  button(main,total===1?tr('Retomar borrador · ')+(unfinished[0].o.name||tr('Evento sin nombre')):tr('Ver borradores de eventos (')+total+')',()=>{
    if(total>1)return show('Nodos');
    resumeEvent(pr,unfinished[0]);
   },'flat block flow-resume');
  }
- head('¿Qué quieres crear?');
+ head(tr('¿Qué quieres crear?'));
  const grid=el(main,'div','','options');
  for(const [k,[title,sub,,color]] of Object.entries(types)){
   const b=button(grid,'',async()=>{
-   if(k==='entity'&&!F.root(pr,'RP')){status('El gólem necesita un paquete de recursos. Inicio rápido incluye ambos paquetes.');return}
+   if(k==='entity'&&!F.root(pr,'RP')){status(tr('El gólem necesita un paquete de recursos. Inicio rápido incluye ambos paquetes.'));return}
    if(k==='script')await F.entryPoint(pr);
    if(dialog.open&&grid.isConnected)configure(k,pr);
   },'option');
@@ -161,38 +162,38 @@ function start(){
   symbol(row,k,color);el(row,'b',title);el(b,'span',sub,'meta');
  }
  const library=button(grid,'',()=>templates.open(),'option');
- library.setAttribute('aria-label','Plantillas');
+ library.setAttribute('aria-label',tr('Plantillas'));
  const title=el(library,'span','','optionTitle');
- symbol(title,'templates','var(--active)');el(title,'b','Plantillas');el(library,'span','Biblioteca y comunidad','meta');
+ symbol(title,'templates','var(--active)');el(title,'b',tr('Plantillas'));el(library,'span',tr('Biblioteca y comunidad'),'meta');
  const list=F.records(pr);
  if(list.length){
-  const line=el(main,'div','','job');el(line,'b','Mis creaciones');
-  el(line,'span','En este dispositivo','meta');
+  const line=el(main,'div','','job');el(line,'b',tr('Mis creaciones'));
+  el(line,'span',tr('En este dispositivo'),'meta');
   const showEntry=(parent,r)=>{
    if(!Object.prototype.hasOwnProperty.call(types,r.kind))return;
    const b=button(parent,'',()=>configure(r.kind,pr,r.options),'block rowTitle');
    if(r.options.art)MobileArt.preview(el(b,'span','','thumb'),r.options);
    else symbol(b,r.kind,types[r.kind][3]);
-   const tx=el(b,'span','');el(tx,'b',r.options.name);el(tx,'span',types[r.kind][0]+(r.kind==='script'&&book(pr).find(r.options)?' · Retomar borrador':' · Editar'),'meta');
+   const tx=el(b,'span','');el(tx,'b',r.options.name);el(tx,'span',types[r.kind][0]+(r.kind==='script'&&book(pr).find(r.options)?tr(' · Retomar borrador'):tr(' · Editar')),'meta');
   };
   list.slice(0,3).forEach(r=>showEntry(main,r));
-  if(list.length>3){const box=extra('Ver las demás ('+(list.length-3)+')');list.slice(3).forEach(r=>showEntry(box,r))}
+  if(list.length>3){const box=extra(tr('Ver las demás (')+(list.length-3)+')');list.slice(3).forEach(r=>showEntry(box,r))}
  }
- button(main,'Exportar .mcaddon',()=>exportAddon(pr),'primary block');
- button(main,'Inicio rápido',quick);
- note('La exportación usa los archivos guardados y conserva la versión del paquete.');
+ button(main,tr('Exportar .mcaddon'),()=>exportAddon(pr),'primary block');
+ button(main,tr('Inicio rápido'),quick);
+ note(tr('La exportación usa los archivos guardados y conserva la versión del paquete.'));
 }
 function resumeEvent(pr,d){
  const original=book(pr).source(d);
  configure('script',pr,original||null,d.o,d.mode||'canvas');
- if(!original&&d.origin!=='null')status('La ficha original ha cambiado. Guarda este borrador con un nombre nuevo para conservar las dos versiones.');
+ if(!original&&d.origin!=='null')status(tr('La ficha original ha cambiado. Guarda este borrador con un nombre nuevo para conservar las dos versiones.'));
 }
 function nodes(){
  screen(null);
  const pr=project();
  const drafts=pr?book(pr).list():[];
  MobileFlowUI.templates({main,el,button,pr,drafts,
-  discard:d=>{book(pr).forget(d);nodes();status('Borrador descartado. Los archivos del proyecto no han cambiado.')},
+  discard:d=>{book(pr).forget(d);nodes();status(tr('Borrador descartado. Los archivos del proyecto no han cambiado.'))},
   resume:d=>resumeEvent(pr,d),
   create:()=>show('Crear').then(()=>quick()),open:async(key,material,old)=>{
   await F.entryPoint(pr);
@@ -218,19 +219,19 @@ function configure(k,pr,old=null,draft=null,mode=null){
  const isScript=k==='script', isEntity=k==='entity', isRecipe=k==='recipe', title=types[k][0];
  const textures=isScript||isRecipe?[]:isEntity?MobileEntity.textures:BedrockBasics[k].textures;
  const o=draft||(isScript?book(pr).find(old)?.o:drafts.get(key))||(old?JSON.parse(JSON.stringify(old)):{name:'',slug:'',namespace:F.slug(pr.config.get().namespace)||'taller',texture:textures[0]?.id,
-  light:7,seconds:1.5,stack:64,shiny:false,health:20,speed:0.2,event:'spawn',action:'message',amount:1,message:'¡Bienvenido!',...(isRecipe?MobileRecipes.defaults(pr):{})});
+  light:7,seconds:1.5,stack:64,shiny:false,health:20,speed:0.2,event:'spawn',action:'message',amount:1,message:tr('¡Bienvenido!'),...(isRecipe?MobileRecipes.defaults(pr):{})});
  if(!isScript)drafts.set(key,o);
  if(isScript){
   const slot=book(pr).begin(o,old);
-  const exit=origin||(root.querySelector('nav .active')?.textContent==='Nodos'?nodes:start);
+  const exit=origin||(root.querySelector('nav .active')?.dataset.tab==='Nodos'?nodes:start);
   const duplicate=(label=o.name)=>{
-   const name=uniqueName(pr,(label.trim()||'Evento').slice(0,41)+' copia');
+   const name=uniqueName(pr,(label.trim()||tr('Evento')).slice(0,41)+tr(' copia'));
    configure('script',pr,null,{...FlowModel.clone(o),name,slug:autoId(name)},'canvas');
   };
   editor=MobileFlowUI.open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,duplicate,exit,mode:mode||slot.mode,manual:slot.manual,
    checkpoint:(mode,manual)=>book(pr).save(slot,mode,manual),
    review:()=>protect(async()=>{
-    same(pr);status('Comprobando las conexiones y los archivos…');
+    same(pr);status(tr('Comprobando las conexiones y los archivos…'));
     const inventory=await catalog().catch(()=>null);
     const plan=await F.plan(pr,k,o,old,inventory);
     confirmPlan(k,pr,o,old,plan,key,slot);
@@ -238,7 +239,7 @@ function configure(k,pr,old=null,draft=null,mode=null){
   });
   back=()=>editor?.back();return;
  }
- center('1 DE 2   /   '+(old?'EDITAR ':'')+title.toUpperCase());
+ center(tr('1 DE 2   /   ')+(old?tr('Editar').toUpperCase()+' ':'')+title.toUpperCase());
  const sample=el(main,'div','','sample');
  const icon=symbol(sample,k,types[k][3]), artPreview=el(sample,'span','','thumb'), txt=el(sample,'div','','long'), label=el(txt,'b',''),hint=el(txt,'span','','meta');
  let manual=!!old||!!o.slug&&o.slug!==F.slug(o.name), idInput;
@@ -251,56 +252,56 @@ function configure(k,pr,old=null,draft=null,mode=null){
    icon.style.color=t?.color||types[k][3];
    icon.style.filter=k==='block'?'drop-shadow(0 0 '+o.light*.65+'px '+t.color+')':k==='item'&&o.shiny?'drop-shadow(0 0 8px #af88e6)':'none';
    label.textContent=o.name.trim()||types[k][2];
-   hint.textContent=isRecipe?MobileRecipes.summary(o):(o.art?'Tu textura':t.label)+' · '+(k==='block'?'Luz '+o.light:k==='item'?'Pilas de '+o.stack:o.health+' de vida');
+   hint.textContent=isRecipe?MobileRecipes.summary(o):(o.art?tr('Tu textura'):t.label)+' · '+(k==='block'?tr('Luz ')+o.light:k==='item'?tr('Pilas de ')+o.stack:o.health+tr(' de vida'));
  };
- const name=field(main,isRecipe?'Nombre de la receta':'Nombre en el juego',o.name,v=>{o.name=v;if(!manual){o.slug=autoId(v);idInput.value=o.slug}redraw()});
- name.placeholder='Ej. '+types[k][2];
+ const name=field(main,isRecipe?tr('Nombre de la receta'):tr('Nombre en el juego'),o.name,v=>{o.name=v;if(!manual){o.slug=autoId(v);idInput.value=o.slug}redraw()});
+ name.placeholder=tr('Ej. ')+types[k][2];
  if(!isRecipe){
   appearance=el(main,'div','');
-  combo(appearance,isEntity?'Material del gólem':'Apariencia',textures,o.texture,v=>{o.texture=v;redraw()});
-  el(appearance,'p','El color es orientativo. Se usará la textura del juego.','slim');
+  combo(appearance,isEntity?tr('Material del gólem'):tr('Apariencia'),textures,o.texture,v=>{o.texture=v;redraw()});
+  el(appearance,'p',tr('El color es orientativo. Se usará la textura del juego.'),'slim');
   if(!isEntity&&F.root(pr,'RP'))MobileArt.render({main,el,button,o,k,redraw});
  }
  if(isRecipe){
   MobileRecipes.render({main,el,button,combo,field,check,pr,o,redraw,note});
  }else if(k==='block'){
-  range('Luz emitida',o,'light',0,15,1,' / 15',redraw);
-  range('Tiempo de rotura',o,'seconds',0.1,10,0.1,' s',redraw);
+  range(tr('Luz emitida'),o,'light',0,15,1,' / 15',redraw);
+  range(tr('Tiempo de rotura'),o,'seconds',0.1,10,0.1,' s',redraw);
  }else if(k==='item'){
-  combo(main,'Objetos por pila',[1,16,64].map(id=>({id,label:String(id)})),o.stack,v=>{o.stack=Number(v);redraw()});
-  check(main,'Brillo de encantamiento',o.shiny,v=>{o.shiny=v;redraw()});
+  combo(main,tr('Objetos por pila'),[1,16,64].map(id=>({id,label:String(id)})),o.stack,v=>{o.stack=Number(v);redraw()});
+  check(main,tr('Brillo de encantamiento'),o.shiny,v=>{o.shiny=v;redraw()});
  }else if(isEntity){
-  range('Vida',o,'health',1,200,1,' puntos',redraw);
-  combo(main,'Movimiento',[{id:0,label:'Quieto'},{id:0.1,label:'Paseo lento'},{id:0.2,label:'Paseo normal'},{id:0.35,label:'Paseo rápido'}],o.speed,v=>o.speed=Number(v));
+  range(tr('Vida'),o,'health',1,200,1,tr(' puntos'),redraw);
+  combo(main,tr('Movimiento'),[{id:0,label:tr('Quieto')},{id:0.1,label:tr('Paseo lento')},{id:0.2,label:tr('Paseo normal')},{id:0.35,label:tr('Paseo rápido')}],o.speed,v=>o.speed=Number(v));
  }
  redraw();
- const advanced=extra(old?'Identificador fijo':'Editar identificador (opcional)');
- const ns=field(advanced,'Prefijo',o.namespace,v=>o.namespace=v,48);
- idInput=field(advanced,'Identificador',o.slug,v=>{manual=true;o.slug=v},48);
+ const advanced=extra(old?tr('Identificador fijo'):tr('Editar identificador (opcional)'));
+ const ns=field(advanced,tr('Prefijo'),o.namespace,v=>o.namespace=v,48);
+ idInput=field(advanced,tr('Identificador'),o.slug,v=>{manual=true;o.slug=v},48);
  ns.disabled=idInput.disabled=!!old;ns.autocapitalize=idInput.autocapitalize='none';
- if(old)button(main,'Duplicar con otro nombre',()=>{const name=o.name.slice(0,41)+' copia';configure(k,pr,null,{...JSON.parse(JSON.stringify(o)),name,slug:autoId(name)})});
- cta('Revisar cambios',()=>protect(async()=>{
+ if(old)button(main,tr('Duplicar con otro nombre'),()=>{const name=o.name.slice(0,41)+tr(' copia');configure(k,pr,null,{...JSON.parse(JSON.stringify(o)),name,slug:autoId(name)})});
+ cta(tr('Revisar cambios'),()=>protect(async()=>{
   same(pr);o.name=o.name.trim();
-  if(!o.name){name.focus();throw Error('Escribe el nombre de tu creación.')}
+  if(!o.name){name.focus();throw Error(tr('Escribe el nombre de tu creación.'))}
   if(!o.slug&&!manual){o.slug=autoId(o.name);idInput.value=o.slug}
   if(!F.valid(o.namespace)||!F.valid(o.slug))advanced.open=true;
-  status('Comprobando los archivos…');
+  status(tr('Comprobando los archivos…'));
   const plan=await F.plan(pr,k,o,old);
   confirmPlan(k,pr,o,old,plan,key);
  }));
 }
 function confirmPlan(k,pr,o,old,plan,key,slot){
  const drafts=projectDrafts.get(pr);
- screen(()=>configure(k,pr,old,o));center('2 DE 2   /   REVISIÓN');
- el(main,'h3',o.name,'long');note(k==='script'?'Evento para '+pr.displayName:plan.id+' · '+pr.displayName);
- if(o.art){const pic=el(main,'div','','sample');MobileArt.preview(el(pic,'span','','thumb'),o);el(pic,'span','Tu textura · 16 × 16 píxeles')}
+ screen(()=>configure(k,pr,old,o));center(tr('2 DE 2   /   REVISIÓN'));
+ el(main,'h3',o.name,'long');note(k==='script'?tr('Evento para ')+pr.displayName:plan.id+' · '+pr.displayName);
+ if(o.art){const pic=el(main,'div','','sample');MobileArt.preview(el(pic,'span','','thumb'),o);el(pic,'span',tr('Tu textura · 16 × 16 píxeles'))}
  info(k==='recipe'?MobileRecipes.summary(o):k==='script'?FlowModel.summary(o):
-   k==='entity'?'Gólem de un bloque de altura. Incluye huevo de aparición y '+(o.speed?'animación al caminar.':'posición fija.'):
-   k==='block'?'Bloque de construcción. Emite '+o.light+' de luz y tarda '+o.seconds+' s en romperse como base.':
-   'Objeto con pilas de '+o.stack+(o.shiny?' y brillo.':' sin brillo.'));
+   k==='entity'?tr('Gólem de un bloque de altura. Incluye huevo de aparición y ')+(o.speed?tr('animación al caminar.'):tr('posición fija.')):
+   k==='block'?tr('Bloque de construcción. Emite ')+o.light+tr(' de luz y tarda ')+o.seconds+tr(' s en romperse como base.'):
+   tr('Objeto con pilas de ')+o.stack+(o.shiny?tr(' y brillo.'):tr(' sin brillo.')));
  if(k==='script'){
   MobileFlowUI.outline({main,el,o,pr});
-  button(main,'Probar recorrido',()=>{
+  button(main,tr('Probar recorrido'),()=>{
    const parent=el(main,'div','','card');
    main.querySelector('.preview-steps').replaceWith(parent);
    const names=MobileFlowUI.materialNames(MobileFlowUI.assets(pr));
@@ -308,68 +309,68 @@ function confirmPlan(k,pr,o,old,plan,key,slot){
   },'block preview-steps');
   if(plan.unverified?.length){
    const warning=el(main,'div','','hint long');
-   el(warning,'b','Revisa estos identificadores','warning');
-   el(warning,'p','No se encontraron en el catálogo disponible ni en las fichas del proyecto. Si vienen de otro paquete, puedes continuar.');
+   el(warning,'b',tr('Revisa estos identificadores'),'warning');
+   el(warning,'p',tr('No se encontraron en el catálogo disponible ni en las fichas del proyecto. Si vienen de otro paquete, puedes continuar.'));
    for(const id of plan.unverified)el(warning,'div',id,'id');
-   button(warning,'Volver a editar',()=>configure(k,pr,old,o),'flat');
+   button(warning,tr('Volver a editar'),()=>configure(k,pr,old,o),'flat');
   }
-  if(!plan.ops.length)note('Solo se modificará la ficha del evento. El código no cambia.');
+  if(!plan.ops.length)note(tr('Solo se modificará la ficha del evento. El código no cambia.'));
  }
- const changes=extra('Ver archivos ('+plan.ops.length+')');changes.hidden=!plan.ops.length;
+ const changes=extra(tr('Ver archivos (')+plan.ops.length+')');changes.hidden=!plan.ops.length;
  for(const op of plan.ops){
   const line=el(changes,'details','');
-  el(line,'summary',(op.before===null?'Nuevo':op.after===null?'Eliminar':'Actualizar')+' · '+op.path);
+  el(line,'summary',(op.before===null?tr('Nuevo'):op.after===null?tr('Eliminar'):tr('Actualizar'))+' · '+op.path);
   const value=op.after??op.before;
   if(typeof value==='string')el(line,'pre',value);
   else MobileArt.preview(el(line,'div','','thumb'),op.after?o:old);
  }
- if(plan.activate)info('El proyecto aún no usa scripts. Se creará scripts/main.js y se añadirá @minecraft/server 2.12.0 al manifiesto, conservando sus UUID.');
- else if(k==='script'&&!old)note('Se añadirá una línea de importación al script inicial para activar el evento.');
- cta(plan.activate?'Activar y añadir evento':old?'Guardar cambios':'Añadir al proyecto',()=>protect(async()=>{
-   same(pr);status('Guardando…');const rows=F.records(pr);
+ if(plan.activate)info(tr('El proyecto aún no usa scripts. Se creará scripts/main.js y se añadirá @minecraft/server 2.12.0 al manifiesto, conservando sus UUID.'));
+ else if(k==='script'&&!old)note(tr('Se añadirá una línea de importación al script inicial para activar el evento.'));
+ cta(plan.activate?tr('Activar y añadir evento'):old?tr('Guardar cambios'):tr('Añadir al proyecto'),()=>protect(async()=>{
+   same(pr);status(tr('Guardando…'));const rows=F.records(pr);
    const warning=await F.commit(pr,plan.ops);
    let recorded=true;
    try{F.remember(pr,k,o)}catch{recorded=false}
    let caution='';
    if(slot&&recorded){
-    try{book(pr).forget(slot)}catch{caution='El evento se guardó, pero queda una copia en Borradores.'}
+    try{book(pr).forget(slot)}catch{caution=tr('El evento se guardó, pero queda una copia en Borradores.')}
    }
-   drafts.delete(key);screen(start);center('GUARDADO EN '+pr.displayName.toUpperCase());
+   drafts.delete(key);screen(start);center(tr('GUARDADO EN ')+pr.displayName.toUpperCase());
    el(main,'h3',o.name,'signal long');
    if(k==='recipe'){
     info(MobileRecipes.summary(o));
-    note('Activa el add-on en un mundo y combina los ingredientes en una mesa de trabajo.');
+    note(tr('Activa el add-on en un mundo y combina los ingredientes en una mesa de trabajo.'));
    }else if(k==='script'){
-    info(FlowModel.summary(o)+'. Activa el paquete y prueba el evento en un mundo.');
-    if(FlowModel.root(o.flow).event==='sneak'&&o.flow.nodes.some(n=>n.type==='item'))note('Con el objeto elegido en la mano principal, pulsa Agacharse.');
+    info(FlowModel.summary(o)+tr('. Activa el paquete y prueba el evento en un mundo.'));
+    if(FlowModel.root(o.flow).event==='sneak'&&o.flow.nodes.some(n=>n.type==='item'))note(tr('Con el objeto elegido en la mano principal, pulsa Agacharse.'));
    }
    else{
-    note('Activa el add-on y prueba este comando en un mundo con trucos.');
+    note(tr('Activa el add-on y prueba este comando en un mundo con trucos.'));
     const cmd=(k==='entity'?'/summon ':'/give @s ')+plan.id+(k==='entity'?'':' 1');
-    el(main,'pre',cmd);button(main,'Copiar comando',()=>copy(cmd));
+    el(main,'pre',cmd);button(main,tr('Copiar comando'),()=>copy(cmd));
    }
-   if(k==='block'||k==='item')button(main,'Crear receta para '+o.name,()=>{
-    const text='Fabricar '+o.name.slice(0,38);
+   if(k==='block'||k==='item')button(main,tr('Crear receta para ')+o.name,()=>{
+    const text=tr('Fabricar ')+o.name.slice(0,38);
     const recipe={...MobileRecipes.defaults(pr),name:text,slug:autoId(text),namespace:o.namespace,result:plan.id,labels:{[plan.id]:o.name}};
     configure('recipe',pr,null,recipe);
    });
-   if(k==='item'||k==='block')button(main,k==='item'?'Crear habilidad para '+o.name:'Crear evento al romper '+o.name,async()=>{
+   if(k==='item'||k==='block')button(main,k==='item'?tr('Crear habilidad para ')+o.name:tr('Crear evento al romper ')+o.name,async()=>{
     await F.entryPoint(pr);same(pr);
     fromTemplate(pr,k==='item'?'gem':'gift',{id:plan.id,name:o.name});
    });
-   button(main,'Exportar .mcaddon',()=>exportAddon(pr),'primary block');
-   button(main,'Crear otra cosa',start);
-   button(main,'Guardar como plantilla',()=>templates.capture(k,o));
-   button(main,'Abrir archivo en bridge',async()=>{await pr.openFile(await pr.fileSystem.getFileHandle(plan.mainPath),{isTemporary:false});close()});
-   note('Para editarlo de forma visual, vuelve a Crear y toca su nombre en Mis creaciones.');
-   button(main,'Deshacer este guardado',()=>protect(async()=>{
-     same(pr);status('Restaurando archivos…');
+   button(main,tr('Exportar .mcaddon'),()=>exportAddon(pr),'primary block');
+   button(main,tr('Crear otra cosa'),start);
+   button(main,tr('Guardar como plantilla'),()=>templates.capture(k,o));
+   button(main,tr('Abrir archivo en bridge'),async()=>{await pr.openFile(await pr.fileSystem.getFileHandle(plan.mainPath),{isTemporary:false});close()});
+   note(tr('Para editarlo de forma visual, vuelve a Crear y toca su nombre en Mis creaciones.'));
+   button(main,tr('Deshacer este guardado'),()=>protect(async()=>{
+     same(pr);status(tr('Restaurando archivos…'));
      await F.commit(pr,[...plan.ops].reverse().map(x=>({path:x.path,before:x.after,after:x.before})));
      if(recorded)F.restore(pr,rows);
      if(!slot)drafts.set(key,o);
-     configure(k,pr,old,o);status('Se deshizo el guardado. Puedes ajustar tu borrador.');
+     configure(k,pr,old,o);status(tr('Se deshizo el guardado. Puedes ajustar tu borrador.'));
    }));
-   status(recorded?caution||warning:'Se guardaron los archivos, pero no se pudo guardar la ficha local.'+(slot?' El borrador sigue disponible en Nodos.':''));
+   status(recorded?caution||warning:tr('Se guardaron los archivos, pero no se pudo guardar la ficha local.')+(slot?tr(' El borrador sigue disponible en Nodos.'):''));
  }));
 }
 const templates=installTemplates({main,dialog,el,button,field,combo,check,catalog,project,screen,start,quick,autoId,symbol,types,status,

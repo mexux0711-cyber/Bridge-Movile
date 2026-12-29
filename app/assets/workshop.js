@@ -1,7 +1,8 @@
 // Android creator workshop for bridge. 2.7.54 — GPL-3.0, IMe
 (() => {
 'use strict';
-const labels={blocks:'Bloques',items:'Objetos',entities:'Entidades',biomes:'Biomas',effects:'Efectos',enchantments:'Encantamientos',dimensions:'Dimensiones'};
+const tr=BridgeLocale.text;
+const labels={blocks:tr('Bloques'),items:tr('Objetos'),entities:tr('Entidades'),biomes:tr('Biomas'),effects:tr('Efectos'),enchantments:tr('Encantamientos'),dimensions:tr('Dimensiones')};
 const groups=Object.keys(labels);
 const storageKey='bridge.mobile.catalog.2';
 const host=document.createElement('div');
@@ -15,9 +16,13 @@ function syncTheme(){
 new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['class']});
 syncTheme();
 root.innerHTML=`<link rel="stylesheet" href="/workshop.css"><link rel="stylesheet" href="/flow-editor.css"><link rel="stylesheet" href="/flow-canvas.css"><link rel="stylesheet" href="/template-ui.css">
-<dialog aria-label="Taller de creación"><header><div>Taller de creación</div><button id="close" aria-label="Cerrar" title="Cerrar">×</button></header>
+<dialog><header><div></div><button id="close">×</button></header>
 <nav></nav><main></main><footer role="status"></footer></dialog>`;
 const $=s=>root.querySelector(s), dialog=$('dialog'), main=$('main'), footer=$('footer');
+$('header div').textContent=tr('Taller de creación');
+dialog.setAttribute('aria-label',tr('Taller de creación'));
+$('#close').setAttribute('aria-label',tr('Cerrar'));
+$('#close').title=tr('Cerrar');
 let app, currentTab, generation=0;
 function el(parent,tag,text,cls=''){
  const n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n;
@@ -26,7 +31,7 @@ const status=text=>{footer.textContent=text};
 const h=text=>el(main,'h3',text), p=text=>el(main,'p',text);
 function button(parent,text,fn,cls='block'){
  const b=el(parent,'button',text,cls);
- b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status(e.message||'No se pudo completar la acción.')}finally{b.disabled=false}};
+ b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status(e.message||tr('No se pudo completar la acción.'))}finally{b.disabled=false}};
  return b;
 }
 function close(){dialog.close()}
@@ -34,17 +39,17 @@ $('#close').onclick=()=>{if(!creator.locked())close()};
 function project(){return app.isNoProjectSelected?null:app.project}
 function requireSaved(){
  const pr=project();
- if(!pr)throw Error('Abre un proyecto primero.');
+ if(!pr)throw Error(tr('Abre un proyecto primero.'));
  return pr;
 }
 async function backup(){
  const pr=requireSaved();
- status('Preparando una copia de los archivos guardados…');
+ status(tr('Preparando una copia de los archivos guardados…'));
  const {mobileBackup}=await import('/assets/main-eeb31a7b.js');
  const bytes=await mobileBackup(pr,CreationFiles.backupCards(pr));
  const a=document.createElement('a');a.download=pr.name+'.brproject';a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
  a.click();URL.revokeObjectURL(a.href);
- status('Elige dónde guardar la copia en Android.');
+ status(tr('Elige dónde guardar la copia en Android.'));
 }
 function importButton(parent){
  const picker=el(parent,'input','');picker.type='file';picker.hidden=true;
@@ -52,91 +57,91 @@ function importButton(parent){
  picker.onchange=async()=>{
   const file=picker.files?.[0];picker.value='';
   if(!file||!parent.isConnected||!dialog.open)return;
-  if(!/\.brproject$/i.test(file.name)){status('Elige una copia que termine en .brproject.');return}
+  if(!/\.brproject$/i.test(file.name)){status(tr('Elige una copia que termine en .brproject.'));return}
   try{
    await creator.protect(async()=>{
     const active=project(), {mobileOpenCopy}=await import('/assets/main-eeb31a7b.js');
-    status('Abriendo la copia…');
+    status(tr('Abriendo la copia…'));
     await mobileOpenCopy(file);
-    if(!project()||project()===active)throw Error('No se abrió la copia. Comprueba que sea válida y tenga un nombre de proyecto diferente.');
+    if(!project()||project()===active)throw Error(tr('No se abrió la copia. Comprueba que sea válida y tenga un nombre de proyecto diferente.'));
    });
    await show('Crear',true);
-  }catch(e){status(e.message||'No se pudo abrir la copia.')}
+  }catch(e){status(e.message||tr('No se pudo abrir la copia.'))}
  };
- button(parent,'Abrir copia .brproject',()=>picker.click());
+ button(parent,tr('Abrir copia .brproject'),()=>picker.click());
 }
 function projects(){
- button(main,"Inicio rápido",()=>{show('Crear').then(()=>creator.quick())},'primary block');
+ button(main,tr("Inicio rápido"),()=>{show('Crear').then(()=>creator.quick())},'primary block');
  importButton(main);
- button(main,'+  Nuevo proyecto',()=>{close();app.windows.createProject.open()},'block');
+ button(main,tr('+  Nuevo proyecto'),()=>{close();app.windows.createProject.open()},'block');
  const active=project();
  if(active){
-  h('Proyecto abierto');
+  h(tr('Proyecto abierto'));
   const card=el(main,'div',active.displayName,'card');
-  el(card,'div','Objetivo '+(active.config.get().targetVersion||'sin definir'),'meta');
-  button(main,'Exportar .mcaddon',()=>creator.exportAddon(active));
-  button(main,'Guardar copia .brproject',()=>creator.protect(backup));
-  p('Guarda primero los archivos abiertos. La copia incluye las fichas del taller y los dibujos guardados. El .mcaddon sirve para jugar.');
+  el(card,'div',tr('Objetivo ')+(active.config.get().targetVersion||tr('sin definir')),'meta');
+  button(main,tr('Exportar .mcaddon'),()=>creator.exportAddon(active));
+  button(main,tr('Guardar copia .brproject'),()=>creator.protect(backup));
+  p(tr('Guarda primero los archivos abiertos. La copia incluye las fichas del taller y los dibujos guardados. El .mcaddon sirve para jugar.'));
  }
- h('Mis proyectos · '+app.projects.length);
- if(!app.projects.length)p('Crea un proyecto con un paquete de comportamiento o de recursos. Los proyectos quedan en este dispositivo.');
+ h(tr('Mis proyectos · ')+app.projects.length);
+ if(!app.projects.length)p(tr('Crea un proyecto con un paquete de comportamiento o de recursos. Los proyectos quedan en este dispositivo.'));
  for(const pr of app.projects){
   const b=button(main,pr.displayName,async()=>{
     if(pr!==project())await app.projectManager.selectProject(pr.name);
     close();
   });
-  el(b,'span',pr===active?'Abierto':pr.name,'meta');
+  el(b,'span',pr===active?tr('Abierto'):pr.name,'meta');
  }
 }
 async function review(token){
  const pr=project();
- if(!pr){p('Abre un proyecto para revisar sus manifiestos.');return}
+ if(!pr){p(tr('Abre un proyecto para revisar sus manifiestos.'));return}
  h(pr.displayName);
- p('Se revisan los archivos guardados. Toca una ruta para abrirla en el editor.');
+ p(tr('Se revisan los archivos guardados. Toca una ruta para abrirla en el editor.'));
  const packs=[],issues=[],files=[];
  for(const folder of new Set(Object.values(pr.config.getAvailablePacks()))){
   if(typeof folder!=='string'||!folder.startsWith(pr.projectPath+'/'))continue;
   const base=folder.slice(pr.projectPath.length+1).replace(/\/$/,'');
   if(base.split('/').some(x=>!x||x==='..'||x==='.'))continue;
   const path=base+'/manifest.json', fs=pr.fileSystem;
-  if(!await fs.fileExists(path)){issues.push({path,level:'error',message:'No se encontró el manifiesto en esta carpeta.'});continue}
+  if(!await fs.fileExists(path)){issues.push({path,level:'error',message:tr('No se encontró el manifiesto en esta carpeta.')});continue}
   files.push(path);
   try{
    const data=await fs.readJSON(path);
    packs.push({path,data,exists:f=>fs.fileExists(base+'/'+f)});
    if(Array.isArray(data?.dependencies)&&data.dependencies.some(d=>d?.version==='1.0.0-beta'&&d.module_name==='@minecraft/server')){
-     issues.push({path,level:'info',message:'Este proyecto usa la API antigua 1.0.0-beta. Revisa los scripts antes de cambiar su versión.'});
+     issues.push({path,level:'info',message:tr('Este proyecto usa la API antigua 1.0.0-beta. Revisa los scripts antes de cambiar su versión.')});
    }
-  }catch{issues.push({path,level:'error',message:'No se pudo leer el JSON. Revisa comillas, comas y llaves.'})}
+  }catch{issues.push({path,level:'error',message:tr('No se pudo leer el JSON. Revisa comillas, comas y llaves.')})}
  }
  issues.push(...await validatePacks(packs));
  if(token!==generation)return;
- if(!issues.length&&packs.length)el(main,'div','Sin problemas en las comprobaciones de manifiestos.','card');
- if(!issues.length&&!packs.length)p('No hay paquetes configurados que se puedan revisar.');
+ if(!issues.length&&packs.length)el(main,'div',tr('Sin problemas en las comprobaciones de manifiestos.'),'card');
+ if(!issues.length&&!packs.length)p(tr('No hay paquetes configurados que se puedan revisar.'));
  for(const item of issues){
   const card=el(main,'div','','card');
-  el(card,'b',({error:'Error',warning:'Aviso',info:'Nota'})[item.level]+' · '+item.path,item.level);
+  el(card,'b',({error:tr('Error'),warning:tr('Aviso'),info:tr('Nota')})[item.level]+' · '+item.path,item.level);
   el(card,'div',item.message);
  }
  for(const path of files){
   button(main,path,async()=>{
-   if(project()!==pr)throw Error('El proyecto cambió. Vuelve a revisar.');
+   if(project()!==pr)throw Error(tr('El proyecto cambió. Vuelve a revisar.'));
    await pr.openFile(await pr.fileSystem.getFileHandle(path),{isTemporary:false});close()
   });
  }
- button(main,'Volver a revisar',()=>show('Revisar'));
- h('Bloques y objetos');
- p('Busca componentes antiguos, ID repetidos y archivos que no se pueden leer. Las versiones antiguas pueden seguir funcionando.');
+ button(main,tr('Volver a revisar'),()=>show('Revisar'));
+ h(tr('Bloques y objetos'));
+ p(tr('Busca componentes antiguos, ID repetidos y archivos que no se pueden leer. Las versiones antiguas pueden seguir funcionando.'));
  const findings=el(main,'div','');
- button(main,'Comprobar compatibilidad',async()=>{
+ button(main,tr('Comprobar compatibilidad'),async()=>{
   const active=()=>generation===token&&dialog.open&&project()===pr;
   findings.replaceChildren();
-  status('Revisando…');
-  const result=await MobileChecks.scan(pr,active,n=>status(n+' archivos revisados…'));
+  status(tr('Revisando…'));
+  const result=await MobileChecks.scan(pr,active,n=>status(n+tr(' archivos revisados…')));
   if(!active()||!result)return;
   status('');let visible=0;
   const {total,findings:problems}=result;
-  el(findings,'p',total?total+' archivos revisados · '+problems.length+' con avisos':'No hay archivos de bloque u objeto.');
+  el(findings,'p',total?total+tr(' archivos revisados · ')+problems.length+tr(' con avisos'):tr('No hay archivos de bloque u objeto.'));
   function more(){
    for(const issue of problems.slice(visible,visible+12)){
     const card=el(findings,'div','','card');
@@ -144,15 +149,15 @@ async function review(token){
     for(const text of issue.notes)el(card,'p',text,'long');
    }
    visible+=12;
-   if(problems.length>visible){const b=button(findings,'Mostrar más',()=>{b.remove();more()})}
+   if(problems.length>visible){const b=button(findings,tr('Mostrar más'),()=>{b.remove();more()})}
   }
   more();findings.scrollIntoView({block:'nearest'});
  });
- p('Comprueba UUID, versiones, dependencias y rutas de scripts. No ejecuta ni modifica archivos.');
+ p(tr('Comprueba UUID, versiones, dependencias y rutas de scripts. No ejecuta ni modifica archivos.'));
 }
 let builtin;
 function tagParts(tag){
- if(typeof tag!=='string'||!/^v1\.\d{1,3}\.\d{1,3}\.\d{1,4}$/.test(tag))throw Error('Versión no reconocida.');
+ if(typeof tag!=='string'||!/^v1\.\d{1,3}\.\d{1,3}\.\d{1,4}$/.test(tag))throw Error(tr('Versión no reconocida.'));
  return tag.slice(1).split('.').map(Number);
 }
 function cmp(a,b){
@@ -164,7 +169,7 @@ function validate(c){
  tagParts(c.tag);
  for(const k of groups){
   const ids=c.groups[k];
-  if(!Array.isArray(ids)||ids.length<Math.ceil(builtin.groups[k].length*.8)||ids.length>16000||!ids.every(id=>typeof id==='string'&&/^minecraft:[a-z0-9_]{1,120}$/.test(id)))throw Error('Catálogo incompleto o incompatible. Se conserva la copia local.');
+  if(!Array.isArray(ids)||ids.length<Math.ceil(builtin.groups[k].length*.8)||ids.length>16000||!ids.every(id=>typeof id==='string'&&/^minecraft:[a-z0-9_]{1,120}$/.test(id)))throw Error(tr('Catálogo incompleto o incompatible. Se conserva la copia local.'));
  }
  return c;
 }
@@ -178,28 +183,28 @@ async function copy(id){
  catch{
   const a=el(main,'textarea',id);a.select();
   const success=document.execCommand('copy');a.remove();
-  if(!success)throw Error('No se pudo copiar. Mantén pulsado el texto.');
+  if(!success)throw Error(tr('No se pudo copiar. Mantén pulsado el texto.'));
  }
- status('Copiado · '+id);
+ status(tr('Copiado · ')+id);
 }
 async function lookup(token){
  const c=await catalog();if(token!==generation)return;
- const input=el(main,'input','');input.type='search';input.placeholder='Buscar por ID, ej. cherry o minecraft:oak';input.setAttribute('aria-label','Buscar identificador');
- const select=el(main,'select','');select.setAttribute('aria-label','Categoría');
- select.add(new Option('Todas las categorías',''));for(const k of groups)select.add(new Option(labels[k],k));
+ const input=el(main,'input','');input.type='search';input.placeholder=tr('Buscar por ID, ej. cherry o minecraft:oak');input.setAttribute('aria-label',tr('Buscar identificador'));
+ const select=el(main,'select','');select.setAttribute('aria-label',tr('Categoría'));
+ select.add(new Option(tr('Todas las categorías'),''));for(const k of groups)select.add(new Option(labels[k],k));
  const count=p(''),list=el(main,'div','');
  let shown=40;
  function render(){
   const q=input.value.toLowerCase().trim().replaceAll(' ','_');
   const rows=[];
   for(const k of select.value?[select.value]:groups)for(const id of c.groups[k])if(id.includes(q))rows.push([k,id]);
-  count.textContent=rows.length+' resultados · '+c.tag+' · Toca para copiar';
+  count.textContent=rows.length+tr(' resultados · ')+c.tag+tr(' · Toca para copiar');
   list.replaceChildren();
   for(const [key,id] of rows.slice(0,shown)){
    const b=button(list,id,()=>copy(id),'block id');
    el(b,'span',labels[key],'meta');
   }
-  if(rows.length>shown)button(list,'Mostrar más',()=>{shown+=40;render()});
+  if(rows.length>shown)button(list,tr('Mostrar más'),()=>{shown+=40;render()});
  }
  input.oninput=select.onchange=()=>{shown=40;render()};render()
 }
@@ -210,39 +215,38 @@ async function remote(url){
   if(!r.ok||Number(r.headers.get('content-length'))>4000000)throw Error();
   const text=await r.text();if(text.length>4000000)throw Error();
   return JSON.parse(text);
- }catch{throw Error('No se pudo consultar GitHub. Se conserva el catálogo local.')}finally{clearTimeout(timer)}
+ }catch{throw Error(tr('No se pudo consultar GitHub. Se conserva el catálogo local.'))}finally{clearTimeout(timer)}
 }
 async function dataPage(token){
  const c=await catalog();if(token!==generation)return;
- h('Catálogo de Minecraft');
- const card=el(main,'div','Mojang · '+c.tag,'card');
- el(card,'span',groups.reduce((n,g)=>n+c.groups[g].length,0)+' entradas en 7 categorías','meta');
- p('Busca una publicación estable en GitHub. Solo se descargan datos para el buscador de IDs. No se envían archivos del proyecto.');
- button(main,'Buscar actualización',async()=>{
-   status('Consultando bedrock-samples…');
+ h(tr('Idioma'));
+ button(main,tr('Cambiar idioma')+' · '+BridgeLocale.name,()=>BridgeLocale.open());
+ h(tr('Catálogo de Minecraft'));
+ const card=el(main,'div',tr('Mojang · ')+c.tag,'card');
+ el(card,'span',groups.reduce((n,g)=>n+c.groups[g].length,0)+tr(' entradas en 7 categorías'),'meta');
+ p(tr('Busca una publicación estable en GitHub. Solo se descargan datos para el buscador de IDs. No se envían archivos del proyecto.'));
+ button(main,tr('Buscar actualización'),async()=>{
+   status(tr('Consultando bedrock-samples…'));
    const r=await remote('https://api.github.com/repos/Mojang/bedrock-samples/releases/latest');
    if(token!==generation)return;
-   if(r.draft!==false||r.prerelease!==false)throw Error('La versión no es estable.');
-   if(cmp(r.tag_name,c.tag)<=0){status('Ya tienes el catálogo más reciente publicado.');return}
-   const tag=r.tag_name;status('Leyendo identificadores de '+tag+'…');
+   if(r.draft!==false||r.prerelease!==false)throw Error(tr('La versión no es estable.'));
+   if(cmp(r.tag_name,c.tag)<=0){status(tr('Ya tienes el catálogo más reciente publicado.'));return}
+   const tag=r.tag_name;status(tr('Leyendo identificadores de ')+tag+'…');
    const next={tag,groups:{}};
    await Promise.all(groups.map(async k=>{
     const file=await remote('https://raw.githubusercontent.com/Mojang/bedrock-samples/'+tag+'/metadata/vanilladata_modules/mojang-'+k+'.json');
-    if(!Array.isArray(file.data_items))throw Error('Formato de datos desconocido.');
+    if(!Array.isArray(file.data_items))throw Error(tr('Formato de datos desconocido.'));
     next.groups[k]=[...new Set(file.data_items.map(x=>x.name))].sort();
    }));
    validate(next);
    if(token!==generation)return;
-   localStorage.setItem(storageKey,JSON.stringify(next));await show('Datos');status('Catálogo actualizado.');
+   localStorage.setItem(storageKey,JSON.stringify(next));await show('Datos');status(tr('Catálogo actualizado.'));
  },'primary block');
- if(c!==builtin)button(main,'Restaurar catálogo incluido',()=>{localStorage.removeItem(storageKey);return show('Datos')});
- h('Idioma de bridge');
- p('Se detecta el español del dispositivo. Para elegir otro idioma abre Ajustes en bridge.');
- button(main,'Usar bridge en español',async()=>{const {editorSpanish}=await import('/assets/main-eeb31a7b.js');await editorSpanish();status('Guarda tus cambios y cierra la app por completo. El idioma cambiará cuando vuelvas a abrirla.')});
- h('Datos del editor');
- p('Objetivos hasta 1.26.70. Esquemas base de bridge hasta 1.26.20, ampliados con identificadores de 1.26.70. Las reglas de componentes nuevos pueden faltar.');
- p('Para nuevos proyectos con Behavior Pack y objetivo 1.26.70, elige Script API estable. Desactiva GameTest experimental para mostrar la opción.');
- p('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y ejemplos incluidos forman parte de la APK. Actualiza la galería desde Crear → Plantillas → Comunidad.');
+ if(c!==builtin)button(main,tr('Restaurar catálogo incluido'),()=>{localStorage.removeItem(storageKey);return show('Datos')});
+ h(tr('Datos del editor'));
+ p(tr('Objetivos hasta 1.26.70. Esquemas base de bridge hasta 1.26.20, ampliados con identificadores de 1.26.70. Las reglas de componentes nuevos pueden faltar.'));
+ p(tr('Para nuevos proyectos con Behavior Pack y objetivo 1.26.70, elige Script API estable. Desactiva GameTest experimental para mostrar la opción.'));
+ p(tr('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y ejemplos incluidos forman parte de la APK. Actualiza la galería desde Crear → Plantillas → Comunidad.'));
 }
 const creator=installCreator({main,dialog,root,el,button,status,copy,project,show,close,importButton,catalog,getApp:()=>app});
 const tabs={'Crear':creator.start,'Nodos':creator.nodes,'Proyectos':projects,'Revisar':review,'IDs':lookup,'Datos':dataPage};
@@ -252,8 +256,8 @@ async function show(tab,freshImport=false){
  const token=++generation;
  status('');main.replaceChildren();main.scrollTop=0;
  for(const b of $('nav').children){
-  b.className=b.textContent===tab?'active':'';
-  if(b.textContent===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  b.className=b.dataset.tab===tab?'active':'';
+  if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  let recovered=0;
  if(project()&&(tab==='Crear'||tab==='Nodos'||tab==='Proyectos')){
@@ -262,23 +266,25 @@ async function show(tab,freshImport=false){
  if(generation!==token||!dialog.open)return;
  try{
   await tabs[tab](token);
-  if(generation===token&&recovered)status(recovered>0?'Fichas recuperadas de tu copia · '+recovered:'No se pudieron leer las fichas del taller. Los archivos se conservan.');
+  if(generation===token&&recovered)status(recovered>0?tr('Fichas recuperadas de tu copia · ')+recovered:tr('No se pudieron leer las fichas del taller. Los archivos se conservan.'));
  }catch(e){if(token===generation)status(e.message)}
 }
 for(const tab of Object.keys(tabs)){
- const b=button($('nav'),tab,()=>show(tab),'');
- if(tab==='Nodos')b.setAttribute('aria-label','Editor de nodos');
+ const b=button($('nav'),tr(tab),()=>show(tab),'');b.dataset.tab=tab;
+ if(tab==='Nodos')b.setAttribute('aria-label',tr('Editor de nodos'));
 }
 dialog.onclose=()=>{creator.reset();generation++};
-window.closeWorkshop=()=>{if(!dialog.open)return false;if(creator.onBack())return true;close();return true};
+window.workshopBusy=creator.locked;
+window.closeWorkshop=()=>{if(BridgeLocale.close())return true;if(!dialog.open)return false;if(creator.onBack())return true;close();return true};
 window.openWorkshop=async preferred=>{
+ if(BridgeLocale.close())return;
  if(dialog.open){if(dialog.classList.contains('flow-focus'))window.closeWorkshop();else if(!creator.locked())close();return}
- syncTheme();dialog.showModal();main.replaceChildren();status('Abriendo el taller…');
+ syncTheme();dialog.showModal();main.replaceChildren();status(tr('Abriendo el taller…'));
  try{
   const {A}=await import('/assets/main-eeb31a7b.js');app=await A.getApp();
   await app.projectManager.projectReady.fired;
   if(dialog.open)await show(preferred||currentTab||'Proyectos');
- }catch{status('Espera a que termine de cargar bridge y vuelve a abrir el taller.')}
+ }catch{status(tr('Espera a que termine de cargar bridge y vuelve a abrir el taller.'))}
 };
 
 })();

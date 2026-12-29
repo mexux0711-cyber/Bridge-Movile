@@ -2,6 +2,7 @@
 // Bedrock uses atlas keys in the BP and extensionless texture paths in the RP.
 (() => {
   'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
   const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
   const own = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
   const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -10,7 +11,7 @@
     const block = kind === 'block';
     if ((!block && kind !== 'item') || ![o.namespace, o.slug].every(
       s => typeof s === 'string' && /^[a-z][a-z0-9_]{0,47}$/.test(s)
-    )) throw Error('Revisa el identificador antes de guardar tu dibujo.');
+    )) throw Error(tr('Revisa el identificador antes de guardar tu dibujo.'));
     // Prefixing the namespace length distinguishes a_b:c from a:b_c.
     const key = 'bm_' + (block ? 'b_' : 'i_') + o.namespace.length + '_' + o.namespace + '_' + o.slug;
     return {
@@ -53,12 +54,12 @@
         sep = m.index;
       } else if (depth === 1 && !member) {
         const name = JSON.parse(token);
-        if (keys.has(name)) throw Error('Clave repetida');
+        if (keys.has(name)) throw Error(tr('Clave repetida'));
         member = {start: m.index, value: text.indexOf(':', tokens.lastIndex) + 1, sep};
         keys.set(name, member);
       }
     }
-    throw Error('Falta el final');
+    throw Error(tr('Falta el final'));
   }
 
   function loadAtlas(before, spec) {
@@ -71,7 +72,7 @@
       const layout = members(before, root.keys.get('texture_data').value);
       return {data: atlas.texture_data, layout};
     } catch {
-      throw Error('No puedo actualizar ' + spec.file + ' sin riesgo de perder datos. Conserva el archivo y elige una apariencia del juego.');
+      throw Error(tr('No puedo actualizar ') + spec.file + tr(' sin riesgo de perder datos. Conserva el archivo y elige una apariencia del juego.'));
     }
   }
 
@@ -131,9 +132,9 @@
 
   async function plan({pr, kind, o, old, ops, paths, read}) {
     if (!o.art && !old?.art) return;
-    if (!paths.RP) throw Error('Para guardar un dibujo necesitas un paquete de recursos. Inicio rápido incluye uno.');
+    if (!paths.RP) throw Error(tr('Para guardar un dibujo necesitas un paquete de recursos. Inicio rápido incluye uno.'));
     const spec = descriptor(kind, o);
-    if (old && descriptor(kind, old).key !== spec.key) throw Error('Conserva el identificador de la creación original.');
+    if (old && descriptor(kind, old).key !== spec.key) throw Error(tr('Conserva el identificador de la creación original.'));
     const path = paths.RP + '/textures/' + spec.file;
     const image = paths.RP + '/' + spec.texture + '.png';
     const before = await read(pr.fileSystem, path);
@@ -143,17 +144,17 @@
     let after = before;
     for (const [key, other] of Object.entries(data)) {
       if (key !== spec.key && (key.toLowerCase() === spec.key || references(other, spec.texture)))
-        throw Error('Otra textura usa esa ruta. Elige otro nombre o duplica la creación.');
+        throw Error(tr('Otra textura usa esa ruta. Elige otro nombre o duplica la creación.'));
     }
     if (old?.art) {
       MobileArt.validate(old, kind);
       if (!object(entry) || Object.keys(entry).length !== 1 || entry.textures !== spec.texture ||
           !(await matches(bytes, MobileArt.png(old, kind))))
-        throw Error('El dibujo cambió fuera del taller. Para protegerlo, duplica la creación con otro nombre.');
+        throw Error(tr('El dibujo cambió fuera del taller. Para protegerlo, duplica la creación con otro nombre.'));
       if (!o.art) after = remove(before, layout, spec.key);
     } else {
       if (own(data, spec.key) || bytes !== null)
-        throw Error('Ya hay una textura con ese nombre. Elige otro nombre o duplica la creación.');
+        throw Error(tr('Ya hay una textura con ese nombre. Elige otro nombre o duplica la creación.'));
       after = add(before, layout, spec, o.namespace);
     }
     if (o.art) MobileArt.validate(o, kind);

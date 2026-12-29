@@ -3,13 +3,14 @@
 // Vanilla resource paths, without copies of the images.
 (() => {
   'use strict';
+const tr=globalThis.BridgeLocale?.text||(s=>s);
   const textures = [
-    {id:'copper_block',label:'Cobre',color:'#C87351'},
-    {id:'amethyst_block',label:'Amatista',color:'#9669C3'},
-    {id:'diamond_block',label:'Diamante',color:'#54DDD1'},
-    {id:'emerald_block',label:'Esmeralda',color:'#27C565'},
-    {id:'gold_block',label:'Oro',color:'#FADA43'},
-    {id:'iron_block',label:'Hierro',color:'#D5D8DB'}
+    {id:'copper_block',label:tr('Cobre'),color:'#C87351'},
+    {id:'amethyst_block',label:tr('Amatista'),color:'#9669C3'},
+    {id:'diamond_block',label:tr('Diamante'),color:'#54DDD1'},
+    {id:'emerald_block',label:tr('Esmeralda'),color:'#27C565'},
+    {id:'gold_block',label:tr('Oro'),color:'#FADA43'},
+    {id:'iron_block',label:tr('Hierro'),color:'#D5D8DB'}
   ];
   // Map each face to the 16 × 16 material rather than using a cuboid UV strip.
   function cube(origin,size,detail=false) {
@@ -42,13 +43,13 @@
   }
   function build({id,texture,health,speed}){
     if(typeof id!=='string'||!/^(?!minecraft:)[a-z0-9_]+:[a-z0-9_]+$/.test(id))
-      throw Error('Usa un identificador como taller:golem_de_cobre.');
+      throw Error(tr('Usa un identificador como taller:golem_de_cobre.'));
     if(!Number.isInteger(health)||health<1||health>200)
-      throw Error('La vida debe ser un número entero entre 1 y 200.');
+      throw Error(tr('La vida debe ser un número entero entre 1 y 200.'));
     if(!Number.isFinite(speed)||speed<0||speed>0.5)
-      throw Error('Elige una velocidad entre 0 y 0,5.');
+      throw Error(tr('Elige una velocidad entre 0 y 0,5.'));
     const material=textures.find(t=>t.id===texture);
-    if(!material)throw Error('Elige un material para el gólem.');
+    if(!material)throw Error(tr('Elige un material para el gólem.'));
     const [ns,slug]=id.split(':');
     const geo='geometry.'+ns+'.'+slug;
     const components={
