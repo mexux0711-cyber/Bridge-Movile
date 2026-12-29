@@ -1,0 +1,125 @@
+name: Review official Bedrock definitions
+
+on:
+  schedule:
+    - cron: '17 9 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bedrock-upstream
+  cancel-in-progress: false
+
+jobs:
+  review:
+    # One source of proposals. The PC repository consumes the same reviewed inputs.
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      changed: ${{ steps.probe.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check release metadata
+        id: probe
+        env:
+          BEDROCK_READ_TOKEN: ${{ github.token }}
+        run: |
+          python3 -X utf8 bedrock/probe.py
+      - name: Verify Android editor
+        if: steps.probe.outputs.changed == 'true'
+        run: |
+          python3 -X utf8 bootstrap.py
+          python3 -X utf8 changes/test_routing.py
+          node beta9.cjs
+          node changes/manifest-worker.cjs
+          python3 -X utf8 -m unittest discover -s bedrock
+      - name: Check out PC editor
+        if: steps.probe.outputs.changed == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mexux0711-cyber/Bridge-PC
+          ref: main
+          path: build/peer
+          persist-credentials: false
+      - name: Verify Windows editor
+        if: steps.probe.outputs.changed == 'true'
+        working-directory: build/peer
+        run: |
+          python3 -X utf8 bootstrap.py
+          python3 -X utf8 changes/test_routing.py
+          node beta9.cjs
+          node changes/manifest-worker.cjs
+          python3 -X utf8 -m unittest discover -s bedrock
+      - name: Compare packaged definitions, prepare and check review data
+        if: steps.probe.outputs.changed == 'true'
+        run: |
+          python3 -X utf8 bedrock/audit.py compare --peer build/peer/app/assets/packages.zip
+          python3 -X utf8 bedrock/probe.py --prepare
+          python3 -X utf8 bedrock/audit.py report
+          python3 -X utf8 -m unittest discover -s bedrock
+          node bedrock/check-candidate.cjs bedrock/review/candidate.json
+          (cd build/peer && node bedrock/check-candidate.cjs ../../bedrock/review/candidate.json)
+      - name: Pass only static review files to the PR job
+        if: steps.probe.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: definition-review
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            bedrock/review/sources.json
+            bedrock/review/candidate.json
+            bedrock/review/diff.json
+            bedrock/review/REVIEW.md
+            bedrock/AUDIT.md
+
+  propose:
+    needs: review
+    if: needs.review.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: definition-review
+          path: review-inbox
+      - name: Open a draft PR without changing runtime definitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for file in AUDIT.md review/{sources.json,candidate.json,diff.json,REVIEW.md}; do
+            source="review-inbox/$file"
+            test -f "$source" && test ! -L "$source" || exit 1
+            test "$(stat -c %s "$source")" -lt 9000000
+            cp -- "$source" "bedrock/$file"
+            git add -- "bedrock/$file"
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          branch="automation/bedrock-$(sha256sum bedrock/review/sources.json | cut -c1-16)"
+          if test -n "$(gh pr list --state all --head "$branch" --json number --jq '.[0].number // empty')"; then
+            echo "Already proposed this upstream snapshot"
+            exit 0
+          fi
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$branch"; then
+            git switch -c "$branch"
+            git commit -m "Review Mojang Bedrock metadata changes"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --draft --head "$branch" --base main \
+            --title "Review Mojang Bedrock definitions" \
+            --body "Inspect bedrock/review/REVIEW.md, diff.json and bedrock/AUDIT.md. This draft contains data and reports only. Review both clients and test a Minecraft world before approving a separate signed update."

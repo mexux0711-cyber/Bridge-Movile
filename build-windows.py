@@ -95,10 +95,10 @@ def main():
                 sys.exit('Missing '+scheme+' signature')
         run(align,'-c','4',signed)
         info=run(TOOLS/'aapt.exe','dump','badging',signed,capture_output=True).stdout.decode('utf8')
-        if "package: name='app.ime.bridgemobile' versionCode='13' versionName='2.7.54-beta12'" not in info:
+        if "package: name='app.ime.bridgemobile' versionCode='14' versionName='2.7.54-beta13'" not in info:
             sys.exit('Unexpected package metadata')
         print(report,info.splitlines()[0])
-        signed.replace('SuperiorBridge-beta12.apk')
+        signed.replace('SuperiorBridge-beta13.apk')
 
 
 if __name__=='__main__':
