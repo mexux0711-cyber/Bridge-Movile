@@ -177,4 +177,4 @@ const dangerous=clone(item);
 dangerous.credits.toJSON=()=>{activated=true};
 assert.throws(()=>T.validate(dangerous));
 assert.equal(activated,false);
-console.log('Plantillas · tipos, vínculos, privacidad, límites y validación correctos.');
+console.log('Template model passed. Types, bindings, privacy, limits, and validation.');
