@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  p.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://localhost:8719') else r.abort())
  p.goto('http://localhost:8719/')
  p.get_by_text("New Project",exact=True).first.click(timeout=9000);p.wait_for_timeout(500)
- p.locator("input[type=text]").first.fill("Prueba");p.get_by_text("Create",exact=True).last.click(timeout=3500)
+ p.locator("input[type=text]").first.fill("Prueba");p.get_by_role("button",name="Create",exact=True).last.click(timeout=3500)
  p.get_by_text('manifest.json',exact=True).first.click(timeout=9000)
  p.wait_for_timeout(2000)
  print(p.evaluate("""async()=>{
