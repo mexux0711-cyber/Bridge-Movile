@@ -2,7 +2,9 @@
 package studio.bundle.bridgeport;
 import android.app.*;
 import android.content.*;
+import android.content.res.Configuration;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.database.Cursor;
@@ -16,6 +18,8 @@ import java.nio.charset.*;
 import java.util.concurrent.*;
 
 public class TextEditor extends Activity {
+ LinearLayout root;
+ boolean dark;
  EditText edit; TextView status;
  Uri current;String name="archivo.json",saved="",query="";
  boolean dirty,busy;
@@ -28,48 +32,83 @@ public class TextEditor extends Activity {
   }catch(Exception e){draft.failWrite(out);note("Error al guardar el borrador");}});
  };
  void note(String s){runOnUiThread(()->Toast.makeText(this,s,Toast.LENGTH_LONG).show());}
- LinearLayout row(LinearLayout parent){LinearLayout r=new LinearLayout(this);parent.addView(r);return r;}
+ void paint(){
+  Main.paint(this,root,dark);
+  status.setTextColor(Main.label(dark));
+  status.setBackgroundColor(Main.background(dark));
+  edit.setTextColor(dark?0xffededed:0xff272727);
+  edit.setHintTextColor(dark?0xffbdbdbd:0xff656565);
+  edit.setBackgroundColor(Main.background(dark));
+  edit.setHighlightColor(dark?0x770073ff:0x440073ff);
+  if(Build.VERSION.SDK_INT>=29){
+   android.graphics.drawable.GradientDrawable cursor=new android.graphics.drawable.GradientDrawable();
+   cursor.setColor(Main.BLUE);cursor.setSize(Main.dp(this,2),-1);
+   edit.setTextCursorDrawable(cursor);
+  }
+ }
+ void syncTheme(Configuration config){
+  boolean next=Main.currentDark(config);
+  if(next!=dark){dark=next;paint();}
+ }
+ public void onConfigurationChanged(Configuration config){
+  super.onConfigurationChanged(config);
+  syncTheme(config);
+ }
+ protected void onResume(){super.onResume();syncTheme(getResources().getConfiguration());}
  void update(){status.setText((dirty?"●  ":"")+name+"   ·   "+edit.length()+" caracteres");}
  void discard(Runnable r){
   if(busy)return;
   if(!dirty){r.run();return;}
-  new AlertDialog.Builder(this).setMessage("¿Descartar cambios sin guardar?").setNegativeButton("Cancelar",null)
-   .setPositiveButton("Descartar",(d,w)->r.run()).show();
+  Main.show(Main.dialog(this,dark).setMessage("¿Descartar cambios sin guardar?").setNegativeButton("Cancelar",null)
+   .setPositiveButton("Descartar",(d,w)->r.run()),dark);
  }
  public void onCreate(Bundle state){
+  dark=Main.currentDark(getResources().getConfiguration());
+  setTheme(Main.activityTheme(dark));
   super.onCreate(state);draft=new AtomicFile(new File(getFilesDir(),"draft.txt"));
-  LinearLayout root=Main.layout(this),bar=row(root);
+  root=Main.layout(this);
+  Main.Bar bar=new Main.Bar(root);
   Main.action(bar,"Abrir",()->discard(()->pick(1)));
-  Main.action(bar,"Guardar",()->{if(current==null)pick(2);else save(current,name);});
+  Main.action(bar,"Guardar",()->{if(current==null)pick(2);else save(current,name);}).setActivated(true);
   Main.action(bar,"Guardar como",()->pick(2));
-  LinearLayout tools=row(root);
+  Main.Bar tools=new Main.Bar(root);
   Main.action(tools,"Deshacer",()->edit.onTextContextMenuItem(android.R.id.undo));
   Main.action(tools,"Rehacer",()->edit.onTextContextMenuItem(android.R.id.redo));
   Main.action(tools,"Buscar",()->find());
   Main.action(tools,"JSON",()->validate());
-  status=new TextView(this);status.setTextColor(0xff91d4ff);status.setPadding(20,6,20,6);status.setSingleLine();root.addView(status);
+  int edge=Main.dp(this,14),gap=Main.dp(this,6);
+  status=new TextView(this);status.setPadding(edge,gap,edge,gap);status.setSingleLine();
+  status.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+  status.setTextSize(13);root.addView(status);
   edit=new EditText(this);edit.setSaveEnabled(false);edit.setGravity(Gravity.TOP|Gravity.START);
   edit.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
   edit.setTypeface(android.graphics.Typeface.MONOSPACE);edit.setTextSize(15);
-  edit.setTextColor(0xffe0eeff);edit.setBackgroundColor(0xff0a1320);edit.setPadding(20,16,20,16);
-  edit.setHint("Abre un archivo UTF-8 o escribe aquí");
+  edit.setPadding(edge,gap,edge,edge);
+  edit.setLineSpacing(0,1.12f);
+  edit.setHint("Pulsa Abrir o escribe aquí");
   root.addView(edit,new LinearLayout.LayoutParams(-1,0,1));
-  LinearLayout keys=row(root);
-  for(String key:new String[]{"  ","{","}","[","]","\"",":",",","/"})
-   Main.action(keys,key.equals("  ")?"⇥":key,()->{
+  Main.Bar keys=new Main.Bar(root);
+  String[][] symbols={{"  ","Insertar dos espacios"},{"{","Abrir llave"},{"}","Cerrar llave"},{"[","Abrir corchete"},
+    {"]","Cerrar corchete"},{"\"","Comillas"},{":","Dos puntos"},{",","Coma"},{"/","Barra"}};
+  for(String[] symbol:symbols){
+   String key=symbol[0];
+   Button button=Main.action(keys,key.equals("  ")?"⇥":key,()->{
     int a=edit.getSelectionStart(),b=edit.getSelectionEnd();
     if(a>=0&&b>=0)edit.getText().replace(Math.min(a,b),Math.max(a,b),key);
    });
+   button.setTextSize(18);button.setContentDescription(symbol[1]);
+  }
+  paint();
   edit.addTextChangedListener(new TextWatcher(){
    public void beforeTextChanged(CharSequence s,int a,int b,int c){}
    public void onTextChanged(CharSequence s,int a,int b,int c){}
    public void afterTextChanged(Editable e){dirty=true;update();edit.removeCallbacks(backup);edit.postDelayed(backup,1200);}
   });
   update();
-  if(draft.getBaseFile().exists())new AlertDialog.Builder(this).setMessage("¿Recuperar el último borrador como copia?")
+  if(draft.getBaseFile().exists())Main.show(Main.dialog(this,dark).setMessage("¿Recuperar el último borrador como copia?")
    .setCancelable(false).setPositiveButton("Recuperar",(d,w)->{
     try{edit.setText(new String(draft.readFully(),StandardCharsets.UTF_8));}catch(IOException e){note("No se pudo leer el borrador");}
-   }).setNegativeButton("Descartar",(d,w)->draft.delete()).show();
+   }).setNegativeButton("Descartar",(d,w)->draft.delete()),dark);
  }
  void pick(int code){
   if(busy)return;
@@ -116,12 +155,18 @@ public class TextEditor extends Activity {
   });
  }
  void find(){
-  EditText input=new EditText(this);input.setText(query);input.setSingleLine();
-  new AlertDialog.Builder(this).setTitle("Buscar en el archivo").setView(input).setPositiveButton("Siguiente",(d,w)->{
+  AlertDialog.Builder dialog=Main.dialog(this,dark);
+  EditText input=new EditText(dialog.getContext());input.setText(query);input.setSingleLine();
+  input.setHint("Texto que quieres buscar");
+  input.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Main.BLUE));
+  int space=Main.dp(this,22);
+  FrameLayout box=new FrameLayout(dialog.getContext());
+  box.setPadding(space,0,space,0);box.addView(input,new FrameLayout.LayoutParams(-1,-2));
+  Main.show(dialog.setTitle("Buscar en el archivo").setView(box).setPositiveButton("Siguiente",(d,w)->{
    query=input.getText().toString();if(query.isEmpty())return;
    String text=edit.getText().toString();int i=text.indexOf(query,edit.getSelectionEnd());if(i<0)i=text.indexOf(query);
    if(i<0)note("Sin coincidencias");else{edit.requestFocus();edit.setSelection(i,i+query.length());}
-  }).show();
+  }).setNegativeButton("Cancelar",null),dark);
  }
  void validate(){
   JsonCheck j=new JsonCheck(edit.getText().toString());

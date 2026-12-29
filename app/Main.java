@@ -4,6 +4,12 @@ import android.app.*;
 import android.os.*;
 import android.net.Uri;
 import android.content.*;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.webkit.*;
 import android.widget.*;
 import android.view.*;
@@ -12,34 +18,141 @@ import java.util.*;
 
 public class Main extends Activity {
  WebView web;
+ LinearLayout root;
+ Bar bar;
+ Button shortcuts;
+ boolean dark;
+ // Only the UI thread uses this hint. A fresh process starts in system mode.
+ static Boolean bridgeDark;
  ValueCallback<Uri[]> chooser;
  final Export export=new Export();
  static final String HOST="appassets.androidplatform.net";
  void note(String s){runOnUiThread(()->Toast.makeText(this,s,Toast.LENGTH_LONG).show());}
+ static final int BLUE=0xff0073ff;
+ static int dp(Context context,int size){return Math.round(size*context.getResources().getDisplayMetrics().density);}
+ static boolean night(Configuration c){return (c.uiMode & Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;}
+ static boolean currentDark(Configuration c){return bridgeDark!=null?bridgeDark:night(c);}
+ static int background(boolean dark){return dark?0xff121212:0xfffafafa;}
+ static int surface(boolean dark){return dark?0xff1f1f1f:0xffe8e8e8;}
+ static int label(boolean dark){return dark?0xffcccccc:0xff555555;}
+ static int activityTheme(boolean dark){
+  return dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar;
+ }
+ static AlertDialog.Builder dialog(Context context,boolean dark){
+  return new AlertDialog.Builder(context,dark?android.R.style.Theme_Material_Dialog_Alert:android.R.style.Theme_Material_Light_Dialog_Alert);
+ }
+ static void show(AlertDialog.Builder builder,boolean dark){
+  AlertDialog d=builder.show();
+  for(int which:new int[]{DialogInterface.BUTTON_POSITIVE,DialogInterface.BUTTON_NEGATIVE,DialogInterface.BUTTON_NEUTRAL}){
+   Button b=d.getButton(which);
+   if(b!=null)b.setTextColor(dark?0xff9ac8ff:0xff005abf);
+  }
+ }
  static LinearLayout layout(Activity a){
   LinearLayout root=new LinearLayout(a);
-  root.setOrientation(1); root.setBackgroundColor(0xff122235);
+  root.setOrientation(LinearLayout.VERTICAL);
   root.setOnApplyWindowInsetsListener((v,i)->{
    v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
    return i.consumeSystemWindowInsets();
   });
   a.setContentView(root); return root;
  }
- static Button action(LinearLayout row,String label,Runnable r){
-  Button b=new Button(row.getContext());b.setText(label);b.setTextSize(13);b.setAllCaps(false);
-  b.setPadding(0,0,0,0);b.setOnClickListener(v->r.run());
-  row.addView(b,new LinearLayout.LayoutParams(0,-2,1));return b;
+ // A full-width flat toolbar. With large text or a narrow screen, scroll
+ // horizontally instead of shrinking touch targets or truncating labels.
+ static final class Bar extends HorizontalScrollView {
+  final LinearLayout row;
+  Bar(LinearLayout parent){
+   super(parent.getContext());
+   setFillViewport(true);
+   setOverScrollMode(OVER_SCROLL_IF_CONTENT_SCROLLS);
+   row=new LinearLayout(getContext());
+   row.setGravity(Gravity.CENTER_VERTICAL);
+   addView(row,new FrameLayout.LayoutParams(-2,-2));
+   parent.addView(this,new LinearLayout.LayoutParams(-1,-2));
+  }
+  void paint(boolean night){
+   setBackgroundColor(surface(night));
+   int[][] states={{android.R.attr.state_activated},{android.R.attr.state_selected},{android.R.attr.state_focused},{}};
+   ColorStateList colors=new ColorStateList(states,new int[]{0xffffffff,0xffffffff,0xffffffff,label(night)});
+   ColorStateList fills=new ColorStateList(states,new int[]{BLUE,BLUE,BLUE,0});
+   for(int i=0;i<row.getChildCount();i++){
+    Button b=(Button)row.getChildAt(i);
+    GradientDrawable shape=new GradientDrawable();
+    shape.setCornerRadius(dp(b.getContext(),4));
+    shape.setColor(fills);
+    GradientDrawable mask=new GradientDrawable();
+    mask.setCornerRadius(dp(getContext(),4));mask.setColor(0xffffffff);
+    RippleDrawable ripple=new RippleDrawable(ColorStateList.valueOf(night?0x44ffffff:0x290073ff),shape,mask);
+    b.setBackground(new InsetDrawable(ripple,dp(getContext(),2),dp(getContext(),5),dp(getContext(),2),dp(getContext(),5)));
+    b.setPadding(dp(getContext(),8),dp(getContext(),5),dp(getContext(),8),dp(getContext(),5));
+    b.setTextColor(colors);
+   }
+  }
+ }
+ static Button action(Bar bar,String label,Runnable r){
+  Context c=bar.getContext();
+  Button b=new Button(c,null,android.R.attr.borderlessButtonStyle);
+  b.setAllCaps(false);
+  b.setText(label);
+  b.setTextSize(14);
+  b.setTypeface(Typeface.create("sans-serif",Typeface.NORMAL));
+  b.setLetterSpacing(0);
+  b.setSingleLine();
+  b.setStateListAnimator(null);
+  b.setElevation(0);
+  b.setMinWidth(dp(c,48));b.setMinimumWidth(dp(c,48));
+  b.setMinHeight(dp(c,48));b.setMinimumHeight(dp(c,48));
+  b.setOnClickListener(v->r.run());
+  bar.row.addView(b,new LinearLayout.LayoutParams(-2,-2,1));
+  return b;
+ }
+ static void paint(Activity a,LinearLayout root,boolean night){
+  int color=surface(night);
+  root.setBackgroundColor(color);
+  Window window=a.getWindow();
+  if(Build.VERSION.SDK_INT<35){
+   window.setStatusBarColor(color);
+   window.setNavigationBarColor(color);
+  }
+  if(Build.VERSION.SDK_INT>=30){
+   int mask=WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+   window.getInsetsController().setSystemBarsAppearance(night?0:mask,mask);
+  }else{
+   View decor=window.getDecorView();
+   int mask=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+   int flags=decor.getSystemUiVisibility();
+   decor.setSystemUiVisibility(night?flags&~mask:flags|mask);
+  }
+  for(int i=0;i<root.getChildCount();i++){
+   View child=root.getChildAt(i);
+   if(child instanceof Bar)((Bar)child).paint(night);
+   else if(child instanceof WebView)child.setBackgroundColor(background(night));
+  }
+ }
+ public void onConfigurationChanged(Configuration config){
+  super.onConfigurationChanged(config);
+  if(bridgeDark==null && dark!=night(config)){
+   dark=night(config);
+   paint(this,root,dark);
+  }
  }
  public void onCreate(Bundle state){
+  dark=currentDark(getResources().getConfiguration());
+  setTheme(activityTheme(dark));
   super.onCreate(state);
-  LinearLayout root=layout(this),bar=new LinearLayout(this);root.addView(bar);
-  action(bar,"Info",()->new AlertDialog.Builder(this).setTitle("Bridge Mobile · beta 3")
-   .setMessage("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, gólems y eventos. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
-   .setPositiveButton("Cerrar",null).setNeutralButton("Código original",(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))).show());
-  action(bar,"Crear",()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
+  root=layout(this);
+  bar=new Bar(root);
+  action(bar,"Info",()->show(dialog(this,dark).setTitle("Bridge Mobile · beta 4")
+   .setMessage("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. Puedes dibujar una textura con el dedo o elegir una del juego. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
+   .setPositiveButton("Cerrar",null).setNeutralButton("Código original",(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
+  action(bar,"Crear",()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
   action(bar,"Archivo",()->startActivity(new Intent(this,TextEditor.class)));
-  LinearLayout keys=new LinearLayout(this);keys.setVisibility(View.GONE);root.addView(keys);
-  action(bar,"Atajos",()->keys.setVisibility(keys.getVisibility()==View.GONE?View.VISIBLE:View.GONE));
+  Bar keys=new Bar(root);keys.setVisibility(View.GONE);
+  shortcuts=action(bar,"Atajos",()->{
+   boolean open=keys.getVisibility()==View.GONE;
+   keys.setVisibility(open?View.VISIBLE:View.GONE);
+   shortcuts.setSelected(open);
+  });
   action(keys,"Guardar",()->shortcut(KeyEvent.KEYCODE_S));
   action(keys,"Deshacer",()->shortcut(KeyEvent.KEYCODE_Z));
   action(keys,"Rehacer",()->shortcut(KeyEvent.KEYCODE_Y));
@@ -47,12 +160,13 @@ public class Main extends Activity {
   action(keys,"Esc",()->shortcut(KeyEvent.KEYCODE_ESCAPE));
   action(bar,"Ampliar",()->{
    keys.setVisibility(View.GONE);
+   shortcuts.setSelected(false);
    bar.setVisibility(View.GONE);
    note("Pulsa Atrás para recuperar la barra");
   });
   web=new WebView(this);
   root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
-  web.setBackgroundColor(0xff182029);
+  paint(this,root,dark);
   WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);
   s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -89,7 +203,7 @@ public class Main extends Activity {
   web.setWebChromeClient(new WebChromeClient(){
    public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
     if(chooser!=null)chooser.onReceiveValue(null);chooser=cb;
-    try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE),1);}
+    try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(java.util.Arrays.asList(params.getAcceptTypes()).contains("image/png")?"image/png":"*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE),1);}
     catch(Exception e){cb.onReceiveValue(null);chooser=null;}
     return true;
    }
@@ -104,7 +218,6 @@ public class Main extends Activity {
  }
  void external(Uri u){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){note("No se pudo abrir el enlace");}}
  public void onBackPressed(){
-  View bar=((ViewGroup)web.getParent()).getChildAt(0);
   if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
   else web.evaluateJavascript("window.closeWorkshop?.() === true",handled->{if(!"true".equals(handled) && !isFinishing()) moveTaskToBack(true);});
  }
@@ -136,6 +249,16 @@ public class Main extends Activity {
  }
  public class Export {
   File file;OutputStream stream;String name;long remaining;
+  @JavascriptInterface public void theme(boolean night){
+   runOnUiThread(()->{
+    if(isFinishing() || isDestroyed())return;
+    bridgeDark=night;
+    if(dark!=night){
+     dark=night;
+     paint(Main.this,root,dark);
+    }
+   });
+  }
   @JavascriptInterface public synchronized boolean begin(String title,long size){
    if(file!=null||size<0||size>536870912L)return false;
    try{
