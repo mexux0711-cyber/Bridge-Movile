@@ -1,21 +1,25 @@
-# Bridge Mobile
+<img src="app/assets/img/superior.png" width="104" height="104" alt="Superior Bridge">
+
+# Superior Bridge for Android
 
 **English** · [Español](README.es.md)
 
-Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. You can also open the generated files in the bridge editor.
+Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-**[Download the Beta 11 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 or later with an up-to-date Android System WebView
+**Beta 12 is under review and has not been published.** The Android candidate (`2.7.54-beta12`, `versionCode` 13) introduces the Superior Bridge name, a new icon and red highlights. It keeps the Android package ID `app.ime.bridgemobile` and the existing project and backup formats.
 
-[Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [GPL v3](LICENSE)
+**[Download the previous public release · Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 or later with an up-to-date Android System WebView
 
-Bridge Mobile is an independent Android adaptation of [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). The editor runs locally in Android System WebView. The file picker, export tools, and standalone text editor use native Android APIs.
+[Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [Visual identity](brand/README.md) · [GPL v3](LICENSE)
+
+Superior Bridge is an independent Android adaptation of [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). The editor runs locally in Android System WebView. The file picker, export tools, and standalone text editor use native Android APIs.
 
 <a id="contribuidores"></a>
 
 ## Contributors
 
 - [**IMe**](https://github.com/mexux0711-cyber) · Creator and developer
-- [**Hirxs**](https://github.com/Hirxs) · Developer
+- [**hirxs**](https://github.com/Hirxs) · Developer
 
 ## Beta 11 · Import and repair scripts
 
@@ -45,7 +49,7 @@ Open a behavior pack file, select `components` in the tree editor or type a prop
 
 ## Languages
 
-Bridge Mobile now follows your Android language preferences offline. It uses the first supported language on your list and falls back to English if none match.
+Superior Bridge follows your Android language preferences offline. It uses the first supported language on your list and falls back to English if none match.
 
 - **Editor, toolbar and workshop** support English, Spanish, Brazilian Portuguese, French, German, Russian and Simplified Chinese.
 - **Editor only** also supports Japanese, Korean, Traditional Chinese and Dutch. The toolbar and workshop use English for these four choices.

@@ -32,7 +32,8 @@ public class Main extends Activity {
  void occupied(){note(tr("Espera a que termine la operación anterior."));}
  static final String HOST="appassets.androidplatform.net";
  void note(String s){runOnUiThread(()->Toast.makeText(this,s,Toast.LENGTH_LONG).show());}
- static final int BLUE=0xff0073ff;
+ static final int PRIMARY=0xffe50914, ACCENT=0xffff4455, PRIMARY_DARK=0xffa00012;
+ static int active(boolean dark){return dark?ACCENT:PRIMARY_DARK;}
  static int dp(Context context,int size){return Math.round(size*context.getResources().getDisplayMetrics().density);}
  static boolean night(Configuration c){return (c.uiMode & Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;}
  static boolean currentDark(Configuration c){return bridgeDark!=null?bridgeDark:night(c);}
@@ -49,7 +50,7 @@ public class Main extends Activity {
   AlertDialog d=builder.show();
   for(int which:new int[]{DialogInterface.BUTTON_POSITIVE,DialogInterface.BUTTON_NEGATIVE,DialogInterface.BUTTON_NEUTRAL}){
    Button b=d.getButton(which);
-   if(b!=null)b.setTextColor(dark?0xff9ac8ff:0xff005abf);
+   if(b!=null)b.setTextColor(active(dark));
   }
  }
  static LinearLayout layout(Activity a){
@@ -78,7 +79,7 @@ public class Main extends Activity {
    setBackgroundColor(surface(night));
    int[][] states={{android.R.attr.state_activated},{android.R.attr.state_selected},{android.R.attr.state_focused},{}};
    ColorStateList colors=new ColorStateList(states,new int[]{0xffffffff,0xffffffff,0xffffffff,label(night)});
-   ColorStateList fills=new ColorStateList(states,new int[]{BLUE,BLUE,BLUE,0});
+   ColorStateList fills=new ColorStateList(states,new int[]{PRIMARY,PRIMARY,PRIMARY_DARK,0});
    for(int i=0;i<row.getChildCount();i++){
     Button b=(Button)row.getChildAt(i);
     GradientDrawable shape=new GradientDrawable();
@@ -86,7 +87,7 @@ public class Main extends Activity {
     shape.setColor(fills);
     GradientDrawable mask=new GradientDrawable();
     mask.setCornerRadius(dp(getContext(),4));mask.setColor(0xffffffff);
-    RippleDrawable ripple=new RippleDrawable(ColorStateList.valueOf(night?0x44ffffff:0x290073ff),shape,mask);
+    RippleDrawable ripple=new RippleDrawable(ColorStateList.valueOf(night?0x33ff4455:0x29e50914),shape,mask);
     b.setBackground(new InsetDrawable(ripple,dp(getContext(),2),dp(getContext(),5),dp(getContext(),2),dp(getContext(),5)));
     b.setPadding(dp(getContext(),8),dp(getContext(),5),dp(getContext(),8),dp(getContext(),5));
     b.setTextColor(colors);
@@ -147,8 +148,8 @@ public class Main extends Activity {
   language=new Language(this);
   root=layout(this);
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Bridge Mobile · beta 11"))
-   .setMessage(tr("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos, guardar los tuyos o consultar la comunidad. En Nodos, usa la lupa para encontrar pasos y Probar para simular una habilidad. Los borradores quedan en este dispositivo. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 12"))
+   .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
   action(bar,tr("Idioma"),()->web.evaluateJavascript("window.BridgeLocale?.open()",null));

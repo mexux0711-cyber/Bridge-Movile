@@ -1,4 +1,11 @@
-# Bridge Mobile roadmap
+# Superior Bridge roadmap
+
+## Superior Bridge · Beta 12
+
+Android `2.7.54-beta12` (`versionCode` 13) is an unpublished candidate under review. [Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) is the previous public release.
+
+- [ ] Check the [new artwork and colors](brand/README.md) in both themes, across languages and on a physical Android device.
+- [ ] Test a signed update from Beta 11 and confirm saved projects, preferences and private templates survive the update.
 
 ## Script import · Beta 11
 

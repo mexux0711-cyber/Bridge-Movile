@@ -1,8 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.ime.bridgemobile" android:versionName="2.7.54-beta11" android:versionCode="12">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.ime.bridgemobile" android:versionName="2.7.54-beta12" android:versionCode="13">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
 <uses-permission android:name="android.permission.INTERNET"/>
-<application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Bridge Mobile 11" android:icon="@drawable/icon" android:enableOnBackInvokedCallback="false" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true">
-<activity android:name=".Main" android:launchMode="singleTop" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize" android:exported="true">
+<application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Superior Bridge" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:enableOnBackInvokedCallback="false" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true">
+<activity android:name=".Main" android:theme="@style/SuperiorLaunch" android:launchMode="singleTop" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize" android:exported="true">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 <intent-filter>
  <action android:name="android.intent.action.VIEW"/>

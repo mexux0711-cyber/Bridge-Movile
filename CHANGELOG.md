@@ -1,4 +1,11 @@
-# Bridge Mobile changelog
+# Superior Bridge changelog
+
+## 2.7.54-beta12 · Candidate under review
+
+This Android build (`versionCode` 13) has not been published. [Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) is the previous public release.
+
+- Bridge Mobile becomes **Superior Bridge**. The launcher and editor use the new artwork and red highlights in light and dark themes. See [Visual identity](brand/README.md).
+- The package ID remains `app.ime.bridgemobile`. Project storage and the `.brproject`, `.brtemplate.json` and `.mcaddon` formats are unchanged.
 
 ## 2.7.54-beta11 · Script import and repair
 
@@ -9,7 +16,7 @@
 ## 2.7.54-beta10 · Add-on settings and Manifest V3
 
 **IMe** · Creator and developer
-**Hirxs** · Developer
+**hirxs** · Developer
 
 - **Build 11** brings offline script detection, batch review, a repair preview for misplaced files and undo across restarts. JavaScript and TypeScript completions refresh after an import. [Checks and limits](changes/SCRIPT-VERIFICATION.md).
 - Design behavior or resource pack settings in **Create → Add-on settings**. Add a label, toggle, slider, dropdown or multiselect. Drag to reorder, duplicate choices, undo edits and try values without running project code.

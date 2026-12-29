@@ -1,6 +1,8 @@
-# Build and test Bridge Mobile
+# Build and test Superior Bridge for Android
 
-[Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md)
+[Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
+
+**Beta 12 is an unpublished candidate under review.** The previous public release is [Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11). The new display name leaves the package ID, storage paths and signing requirements unchanged.
 
 ## Requirements
 
@@ -23,7 +25,7 @@ bash build.sh
 
 Beta 9 starts a separate installation under `app.ime.bridgemobile`. Its public signing certificate has SHA-256 fingerprint `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
 
-The build writes **`BridgeMobile-beta11.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta11` and `versionCode` to `12`. Different signing keys or timestamps can produce different APK hashes.
+The build writes **`SuperiorBridge-beta12.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta12` and `versionCode` to `13`. Different signing keys or timestamps can produce different APK hashes.
 
 For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
 
@@ -31,15 +33,15 @@ For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.
 
 Every public Android update, including a fix, gets a new numbered beta, its own Git tag and a new GitHub pre-release. Keep previous releases and downloads available.
 
-1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, so Beta 11 uses code 12.
+1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, and the Beta 12 candidate uses 13.
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
 3. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
-[Bridge PC](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/BUILD.md#release-policy) uses a separate workflow. Update its current Windows release in place, keeping prior downloads and linking each revision to the source that built it.
+[Superior Bridge for Windows](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/BUILD.md#release-policy) uses a separate workflow. Update its current Windows release in place, keeping prior downloads and linking each revision to the source that built it.
 
 ## Windows checks
 
-From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. This path accepts only unsigned or release builds. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. Rename only the verified output to `BridgeMobile-2.7.54-beta11.apk` for distribution.
+From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. This path accepts only unsigned or release builds. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. Once the candidate is approved for release, use `SuperiorBridge-2.7.54-beta12.apk` as the distribution filename for the verified APK.
 
 ## Source map
 
@@ -131,7 +133,7 @@ The tests use sample projects in Chromium. They inspect exported ZIP files, simu
 
 ## Upgrade tests
 
-Use `python3 upgrade10.py /path/to/BridgeMobile-2.7.54-beta10-build11.apk /path/to/BridgeMobile-2.7.54-beta11.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
+Use `python3 upgrade10.py /path/to/BridgeMobile-2.7.54-beta11.apk /path/to/SuperiorBridge-beta12.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
 
 To test moving between distinct installations, run `python3 transfer9.py BridgeMobile-beta9.apk BridgeMobile-beta8.apk`. It exports a project and a private template from Beta 8, restores both into a fresh browser profile using the new assets, reloads and compares the results. The Android file picker is simulated.
 

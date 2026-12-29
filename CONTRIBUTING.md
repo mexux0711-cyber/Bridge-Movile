@@ -1,4 +1,4 @@
-# Contributing to Bridge Mobile
+# Contributing to Superior Bridge
 
 You can help by testing the app on your phone, sharing a template, or reviewing code. Aim to make add-on creation easier for people who have never written JSON or JavaScript.
 
@@ -45,11 +45,15 @@ The main bridge editor has a separate catalog. Use [v3/en.json](v3/en.json) for 
 
 ## Report a bug
 
-[Open an issue](https://github.com/mexux0711-cyber/Bridge-Movile/issues/new) with the versions of Bridge Mobile, Android, Android System WebView, and Minecraft you used. Describe the steps to reproduce the problem, what you expected, and what happened. If possible, attach a small example created for testing. Remove credentials, personal information, and private material from files and screenshots before sharing them.
+[Open an issue](https://github.com/mexux0711-cyber/Bridge-Movile/issues/new) with the versions of Superior Bridge, Android, Android System WebView, and Minecraft you used. Describe the steps to reproduce the problem, what you expected, and what happened. If possible, attach a small example created for testing. Remove credentials, personal information, and private material from files and screenshots before sharing them.
 
 ## Publish an update
 
-Follow the [release policy](BUILD.md#release-policy). Each Android delivery gets a new beta. Windows updates stay on the current Bridge PC release.
+Follow the [release policy](BUILD.md#release-policy). Each Android delivery gets a new beta. Windows updates stay on the current [Superior Bridge for Windows release](https://github.com/mexux0711-cyber/Bridge-PC/releases).
+
+## Visual identity
+
+Use **Superior Bridge** in the interface and retain the contributor names **IMe** and **hirxs**. Follow the [visual identity guide](brand/README.md) for artwork and interface colors. Preserve existing package IDs, stored settings, project formats and historical download URLs when updating labels.
 
 ## Propose a code change
 

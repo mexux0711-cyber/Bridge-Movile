@@ -1,21 +1,25 @@
-# Bridge Mobile
+<img src="app/assets/img/superior.png" width="104" height="104" alt="Superior Bridge">
+
+# Superior Bridge para Android
 
 [English](README.md) · **Español**
 
-**Crea add-ons para Minecraft Bedrock en Android.** Dibuja un objeto, prepara su receta y dale una habilidad sin escribir código. Si quieres personalizar los archivos generados, puedes abrirlos en el editor de bridge.
+**Crea add-ons para Minecraft Bedrock en Android.** Dibuja un objeto, prepara su receta y dale una habilidad sin escribir código. Si quieres personalizar los archivos generados, puedes abrirlos en el editor de Superior Bridge.
 
-Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
+Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la APK de la beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**La beta 12 está en revisión y aún no se ha publicado.** La candidata para Android (`2.7.54-beta12`, `versionCode` 13) presenta el nombre Superior Bridge, un icono nuevo y detalles en rojo. Conserva el identificador de Android `app.ime.bridgemobile` y los formatos de los proyectos y las copias de seguridad.
+
+**[Descargar la versión pública anterior · Bridge Mobile beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md)
 
-En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
+En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md) · [Identidad visual](brand/README.md)
 
 ## Contribuidores
 
-- [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
-- [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
+- [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Superior Bridge.
+- [**hirxs**](https://github.com/Hirxs) · Desarrollador de Superior Bridge.
 
 ## Beta 11 · Importar y reparar scripts
 
