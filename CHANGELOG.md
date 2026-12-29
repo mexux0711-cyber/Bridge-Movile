@@ -5,6 +5,7 @@
 **IMe** · Creator and developer
 **Hirxs** · Developer
 
+- **Build 11** brings offline script detection, batch review, a repair preview for misplaced files and undo across restarts. JavaScript and TypeScript completions refresh after an import. [Checks and limits](changes/SCRIPT-VERIFICATION.md).
 - Design behavior or resource pack settings in **Create → Add-on settings**. Add a label, toggle, slider, dropdown or multiselect. Drag to reorder, duplicate choices, undo edits and try values without running project code.
 - Review an optional V2 to V3 migration with the actual file contents. Keep UUIDs, custom fields and dependencies. Reverse the migration from a project backup while the affected files still match.
 - Edit game translations independently of the app language. Copy Molang expressions for resource packs. Choose a setting by name in a guided event or node graph and test either branch locally.

@@ -6,7 +6,7 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 10](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la beta 10 · compilación 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10-build11.apk)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md)
 
@@ -16,6 +16,12 @@ En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [C�
 
 - [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
 - [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
+
+## Beta 10 · Compilación 11 · Importar y reparar scripts
+
+Para actualizar desde la beta 10 original, haz una copia de tus proyectos e instala esta APK sobre la anterior. Abre **Crear → Proyectos → Importar scripts** o **Importar carpeta**. El editor recomienda `BP/scripts/` para JavaScript y TypeScript de Minecraft y reserva `BP/commands/` para comandos de Dash. Comprueba las subcarpetas y los conflictos antes de confirmar.
+
+Para corregir una importación anterior, abre **Crear → Revisar → Revisar scripts**. Comprueba las referencias y el manifiesto, selecciona los movimientos y pulsa **Crear copia y aplicar**. En **Revisar** puedes deshacer la última operación del proyecto si los archivos afectados siguen intactos. [Pruebas y límites](changes/SCRIPT-VERIFICATION.md).
 
 ## Beta 10 · Configuración del addon
 

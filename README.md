@@ -4,7 +4,7 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. You can also open the generated files in the bridge editor.
 
-**[Download the Beta 10 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10) · Android 8 or later with an up-to-date Android System WebView
+**[Download the Beta 10 APK · build 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10-build11.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10) · Android 8 or later with an up-to-date Android System WebView
 
 [Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [GPL v3](LICENSE)
 
@@ -16,6 +16,12 @@ Bridge Mobile is an independent Android adaptation of [bridge. v2.7.54](https://
 
 - [**IMe**](https://github.com/mexux0711-cyber) · Creator and developer
 - [**Hirxs**](https://github.com/Hirxs) · Developer
+
+## Beta 10 · Build 11 · Import and repair scripts
+
+To update from the original Beta 10, back up your projects and install this APK over the previous build. Choose **Create → Projects → Import scripts** or **Import folder**. The editor recommends `BP/scripts/` for Minecraft JavaScript and TypeScript and reserves `BP/commands/` for Dash commands. Review subfolders and conflicts before you confirm.
+
+To fix a previous import, open **Create → Review → Review scripts**. Check references and the manifest, select moves and choose **Back up and apply**. Use **Review** to undo the last operation in that project while the affected files are unchanged. [Tests and limits](changes/SCRIPT-VERIFICATION.md).
 
 ## Beta 10 · Add-on settings
 

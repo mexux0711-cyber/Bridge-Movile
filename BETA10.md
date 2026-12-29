@@ -1,5 +1,7 @@
 # Beta 10 engineering record
 
+[Build 11 verification](changes/SCRIPT-VERIFICATION.md) covers the in-place script import correction and compatibility checks. The original Beta 10 record follows.
+
 The base is [v2.7.54-beta9](https://github.com/mexux0711-cyber/Bridge-Movile/commit/906e1b6f71522dbf7f197163abdf22ef24d28209). This update keeps app.ime.bridgemobile and requires the same release certificate.
 
 ## Scope and checkpoints

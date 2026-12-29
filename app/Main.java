@@ -28,6 +28,8 @@ public class Main extends Activity {
  static Boolean bridgeDark;
  ValueCallback<Uri[]> chooser;
  final Export export=new Export();
+ final ScriptDocuments scripts=new ScriptDocuments(this);
+ void occupied(){note(tr("Espera a que termine la operación anterior."));}
  static final String HOST="appassets.androidplatform.net";
  void note(String s){runOnUiThread(()->Toast.makeText(this,s,Toast.LENGTH_LONG).show());}
  static final int BLUE=0xff0073ff;
@@ -176,6 +178,8 @@ public class Main extends Activity {
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.addJavascriptInterface(export,"AndroidExport");
   web.setWebViewClient(new WebViewClient(){
+   public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){scripts.detach();}
+   public void onPageFinished(WebView v,String url){scripts.attach(url);}
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
     if(!r.isForMainFrame())return false;
     Uri u=r.getUrl();
@@ -206,14 +210,17 @@ public class Main extends Activity {
   });
   web.setWebChromeClient(new WebChromeClient(){
    public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
-    if(chooser!=null)chooser.onReceiveValue(null);chooser=cb;
+    if(chooser!=null||scripts.busy()||export.active()){cb.onReceiveValue(null);occupied();return true;}
+    chooser=cb;
     try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(java.util.Arrays.asList(params.getAcceptTypes()).contains("image/png")?"image/png":"*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE),1);}
     catch(Exception e){cb.onReceiveValue(null);chooser=null;}
     return true;
    }
   });
   web.loadUrl("https://"+HOST+"/index.html");
+  if(state==null)scripts.view(getIntent());
  }
+ protected void onNewIntent(Intent intent){super.onNewIntent(intent);scripts.view(intent);}
  void shortcut(int key){
   web.requestFocus();
   long now=SystemClock.uptimeMillis();
@@ -225,9 +232,10 @@ public class Main extends Activity {
   if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
   else web.evaluateJavascript("window.closeWorkshop?.() === true",handled->{if(!"true".equals(handled) && !isFinishing()) moveTaskToBack(true);});
  }
- protected void onDestroy(){web.destroy();super.onDestroy();}
+ protected void onDestroy(){scripts.destroy();web.destroy();super.onDestroy();}
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
+  if(code==ScriptDocuments.PICK){scripts.result(result,data);return;}
   if(code==1 && chooser!=null){
    ArrayList<Uri> files=new ArrayList<>();
    if(result==RESULT_OK && data!=null){
@@ -253,10 +261,11 @@ public class Main extends Activity {
  }
  public class Export {
   File file;OutputStream stream;String name;long remaining;
+  synchronized boolean active(){return file!=null;}
   @JavascriptInterface public String preferredLanguage(){return language.preferred;}
   @JavascriptInterface public String systemLanguage(){return language.system;}
   @JavascriptInterface public synchronized boolean saveLanguage(String value){
-   if(file!=null||!language.save(value))return false;
+   if(file!=null||scripts.busy()||!language.save(value))return false;
    runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())recreate();});
    return true;
   }
@@ -271,7 +280,7 @@ public class Main extends Activity {
    });
   }
   @JavascriptInterface public synchronized boolean begin(String title,long size){
-   if(file!=null||size<0||size>536870912L)return false;
+   if(file!=null||scripts.busy()||size<0||size>536870912L)return false;
    try{
     name=new File(title).getName();remaining=size;
     file=File.createTempFile("bridge",".tmp",getCacheDir());stream=new FileOutputStream(file);return true;

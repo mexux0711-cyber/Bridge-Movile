@@ -1,5 +1,12 @@
 # Bridge Mobile roadmap
 
+## Script import · Beta 10 build 11
+
+- [x] Detect scripts offline, review a batch and preserve relative imports.
+- [x] Preview repairs to commands, references and manifest entries, then back up the affected files and support undo after reload.
+- [x] Check live completions, previous Beta 10 profiles and project transfer with Bridge PC. See [test results](changes/SCRIPT-VERIFICATION.md).
+- [ ] Check folder permissions, external Open with actions and a signed update on a physical Android device.
+
 ## Custom pack settings · Beta 10
 
 - [x] Route Manifest V1, V2, V3 and later integer formats in both editors. Keep V2 migration optional and show all file writes.

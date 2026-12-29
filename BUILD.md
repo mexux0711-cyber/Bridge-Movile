@@ -23,13 +23,13 @@ bash build.sh
 
 Beta 9 starts a separate installation under `app.ime.bridgemobile`. Its public signing certificate has SHA-256 fingerprint `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
 
-The build writes **`BridgeMobile-beta10.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta10` and `versionCode` to `10`. Different signing keys or timestamps can produce different APK hashes.
+The build writes **`BridgeMobile-beta10.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta10` and `versionCode` to `11`. Different signing keys or timestamps can produce different APK hashes.
 
 For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
 
 ## Windows checks
 
-From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. This path accepts only unsigned or release builds. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. Rename only the verified output to `BridgeMobile-2.7.54-beta10.apk` for distribution.
+From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. This path accepts only unsigned or release builds. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. Rename only the verified output to `BridgeMobile-2.7.54-beta10-build11.apk` for distribution.
 
 ## Source map
 
@@ -138,3 +138,7 @@ python3 migration.py
 Install the APK on a test phone and create a sample project. Check the keyboard, screen rotation, Back button and draft recovery. Export a backup through the system file picker, reopen it and confirm that your edits survived. Check the gallery update on the device. Export the add-on and try it in a Minecraft Bedrock test world.
 
 Save your edits before switching languages. Tap **Language** in the Android toolbar, choose another language and tap **Apply and restart**. Check the toolbar, standalone text editor, workshop and bridge editor. Reopen the app to verify that the choice persists. Select **Use system language**, apply the change and confirm that the app follows the phone's preferred supported language.
+
+## Script imports
+
+See [how detection works](changes/SCRIPT-DETECTION.md) and [how to repeat the checks](changes/SCRIPT-VERIFICATION.md).
