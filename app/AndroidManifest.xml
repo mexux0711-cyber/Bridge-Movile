@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.bundle.bridgeport" android:versionName="2.7.54-beta3" android:versionCode="3">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Bridge Mobile" android:icon="@drawable/icon" android:enableOnBackInvokedCallback="false" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true">
+<activity android:name=".Main" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize" android:exported="true">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<activity android:name=".TextEditor" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode" android:exported="false"/>
+</application></manifest>
