@@ -1,5 +1,5 @@
 // Bridge Mobile · IMe · GPL-3.0
-package studio.bundle.bridgeport;
+package app.ime.bridgemobile;
 
 import android.content.Context;
 import android.content.SharedPreferences;

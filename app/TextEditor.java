@@ -1,5 +1,5 @@
 // GPL-3.0, IMe
-package studio.bundle.bridgeport;
+package app.ime.bridgemobile;
 import android.app.*;
 import android.content.*;
 import android.content.res.Configuration;
