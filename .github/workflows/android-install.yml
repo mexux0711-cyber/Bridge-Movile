@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   prepare:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/android-compat-beta15' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     outputs:
       images: ${{ steps.grid.outputs.images }}
@@ -18,6 +18,10 @@ jobs:
       - id: grid
         run: echo "images=$(jq -c .images installation/candidate.json)" >> "$GITHUB_OUTPUT"
   device:
+    # GitHub requires push access even to read a draft asset. Only the pinned
+    # download step below receives the token, no checkout credentials persist.
+    permissions:
+      contents: write
     needs: prepare
     timeout-minutes: 25
     strategy:
