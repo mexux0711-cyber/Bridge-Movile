@@ -4,11 +4,16 @@
 
 **Crea add-ons para Minecraft Bedrock en Android.** Dibuja un objeto, prepara su receta y dale una habilidad sin escribir código. Si quieres personalizar los archivos generados, puedes abrirlos en el editor de bridge.
 
-Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) desarrollada por **IMe**. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
+Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
 **[Descargar la beta 7](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md) · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
+
+## Contribuidores
+
+- [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
+- [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
 
 ## Beta 7 · Usa una habilidad en dos proyectos
 

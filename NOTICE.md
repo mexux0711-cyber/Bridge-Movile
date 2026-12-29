@@ -1,6 +1,8 @@
 # Autoría y componentes
 
-IMe desarrolla esta adaptación independiente para Android. La adaptación se distribuye bajo la [GNU General Public License v3.0](LICENSE). Las herramientas y recursos de terceros mantienen sus propios términos.
+[IMe](https://github.com/mexux0711-cyber) creó Bridge Mobile, una adaptación independiente para Android. El equipo de desarrollo está formado por IMe y [Hirxs](https://github.com/Hirxs).
+
+La adaptación se distribuye bajo la [GNU General Public License v3.0](LICENSE). Las herramientas y recursos de terceros mantienen sus propios términos.
 
 - [bridge-core/editor, v2.7.54](https://github.com/bridge-core/editor/tree/d60e0227c65a15678e186193fb68bba38181ffa7) es el editor de origen. El proceso de preparación descarga recursos compilados de [bridge.](https://editor.bridge-core.app/) y aplica las modificaciones incluidas en este repositorio.
 - [bridge-core/editor-packages](https://github.com/bridge-core/editor-packages/tree/2cc275867db40df68905b96ebf401848a7e6b683) proporciona definiciones y plantillas. Se usa el paquete distribuido con [esta revisión del editor](https://github.com/bridge-core/editor/tree/e701d172cd292d0e87364ea48b2d96d76ce15620). Consulta el [aviso MIT](app/assets/LICENSE-packages.txt).
