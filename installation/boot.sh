@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Disposable GitHub-hosted Linux runner only.
+set -eu
+[[ "$GITHUB_ACTIONS" == true && "$RUNNER_ENVIRONMENT" == github-hosted && "$ANDROID_SERIAL" == emulator-5554 ]]
+test -c /dev/kvm
+sudo chown "$USER" /dev/kvm
+tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+pkg="system-images;$IMAGE"
+"$tools/sdkmanager" --channel=3 --install "emulator" "platform-tools" "$pkg" >build/sdk.log || { tail -c 1200 build/sdk.log; exit 1; }
+echo no | "$tools/avdmanager" create avd -n sbqa -k "$pkg" --device pixel
+mkdir -p build/evidence
+adb start-server
+nohup "$ANDROID_HOME/emulator/emulator" -avd sbqa -port 5554 -no-window -no-metrics -no-snapshot -no-audio -no-boot-anim -gpu swiftshader -memory 2048 -cores 2 -accel on -camera-front none -camera-back none >build/emulator.log 2>&1 </dev/null &
+pid=$!
+for i in {1..180}; do
+  if ! kill -0 "$pid"; then break; fi
+  if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+    adb shell input keyevent 82
+    exit 0
+  fi
+  sleep 2
+done
+tail -50 build/emulator.log
+exit 1

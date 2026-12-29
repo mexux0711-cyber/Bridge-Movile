@@ -1,0 +1,51 @@
+name: Android Package Manager
+on:
+  push:
+    paths: ['installation/candidate.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile'
+    runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.grid.outputs.images }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: grid
+        run: echo "images=$(jq -c .images installation/candidate.json)" >> "$GITHUB_OUTPUT"
+  device:
+    needs: prepare
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        image: ${{ fromJSON(needs.prepare.outputs.images) }}
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ matrix.image }}
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify pinned APK inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - name: Boot an isolated Android virtual device
+        run: bash installation/boot.sh
+      - name: Exercise Package Manager and start the app
+        run: python3 -u installation/emulator.py
+      - name: Collect test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-${{ strategy.job-index }}
+          path: build/evidence/
+          if-no-files-found: ignore
+          retention-days: 10
