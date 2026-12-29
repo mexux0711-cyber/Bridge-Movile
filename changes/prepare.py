@@ -48,13 +48,13 @@ for path in (here/'original').glob('*.js'):
   s=single(s,'c(this,"experimentalToggles",[]);c(this,"projectNameRules"','c(this,"experimentalToggles",'+toggles+');c(this,"projectNameRules"')
   s=single(s,'useLangForManifest:!1,experimentalGameplay:{},uuids:', 'mobileScript:!1,useLangForManifest:!1,experimentalGameplay:{},uuids:')
   v='t("v-switch",{attrs:{inset:"",dense:"",label:i.t("windows.createProject.bdsProject")}'
-  s=single(s,v,'''i.state.createOptions.packs.includes("behaviorPack")&&i.state.createOptions.targetVersion==="1.26.70"&&!i.state.createOptions.experimentalGameplay.enableGameTestFramework?t("v-switch",{attrs:{inset:"",dense:"",label:"Script API estable · Server 2.12.0 + UI 2.4.0"},model:{value:i.state.createOptions.mobileScript,callback:function(n){e.$set(i.state.createOptions,"mobileScript",n)},expression:"state.createOptions.mobileScript"}}):e._e(),'''+v)
+  s=single(s,v,'''i.state.createOptions.packs.includes("behaviorPack")&&i.state.createOptions.targetVersion==="1.26.70"&&!i.state.createOptions.experimentalGameplay.enableGameTestFramework?t("v-switch",{attrs:{inset:"",dense:"",label:globalThis.BridgeLocale.text("Script API estable")+" · Server 2.12.0 + UI 2.4.0"},model:{value:i.state.createOptions.mobileScript,callback:function(n){e.$set(i.state.createOptions,"mobileScript",n)},expression:"state.createOptions.mobileScript"}}):e._e(),'''+v)
   active='i.mobileScript&&i.targetVersion==="1.26.70"&&!i.experimentalGameplay.enableGameTestFramework'
   v='this.type==="data"&&i.experimentalGameplay.enableGameTestFramework&&'
   s=single(s,v,'this.type==="data"&&'+active+'&&(n.modules.push({type:"script",language:"javascript",uuid:$(),entry:"scripts/main.js",version:[1,0,0]}),n.dependencies??=[],n.dependencies.push({module_name:"@minecraft/server",version:"2.12.0"},{module_name:"@minecraft/server-ui",version:"2.4.0"}));'+v)
   v='i.experimentalGameplay.enableGameTestFramework&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",""))'
-  template="// Añade tus eventos desde Crear o escribe el código aquí.\n"
-  s=single(s,v,'('+active+'||i.experimentalGameplay.enableGameTestFramework)&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",'+active+'?'+json.dumps(template)+':""))')
+  template="// Añade tus eventos desde Crear o escribe el código aquí."
+  s=single(s,v,'('+active+'||i.experimentalGameplay.enableGameTestFramework)&&(await t.mkdir("BP/scripts",{recursive:!0}),await t.writeFile("BP/scripts/main.js",'+active+'?globalThis.BridgeLocale.text('+json.dumps(template)+')+"\\n"'+':""))')
   # Add editable cards to the copy only, outside both game packs. A file with
   # the same name from a different author must never be silently replaced.
   s=single(s,"class rn{constructor(e){this.handle=e}async package(e){","class rn{constructor(e){this.handle=e}async package(e,cards){")
@@ -64,7 +64,7 @@ for path in (here/'original').glob('*.js'):
    if (Object.prototype.hasOwnProperty.call(t,path)) {
     let old;
     try { old=JSON.parse(new TextDecoder().decode(t[path])) } catch {}
-    if(old?.format!=="bridge-mobile/1")throw Error("El archivo "+path+" ya existe. Cámbiale el nombre para incluir tus fichas.");
+    if(old?.format!=="bridge-mobile/1")throw Error(globalThis.BridgeLocale.text("El archivo ")+path+globalThis.BridgeLocale.text(" ya existe. Cámbiale el nombre para incluir tus fichas."));
    }
    t[path]=new TextEncoder().encode(JSON.stringify(cards));
   })(),new Promise((i,n)=>Ro(t,{level:6}""")
