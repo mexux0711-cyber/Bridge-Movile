@@ -13,7 +13,7 @@ def section(start,end,replacement):
 helpers=r"""
 let mobileWritingProject=false;
 async function mobileExclusive(work){
- if(mobileWritingProject){alert("Espera a que termine la operación anterior.");return false}
+ if(mobileWritingProject){alert(globalThis.BridgeLocale.text("Espera a que termine la operación anterior."));return false}
  mobileWritingProject=true;
  try{return await work()}finally{mobileWritingProject=false}
 }
@@ -23,10 +23,10 @@ async function mobileCheckName(app,name,display){
  for(const item of await app.fileSystem.readdir("projects"))used.add(key(item));
  for(const project of app.projects){used.add(key(project.name));used.add(key(project.displayName))}
  if(typeof name!=="string"||!name.trim()||name.trim()!==name||/[\\/:*?"<>|~\u0000-\u001f]|\.$/.test(name)){
-  alert("Usa un nombre de proyecto válido, sin espacios al principio o al final.");return false
+  alert(globalThis.BridgeLocale.text("Usa un nombre de proyecto válido, sin espacios al principio o al final."));return false
  }
  if(used.has(key(name))||(display&&used.has(key(display)))){
-  alert("Ya existe un proyecto con ese nombre o está reservado. Elige otro nombre para conservar ambos.");return false
+  alert(globalThis.BridgeLocale.text("Ya existe un proyecto con ese nombre o está reservado. Elige otro nombre para conservar ambos."));return false
  }
  return true
 }
@@ -41,7 +41,7 @@ sub('!{}.VITE_IS_TAURI_APP&&j.value&&!t.hasNoProjects&&await t.projectManager.re
 # Skip legacy global settings/extensions; preserve the currently installed environment.
 section('if(!{}.VITE_IS_TAURI_APP&&j.value){try{await i.move("import/data","data")','try{const[u]=await i.readdir("import/projects")','')
 section('const r=await sn(se(s.name,".brproject"),','await t.projectManager.addProject(await i.getDirectoryHandle(o)',r'''const r=a==="import"?s.name.replace(/\.(?:brproject|zip)$/i,""):a.slice("import/projects/".length),o="projects/"+r;
-if(!await i.fileExists(a+"/config.json"))return alert("No se encontró config.json en el proyecto.");
+if(!await i.fileExists(a+"/config.json"))return alert(globalThis.BridgeLocale.text("No se encontró config.json en el proyecto."));
 const cfg=await i.readJSON(a+"/config.json");
 if(!await mobileCheckName(t,r,cfg?.name))return;
 await i.move(a,o);''')
