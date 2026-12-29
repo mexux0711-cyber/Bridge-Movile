@@ -1,46 +1,46 @@
-# Hoja de ruta de Bridge Mobile
+# Bridge Mobile roadmap
 
-## Plantillas para crear y compartir
+## Creating and sharing templates
 
-**Beta 7** · La biblioteca está en **Crear → Plantillas**. Se conservan los [seis ejemplos de eventos](LEEME.md#elige-una-plantilla) en Nodos.
+**Beta 7** includes a [template library](GUIDE.md#template-library) under **Create → Templates** (**Crear → Plantillas**). The [six event examples](GUIDE.md#choose-a-template) are also available under **Nodes** (**Nodos**).
 
-| Pestaña | Qué puedes hacer |
+| Tab | What you can do |
 | --- | --- |
-| **Incluidas** | Empezar sin conexión con plantillas de Bridge Mobile para objetos, bloques, recetas, entidades y eventos. |
-| **Mis plantillas** | Guardar una creación como plantilla privada y reutilizarla en otro proyecto. |
-| **Comunidad** | Probar y adaptar los cuatro ejemplos iniciales de IMe. Proponer plantillas para revisión en GitHub. |
+| **Included** (**Incluidas**) | Start offline with 14 templates for items, blocks, recipes, entities, and events. |
+| **My templates** (**Mis plantillas**) | Save a creation as a private template and reuse it in another project. |
+| **Community** (**Comunidad**) | Try and adapt the four initial examples by IMe. Submit your own templates for review on GitHub. |
 
-### 1. Plantillas incluidas
+### 1. Included templates
 
-- [x] Conservar el acceso a los seis ejemplos desde **Nodos** y añadirlos a la biblioteca. Filtrar por categoría, dificultad y versión de Bedrock.
-- [x] Mostrar qué hace cada plantilla, qué necesita y qué archivos va a crear. Incluir una vista previa y, en los eventos, la opción **Probar**.
-- [x] Personalizar con controles sencillos. Por ejemplo, en **Habilidad con recarga**, elegir el objeto del proyecto, el efecto, la duración y el tiempo de recarga sin escribir código.
-- [x] Abrir el resultado en el editor correspondiente. Antes de guardar, avisar si faltan recursos o si ya existe una creación con el mismo identificador. Ofrecer elegir otro recurso o crear una copia.
+- [x] Keep the six event examples in the node editor and add them to the library. Support filters for category, difficulty, and Bedrock version.
+- [x] Preview each template and show what it does, what it needs, and which files it will create. Let creators simulate events with **Test** (**Probar**).
+- [x] Offer simple controls. In **Ability with a cooldown** (**Habilidad con recarga**), creators can choose a project item, effect, duration, and cooldown without writing code.
+- [x] Open the result in the appropriate editor. Warn about missing resources and duplicate identifiers before saving. Let creators choose a replacement resource or make a copy.
 
-**Prueba de aceptación** · Sin conexión, una persona que nunca ha programado puede elegir un objeto propio, darle una habilidad, comprobar las dos ramas y exportar el add-on sin editar archivos a mano.
+**Acceptance test** · While offline, a first-time creator can select a custom item, give it an ability, test both branches, and export the add-on without editing files by hand.
 
-### 2. Mis plantillas
+### 2. My templates
 
-- [x] Añadir **Guardar como plantilla** a las creaciones del taller. Permitir poner un nombre, una descripción y una categoría, y elegir qué valores se podrán cambiar al reutilizarla.
-- [x] Incluir los recursos necesarios o pedir que se elijan en el destino. Mostrar los nombres de los objetos y bloques en lugar de exigir que el creador conozca sus identificadores.
-- [x] Permitir importar y exportar una plantilla individual. Mostrar una lista de lo que se compartirá y excluir el resto del proyecto, los borradores y los datos privados.
+- [x] Add **Save as template** (**Guardar como plantilla**) to workshop creations. Let creators set a name, description, and category and choose which settings appear when they reuse the template.
+- [x] Include required resources or prompt creators to choose replacements in the destination project. Show item and block names so creators can select them without knowing their identifiers.
+- [x] Import and export one template at a time. Preview the shared content, replace custom resource IDs with generic references, and exclude other project files and drafts. Remind creators to check their own text for private information.
 
-**Prueba de aceptación** · Guardar una habilidad de la Gema lunar en un proyecto y aplicarla a un anillo de otro. El anillo debe usar su propio identificador y conservar las conexiones, las secuencias y los tiempos de la habilidad. El proyecto original debe quedar intacto.
+**Acceptance test** · Save an ability from the Moon Gem (**Gema lunar**) in one project and apply it to a ring in another. The ability uses the ring's own identifier and retains its connections, sequences, and timing. The original project stays intact.
 
-### 3. Plantillas de la comunidad
+### 3. Community templates
 
-- [x] Buscar por nombre, categoría, autor y compatibilidad. Mostrar en cada ficha el autor, la licencia, la versión, los requisitos y una vista previa.
-- [x] Probar antes de guardar, sustituir los recursos que falten y descargar una copia editable para usar sin conexión. Avisar de actualizaciones y permitir revisar los cambios antes de aplicarlos, conservando las modificaciones locales.
-- [x] Añadir **Compartir plantilla** como acción voluntaria. Revisar el contenido, indicar autoría y licencia, conservar los créditos de las adaptaciones y confirmar el envío desde GitHub. Guardar una plantilla privada nunca la publicará.
-- [x] Validar el formato, los recursos, el tamaño y las conexiones antes de importar. Para la primera versión, aceptar datos y recursos compatibles con el taller y generar el código localmente. Rechazar scripts externos y rutas de archivo fuera de la plantilla.
-- [x] Establecer la [revisión manual de los envíos](CONTRIBUTING.md) y permitir reportar contenido o solicitar su retirada en GitHub.
+- [x] Support searches by name, category, and author and filtering by project compatibility. Show each template's author, license, version, requirements, and preview.
+- [x] Let creators test before saving, replace missing resources, and keep an editable copy offline. When a gallery refresh finds an update, show the changes and save the new version separately to preserve local edits.
+- [x] Make **Share template** (**Compartir plantilla**) optional. Let creators review the contents, specify the author and license, keep the original credits for adaptations, and confirm publication on GitHub. Saving a private template never publishes it.
+- [x] Validate the format, resources, size, and connections before import. This first release of the library accepts workshop data and supported assets, generates code locally, and rejects external scripts and file paths outside the template.
+- [x] Establish [manual review for gallery submissions](CONTRIBUTING.md#gallery-review-for-maintainers). Let users report content or request removal on GitHub.
 
-**Prueba de aceptación** · Un creador comparte una plantilla sin publicar su proyecto. Otro puede ver los créditos, probarla antes de guardarla, adaptarla sin conexión y mantener su copia cuando el autor publique una actualización. Una importación inválida debe explicar el problema y dejar el proyecto intacto.
+**Acceptance test** · One creator shares a template while keeping their project private. Another can see the credits, test the template before saving it, adapt it offline, and keep their copy when the author releases an update. If an import fails, the app explains the problem and leaves the project untouched.
 
-### Comprobaciones pendientes
+### Pending checks
 
-- [ ] Probar la actualización de la APK en un teléfono Android y el add-on generado en Minecraft Bedrock.
-- [ ] Verificar en el teléfono el selector de documentos y la actualización desde la galería pública. Las pruebas automatizadas de la galería usan respuestas de red simuladas.
-- [ ] Revisar el primer aporte externo cuando llegue. La galería inicial incluye solo ejemplos de IMe.
+- [ ] Test the APK upgrade on a physical Android phone and try the generated add-on in Minecraft Bedrock.
+- [ ] Verify the Android document picker and download an update from the live public gallery on a phone. Automated gallery tests use simulated network responses.
+- [ ] Review the first external submission when it arrives. The initial gallery contains only examples by IMe.
 
-[Volver al proyecto](README.md) · [Guía para creadores](LEEME.md) · [Cómo contribuir](CONTRIBUTING.md)
+[Project home](README.md) · [Creator guide](GUIDE.md) · [Guía en español](LEEME.md) · [Contributing](CONTRIBUTING.md)

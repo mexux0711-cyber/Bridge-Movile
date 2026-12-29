@@ -1,6 +1,8 @@
 # Bridge Mobile 2.7.54 beta 7
 
-Guía para crear add-ons de Minecraft Bedrock en Android. Adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) por **IMe**. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)
+[English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md)
+
+Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). **IMe** y **Hirxs** forman el equipo de desarrollo. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)
 
 ## Instalar o actualizar
 

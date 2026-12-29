@@ -1,62 +1,78 @@
-# Compilar Bridge Mobile
+# Build and test Bridge Mobile
 
-## Entorno
+[Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md)
 
-Usa Linux x86_64 con Java 21 (incluido keytool), Python 3.10 o superior, Bash, curl, unzip y zip. Para las pruebas también necesitarás Node.js 20 o superior, Playwright para Python y un ejecutable Chromium. Ejecuta los comandos desde la raíz del repositorio.
+## Requirements
 
-## Preparación y firma local
+Run the commands from the repository root on **Linux x86_64**.
+
+- To build the APK, install JDK 21 with `keytool`, Python 3.10 or later, Bash, `curl`, `unzip` and `zip`.
+- For the local checks, install Node.js 20 or later.
+- For browser tests, install Playwright for Python and a Chromium executable. The offline completions test also uses `timeout`.
+
+## Prepare the editor and sign a local APK
 
 ```bash
 python3 bootstrap.py
 bash build.sh
 ```
 
-La primera orden prepara las herramientas y descarga los archivos enumerados en [dependencies.json](dependencies.json). Verifica SHA-256 antes de usarlos. Los tipos de Script API se descargan de npm con el registro de integridad de [script-update/sources.json](script-update/sources.json). Si una URL deja de servir los bytes esperados, revisa el origen antes de modificar el registro. Para regenerar los archivos con los mismos datos locales puedes volver a ejecutar la preparación.
+[bootstrap.py](bootstrap.py) downloads the tools and editor assets listed in [dependencies.json](dependencies.json). It verifies each input against its SHA-256 digest and reuses verified local files on subsequent runs. It also checks the Script API declarations against [script-update/sources.json](script-update/sources.json) and fetches them from npm if needed. Run Python with assertions enabled. If a download fails verification, check the source before changing a recorded hash.
 
-El compilador solicita una contraseña de al menos seis caracteres en la terminal. En la primera ejecución crea una clave local en `sign.p12`. Conserva esa clave de forma privada para actualizar tus propias compilaciones. Una firma distinta impide instalar tu compilación sobre otra ya instalada. Exporta los proyectos antes de retirar una versión.
+[build.sh](build.sh) prompts for a password of at least six characters. On the first build it creates a local signing key in `sign.p12`. **Keep a private backup of the keystore and password.** Never commit or share them. Use the same key for every update to your own build.
 
-El resultado se guarda en `BridgeMobile-beta7.apk`. El último paso comprueba la firma con apksigner. Las diferencias entre claves y marcas de tiempo hacen que dos compilaciones puedan tener distintos hashes.
+Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
 
-## Estructura
+The build writes **`BridgeMobile-beta7.apk`** to the repository root and runs `apksigner verify --verbose`. Different signing keys or timestamps can produce different APK hashes.
 
-| Ruta | Función |
+## Source map
+
+| Path | Responsibility |
 | --- | --- |
-| [app/Main.java](app/Main.java) | WebView, controles nativos, selección de archivos y exportación |
-| [app/TextEditor.java](app/TextEditor.java) | Editor independiente con borradores y validación JSON |
-| [app/assets/workshop.js](app/assets/workshop.js) | Proyectos, revisión y catálogo |
-| [creator-ui.js](app/assets/creator-ui.js) y [workshop.css](app/assets/workshop.css) | Interfaz del asistente y temas de bridge |
-| [pixel-art.js](app/assets/pixel-art.js) y [art-files.js](app/assets/art-files.js) | Editor táctil y registro de las texturas en el paquete |
-| [recipes.js](app/assets/recipes.js) | Mesa de trabajo y generación de recetas |
-| [app/assets/creation-files.js](app/assets/creation-files.js) | Preparación de cambios, comprobaciones y restauración |
-| [app/assets](app/assets) | Generadores de bloques, objetos, entidades y eventos |
-| [flow-model.js](app/assets/flow-model.js) y [flow-editor.js](app/assets/flow-editor.js) | Modelo común, plantillas, formulario, historial e inspectores |
-| [template-ui.js](app/assets/template-ui.js) y [template-controls.js](app/assets/template-controls.js) | Biblioteca, ajustes y sustitución de recursos |
-| [template-model.js](app/assets/template-model.js) y [template-store.js](app/assets/template-store.js) | Formato, validación, copias privadas y actualización de la galería |
-| [template-starters.js](app/assets/template-starters.js) y [community.json](community.json) | Ejemplos sin conexión y catálogo público revisado |
-| [flow-drafts.js](app/assets/flow-drafts.js) | Borradores locales separados por proyecto y evento |
-| [flow-canvas.js](app/assets/flow-canvas.js) | Lienzo, conexiones, desplazamiento y zoom táctil |
-| [flow-engine.js](app/assets/flow-engine.js) | Validación, control de repeticiones y generación de JavaScript para Script API 2.12.0 |
-| [flow-preview.js](app/assets/flow-preview.js) | Simulación local del recorrido sin ejecutar código del proyecto |
-| [changes/prepare.py](changes/prepare.py) | Adaptaciones sobre los módulos exactos de bridge. v2.7.54 |
-| [validator/multi.py](validator/multi.py) | Soporte de proyectos múltiples e importaciones |
-| [v3](v3) | Traducción al español y pruebas de generadores |
+| [app/Main.java](app/Main.java) | Android WebView, native controls, file picker and exports |
+| [app/TextEditor.java](app/TextEditor.java) | Standalone text editor, drafts and JSON validation |
+| [workshop.js](app/assets/workshop.js) | Project management, checks and the Bedrock catalog |
+| [creator-ui.js](app/assets/creator-ui.js) and [workshop.css](app/assets/workshop.css) | Guided creation screens and bridge themes |
+| [pixel-art.js](app/assets/pixel-art.js) and [art-files.js](app/assets/art-files.js) | Touch drawing tools and texture registration in resource packs |
+| [recipes.js](app/assets/recipes.js) | Crafting grid and recipe generation |
+| [creation-files.js](app/assets/creation-files.js) | File change plans, validation and rollback |
+| [app/assets](app/assets) | Block, item, entity and event generators |
+| [flow-model.js](app/assets/flow-model.js) and [flow-editor.js](app/assets/flow-editor.js) | Shared event model, templates, forms, edit history and node inspectors |
+| [template-ui.js](app/assets/template-ui.js) and [template-controls.js](app/assets/template-controls.js) | Template library, quick settings and resource selection |
+| [template-model.js](app/assets/template-model.js) and [template-store.js](app/assets/template-store.js) | Template format, validation, private copies and gallery updates |
+| [template-starters.js](app/assets/template-starters.js) and [community.json](community.json) | Offline examples and the reviewed public gallery |
+| [flow-drafts.js](app/assets/flow-drafts.js) | Local drafts for each project and event |
+| [flow-canvas.js](app/assets/flow-canvas.js) | Node canvas, connections, touch panning and zoom |
+| [flow-engine.js](app/assets/flow-engine.js) | Validation, loop limits and JavaScript generation for Script API 2.12.0 |
+| [flow-preview.js](app/assets/flow-preview.js) | Local event simulation without running project code |
+| [changes/prepare.py](changes/prepare.py) | Patches for the pinned bridge. v2.7.54 modules |
+| [validator/multi.py](validator/multi.py) | Support for multiple projects and imports |
+| [v3](v3) | Spanish localization and generator tests |
 
-Para adaptar otra versión de bridge, comprueba las API internas y los módulos importados por el taller. Actualiza los parches y las pruebas antes de cambiar las versiones fijadas. No edites los archivos generados por la preparación.
+When moving to another version of bridge, check the internal APIs and modules the workshop imports. Update the patches and tests before changing the pinned versions. Edit the source files and rerun `python3 bootstrap.py` to regenerate the assets. The preparation step overwrites generated files.
 
-## Pruebas
+## Local checks
 
-Las primeras pruebas son locales y funcionan antes de descargar los recursos del editor.
+These tests work before the first download of editor assets.
 
 ```bash
 node validator/test.cjs
 node checks3.cjs
-for f in v3/*.cjs; do node "$f"; done
+(set -e; for f in v3/*.cjs; do node "$f"; done)
 ```
 
-Tras la preparación, instala Playwright en tu entorno de Python y crea un enlace llamado `chrome` en la raíz que apunte al ejecutable de Chromium. Si ya existe ese archivo, comprueba primero su destino.
+## Browser tests
+
+After running `python3 bootstrap.py`, install Playwright in your Python environment. The tests expect a Chromium executable at `./chrome`. If that path already exists, check its target and skip the link command. Otherwise, use the command below or substitute the absolute path to your Chromium installation.
 
 ```bash
+python3 -m pip install playwright
 ln -s "$(command -v chromium)" chrome
+```
+
+Run these tests one at a time. The `run-test` helper starts a local server on port 8311. The Script API test uses port 8719.
+
+```bash
 bash run-test ui3.py
 bash run-test undo3.py
 bash run-test suite.py
@@ -68,10 +84,25 @@ python3 canvas6.py
 CHROME="$PWD/chrome" bash script-update/test-offline.sh
 ```
 
-Se usan proyectos ficticios en Chromium. Las pruebas inspeccionan los archivos del ZIP exportado, simulan la recepción de datos en Android y comprueban la restauración de cambios. La prueba de la beta 4 dibuja, guarda, exporta y restaura una copia en un perfil nuevo. La de la beta 5 conecta y desconecta nodos, simula ramas, crea una secuencia, exporta los scripts y vuelve a editar tras restaurar en otro perfil. Prueba ambos temas. Las pruebas de la beta 6 cubren la recuperación tras recargar, el aislamiento por proyecto, la revisión de IDs, los atajos, las conexiones a distancia, la cancelación de gestos y un lienzo de 40 nodos. La beta 7 comprueba los cinco editores, la sustitución de recursos en dos proyectos, la exportación de una plantilla, la importación en un perfil limpio y las actualizaciones de la galería con respuestas de red simuladas.
+The tests use sample projects in Chromium. They inspect exported ZIP files, simulate the Android export interface and check that users can undo changes.
 
-Para comprobar la migración de eventos anteriores, guarda las APK como `BridgeMobile-beta4.apk`, `BridgeMobile-beta5.apk`, `BridgeMobile-beta6.apk` y `BridgeMobile-beta7.apk` en la raíz y ejecuta `python3 migration.py`. Se comprueba que un evento creado en la beta 4 y otro de la beta 5 sobreviven al cambio de versión. El último se edita tras recuperar el borrador. La beta 7 lo convierte en una plantilla sin cambiar los archivos del proyecto. Esta prueba usa Chromium y deja la instalación real para la comprobación en el teléfono.
+| Test | What it checks |
+| --- | --- |
+| [Beta 4](beta4.py) | Draw, save and export a creation, then restore the backup in a fresh browser profile. |
+| [Beta 5](beta5.py) | Connect and disconnect nodes, simulate branches, create a sequence, export scripts and resume editing in another profile. Check both light and dark themes. |
+| [Beta 6](beta6.py) and [canvas](canvas6.py) | Recover after reload, isolate projects, review IDs, use shortcuts, connect distant nodes, cancel gestures and navigate a 40-node canvas. |
+| [Beta 7](beta7.py) | Exercise all five editors, replace resources across two projects, export a template and import it into a fresh profile. Check gallery updates with simulated network responses. |
 
-## Prueba en un teléfono
+## Upgrade tests
 
-Crea y guarda un proyecto de prueba. Comprueba el teclado, la rotación, el botón Atrás y la recuperación de borradores. Exporta un archivo con el selector del sistema, vuelve a abrir una copia y verifica que los cambios se conservan. Comprueba el resultado en un mundo de prueba de Minecraft.
+Place the four APKs in the repository root as `BridgeMobile-beta4.apk`, `BridgeMobile-beta5.apk`, `BridgeMobile-beta6.apk` and `BridgeMobile-beta7.apk`. Rename downloaded copies to match these filenames.
+
+```bash
+python3 migration.py
+```
+
+[migration.py](migration.py) loads the assets from each APK in the same Chromium profile. It checks that events created in betas 4 and 5 survive updates, restores a draft of the beta 5 event for editing in beta 6, then saves it as a beta 7 template without changing the project files.
+
+## Test on Android
+
+Install the APK on a test phone and create a sample project. Check the keyboard, screen rotation, Back button and draft recovery. Export a backup through the system file picker, reopen it and confirm that your edits survived. Check the gallery update on the device. Export the add-on and try it in a Minecraft Bedrock test world.

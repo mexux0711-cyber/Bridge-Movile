@@ -1,29 +1,36 @@
-# Contribuir a Bridge Mobile
+# Contributing to Bridge Mobile
 
-Puedes ayudar probando la aplicación en tu teléfono, sugiriendo plantillas o revisando el código. Las mejoras deben facilitar la creación de add-ons sin obligar a aprender JSON o JavaScript.
+You can help by testing the app on your phone, sharing a template, or reviewing code. Aim to make add-on creation easier for people who have never written JSON or JavaScript.
 
-## Proponer una plantilla
+## Share a template
 
-En **Crear → Plantillas → Mis plantillas**, elige una ficha y pulsa **Compartir plantilla**. Revisa el autor, la licencia, los créditos y el contenido. Desde **Proponer a la comunidad** puedes copiar la plantilla y abrir [una propuesta pública](https://github.com/mexux0711-cyber/Bridge-Movile/issues/new) en GitHub. Pega el contenido, describe cómo probarla e indica qué versión de Bedrock utilizaste. No adjuntes el proyecto ni información privada. Comprueba que puedes compartir todos los textos, diseños y adaptaciones.
+The [template library](GUIDE.md#template-library) lets you share a single creation while keeping the rest of your project private. Spanish labels in parentheses match the buttons in the app.
 
-Para avisar de un problema o solicitar una retirada usa el enlace de la ficha en **Comunidad**. Indica el nombre de la plantilla, su versión y el motivo. Los reportes también son públicos.
+1. Open **Create → Templates → My templates** (**Crear → Plantillas → Mis plantillas**). Select a template and tap **Share template** (**Compartir plantilla**).
+2. Check the author, license, and credits. Tap **Review content** (**Revisar contenido**) and expand **Full template contents** (**Contenido completo de la plantilla**). Check the text for private information and make sure you have permission to share all the writing, artwork, and adaptations.
+3. Expand **Submit to the community** (**Proponer a la comunidad**). Tap **Copy template** (**Copiar plantilla**), then **Open proposal on GitHub** (**Abrir propuesta en GitHub**).
+4. Paste the template into the [GitHub issue](https://github.com/mexux0711-cyber/Bridge-Movile/issues/new). Explain how to test it and which version of Minecraft Bedrock you used. Leave your project files out of the issue.
 
-### Revisión del catálogo
+**The issue becomes public when you submit it on GitHub.** A maintainer reviews each submission before adding it to the gallery.
 
-1. Comprueba procedencia, autoría, licencia, créditos, descripción y compatibilidad. Rechaza contenido sin permiso, información privada, rutas externas y código ejecutable. Importa la plantilla como datos en un proyecto de prueba, comprueba los ajustes y revisa los archivos que genera.
-2. Incorpora la ficha validada al arreglo `templates` de [community.json](community.json). Asigna un identificador estable y único. Al modificar una ficha ya publicada conserva su identificador y aumenta su `version`. Aumenta `revision` en cada actualización del catálogo, incluidas las retiradas.
-3. Respeta el límite de 100 fichas, 96 KiB por plantilla y 1 MiB en total. Ejecuta `node v3/template-store-test.cjs` y las [pruebas de desarrollo](BUILD.md). Comprueba que se sigue ofreciendo la copia anterior sin conexión.
-4. Publica la revisión después de aprobarla. El botón **Actualizar galería** lee el archivo de la rama principal. La retirada no elimina las copias privadas guardadas en otros dispositivos.
+To report a template or request its removal, open its details in **Community** (**Comunidad**) and select **Report or request removal** (**Reportar o solicitar retirada**). Include the template name, version, and reason. These reports are public too.
 
-## Informar de un problema
+### Gallery review for maintainers
 
-Indica la versión de la app, Android, WebView y Minecraft, qué hiciste, qué esperabas y qué ocurrió. Si es posible, adjunta un ejemplo mínimo creado para la prueba. Elimina credenciales, datos personales y material privado antes de compartir archivos o capturas.
+1. Verify the source, authorship, license, credits, description, and compatibility. Reject submissions that lack permission or contain private information, external file paths, or executable code. Import the template as data into a test project. Try its settings and inspect the generated files.
+2. Add the validated entry to the `templates` array in [community.json](community.json). Give each new entry a unique, stable `id`. When changing an existing entry, keep its `id` and increment its `version`. Increment the gallery's `revision` for every update, including removals.
+3. Check the limits of 100 entries, 96 KiB per template, and 1 MiB for the entire catalog. Run `node v3/template-store-test.cjs` and the [local test suite](BUILD.md). Verify that the last valid gallery stays available offline if an update fails.
+4. Publish the approved revision on `main`. **Update gallery** (**Actualizar galería**) fetches the catalog from that branch. Removing an entry leaves private copies on other devices intact.
 
-## Proponer un cambio
+## Report a bug
 
-1. Crea una rama en tu copia del repositorio y mantén un objetivo concreto.
-2. Edita las fuentes. Si añades un componente de Bedrock, indica en qué versión se admite y enlaza la referencia correspondiente.
-3. Añade una prueba y ejecuta las [comprobaciones locales](BUILD.md). Para cambios de interfaz, revisa también una pantalla de 340 píxeles de ancho.
-4. Abre una solicitud de cambios explicando el beneficio para el creador, las pruebas realizadas y las limitaciones conocidas.
+[Open an issue](https://github.com/mexux0711-cyber/Bridge-Movile/issues/new) with the versions of Bridge Mobile, Android, Android System WebView, and Minecraft you used. Describe the steps to reproduce the problem, what you expected, and what happened. If possible, attach a small example created for testing. Remove credentials, personal information, and private material from files and screenshots before sharing them.
 
-Evita sobrescribir archivos del usuario sin mostrar los cambios. Conserva el acceso a versiones anteriores y proporciona una forma de volver atrás cuando sea posible.
+## Propose a code change
+
+1. Create a branch in your fork and focus on one change.
+2. Edit the source files. If you add a Bedrock component, specify which version supports it and link to the relevant documentation.
+3. Add a test and run the [local checks](BUILD.md). For interface changes, also check the layout at a screen width of 340 pixels.
+4. Open a pull request explaining how the change helps creators, what you tested, and any known limitations.
+
+Show users what will change before overwriting their files. Preserve access to earlier versions and offer a way to undo changes whenever possible.

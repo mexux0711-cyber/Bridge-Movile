@@ -2,12 +2,12 @@
 set -eu
 umask 077
 if [[ -z "${KEY_PASS:-}" ]]; then
-  read -rsp "Contraseña de la clave local (6 caracteres como mínimo) " KEY_PASS
+  read -rsp "Enter your local signing password (at least 6 characters) " KEY_PASS
   echo
 fi
-if (( ${#KEY_PASS} < 6 )); then echo "Contraseña demasiado corta" >&2; exit 1; fi
+if (( ${#KEY_PASS} < 6 )); then echo "The signing password must be at least 6 characters long." >&2; exit 1; fi
 export KEY_PASS
-[[ -f bin/ecj.jar && -f app/assets/packages.zip ]] || { echo "Ejecuta python3 bootstrap.py primero." >&2; exit 1; }
+[[ -f bin/ecj.jar && -f app/assets/packages.zip ]] || { echo "Run python3 bootstrap.py first." >&2; exit 1; }
 export PATH="$PWD/bin/android-15:$PATH"
 mkdir -p build/classes build/dex
 java -jar bin/ecj.jar -proc:none -nowarn -1.8 -bootclasspath bin/api.jar:bin/android-15/core-lambda-stubs.jar -d build/classes app/*.java

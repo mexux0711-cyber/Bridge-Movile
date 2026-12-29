@@ -1,90 +1,88 @@
 # Bridge Mobile
 
-*Bridge v2 version for Android with improvements.*
+**English** · [Español](README.es.md)
 
-**Crea add-ons para Minecraft Bedrock en Android.** Dibuja un objeto, prepara su receta y dale una habilidad sin escribir código. Si quieres personalizar los archivos generados, puedes abrirlos en el editor de bridge.
+Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. You can also open the generated files in the bridge editor.
 
-Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
+**[Download the Beta 7 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta7/BridgeMobile-2.7.54-beta7.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7) · Android 8 or later with an up-to-date Android System WebView
 
-**[Descargar la beta 7](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+[Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [GPL v3](LICENSE)
 
-[Guía para creadores](LEEME.md) · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
+Bridge Mobile is an independent Android adaptation of [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). The editor runs locally in Android System WebView. The file picker, export tools, and standalone text editor use native Android APIs.
 
-## Contribuidores
+<a id="contribuidores"></a>
 
-- [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
-- [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
+## Contributors
 
-## Beta 7 · Usa una habilidad en dos proyectos
+- [**IMe**](https://github.com/mexux0711-cyber) · Creator and developer
+- [**Hirxs**](https://github.com/Hirxs) · Developer
 
-Abre **Crear → Plantillas**. Las 14 plantillas incluidas funcionan sin conexión. Puedes buscar por nombre, filtrar por dificultad y comprobar qué necesita cada ejemplo.
+## Your first add-on
 
-1. Elige **Habilidad con recarga**. Selecciona tu objeto, el efecto y los segundos de espera. Pulsa **Probar** para comprobar las dos ramas.
-2. Toca **Usar plantilla → Revisar cambios → Añadir al proyecto**. Elige **Guardar como plantilla** y ponle un nombre.
-3. Abre otro proyecto. En **Crear → Plantillas → Mis plantillas**, selecciona tu habilidad y elige un objeto del nuevo proyecto. La original queda intacta.
+Make a Moon Gem that gives the player 30 seconds of night vision when they sneak while holding it. The workshop controls in Beta 7 are in Spanish. The steps below include the labels you will see on your phone.
 
-**Comunidad** empieza con cuatro ejemplos de IMe. Puedes guardar una copia privada, actualizar la galería manualmente y [proponer tu propia plantilla](CONTRIBUTING.md) para revisión en GitHub. La [guía](LEEME.md#biblioteca-de-plantillas) explica cómo compartir un archivo individual sin enviar el proyecto.
+1. Tap **Crear** (Create) → **Seguir un ejemplo · Gema lunar** (Moon Gem example) → **Crear proyecto** (Create project). If a project is already open, pick **Inicio rápido** (Quick start) → **Usar un ejemplo** (Use an example) and give the new project a unique name.
+2. Draw a texture or import a square PNG if you like. Tap **Revisar cambios** (Review changes) → **Añadir al proyecto** (Add to project). Copy the command with **Copiar comando** so you can get the gem in Minecraft.
+3. Tap **Crear habilidad para Gema lunar** (Create ability for Moon Gem). Three connected nodes define the trigger, the item check, and the effect.
+4. Tap **Probar** (Test). Choose **Sí** (Yes) to see the effect, then switch to **No** to see what happens when the player holds a different item. The simulator runs locally without launching Minecraft.
+5. Return to the editor, review the changes, and add the event to the project. Tap **Exportar .mcaddon** (Export). Open the file in Minecraft, enable both packs in a test world with cheats enabled, run the copied command, hold the gem, and sneak.
 
-## Prueba una habilidad con recarga
+Prefer to start with a block? Choose **Crear → Inicio rápido**, name the project `Moon Valley`, and keep the suggested namespace. Create a **Bloque** (Block) called `Night Lantern`, set its light level to 12, review the files, and add it to the project. After exporting and enabling both packs, run `/give @s moon_valley:night_lantern 1`.
 
-1. En un proyecto del taller, abre **Crear → Nodos → Habilidad con recarga**.
-2. Pulsa **Probar → Simular jugador → Sí**. La gema activa la visión nocturna.
-3. Toca **Activar de nuevo**. El recorrido explica por qué todavía hay que esperar. Con **Esperar 30 s y activar** verás el resultado al terminar la recarga sin esperar medio minuto.
+## What's new in Beta 7
 
-La lupa encuentra pasos por nombre o número y ayuda a conectar nodos lejanos. Puedes duplicar acciones, deshacer un cambio de nombre y corregir una conexión desde el aviso de revisión.
+Open **Crear → Plantillas** (Create → Templates). The [template library](GUIDE.md#template-library) lets you move an ability between projects without copying the entire add-on.
 
-El taller conserva los **borradores de eventos en el dispositivo**, separados por proyecto. Confirma los cambios de cada panel con **Listo**. Para que una habilidad forme parte de la copia del proyecto o del add-on, pulsa **Revisar cambios** y guárdala. En la [guía](LEEME.md) encontrarás cómo retomar una edición y cómo funciona la simulación.
-
-## Dale una habilidad a la Gema lunar
-
-Con la gema en la mano, pulsa **Agacharse** en Minecraft para recibir 30 segundos de visión nocturna. Así se prepara el ejemplo en el editor.
-
-1. Abre **Crear → Seguir un ejemplo · Gema lunar → Crear proyecto**. Con otro proyecto abierto, usa **Crear → Inicio rápido → Usar un ejemplo**, elige un nombre nuevo y pulsa **Crear proyecto**.
-2. Si quieres personalizarla, activa **Dibujar textura** y pinta con el dedo o importa un PNG cuadrado. Pulsa **Revisar cambios → Añadir al proyecto**.
-3. Copia el comando que aparece para conseguir la gema en el juego. Toca **Crear habilidad para Gema lunar**. Los tres nodos ya están conectados.
-4. Pulsa **Probar**. Elige **Sí** para ver el efecto y cambia la respuesta a **No** para ver qué pasa si llevas otro objeto. La simulación recorre las conexiones sin ejecutar Minecraft.
-5. Vuelve al editor y pulsa **Revisar cambios → Añadir al proyecto → Exportar .mcaddon**. Abre el archivo en Minecraft, activa ambos paquetes en un mundo de prueba con trucos y usa el comando que copiaste.
-
-**Guiado** y **Nodos** son dos vistas del mismo evento. Puedes alternar entre el formulario y el lienzo táctil. En **Crear → Nodos** encontrarás seis plantillas, incluidas **Habilidad con recarga** y **Premio al minar**. La [guía para creadores](LEEME.md) explica cómo añadir condiciones, reutilizar una secuencia de acciones en varias ramas y preparar una receta.
-
-## Tu primer bloque
-
-1. Pulsa **Crear → Inicio rápido**. Escribe `Valle lunar` como nombre del proyecto y conserva el prefijo sugerido.
-2. Pulsa **Crear proyecto → Bloque**. Llámalo `Farol nocturno`, elige un material y sube la luz a 12.
-3. Pulsa **Revisar cambios**. Si te interesa el código, despliega **Ver archivos** y toca un nombre. Puedes volver atrás y ajustar los valores.
-4. Selecciona **Añadir al proyecto** y después **Exportar .mcaddon**. Importa el archivo en Minecraft y activa los dos paquetes en un mundo de prueba.
-5. Con los trucos activados, escribe `/give @s valle_lunar:farol_nocturno 1`.
-
-## Qué puedes crear
-
-| Plantilla | Controles |
+| Tab | What you can do |
 | --- | --- |
-| Bloque | Material, textura propia, luz y tiempo de rotura |
-| Objeto | Apariencia, textura propia, tamaño de pila y brillo |
-| Receta | Mesa de 3 × 3, con patrón o sin él, ingredientes y cantidad resultante |
-| Gólem | Seis materiales, vida, desplazamiento y animación al caminar |
-| Evento | Siete formas de activación, condiciones, efectos, mensajes, recompensas, variables, esperas y repeticiones |
+| **Incluidas** (Included) | Browse 14 offline examples. Search by name or filter by category, difficulty, and Bedrock version. |
+| **Mis plantillas** (My templates) | Save a private template, reuse it in another project, or share a single `.brtemplate.json` file. |
+| **Comunidad** (Community) | Try four examples by IMe, check for updates, and save a separate copy. [Submit your own template](CONTRIBUTING.md#share-a-template) for review on GitHub. |
 
-El taller permite editar y duplicar las creaciones guardadas en el dispositivo. **Revisar** comprueba manifiestos, UUID, dependencias y algunas incompatibilidades en bloques y objetos. **IDs** busca entre 3.448 entradas del catálogo incluido. **Datos** permite actualizar ese catálogo desde las muestras de Mojang y activar la traducción al español de bridge.
+### Try a cooldown
 
-## Guarda una copia de tu trabajo
+1. Select **Habilidad con recarga** (Ability with a cooldown). Choose an item and an effect. Keep the default 30-second cooldown for this example.
+2. Tap **Probar → Simular jugador → Sí** to simulate a player holding the item. Tap **Activar de nuevo** (Activate again) to see why the ability is still on cooldown. **Esperar 30 s y activar** (Wait 30 seconds and activate) advances the simulation immediately.
+3. Return to the template and tap **Usar plantilla** (Use template). Review and save the event, then tap **Guardar como plantilla** (Save as template).
+4. Open **Mis plantillas** in another project and select a different item, such as the Solar Ring (**Anillo solar**). The original project keeps its own item and settings.
 
-Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 7 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
+## Workshop tools
 
-## Estado de la beta
+| Editor | What you can customize |
+| --- | --- |
+| Item | Appearance, 16 × 16 pixel art, stack size, and enchantment glint |
+| Block | Material, texture, light level, and breaking time |
+| Recipe | Shaped or shapeless crafting, ingredients on a 3 × 3 grid, and output quantity |
+| Golem | Six materials, health, movement speed, and walking animation |
+| Event | Seven triggers, conditions, effects, messages, rewards, variables, delays, and loops |
 
-La app integra el editor local de bridge mediante Android System WebView. La selección de archivos, la exportación y el editor de texto independiente usan APIs de Android. El taller y las plantillas funcionan sin conexión una vez instalada la aplicación. Los servicios externos y algunas extensiones requieren Internet.
+Switch between **Guiado** (Guided) and **Nodos** (Nodes) to edit the same event. Search by step name or number, connect distant nodes, duplicate actions, and undo edits. The [six event examples](GUIDE.md#choose-a-template) include a mining reward and a low-health rescue.
 
-- El objetivo predeterminado es Bedrock 1.26.70. Los esquemas base llegan a 1.26.20, con identificadores adicionales de 1.26.70. Algunas reglas recientes pueden faltar.
-- Las plantillas visuales se ofrecen desde el objetivo 1.21.130. La plantilla de entidad se limita por ahora al gólem. Los iconos de materiales del juego son orientativos. Los dibujos propios se exportan como PNG de 16 × 16.
-- Los eventos usan `@minecraft/server` 2.12.0 estable y admiten hasta 40 nodos cada uno. El taller incluye tipos locales para las versiones estables 2.x admitidas de Server y Server UI.
-- Las pruebas automatizadas cubren los generadores, la simulación de ramas, los controles del taller y los archivos exportados. Quedan pendientes las pruebas en un teléfono Android físico y dentro de Minecraft.
+**Revisar** (Review) checks manifests, UUIDs, dependencies, and some block and item compatibility issues. **IDs** searches 3,448 entries in the bundled catalog. **Datos** (Data) lets you refresh that catalog from Mojang's samples or switch the bridge editor to Spanish.
 
-Consulta el [estado del plan de plantillas](ROADMAP.md) y las comprobaciones pendientes.
+## Back up before updating
 
-## Desarrollo
+Save your files and finish any events you want to keep. Under **Proyectos** (Projects), choose **Guardar copia .brproject** and save the backup outside the app. Install Beta 7 over your previous public build from IMe without uninstalling it.
 
-El repositorio contiene el código fuente de la adaptación, los cambios sobre bridge y las pruebas. La primera preparación descarga recursos de terceros con versiones y sumas de comprobación fijadas. Las claves privadas de firma se mantienen fuera del repositorio.
+| File | Use it for |
+| --- | --- |
+| `.brproject` | Reopen an editable project with **Abrir copia .brproject**. Backups from Beta 4 onward include up to 100 workshop entries per project. Beta 5 added node layouts and sequences. |
+| `.mcaddon` | Import the saved packs into Minecraft to play. |
+| `.brtemplate.json` | Move one template between devices or share it with another creator. |
+
+Event drafts stay on the device, grouped by project. Tap **Listo** (Done) to confirm panel edits, then review and save the event to include it in backups and exports. Export private templates separately before clearing app data or changing devices.
+
+## Compatibility and testing
+
+- The workshop and bundled templates work offline. Gallery updates, online services, and some extensions need an internet connection.
+- New projects target Bedrock 1.26.70. Base schemas cover versions through 1.26.20, with additional IDs from 1.26.70. Some newer component rules may be missing.
+- Visual templates require a target of 1.21.130 or later. The entity editor currently creates golems. Material icons are approximate previews.
+- Events use stable `@minecraft/server` 2.12.0 and support up to 40 nodes. The editor includes [offline Script API types](script-update/SCRIPT-API.md) for supported stable 2.x versions of Server and Server UI.
+- Automated tests cover generators, event simulation, workshop controls, migration, and exports in Chromium. Gallery tests use simulated network responses. Testing on a physical Android device and in Minecraft is still pending.
+
+## Development
+
+Read the [build requirements](BUILD.md) first. The initial setup downloads pinned dependencies and checks their integrity. Keep signing keys private and outside version control.
 
 ```bash
 git clone https://github.com/mexux0711-cyber/Bridge-Movile.git
@@ -93,4 +91,4 @@ python3 bootstrap.py
 bash build.sh
 ```
 
-Consulta los [requisitos de compilación](BUILD.md) antes de comenzar. Las contribuciones son bienvenidas, especialmente las pruebas de accesibilidad, pantallas pequeñas, traducción y compatibilidad con Bedrock.
+We welcome [contributions](CONTRIBUTING.md), especially accessibility testing, small-screen feedback, translations, and Bedrock compatibility reports. See the [roadmap](ROADMAP.md) for outstanding checks.
