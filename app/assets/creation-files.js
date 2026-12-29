@@ -1,0 +1,177 @@
+// Bridge Mobile beta 3. GPL-3.0. Validate and preview all writes before committing them.
+(() => {
+'use strict';
+const fail=m=>{throw Error(m)};
+function slug(value){
+ return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,48);
+}
+function valid(s){
+ return /^[a-z][a-z0-9_]{0,47}$/.test(s)&&!(/^(?:aux|con|nul|prn|com\d|lpt\d|minecraft|__proto__|constructor|prototype)$/.test(s));
+}
+function root(pr,kind){
+ const folder=pr.config.getAvailablePacks()[kind==='BP'?'behaviorPack':'resourcePack'];
+ if(typeof folder!=='string'||!folder.startsWith(pr.projectPath+'/'))return null;
+ const rel=folder.slice(pr.projectPath.length+1).replace(/\/$/,'');
+ if(/[~\\:]/.test(rel)||rel.split('/').some(x=>!x||x.startsWith('.')||['extensions','builds'].includes(x)))return null;
+ return rel;
+}
+function target(pr){const v=String(pr.config.get().targetVersion||'').split('.').map(Number);return v[0]===1&&(v[1]>21||v[1]===21&&v[2]>=130)}
+async function read(fs,path){
+ if(!await fs.fileExists(path))return null;
+ const file=await fs.readFile(path);
+ if(file.size>1024*1024)fail('El archivo '+path+' es demasiado grande para editarlo aquí.');
+ return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+}
+async function quick(app,{name,namespace,author,scripts}){
+ name=name.trim();author=author.trim();
+ if(!name||name.length>50||/[\/\\:*?"<>|~\x00-\x1f#=]/.test(name)||name.endsWith('.')||name.startsWith('.'))fail('Escribe un nombre sencillo, sin símbolos de archivo.');
+ if(!valid(namespace))fail('El prefijo debe comenzar por una letra. Usa letras minúsculas, números o guion bajo.');
+ const win=app.windows.createProject;
+ if(win.isVisible||win.state?.isVisible)fail('Cierra primero el formulario de proyecto de bridge.');
+ const orig=win.state.createOptions;
+ const flags=[];
+ try{
+  win.state.createOptions={...win.getDefaultOptions(),name,namespace,author:author||namespace,
+   description:name,targetVersion:'1.26.70',mobileScript:!!scripts,rpAsBpDependency:true};
+  for(const f of win.packCreateFiles){flags.push([f,f.isActive]);f.isActive=false}
+  if(await win.createProject()===false)fail('Elige otro nombre para el proyecto.');
+  if(app.project.name!==name)fail('Selecciona el proyecto recién creado en Proyectos.');
+ }finally{
+  for(const [f,val] of flags)f.isActive=val;
+  win.state.createOptions=orig;
+ }
+}
+function output(kind,o){
+ if(!valid(o.slug)||!valid(o.namespace))fail('Usa un identificador de hasta 48 caracteres que comience por una letra minúscula. Se admiten números y guion bajo.');
+ if(!o.name.trim()||o.name.length>56||/[\r\n\x00-\x1f#=]/.test(o.name))fail('Escribe un nombre sin saltos de línea, # o =.');
+ const options={...o,id:o.namespace+':'+o.slug};
+ if(kind==='script')return {['BP/scripts/taller_'+o.slug+'.js']:MobileEvents.build(options)};
+ const raw=kind==='entity'?MobileEntity.build(options):{['BP/'+kind+'s/'+o.slug+'.json']:BedrockBasics[kind].build(options)};
+ return Object.fromEntries(Object.entries(raw).map(([key,data])=>[key,JSON.stringify(data,null,2)+'\n']));
+}
+async function getManifest(pr,key){
+ const path=root(pr,key);if(!path)fail('Falta el paquete de '+(key==='BP'?'comportamiento':'recursos')+'. Puedes empezar con un proyecto rápido.');
+ try{return await pr.fileSystem.readJSON(path+'/manifest.json')}catch{fail('Revisa el manifiesto de '+path+' antes de continuar.')}
+}
+async function entryPoint(pr){
+ const m=await getManifest(pr,'BP');
+ if(!Array.isArray(m?.modules)||!m.modules.every(x=>x?.type)||m.dependencies!==undefined&&!Array.isArray(m.dependencies))fail('Comprueba los módulos y dependencias en Revisar.');
+ const module=m.modules.find(x=>x.type==='script');
+ if(!module&&m.format_version===2&&m.modules.some(x=>x.type==='data')&&!m.modules.some(x=>x.type==='javascript')&&
+    pr.config.get().targetVersion==='1.26.70'&&!m.dependencies?.some(x=>x?.module_name)){
+  if(await pr.fileSystem.fileExists(root(pr,'BP')+'/scripts/main.js'))fail('Ya hay un archivo principal. Vincúlalo en el manifiesto antes de crear eventos.');
+  return null;
+ }
+ if(!module||!m.dependencies?.some(d=>d?.module_name==='@minecraft/server'&&d.version==='2.12.0'))fail('Elige un proyecto con Script API estable 2.12.0. Puedes crear uno en Inicio rápido.');
+ if(!/^scripts\/[a-z0-9_-]+\.js$/i.test(module.entry))fail('El archivo inicial debe estar directamente en scripts y terminar en .js.');
+ return root(pr,'BP')+'/'+module.entry;
+}
+async function plan(pr,kind,o,old){
+ if(!target(pr))fail('Se necesita un proyecto con objetivo 1.21.130 o posterior. Elige Inicio rápido para crear uno compatible.');
+ const fs=pr.fileSystem, paths={BP:root(pr,'BP'),RP:root(pr,'RP')};
+ await getManifest(pr,'BP');
+ if(kind==='entity')await getManifest(pr,'RP');
+ if(old&&(old.slug!==o.slug||old.namespace!==o.namespace))fail('El ID se conserva al editar una creación.');
+ const next=output(kind,o), prior=old?output(kind,old):{};
+ const ops=[];
+ const resolve=path=>path.replace(/^(BP|RP)\//,(_,k)=>paths[k]+'/');
+ const id=o.namespace+':'+o.slug;
+ const mainPath=resolve(Object.keys(next)[0]);
+ if(!old&&kind!=='script'){
+  for(const group of kind==='entity'?['entities']:['items','blocks']){
+   const dir=paths.BP+'/'+group;
+   if(!await fs.directoryExists(dir))continue;
+   for(const f of await fs.readFilesFromDir(dir)){
+    if(!/\.json$/i.test(f.name))continue;
+    let obj;
+    try{obj=await fs.readJSON(f.path)}catch{continue}
+    for(const key of ['minecraft:block','minecraft:item','minecraft:entity']){
+     if(obj?.[key]?.description?.identifier===id)fail('El ID '+id+' ya aparece en '+f.path+'. Cambia el nombre o el ID.');
+    }
+   }
+  }
+ }
+ for(const key of new Set([...Object.keys(next),...Object.keys(prior)])){
+  const path=resolve(key), before=await read(fs,path), after=next[key]??null;
+  if(before!==(prior[key]??null)){
+   if(!old)fail('Ya existe '+path+'. Cambia el nombre o el ID para conservarlo.');
+   fail('El archivo '+path+' cambió fuera del asistente. Se conserva intacto. Crea una copia con otro nombre.');
+  }
+  if(before!==after)ops.push({path,before,after});
+ }
+ if(kind==='entity'){
+  const path=paths.RP+'/texts/en_US.lang';
+  const before=await read(fs,path);
+  let after=before||'';
+  for(const [key,prefix] of [['entity.'+id+'.name=',''],['item.spawn_egg.entity.'+id+'.name=','Generar ']]){
+   const lines=after.split('\n');
+   const i=lines.findIndex(line=>line.trimStart().startsWith(key));
+   if(i>=0){
+    if(!old||lines[i].replace(/\r$/,'')!==key+prefix+old.name)fail('Ya hay una traducción personalizada en '+path+'. Se conserva intacta.');
+    lines[i]=key+prefix+o.name+(lines[i].endsWith('\r')?'\r':'');after=lines.join('\n');
+   }else after+=(after&&!after.endsWith('\n')?'\n':'')+key+prefix+o.name+'\n';
+  }
+  if(before!==after)ops.push({path,before,after});
+ }
+ if(kind==='script'){
+  const entry=await entryPoint(pr);
+  const path=entry||paths.BP+'/scripts/main.js';
+  if(path===mainPath)fail('Elige otro nombre. Ese archivo ya inicia el proyecto.');
+  const before=await read(fs,path);
+  if(before===null&&entry)fail('No se encontró '+path+'. Comprueba la ruta en Revisar.');
+  const line='import "./taller_'+o.slug+'.js";';
+  if(!entry){
+   const manifest=paths.BP+'/manifest.json',raw=await read(fs,manifest);
+   let m;
+   try{m=JSON.parse(raw)}catch{fail('El manifiesto incluye comentarios o sintaxis especial. Configura el módulo de script manualmente para conservarlos.')}
+   m.modules.push({type:'script',language:'javascript',uuid:crypto.randomUUID(),entry:'scripts/main.js',version:[1,0,0]});
+   m.dependencies??=[];m.dependencies.push({module_name:'@minecraft/server',version:'2.12.0'});
+   ops.push({path,before:null,after:line+'\n'},{path:manifest,before:raw,after:JSON.stringify(m,null,2)+'\n'});
+  }else if(!before.split(/\r?\n/).some(s=>s.trim()===line))ops.push({path,before,after:before+(before&&!before.endsWith('\n')?'\n':'')+line+'\n'});
+ }
+ if(!ops.length)fail('No hay cambios pendientes.');
+ await verify(pr,ops);
+ return {ops,mainPath,id,activate:ops.some(x=>x.path.endsWith('/manifest.json'))};
+}
+async function verify(pr,ops){
+ for(const op of ops){
+  if(op.before!==null&&await pr.getFileTab(await pr.fileSystem.getFileHandle(op.path)))fail('Guarda y cierra la pestaña '+op.path+' antes de seguir.');
+  if(await read(pr.fileSystem,op.path)!==op.before)fail('Cambió '+op.path+'. Vuelve a revisar los archivos.');
+ }
+}
+async function commit(pr,ops){
+ const fs=pr.fileSystem;
+ await verify(pr,ops);
+ const touched=[];
+ try{
+  for(const op of ops){
+   if(await read(fs,op.path)!==op.before)fail('El archivo cambió durante el guardado.');
+   touched.push(op);
+   if(op.after===null)await fs.unlink(op.path);else await fs.writeFile(op.path,op.after);
+   if(await read(fs,op.path)!==op.after)fail('No se pudo comprobar '+op.path);
+  }
+ }catch(e){
+  let failed=[];
+  for(const op of touched.reverse()){
+   try{if(op.before===null)await fs.unlink(op.path);else await fs.writeFile(op.path,op.before);
+    if(await read(fs,op.path)!==op.before)failed.push(op.path)
+   }catch{failed.push(op.path)}
+  }
+  if(failed.length)fail('Revisa estos archivos, no se pudieron restaurar todos. '+failed.join(', '));
+  fail('No se guardó la creación. Comprueba el espacio disponible.');
+ }
+ try{
+  await pr.updateFiles(ops.filter(o=>o.after!==null).map(o=>pr.absolutePath(o.path)));
+  pr.app.packExplorer.refresh();
+ }catch{return 'Se guardó. Si no aparece, vuelve a abrir el proyecto.'}
+ return '';
+}
+const key=pr=>'workshop.v3.'+pr.name+'.'+(pr.bpUuid||'local');
+function records(pr){try{const a=JSON.parse(localStorage.getItem(key(pr)));return Array.isArray(a)?a:[]}catch{return []}}
+function remember(pr,kind,options){
+ const rows=records(pr).filter(x=>x.kind!==kind||x.options.slug!==options.slug);
+ localStorage.setItem(key(pr),JSON.stringify([{kind,options},...rows].slice(0,100)));
+}
+function restore(pr,rows){localStorage.setItem(key(pr),JSON.stringify(rows))}
+globalThis.CreationFiles={target,root,slug,valid,quick,restore,entryPoint,plan,commit,records,remember};
+})();
