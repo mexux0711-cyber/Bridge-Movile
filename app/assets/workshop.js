@@ -14,7 +14,7 @@ function syncTheme(){
 }
 new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['class']});
 syncTheme();
-root.innerHTML=`<link rel="stylesheet" href="/workshop.css"><link rel="stylesheet" href="/flow-editor.css"><link rel="stylesheet" href="/flow-canvas.css">
+root.innerHTML=`<link rel="stylesheet" href="/workshop.css"><link rel="stylesheet" href="/flow-editor.css"><link rel="stylesheet" href="/flow-canvas.css"><link rel="stylesheet" href="/template-ui.css">
 <dialog aria-label="Taller de creación"><header><div>Taller de creación</div><button id="close" aria-label="Cerrar" title="Cerrar">×</button></header>
 <nav></nav><main></main><footer role="status"></footer></dialog>`;
 const $=s=>root.querySelector(s), dialog=$('dialog'), main=$('main'), footer=$('footer');
@@ -242,7 +242,7 @@ async function dataPage(token){
  h('Datos del editor');
  p('Objetivos hasta 1.26.70. Esquemas base de bridge hasta 1.26.20, ampliados con identificadores de 1.26.70. Las reglas de componentes nuevos pueden faltar.');
  p('Para nuevos proyectos con Behavior Pack y objetivo 1.26.70, elige Script API estable. Desactiva GameTest experimental para mostrar la opción.');
- p('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y plantillas forman parte de la APK.');
+ p('El catálogo se actualiza por separado. Los esquemas, tipos de scripts y ejemplos incluidos forman parte de la APK. Actualiza la galería desde Crear → Plantillas → Comunidad.');
 }
 const creator=installCreator({main,dialog,root,el,button,status,copy,project,show,close,importButton,catalog,getApp:()=>app});
 const tabs={'Crear':creator.start,'Nodos':creator.nodes,'Proyectos':projects,'Revisar':review,'IDs':lookup,'Datos':dataPage};

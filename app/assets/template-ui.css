@@ -1,0 +1,16 @@
+/* Bridge Mobile · IMe · GPL-3.0 */
+.tpl-tabs,.tpl-actions{display:flex;align-items:center;margin-bottom:8px}
+.tpl-tabs{margin:0 -6px 12px;border-bottom:1px solid var(--line);align-items:stretch}
+.tpl-tabs button{background:none;border-radius:0;border-bottom:2px solid transparent;color:var(--muted);font-size:14px;padding:8px 4px;min-height:44px;text-align:center;flex:auto}
+.tpl-tabs button[aria-pressed=true]{border-color:var(--primary);color:var(--active);font-weight:500}
+.tpl-actions{flex-wrap:wrap;justify-content:space-between;gap:0 6px}
+.tpl-actions .error{color:var(--error)}
+.tpl-count{margin-bottom:9px}
+.tpl-row{padding:10px 12px;min-height:64px}
+.tpl-row .symbol{margin-inline:4px}
+.tpl-row:hover,.tpl-row:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.tpl-link{display:inline-flex;align-items:center;color:var(--active);min-height:44px;font-size:14px}
+.tpl-banner{margin-block:4px 10px}
+.tpl-summary{margin-top:14px;color:var(--text)}
+.tpl-summary.warning{color:var(--warning)}
+@media(max-width:370px){.tpl-tabs button,.tpl-actions button{font-size:13px;padding-inline:2px}.optionTitle{gap:4px}.optionTitle b{font-size:15px}}

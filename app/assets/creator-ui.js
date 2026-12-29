@@ -10,6 +10,7 @@ const types={
  recipe:['Receta','Elige los ingredientes y el resultado','Gema de la luna','#0073ff']
 };
 const drawings={
+ templates:'<path fill="currentColor" d="M3 4h9v32H3zM15 4h7v32h-7zM24 7l7-2 7 29-7 2z"/><path d="M5 12h5m7 0h3M5 28h5m7 0h3" stroke="var(--surface)" stroke-width="2"/>',
  block:'<path d="m20 2 17 9v18l-17 9-17-9V11zm0 4-12 6 12 6 12-6zm-14 9v12l12 6V21zm28 0-12 6v12l12-6z" fill="currentColor" />',
  item:'<path d="m3 14 8-9h18l8 9-17 21zm7-1h7l-3-5zm10-4-3 5h6zm4 4h7l-5-5zm-9 4 5 12 5-12z" fill="currentColor" />',
  entity:'<path d="M18 2h4v6h9a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4h9zM11 15v5h5v-5zm13 0v5h5v-5zM12 26v3h16v-3z" fill="currentColor" fill-rule="evenodd"/>',
@@ -81,8 +82,8 @@ async function exportAddon(pr){
   }catch{throw Error('No se pudo exportar. Abre Revisar y comprueba los archivos del proyecto.')}
  });
 }
-function quick(example=false){
- screen(start);head('Inicio rápido');
+function quick(example=false,ready){
+ screen(ready||start);head('Inicio rápido');
  note(example?'Crea una gema y decide cómo fabricarla. Puedes cambiar el nombre del proyecto.':'Elige un nombre. El taller prepara las carpetas y conecta los dos paquetes por ti.');
  const data={name:'',author:'',namespace:'',scripts:true};
  let touched=false;
@@ -99,7 +100,7 @@ function quick(example=false){
  check(more,'Permitir eventos con Script API',true,v=>data.scripts=v);
  el(more,'p','Objetivo 1.26.70. Si no indicas autor, se usará el prefijo.','slim');
  if(example){name.value='Mi primer add-on';name.oninput()}
- else button(main,'Usar un ejemplo',()=>quick(true),'flat');
+ else if(!ready)button(main,'Usar un ejemplo',()=>quick(true),'flat');
  cta('Crear proyecto',()=>protect(async()=>{
   status('Preparando tu proyecto…');
   if(!F.valid(data.namespace))more.open=true;
@@ -108,7 +109,8 @@ function quick(example=false){
    const pr=project();
    configure('item',pr,null,{name:'Gema lunar',namespace:data.namespace,slug:'gema_lunar',texture:'amethyst_shard',stack:16,shiny:true});
    status('Personaliza la gema o toca Revisar cambios para continuar.');
-  }else{start();status('Proyecto creado. Elige qué quieres añadir.')}
+  }else if(ready)ready();
+  else{start();status('Proyecto creado. Elige qué quieres añadir.')}
  }));
 }
 function autoId(v){
@@ -127,6 +129,7 @@ function start(){
   }
   button(main,'Inicio rápido',quick,'primary block');
   button(main,'Seguir un ejemplo · Gema lunar',()=>quick(true));
+  button(main,'Plantillas',()=>templates.open());
   importButton(main);
   if(getApp().projects.length)button(main,'Abrir mis proyectos',()=>show('Proyectos'));
   return;
@@ -136,7 +139,7 @@ function start(){
  button(row,'Cambiar',()=>show('Proyectos'),'');
  if(!F.root(pr,'BP')||!F.target(pr)){
   info('Para usar las plantillas necesitas un paquete de comportamiento y un objetivo de 1.21.130 o posterior. Puedes seguir editando tu proyecto en bridge.');
-  button(main,'Inicio rápido',quick,'primary block');return
+  button(main,'Inicio rápido',quick,'primary block');button(main,'Plantillas',()=>templates.open());return
  }
  const unfinished=book(pr).list();
  if(unfinished.length){
@@ -157,6 +160,10 @@ function start(){
   const row=el(b,'span','','optionTitle');
   symbol(row,k,color);el(row,'b',title);el(b,'span',sub,'meta');
  }
+ const library=button(grid,'',()=>templates.open(),'option');
+ library.setAttribute('aria-label','Plantillas');
+ const title=el(library,'span','','optionTitle');
+ symbol(title,'templates','var(--active)');el(title,'b','Plantillas');el(library,'span','Biblioteca y comunidad','meta');
  const list=F.records(pr);
  if(list.length){
   const line=el(main,'div','','job');el(line,'b','Mis creaciones');
@@ -201,11 +208,13 @@ function fromTemplate(pr,key,material){
  draft.namespace=F.slug(pr.config.get().namespace)||'taller';
  configure('script',pr,null,draft,'canvas');
 }
+const origins=new WeakMap();
 function configure(k,pr,old=null,draft=null,mode=null){
- same(pr);screen(start);
+ const origin=origins.get(draft);
+ same(pr);screen(origin||start);
  if(!projectDrafts.has(pr))projectDrafts.set(pr,new Map());
  const drafts=projectDrafts.get(pr);
- const key=JSON.stringify([k,old?.namespace,old?.slug]);
+ const key=origin?'template:'+k:JSON.stringify([k,old?.namespace,old?.slug]);
  const isScript=k==='script', isEntity=k==='entity', isRecipe=k==='recipe', title=types[k][0];
  const textures=isScript||isRecipe?[]:isEntity?MobileEntity.textures:BedrockBasics[k].textures;
  const o=draft||(isScript?book(pr).find(old)?.o:drafts.get(key))||(old?JSON.parse(JSON.stringify(old)):{name:'',slug:'',namespace:F.slug(pr.config.get().namespace)||'taller',texture:textures[0]?.id,
@@ -213,7 +222,7 @@ function configure(k,pr,old=null,draft=null,mode=null){
  if(!isScript)drafts.set(key,o);
  if(isScript){
   const slot=book(pr).begin(o,old);
-  const exit=root.querySelector('nav .active')?.textContent==='Nodos'?nodes:start;
+  const exit=origin||(root.querySelector('nav .active')?.textContent==='Nodos'?nodes:start);
   const duplicate=(label=o.name)=>{
    const name=uniqueName(pr,(label.trim()||'Evento').slice(0,41)+' copia');
    configure('script',pr,null,{...FlowModel.clone(o),name,slug:autoId(name)},'canvas');
@@ -350,6 +359,7 @@ function confirmPlan(k,pr,o,old,plan,key,slot){
    });
    button(main,'Exportar .mcaddon',()=>exportAddon(pr),'primary block');
    button(main,'Crear otra cosa',start);
+   button(main,'Guardar como plantilla',()=>templates.capture(k,o));
    button(main,'Abrir archivo en bridge',async()=>{await pr.openFile(await pr.fileSystem.getFileHandle(plan.mainPath),{isTemporary:false});close()});
    note('Para editarlo de forma visual, vuelve a Crear y toca su nombre en Mis creaciones.');
    button(main,'Deshacer este guardado',()=>protect(async()=>{
@@ -362,6 +372,9 @@ function confirmPlan(k,pr,o,old,plan,key,slot){
    status(recorded?caution||warning:'Se guardaron los archivos, pero no se pudo guardar la ficha local.'+(slot?' El borrador sigue disponible en Nodos.':''));
  }));
 }
+const templates=installTemplates({main,dialog,el,button,field,combo,check,catalog,project,screen,start,quick,autoId,symbol,types,status,
+ openEditor(k,pr,o,previous){origins.set(o,previous);configure(k,pr,null,o,k==='script'?'guide':null)}
+});
 dialog.addEventListener('cancel',e=>{if(busy||back){e.preventDefault();if(!busy)back()}});
 return {start,nodes,quick,protect,exportAddon,locked:()=>busy,onBack:()=>{if(busy)return true;if(!back)return false;back();return true},reset:()=>{leaveEditor();back=null}};
 };
