@@ -1,5 +1,14 @@
 # Bridge Mobile roadmap
 
+## Component suggestions · Beta 9
+
+- [x] Restore block, item and entity completions for 1.26.30 through 1.26.70 in the tree and text editors, including 1.26.20 items.
+- [x] Use the latest available schema for later numeric formats and explain the fallback in the workshop.
+- [x] Add version-specific suggestions and verify the bundled JSON worker before packaging.
+- [ ] Verify the Android keyboard, tree selection and exported packs in a Minecraft test world on a physical device.
+
+See [the version update checklist](changes/COMPONENTS.md) before adding new Bedrock targets.
+
 ## App languages · Beta 8
 
 - [x] Follow Android's language preferences in order. Use English if none are supported.

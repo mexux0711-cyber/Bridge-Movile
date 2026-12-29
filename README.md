@@ -4,7 +4,7 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. You can also open the generated files in the bridge editor.
 
-**[Download the Beta 8 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta8/BridgeMobile-2.7.54-beta8.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8) · Android 8 or later with an up-to-date Android System WebView
+**[Download the Beta 9 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta9/BridgeMobile-2.7.54-beta9.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9) · Android 8 or later with an up-to-date Android System WebView
 
 [Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [GPL v3](LICENSE)
 
@@ -17,7 +17,17 @@ Bridge Mobile is an independent Android adaptation of [bridge. v2.7.54](https://
 - [**IMe**](https://github.com/mexux0711-cyber) · Creator and developer
 - [**Hirxs**](https://github.com/Hirxs) · Developer
 
-## What's new in Beta 8
+## Beta 9 · Component suggestions
+
+**Keep Beta 8 installed.** Beta 9 uses a new signing certificate and package ID (`app.ime.bridgemobile`). Android installs it alongside Beta 8 as **Bridge Mobile 9**. Projects and settings stay with each installation.
+
+Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
+
+- Choose a block's sound, configure a kinetic weapon or add freezing immunity to an entity.
+- Later file formats keep the last known suggestions offline. **Create → Review → Check compatibility** flags files that may need newer definitions.
+- The editor keeps your saved format. New Minecraft features still need [reviewed definitions](changes/COMPONENTS.md).
+
+## Languages
 
 Bridge Mobile now follows your Android language preferences offline. It uses the first supported language on your list and falls back to English if none match.
 
@@ -71,7 +81,9 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 ## Back up before updating
 
-Save your files and finish any events you want to keep. Under **Projects**, choose **Save .brproject backup** and save the backup outside the app. Install Beta 8 over your previous public build from IMe without uninstalling it.
+1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
+2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
+3. In **Bridge Mobile 9**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |
@@ -84,7 +96,7 @@ Event drafts stay on the device, grouped by project. Tap **Done** to confirm pan
 ## Compatibility and testing
 
 - The workshop and bundled templates work offline. Gallery updates, online services, and some extensions need an internet connection.
-- New projects target Bedrock 1.26.70. Base schemas cover versions through 1.26.20, with additional IDs from 1.26.70. Some newer component rules may be missing.
+- New projects target Bedrock 1.26.70. Test new features in a separate world, especially those that require experiments.
 - Visual templates require a target of 1.21.130 or later. The entity editor currently creates golems. Material icons are approximate previews.
 - Events use stable `@minecraft/server` 2.12.0 and support up to 40 nodes. The editor includes [offline Script API types](script-update/SCRIPT-API.md) for supported stable 2.x versions of Server and Server UI.
 - Automated tests cover generators, event simulation, workshop controls, migration, and exports in Chromium. Gallery tests use simulated network responses. Testing on a physical Android device and in Minecraft is still pending.

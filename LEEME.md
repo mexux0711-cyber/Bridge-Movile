@@ -1,4 +1,4 @@
-# Bridge Mobile 2.7.54 beta 8
+# Bridge Mobile 2.7.54 beta 9
 
 [English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md)
 
@@ -6,9 +6,13 @@ Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta ada
 
 ## Instalar o actualizar
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 8 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8).
+**Conserva la beta 8 instalada.** La beta 9 tiene otra firma y otro identificador de aplicación (`app.ime.bridgemobile`). Android la instala junto a la beta 8 como **Bridge Mobile 9**. Cada aplicación conserva sus propios proyectos y ajustes.
 
-**Si usas la beta 4, 5, 6 o 7 de IMe**, guarda las pestañas y los eventos que quieras conservar. En la beta 5 los borradores solo duran una sesión. Pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. Instala la beta 8 sobre la versión actual sin desinstalarla.
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 9 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9).
+
+1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
+2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
+3. En **Bridge Mobile 9**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 
@@ -180,7 +184,7 @@ La exportación del taller conserva la versión de los paquetes. Si ya has impor
 - **Gólem** crea una criatura pequeña con seis materiales, vida, velocidad, huevo de aparición y animación si camina. Usa un modelo propio, texturas vanilla y el idioma de respaldo en_US. Aparece por huevo o comando.
 - **Evento** permite enviar mensajes, mostrar avisos sobre la barra de objetos, dar experiencia, aplicar efectos, entregar objetos, reproducir sonidos, crear partículas, modificar variables y añadir o quitar etiquetas.
 - Las plantillas se ofrecen para objetivos 1.21.130 en adelante. **Mis creaciones** permite editar o duplicar las últimas 100 fichas por proyecto. Guarda y cierra las pestañas que quieras actualizar.
-- **Revisar → Comprobar compatibilidad** busca algunos componentes de bloques y objetos obsoletos, identificadores repetidos y errores de lectura. Una advertencia requiere valorar el formato del archivo. Nunca migra esos archivos automáticamente.
+- **Revisar → Comprobar compatibilidad** revisa formatos nuevos, identificadores repetidos dentro de cada categoría y errores de lectura en bloques, objetos y entidades. También detecta algunos componentes antiguos de bloques y objetos. Una advertencia requiere valorar el formato del archivo. Nunca migra esos archivos automáticamente.
 - **Idioma** permite elegir el idioma de la aplicación o seguir el de Android. Algunas extensiones, diagnósticos y contribuciones externas pueden quedar en su idioma original.
 
 ## Copias y proyectos
@@ -208,7 +212,13 @@ La app guarda los proyectos en almacenamiento privado, separado del navegador. G
 
 La interfaz usa Android System WebView y una copia local de los recursos de [bridge.](https://editor.bridge-core.app). La capa de Android está en Java. El taller usa JavaScript y las API internas de bridge. Algunas extensiones y servicios remotos requieren Internet. Las pruebas automatizadas de esta beta cubren el editor en Chromium y la generación de scripts. Quedan pendientes las pruebas en un teléfono físico y en Minecraft.
 
-El paquete de esquemas base llega a 1.26.20. Las sugerencias para identificadores incluyen datos de 1.26.70. Elegir una versión objetivo no garantiza compatibilidad de todos los componentes ni modifica el compilador de bridge.
+### Sugerencias de componentes en la beta 9
+
+1. Abre el JSON de un bloque, objeto o entidad del paquete de comportamiento. Comprueba el campo `format_version` al principio del archivo. Las sugerencias siguen ese formato aunque el objetivo del proyecto sea otro.
+2. Selecciona **components** en el árbol o pide sugerencias dentro de las llaves de `components` en el editor JSON. Prueba `minecraft:neighbor_change` en un bloque de 1.26.60, `minecraft:kinetic_weapon` en un objeto o `minecraft:can_stand_on_brittle_ice` en una entidad de 1.26.70.
+3. Abre un componente para ver sus opciones. Por ejemplo, la forma de objeto de `minecraft:destructible_by_mining` usa `seconds_to_destroy` antes de 1.26.70 y `base_time_to_destroy` en ticks a partir de 1.26.70. Un segundo equivale a 20 ticks. Revisa los valores antes de cambiar el formato.
+
+Si el formato es posterior, se mantienen las últimas sugerencias conocidas. Una versión fuera del selector puede mostrar un aviso. El editor conserva tu JSON. Las propiedades nuevas y los experimentos pueden variar en Minecraft. Haz una prueba en un mundo aparte. La actualización de IDs no modifica los esquemas de componentes ni el compilador.
 
 Las comprobaciones se basan en las referencias oficiales de [bloques](https://learn.microsoft.com/minecraft/creator/reference/content/blockreference/examples/blockcomponents/blockcomponentslist), [objetos](https://learn.microsoft.com/minecraft/creator/reference/content/itemreference/examples/itemcomponentlist), [entidades](https://learn.microsoft.com/minecraft/creator/documents/introductiontoaddentity) y [eventos](https://learn.microsoft.com/minecraft/creator/scriptapi/minecraft/server/worldafterevents).
 

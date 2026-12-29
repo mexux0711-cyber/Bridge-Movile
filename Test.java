@@ -1,4 +1,4 @@
-package studio.bundle.bridgeport;
+package app.ime.bridgemobile;
 public class Test {
  public static void main(String[] args){
   for(String input:new String[]{"{}","[false,1,23.4e-4,null,true]","/* ok */{\"a\": [1,2] //ok\n}","\"hello\"","[]","{\"x\":\"\\u001b\"}"})new JsonCheck(input).check();

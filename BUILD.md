@@ -7,7 +7,7 @@
 Run the commands from the repository root on **Linux x86_64**.
 
 - To build the APK, install JDK 21 with `keytool`, Python 3.10 or later, Bash, `curl`, `unzip` and `zip`.
-- For the local checks, install Node.js 20 or later.
+- Install Node.js 20 or later. Every build runs the offline JSON completion test before packaging.
 - For browser tests, install Playwright for Python and a Chromium executable. The offline completions test also uses `timeout`.
 
 ## Prepare the editor and sign a local APK
@@ -21,9 +21,11 @@ bash build.sh
 
 [build.sh](build.sh) prompts for a password of at least six characters. On the first build it creates a local signing key in `sign.p12`. **Keep a private backup of the keystore and password.** Never commit or share them. Use the same key for every update to your own build.
 
-Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
+Beta 9 starts a separate installation under `app.ime.bridgemobile`. Its public signing certificate has SHA-256 fingerprint `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
 
-The build writes **`BridgeMobile-beta8.apk`** to the repository root and runs `apksigner verify --verbose`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta8` and `versionCode` to `8`. Different signing keys or timestamps can produce different APK hashes.
+The build writes **`BridgeMobile-beta9.apk`** and verifies it with `apksigner`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta9` and `versionCode` to `9`. Different signing keys or timestamps can produce different APK hashes.
+
+For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
 
 ## Source map
 
@@ -46,6 +48,7 @@ The build writes **`BridgeMobile-beta8.apk`** to the repository root and runs `a
 | [flow-canvas.js](app/assets/flow-canvas.js) | Node canvas, connections, touch panning and zoom |
 | [flow-engine.js](app/assets/flow-engine.js) | Validation, loop limits and JavaScript generation for Script API 2.12.0 |
 | [flow-preview.js](app/assets/flow-preview.js) | Local event simulation without running project code |
+| [Component rules](changes/COMPONENTS.md) | Version routing, component definitions and regression tests |
 | [changes/prepare.py](changes/prepare.py) | Patches for the pinned bridge. v2.7.54 modules |
 | [validator/multi.py](validator/multi.py) | Support for multiple projects and imports |
 | [v3](v3) | Editor translations, mobile labels and generator tests |
@@ -88,6 +91,9 @@ bash run-test beta5.py
 bash run-test beta6.py
 bash run-test beta7.py
 bash run-test beta8.py
+node beta9.cjs
+python3 changes/test_routing.py
+python3 beta9.py
 python3 canvas6.py
 CHROME="$PWD/chrome" bash script-update/test-offline.sh
 ```
@@ -101,8 +107,11 @@ The tests use sample projects in Chromium. They inspect exported ZIP files, simu
 | [Beta 6](beta6.py) and [canvas](canvas6.py) | Recover after reload, isolate projects, review IDs, use shortcuts, connect distant nodes, cancel gestures and navigate a 40-node canvas. |
 | [Beta 7](beta7.py) | Exercise all five editors, replace resources across two projects, export a template and import it into a fresh profile. Check gallery updates with simulated network responses. |
 | [Beta 8](beta8.py) | Check all 11 language choices offline, regional variants, fallback, template previews and narrow screens. Cancel a change, persist a manual choice across reloads and return to the system language. |
+| [Beta 9](beta9.py) | Open the real block, item and entity tree tabs, check suggestion lists and test future formats and nested options alongside the [JSON worker](beta9.cjs). |
 
 ## Upgrade tests
+
+To test moving between distinct installations, run `python3 transfer9.py BridgeMobile-beta9.apk BridgeMobile-beta8.apk`. It exports a project and a private template from Beta 8, restores both into a fresh browser profile using the new assets, reloads and compares the results. The Android file picker is simulated.
 
 Place the five APKs in the repository root as `BridgeMobile-beta4.apk`, `BridgeMobile-beta5.apk`, `BridgeMobile-beta6.apk`, `BridgeMobile-beta7.apk` and `BridgeMobile-beta8.apk`. Rename downloaded copies to match these filenames.
 

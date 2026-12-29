@@ -6,7 +6,7 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 8](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la beta 9](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md)
 
@@ -17,7 +17,17 @@ En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [C�
 - [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
 - [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
 
-## Beta 8 · Elige tu idioma
+## Beta 9 · Sugerencias de componentes
+
+**Conserva la beta 8 instalada.** La beta 9 tiene otra firma y otro identificador de aplicación (`app.ime.bridgemobile`). Android la instala junto a la beta 8 como **Bridge Mobile 9**. Cada aplicación conserva sus propios proyectos y ajustes.
+
+Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
+
+- Puedes elegir el sonido de un bloque, configurar un arma cinética o dar inmunidad a la congelación a una entidad.
+- Para formatos posteriores se usan las últimas sugerencias conocidas, incluso sin conexión. **Crear → Revisar → Comprobar compatibilidad** avisa si pueden faltar novedades.
+- Los archivos conservan su formato original. Cada función nueva de Minecraft requiere revisar las definiciones.
+
+## Elige tu idioma
 
 La app usa el primer idioma compatible de la lista de Android. Si ninguno es compatible, usa inglés. Para cambiarlo, guarda tu trabajo y toca **Idioma** en la barra superior. Elige un idioma y pulsa **Aplicar y reiniciar**. La app recordará tu elección. Puedes volver a **Usar idioma del sistema** cuando quieras.
 
@@ -73,17 +83,19 @@ Con la gema en la mano, pulsa **Agacharse** en Minecraft para recibir 30 segundo
 | Gólem | Seis materiales, vida, desplazamiento y animación al caminar |
 | Evento | Siete formas de activación, condiciones, efectos, mensajes, recompensas, variables, esperas y repeticiones |
 
-El taller permite editar y duplicar las creaciones guardadas en el dispositivo. **Revisar** comprueba manifiestos, UUID, dependencias y algunas incompatibilidades en bloques y objetos. **IDs** busca entre 3.448 entradas del catálogo incluido. **Datos** permite actualizar ese catálogo desde las muestras de Mojang y cambiar el idioma de la app.
+El taller permite editar y duplicar las creaciones guardadas en el dispositivo. **Revisar** comprueba manifiestos, UUID, dependencias y algunas incompatibilidades en bloques, objetos y entidades. **IDs** busca entre 3.448 entradas del catálogo incluido. **Datos** permite actualizar ese catálogo desde las muestras de Mojang y cambiar el idioma de la app.
 
 ## Guarda una copia de tu trabajo
 
-Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 8 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
+1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
+2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
+3. En **Bridge Mobile 9**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 
 La app integra el editor local de bridge mediante Android System WebView. La selección de archivos, la exportación y el editor de texto independiente usan APIs de Android. El taller y las plantillas funcionan sin conexión una vez instalada la aplicación. Los servicios externos y algunas extensiones requieren Internet.
 
-- El objetivo predeterminado es Bedrock 1.26.70. Los esquemas base llegan a 1.26.20, con identificadores adicionales de 1.26.70. Algunas reglas recientes pueden faltar.
+- El objetivo predeterminado es Bedrock 1.26.70. Prueba las funciones nuevas en un mundo aparte, sobre todo si requieren experimentos.
 - Las plantillas visuales se ofrecen desde el objetivo 1.21.130. La plantilla de entidad se limita por ahora al gólem. Los iconos de materiales del juego son orientativos. Los dibujos propios se exportan como PNG de 16 × 16.
 - Los eventos usan `@minecraft/server` 2.12.0 estable y admiten hasta 40 nodos cada uno. El taller incluye tipos locales para las versiones estables 2.x admitidas de Server y Server UI.
 - Las pruebas automatizadas cubren los generadores, la simulación de ramas, los controles del taller y los archivos exportados. Quedan pendientes las pruebas en un teléfono Android físico y dentro de Minecraft.

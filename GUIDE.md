@@ -1,6 +1,6 @@
-# Bridge Mobile 2.7.54 Beta 8 · Creator guide
+# Bridge Mobile 2.7.54 Beta 9 · Creator guide
 
-[Project home](README.md) · [Español](LEEME.md) · [Download Beta 8](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8)
+[Project home](README.md) · [Español](LEEME.md) · [Download Beta 9](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.
 
@@ -21,9 +21,13 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 ## Install or update
 
-You need Android 8 or later and an up-to-date Android System WebView. Download `BridgeMobile-2.7.54-beta8.apk` under **Assets** on the [Beta 8 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8).
+**Keep Beta 8 installed.** Beta 9 uses a new signing certificate and package ID (`app.ime.bridgemobile`). Android installs it alongside Beta 8 as **Bridge Mobile 9**. Projects and settings stay with each installation.
 
-**Upgrading from an earlier IMe build?** Save open files and any events you want to keep. Beta 5 drafts last only for the current session. Save a `.brproject` backup outside the app from the workshop’s projects tab. The [Beta 7 guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta7/LEEME.md) shows the previous interface. Keep the current app installed and install Beta 8 over it.
+You need Android 8 or later and an up-to-date Android System WebView. Download `BridgeMobile-2.7.54-beta9.apk` under **Assets** on the [Beta 9 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9).
+
+1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
+2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
+3. In **Bridge Mobile 9**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 Open Bridge Mobile and tap **Create** in the top bar. The workshop uses the same light or dark theme as bridge. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
 
@@ -250,7 +254,7 @@ Bridge Mobile saves projects in private app storage, separate from your browser.
 ## Workshop tools
 
 - **Review** inspects saved project manifests, UUIDs, versions, references between packs and the script entry point. Tap a file to open it. This check covers a subset of Minecraft’s rules.
-- **Review → Check compatibility** looks for certain obsolete block and item components, duplicate IDs and unreadable files. Check the file’s format version before acting on a warning. The check leaves your files unchanged.
+- **Review → Check compatibility** checks blocks, items and entities for newer formats, duplicate IDs within each category and unreadable files. It also flags some older block and item components. Check the file’s format version before acting on a warning. The check leaves your files unchanged.
 - **IDs** searches by name across 3,448 entries in seven categories in the bundled catalog. An ID can appear in multiple categories. Tap an entry to copy it. Results reflect the installed catalog, regardless of your project’s target version.
 - **Data → Check for updates** checks the latest stable release of `Mojang/bedrock-samples`. When available, the app downloads seven JSON files, validates their categories and stores the new ID catalog locally. Use **Restore built-in catalog** to switch back. This update downloads only lookup data. Autocomplete, bundled templates and schemas ship with the APK. The [community gallery](#community-gallery) has a separate update button.
 
@@ -262,7 +266,13 @@ When creating a project in the advanced editor, enable **Behavior Pack**, choose
 
 Bridge Mobile runs a local copy of the [bridge. editor](https://editor.bridge-core.app) in Android System WebView. The Android layer uses Java. The workshop uses JavaScript and the internal APIs of bridge. Some extensions and remote services require internet access.
 
-The base schemas cover versions through 1.26.20. Identifier suggestions include data from 1.26.70. Choosing a target version leaves the bridge compiler unchanged and cannot guarantee support for every component.
+### Component suggestions in Beta 9
+
+1. Open a block, item or entity JSON file from the behavior pack. Check `format_version` at the top. The editor uses the file's format even if the project targets another version.
+2. In the tree, select **components**. In the JSON editor, request suggestions inside the braces of `components`. Try `minecraft:neighbor_change` on a 1.26.60 block, `minecraft:kinetic_weapon` on an item or `minecraft:can_stand_on_brittle_ice` on a 1.26.70 entity.
+3. Open the component to see its fields. For example, the object form of `minecraft:destructible_by_mining` uses `seconds_to_destroy` before 1.26.70 and `base_time_to_destroy` in ticks starting with 1.26.70. One second is 20 ticks. Review values before changing formats.
+
+On newer numeric formats, suggestions fall back to the most recent definitions. A version outside the selector may still trigger a format warning. The editor leaves your JSON unchanged. New properties and experiment requirements can differ in Minecraft. Check them in a test world. The ID catalog update does not change component schemas or the compiler.
 
 Automated tests cover editing in Chromium and script generation. Gallery update tests use simulated network responses. Testing on a physical Android phone and in Minecraft is still pending.
 

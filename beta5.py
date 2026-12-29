@@ -140,6 +140,7 @@ with sync_playwright() as pw:
   p.get_by_text('Mis creaciones',exact=True).wait_for(timeout=17000)
   tap('Editor de nodos')
   click_item('.flow-template','Poder de Gema lunar')
+  p.locator('.fc-node').nth(3).wait_for()
   assert graph()==4
   shot('light5')
   click_item('.fc-edit','Aplicar efecto')
