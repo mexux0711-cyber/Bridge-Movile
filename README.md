@@ -8,7 +8,7 @@ Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github
 
 **[Descargar la beta 6](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta6)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
-[Guía para creadores](LEEME.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
+[Guía para creadores](LEEME.md) · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
 
 ## Beta 6 · Prueba una habilidad con recarga
 
@@ -64,6 +64,10 @@ La app integra el editor local de bridge mediante Android System WebView. La sel
 - Las plantillas visuales se ofrecen desde el objetivo 1.21.130. La plantilla de entidad se limita por ahora al gólem. Los iconos de materiales del juego son orientativos. Los dibujos propios se exportan como PNG de 16 × 16.
 - Los eventos usan `@minecraft/server` 2.12.0 estable y admiten hasta 40 nodos cada uno. El taller incluye tipos locales para las versiones estables 2.x admitidas de Server y Server UI.
 - Las pruebas automatizadas cubren los generadores, la simulación de ramas, los controles del taller y los archivos exportados. Quedan pendientes las pruebas en un teléfono Android físico y dentro de Minecraft.
+
+## En planificación
+
+La [hoja de ruta de plantillas](ROADMAP.md) propone ampliar los ejemplos incluidos, guardar plantillas propias para reutilizarlas entre proyectos y abrir una galería de la comunidad.
 
 ## Desarrollo
 
