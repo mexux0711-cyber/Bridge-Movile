@@ -114,18 +114,27 @@ def exercise():
     doc = step('designer-preview', r'^(?:Stop|Detener)$')
     music = r'^(?:Music|Música)$'
     toggle = locate(doc, music, r'CheckBox|Switch')
-    # Some WebView versions flatten the inner checkbox into the form's label.
-    # Verify state changes where the control is exposed, and report gaps.
-    if toggle is not None and toggle.get('checkable') == 'true':
-        prev = toggle.get('checked')
-        tap(toggle)
-        doc = step('designer-toggle', music, role=r'CheckBox|Switch')
-        changed = locate(doc, music, r'CheckBox|Switch')
-        require(prev in ('true', 'false') and changed.get('checked') == ('false' if prev == 'true' else 'true'),
-                'Music checkbox did not change')
-        record('designer-toggle', verified=True)
-    else:
-        record('designer-toggle', verified=False, reason='No accessible checkbox in this WebView')
+    # WebView may expose a clickable CheckBox with checkable=false. Prove
+    # the actual binding by trying the identical slider tap twice.
+    label = r'^(?:Volume|Volumen) 50%$'
+    require(toggle is not None and locate(doc, label) is not None, 'No music or initial volume')
+    slider = locate(doc, r'^(?:Volume|Volumen)$', r'SeekBar')
+    require(slider is not None, 'Missing volume slider')
+    x0, y0, x1, y1 = rect(slider)
+    def set_volume():
+        shell('input', 'tap', str(x0 + (x1-x0)*4//5), str((y0+y1)//2))
+    tap(toggle)
+    step('designer-toggle', music, role=r'CheckBox|Switch')
+    set_volume()
+    still_off = step('designer-disabled', label)
+    off_switch = locate(still_off, music, r'CheckBox|Switch')
+    require(off_switch is not None, 'No music toggle after interaction')
+    tap(off_switch)
+    step('designer-enabled', r'^(?:Volume|Volumen)$', role=r'SeekBar')
+    set_volume()
+    result = step('designer-volume', r'^(?:Volume|Volumen) (?:[6-9][0-9]|100)%$', attempts=4)
+    record('designer-toggle', verified=True, disabledVolume=50,
+           enabledVolume=locate(result, r'^(?:Volume|Volumen) [0-9]+%$').get('text'))
     step('designer-stop', r'^(?:Stop|Detener)$', click=True)
     step('designer-returned', r'^(?:Preview|Vista previa)$')
     require(shell('pidof', PACKAGE, check=False), 'App exited during designer navigation')

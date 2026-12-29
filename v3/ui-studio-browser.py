@@ -1,6 +1,8 @@
 """Exercise the integrated UI Designer on the full offline editor or packaged assets."""
 import os
 import argparse
+from zipfile import ZipFile
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 from threading import Thread
 from functools import partial
@@ -11,6 +13,23 @@ root = Path(__file__).resolve().parents[1]
 
 
 class Local(SimpleHTTPRequestHandler):
+    # Read assets in place from the verified APK to catch packaging regressions.
+    def do_GET(self):
+        package = Path(self.directory)
+        if not package.is_file():
+            return super().do_GET()
+        name = unquote(urlsplit(self.path).path).lstrip('/') or 'index.html'
+        try:
+            with ZipFile(package) as apk:
+                data = apk.read('assets/' + name)
+        except KeyError:
+            return self.send_error(404)
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/javascript' if name.endswith('.js') else self.guess_type(name))
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def log_message(self, *_):
         pass
 
@@ -127,6 +146,22 @@ def exercise(browser, base, profile, dest):
         checkbox.click()
         assert not checkbox.is_checked()
         capture('settings')
+        # Inject a standard mapping to test the editor's controller routing only.
+        page.evaluate("""() => {
+            window.playButtons = new Set();
+            Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[
+              {mapping:'standard',buttons:Array.from({length:16},(_,i)=>({pressed:playButtons.has(i)}))}
+            ]});
+        }""")
+        checkbox.focus()
+        for key in [0, 13]:
+            page.evaluate("""async k=>{
+                const frame=()=>new Promise(r=>requestAnimationFrame(r));
+                playButtons.add(k);await frame();await frame();playButtons.clear();await frame();
+            }""", key)
+        assert checkbox.is_checked()
+        assert ui.locator('.surface input[type=range]').first.evaluate('e=>e.getRootNode().activeElement===e')
+        page.evaluate("delete navigator.getGamepads")
         click('Stop', ui.locator('.top'))
         check_save('BP/scripts/settings.js')
         # External JSONC becomes a copy. Source edits, comments and the draft must survive.
