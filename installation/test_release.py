@@ -2,7 +2,7 @@
 from copy import deepcopy
 import json
 from unittest import TestCase, main
-from release import validate
+from release import validate, promotion_payload
 from verify import HERE, HISTORY
 from report import summarize
 import tempfile
@@ -37,6 +37,20 @@ class Gate(TestCase):
             args[i] = [] if i != 6 else ''
             with self.assertRaises(ValueError):
                 validate(*args)
+
+    def test_promotion_preserves_the_verified_tag(self):
+        draft, notes = self.args[2], self.args[-1]
+        fresh = deepcopy(draft)
+        payload = promotion_payload(draft, fresh, 'reviewed', notes)
+        self.assertEqual(payload['tag_name'], draft['tag_name'])
+        self.assertEqual(payload['target_commitish'], 'reviewed')
+        self.assertTrue(payload['prerelease'])
+        self.assertFalse(payload['draft'])
+        self.assertEqual(payload['make_latest'], 'false')
+        for key, value in [('tag_name', 'untagged-123'), ('draft', False),
+                           ('prerelease', False), ('assets', [])]:
+            with self.assertRaises(ValueError):
+                promotion_payload(draft, {**fresh, key: value}, 'reviewed', notes)
 
     def test_missing_and_recovery_results_cannot_pass(self):
         with tempfile.TemporaryDirectory() as tmp:

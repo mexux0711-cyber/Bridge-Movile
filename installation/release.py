@@ -62,6 +62,14 @@ def validate(config, binary, draft, runs, jobs, releases, notes):
           'Missing emulator or report results')
 
 
+def promotion_payload(verified, current, head, notes):
+    for field in ('draft', 'prerelease', 'tag_name', 'assets'):
+        check(verified[field] == current[field], 'Draft changed while checking '+field)
+    # A draft edit that omits tag_name can result in an untagged-* placeholder.
+    return dict(tag_name=verified['tag_name'], target_commitish=head, body=notes,
+                draft=False, prerelease=True, make_latest='false')
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('apk', type=Path)
@@ -99,9 +107,11 @@ def main():
     check(args.publish_approved_sha256 == binary['sha256'], 'Approval must name the tested file')
     check(get('commits/main')['sha'] == head and run['head_branch'] == 'main', 'Rerun on reviewed main')
     check(not git('ls-remote', 'origin', 'refs/tags/'+draft['tag_name']), 'Release tag already exists')
-    check(get(f'releases/{args.draft}')['assets'] == draft['assets'], 'Draft changed while checking')
-    result = github(f'releases/{args.draft}', token, dict(target_commitish=head, body=notes, draft=False,
-                                                         prerelease=True, make_latest='false'))
+    endpoint = f'releases/{args.draft}'
+    payload = promotion_payload(draft, get(endpoint), head, notes)
+    result = github(endpoint, token, payload)
+    check(result['tag_name'] == draft['tag_name'] and not result['draft'] and result['prerelease'],
+          'Inspect the release state on GitHub before proceeding')
     print(result['html_url'])
 
 
