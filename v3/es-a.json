@@ -1,0 +1,496 @@
+{
+  "actions": {
+    "name": "Acciones",
+    "viewBridgeFolder": {
+      "name": "Ver carpeta de bridge.",
+      "description": "Ver dónde guarda bridge. tus proyectos"
+    },
+    "about": {
+      "name": "Acerca de",
+      "description": "Información sobre bridge."
+    },
+    "launchMinecraft": {
+      "name": "Abrir Minecraft",
+      "description": "Iniciar Minecraft para probar tus proyectos"
+    },
+    "download": {
+      "name": "Descargar",
+      "description": "Descargar este archivo o carpeta"
+    },
+    "fullscreen": {
+      "name": "Pantalla completa",
+      "description": "Activar o desactivar la pantalla completa"
+    },
+    "viewConnectedFiles": {
+      "name": "Ver archivos vinculados",
+      "description": "Ver todos los archivos vinculados a este"
+    },
+    "viewExtensionsFolder": {
+      "name": "Ver carpeta de extensiones",
+      "description": "Ver dónde guarda bridge. las extensiones globales"
+    },
+    "open": {
+      "name": "Abrir",
+      "description": "Abrir el archivo en el editor"
+    },
+    "openWith": {
+      "name": "Abrir con",
+      "description": "Elegir el editor para abrir el archivo"
+    },
+    "openInSplitScreen": {
+      "name": "Abrir en pantalla dividida",
+      "description": "Abrir el archivo junto al actual"
+    },
+    "edit": {
+      "name": "Editar",
+      "description": "Editar el archivo o la carpeta"
+    },
+    "delete": {
+      "name": "Eliminar",
+      "description": "Eliminar un archivo o una carpeta",
+      "confirmText": "¿Quieres eliminar ",
+      "noRestoring": "No podrás recuperar este elemento."
+    },
+    "rename": {
+      "name": "Cambiar nombre",
+      "description": "Cambiar el nombre del archivo",
+      "sameName": "Solo cambiaste las mayúsculas y minúsculas. Windows no permite ese cambio."
+    },
+    "duplicate": {
+      "name": "Duplicar",
+      "description": "Crear una copia del archivo"
+    },
+    "viewCompilerOutput": {
+      "name": "Resultado de la compilación",
+      "view": "Ver resultado de la compilación",
+      "description": "Ver el resultado de la última compilación de este archivo",
+      "fileMissing": "Parece que este archivo todavía no se ha compilado."
+    },
+    "revealPath": {
+      "name": "Mostrar ruta",
+      "description": "Ver la ubicación de un archivo o carpeta"
+    },
+    "revealInFileExplorer": {
+      "name": "Mostrar en el explorador",
+      "description": "Localizar el archivo o la carpeta en el explorador de archivos"
+    },
+    "createFile": {
+      "name": "Crear archivo",
+      "description": "Crear un archivo"
+    },
+    "importFile": {
+      "name": "Importar archivo"
+    },
+    "createFolder": {
+      "name": "Crear carpeta",
+      "description": "Crear una carpeta"
+    },
+    "findInFolder": {
+      "name": "Buscar en la carpeta",
+      "description": "Buscar en el contenido de una carpeta"
+    },
+    "goHome": {
+      "name": "Ir al inicio",
+      "description": "Volver a la pantalla de inicio"
+    },
+    "newProject": {
+      "name": "Nuevo proyecto",
+      "description": "Crear un proyecto de bridge."
+    },
+    "newFile": {
+      "name": "Nuevo archivo",
+      "description": "Añadir contenido al complemento"
+    },
+    "openFile": {
+      "name": "Abrir archivo",
+      "description": "Abrir un archivo para editarlo en bridge."
+    },
+    "openFolder": {
+      "name": "Abrir carpeta",
+      "description": "Abrir una carpeta para editarla, usarla como destino o ver más opciones"
+    },
+    "searchFile": {
+      "name": "Buscar archivo",
+      "description": "Buscar y abrir un archivo del proyecto actual"
+    },
+    "saveFile": {
+      "name": "Guardar archivo",
+      "description": "Guardar el archivo abierto"
+    },
+    "saveAs": {
+      "name": "Guardar como",
+      "description": "Guardar el archivo abierto con otro nombre"
+    },
+    "saveAll": {
+      "name": "Guardar todo",
+      "description": "Guardar todos los archivos abiertos"
+    },
+    "closeFile": {
+      "name": "Cerrar archivo",
+      "description": "Cerrar el archivo abierto"
+    },
+    "settings": {
+      "name": "Ajustes",
+      "description": "Abrir los ajustes de bridge."
+    },
+    "extensions": {
+      "name": "Extensiones",
+      "description": "Instalar y administrar extensiones"
+    },
+    "copy": {
+      "name": "Copiar",
+      "description": "Copiar el texto seleccionado al portapapeles"
+    },
+    "cut": {
+      "name": "Cortar",
+      "description": "Quitar el texto seleccionado y copiarlo al portapapeles"
+    },
+    "paste": {
+      "name": "Pegar",
+      "description": "Pegar el contenido del portapapeles"
+    },
+    "docs": {
+      "name": "Abrir bedrock.dev",
+      "description": "Consultar la documentación sobre complementos de Minecraft"
+    },
+    "minecraftDocs": {
+      "name": "Documentación de Minecraft",
+      "description": "Consultar la documentación sobre complementos de Minecraft Bedrock"
+    },
+    "releases": {
+      "name": "Versiones",
+      "description": "Ver las últimas versiones de bridge."
+    },
+    "bugReports": {
+      "name": "Informar de un problema",
+      "description": "Notificar un problema de bridge."
+    },
+    "twitter": {
+      "name": "Twitter",
+      "description": "Seguir a bridge. en Twitter"
+    },
+    "extensionAPI": {
+      "name": "API de extensiones",
+      "description": "Consultar la API de extensiones de bridge."
+    },
+    "gettingStarted": {
+      "name": "Primeros pasos",
+      "description": "Leer la guía de inicio de bridge."
+    },
+    "faq": {
+      "name": "Preguntas frecuentes",
+      "description": "Resolver dudas sobre cómo crear complementos con bridge."
+    },
+    "reloadAutoCompletions": {
+      "name": "Recargar autocompletado",
+      "description": "Recargar los datos de autocompletado"
+    },
+    "reloadExtensions": {
+      "name": "Recargar extensiones",
+      "description": "Volver a cargar todas las extensiones"
+    },
+    "moveToSplitScreen": {
+      "name": "Mover a pantalla dividida",
+      "description": "Dividir la pantalla y mover esta pestaña al otro panel"
+    },
+    "closeTab": {
+      "name": "Cerrar pestaña",
+      "description": "Cerrar esta pestaña"
+    },
+    "closeAll": {
+      "name": "Cerrar todo",
+      "description": "Cerrar todas las pestañas"
+    },
+    "closeTabsToRight": {
+      "name": "Cerrar pestañas de la derecha",
+      "description": "Cerrar todas las pestañas a la derecha de esta"
+    },
+    "closeAllSaved": {
+      "name": "Cerrar pestañas guardadas",
+      "description": "Cerrar todas las pestañas sin cambios pendientes"
+    },
+    "closeOtherTabs": {
+      "name": "Cerrar las demás pestañas",
+      "description": "Mantener abierta solo esta pestaña"
+    },
+    "clearAllNotifications": {
+      "name": "Borrar notificaciones",
+      "description": "Borrar todas las notificaciones actuales"
+    },
+    "pluginInstallLocation": {
+      "global": {
+        "name": "Instalar en todos los proyectos",
+        "description": "Las extensiones globales están disponibles en todos tus proyectos"
+      },
+      "local": {
+        "name": "Instalar en este proyecto",
+        "description": "Las extensiones locales solo están disponibles en los proyectos donde las instales"
+      }
+    },
+    "toObject": {
+      "name": "Convertir en objeto"
+    },
+    "toArray": {
+      "name": "Convertir en lista"
+    },
+    "documentationLookup": {
+      "name": "Ver documentación",
+      "noDocumentation": "No hay documentación para"
+    },
+    "toggleReadOnly": {
+      "name": "Modo de solo lectura",
+      "description": "Activar o desactivar el modo de solo lectura del archivo abierto"
+    },
+    "keepInTabSystem": {
+      "name": "Mantener pestaña abierta",
+      "description": "Convertir la vista previa en una pestaña permanente"
+    },
+    "importBrproject": {
+      "name": "Importar proyecto",
+      "description": "Importar un proyecto desde un archivo .brproject"
+    },
+    "downloadFile": {
+      "name": "Descargar archivo",
+      "description": "Descargar el archivo abierto"
+    },
+    "undo": {
+      "name": "Deshacer",
+      "description": "Deshacer la última acción"
+    },
+    "redo": {
+      "name": "Rehacer",
+      "description": "Rehacer la última acción"
+    },
+    "goToDefinition": {
+      "name": "Ir a la definición",
+      "description": "Ir a la definición del símbolo seleccionado"
+    },
+    "goToSymbol": {
+      "name": "Ir al símbolo",
+      "description": "Elegir el símbolo al que quieres ir"
+    },
+    "formatDocument": {
+      "name": "Dar formato al documento",
+      "description": "Aplicar formato al documento abierto"
+    },
+    "changeAllOccurrences": {
+      "name": "Cambiar todas las coincidencias",
+      "description": "Cambiar todas las apariciones del texto seleccionado"
+    },
+    "tgaMaskToggle": {
+      "name": "Mostrar u ocultar máscara alfa"
+    },
+    "recompileChanges": {
+      "name": "Compilar cambios",
+      "description": "Compilar los archivos modificados fuera de bridge. Se omiten los cambios hechos en el editor después de desactivar la compilación automática."
+    },
+    "more": {
+      "name": "Más"
+    }
+  },
+  "toolbar": {
+    "project": {
+      "name": "Proyecto"
+    },
+    "download": {
+      "name": "Descargar"
+    },
+    "file": {
+      "name": "Archivo",
+      "preferences": {
+        "name": "Preferencias"
+      }
+    },
+    "edit": {
+      "name": "Editar"
+    },
+    "view": {
+      "name": "Ver",
+      "togglePackExplorer": {
+        "name": "Explorador de paquetes",
+        "description": "Mostrar u ocultar el explorador de paquetes en la barra lateral"
+      },
+      "openFileSearch": {
+        "name": "Buscar y reemplazar",
+        "description": "Abrir una pestaña para buscar y reemplazar texto"
+      },
+      "cursorUndo": {
+        "name": "Deshacer movimiento del cursor",
+        "description": "Volver a la posición anterior del cursor"
+      },
+      "cursorRedo": {
+        "name": "Rehacer movimiento del cursor",
+        "description": "Restaurar el último cambio de posición del cursor"
+      },
+      "nextTab": {
+        "name": "Pestaña siguiente",
+        "description": "Ir a la pestaña siguiente"
+      },
+      "previousTab": {
+        "name": "Pestaña anterior",
+        "description": "Ir a la pestaña anterior"
+      }
+    },
+    "tools": {
+      "name": "Herramientas"
+    },
+    "help": {
+      "name": "Ayuda"
+    }
+  },
+  "general": {
+    "yes": "Sí",
+    "no": "No",
+    "okay": "Aceptar",
+    "setup": "Configurar",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "reload": "Recargar",
+    "refresh": "Actualizar",
+    "information": "Información",
+    "continue": "Continuar",
+    "delete": "Eliminar",
+    "select": "Seleccionar",
+    "skip": "Omitir",
+    "save": "Guardar",
+    "shareFile": "Compartir archivo",
+    "more": "Más…",
+    "selectFolder": "Seleccionar carpeta",
+    "fileName": "Nombre del archivo",
+    "folderName": "Nombre de la carpeta",
+    "inactive": "Inactivo",
+    "active": "Activo",
+    "later": "Más tarde",
+    "clear": "Limpiar",
+    "reset": "Restablecer",
+    "readMore": "Leer más",
+    "search": "Buscar…",
+    "downloadNativeApp": "Descargar la aplicación nativa",
+    "confirmOverwriteFile": "Ya existe un archivo con ese nombre. ¿Quieres reemplazarlo?",
+    "confirmOverwriteFolder": "Ya existe una carpeta con ese nombre. ¿Quieres reemplazarla?",
+    "fileSystemPolyfill": {
+      "name": "Guarda una copia de tus proyectos",
+      "description": "Descarga tus proyectos para conservar una copia de tu progreso fuera del navegador. En una computadora puedes usar Chrome o Edge para trabajar directamente con carpetas."
+    },
+    "successfulExport": {
+      "title": "Exportación completada",
+      "description": "Encontrarás el paquete exportado aquí"
+    },
+    "experimentalGameplay": "Funciones experimentales",
+    "textureLocation": "Ubicación de la textura",
+    "reloadBridge": {
+      "name": "Recargar bridge.",
+      "description": "Reiniciar bridge. Se perderán los cambios sin guardar."
+    },
+    "warnBeforeClosing": {
+      "title": "Cambios sin guardar",
+      "description": "¿Quieres cerrar esta ventana? Se perderán los cambios sin guardar."
+    },
+    "error": "Error",
+    "reportBug": "Informar de un error",
+    "installNow": "Instalar ahora"
+  },
+  "openWith": {
+    "snowstorm": "Snowstorm",
+    "textEditor": "Editor de texto",
+    "treeEditor": "Editor en árbol",
+    "htmlPreviewer": "Vista previa de HTML",
+    "blockbench": "Blockbench"
+  },
+  "packType": {
+    "behaviorPack": {
+      "name": "Paquete de comportamiento",
+      "description": "Crea mecánicas y cambia cómo funciona Minecraft"
+    },
+    "resourcePack": {
+      "name": "Paquete de recursos",
+      "description": "Cambia el aspecto y los sonidos de Minecraft"
+    },
+    "skinPack": {
+      "name": "Paquete de aspectos",
+      "description": "Añade aspectos que los jugadores puedan elegir para su personaje"
+    },
+    "worldTemplate": {
+      "name": "Plantilla de mundo",
+      "description": "Crea un mundo que otros jugadores puedan usar como base para probar tu proyecto"
+    }
+  },
+  "fileType": {
+    "aimAssistCategories": "Categorías de ayuda al apuntar",
+    "aimAssistPreset": "Preajuste de ayuda al apuntar",
+    "animation": "Animación",
+    "animationController": "Controlador de animación",
+    "atmosphereSettings": "Ajustes de la atmósfera",
+    "attachable": "Modelo equipable",
+    "biome": "Bioma",
+    "block": "Bloque",
+    "blockCulling": "Ocultación de caras de bloques",
+    "bridgeConfig": "Configuración del proyecto",
+    "cameraPreset": "Preajuste de cámara",
+    "colorGradingSettings": "Ajustes de gradación de color",
+    "craftingItemCatalog": "Catálogo de fabricación",
+    "dialogue": "Diálogo",
+    "dimension": "Dimensión",
+    "entity": "Entidad",
+    "feature": "Elemento de generación",
+    "featureRule": "Regla de generación",
+    "functionTick": "Funciones por tick",
+    "function": "Función",
+    "generatorScript": "Script generador",
+    "item": "Objeto",
+    "lootTable": "Tabla de botín",
+    "recipe": "Receta",
+    "clientScript": "Script del cliente",
+    "serverScript": "Script del servidor",
+    "script": "Script",
+    "spawnRule": "Regla de aparición",
+    "splashes": "Mensajes de la pantalla de inicio",
+    "shadowSettings": "Ajustes de sombras",
+    "structureSet": "Conjunto de estructuras",
+    "templatePool": "Grupo de plantillas",
+    "manifest": "Manifiesto",
+    "mcstructure": "Estructura",
+    "tradeTable": "Tabla de intercambios",
+    "clientManifest": "Manifiesto del cliente",
+    "skinManifest": "Manifiesto de aspectos",
+    "geometry": "Geometría",
+    "customCommand": "Comando",
+    "customComponent": "Componente",
+    "clientAnimation": "Animación del cliente",
+    "clientAnimationController": "Controlador de animación del cliente",
+    "clientEntity": "Entidad del cliente",
+    "clientItem": "Objeto del cliente",
+    "clientLang": "Idioma",
+    "fog": "Niebla",
+    "particle": "Partícula",
+    "pbrFallbackSettings": "Ajustes alternativos de PBR",
+    "pointLightSettings": "Ajustes de luz puntual",
+    "processorList": "Lista de procesadores",
+    "renderController": "Controlador de renderizado",
+    "texture": "Textura",
+    "textureSet": "Conjunto de texturas",
+    "itemTexture": "Textura de objeto",
+    "jigsawStructure": "Estructura de rompecabezas",
+    "clientBlock": "Bloque del cliente",
+    "terrainTexture": "Textura del terreno",
+    "flipbookTexture": "Textura animada",
+    "clientBiome": "Bioma del cliente",
+    "biomesClient": "Biomas del cliente",
+    "soundDefinition": "Definición de sonido",
+    "musicDefinition": "Definición de música",
+    "clientSound": "Sonido del cliente",
+    "skins": "Aspectos",
+    "langDef": "Definiciones de idioma",
+    "lang": "Idioma",
+    "lightingSettings": "Ajustes de iluminación",
+    "molang": "Molang",
+    "gameTest": "Script",
+    "unknown": "Otros",
+    "simpleFile": "Archivos simples",
+    "ui": "Interfaz",
+    "volume": "Volumen",
+    "waterSettings": "Ajustes del agua",
+    "worldManifest": "Manifiesto del mundo"
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "packExplorer": {
+    "name": "Explorador de paquetes",
+    "searchFiles": "Buscar archivos…",
+    "categories": "Categorías",
+    "move": {
+      "toLocal": "Mover a la carpeta local",
+      "toBridgeFolder": "Mover a la carpeta de bridge."
+    },
+    "refresh": {
+      "name": "Actualizar proyecto",
+      "description": "Busca archivos nuevos en el proyecto."
+    },
+    "noProjectView": {
+      "noProjectsFound": "Aún no tienes proyectos. Crea uno para empezar.",
+      "createLocalProject": "Crear proyecto local",
+      "chooseBridgeFolder": "Elegir carpeta de bridge.",
+      "accessBridgeFolder": "Abrir carpeta de bridge.",
+      "importOldProjects": {
+        "name": "Importar proyectos",
+        "confirmOverwrite": "Ya hay proyectos en tu carpeta de bridge. Si importas proyectos antiguos, podrías sobrescribir los que tienen el mismo nombre. ¿Continuar?",
+        "notABridgeProject": "No se encontró config.json en la carpeta. Elige la carpeta de un proyecto de bridge."
+      },
+      "projectNoLongerExists": "Este proyecto ya no está disponible."
+    },
+    "restartWatchMode": {
+      "name": "Reiniciar compilación automática",
+      "description": "Elimina la compilación anterior, vuelve a compilar todo el proyecto y sigue detectando cambios.",
+      "confirmDescription": "¿Reiniciar la compilación automática? Se eliminará el complemento de com.mojang y se volverá a compilar desde la carpeta de bridge. Esto puede tardar si el proyecto es grande."
+    },
+    "createPreset": "Nuevo archivo",
+    "projectConfig": {
+      "name": "Abrir configuración del proyecto",
+      "missing": "Falta config.json. El proyecto necesita este archivo para funcionar."
+    },
+    "openProjectFolder": {
+      "name": "Abrir carpeta del proyecto"
+    },
+    "exportAs": {
+      "name": "Exportar como",
+      "mcaddon": ".mcaddon",
+      "brproject": ".brproject",
+      "mcworld": ".mcworld",
+      "mctemplate": ".mctemplate"
+    },
+    "fileDiagnostics": {
+      "fileUnused": "Este archivo no se usa en el proyecto."
+    }
+  },
+  "sidebar": {
+    "quickExport": {
+      "name": "Exportación rápida"
+    },
+    "openedFolders": {
+      "name": "Carpetas abiertas",
+      "removeFolder": "Quitar de la vista"
+    },
+    "compiler": {
+      "name": "Compilador",
+      "categories": {
+        "watchMode": {
+          "name": "Compilación automática",
+          "settings": {
+            "watchModeActive": {
+              "name": "Compilación automática",
+              "description": "Vuelve a compilar los archivos al modificarlos en bridge."
+            },
+            "autoFetchChangedFiles": {
+              "name": "Detectar cambios al iniciar",
+              "description": "Busca archivos modificados en el proyecto al iniciar bridge."
+            }
+          }
+        },
+        "profiles": "Perfiles de compilación",
+        "outputFolders": "Carpetas de salida",
+        "logs": {
+          "name": "Registros",
+          "noLogs": "Dash aún no ha generado registros."
+        }
+      },
+      "default": {
+        "name": "Configuración predeterminada",
+        "description": "Compila con los ajustes predeterminados de config.json del proyecto."
+      },
+      "actions": {
+        "runLastProfile": "Ejecutar último perfil"
+      }
+    },
+    "extensions": {
+      "name": "Extensiones"
+    },
+    "notifications": {
+      "socials": {
+        "message": "Redes sociales"
+      },
+      "gettingStarted": {
+        "message": "Primeros pasos"
+      },
+      "installApp": {
+        "message": "Instalar aplicación"
+      },
+      "updateAvailable": {
+        "message": "Actualización disponible"
+      },
+      "installingUpdate": {
+        "name": "Instalando actualización",
+        "description": "bridge. está instalando una actualización en segundo plano."
+      },
+      "restartToApplyUpdate": {
+        "message": "Reiniciar para actualizar"
+      },
+      "updateExtensions": "Actualizar todas las extensiones"
+    }
+  },
+  "experimentalGameplay": {
+    "experimentDeprecation": {
+      "title": "Experimento en desuso",
+      "hcfDescription": "A partir de 1.21.20 se elimina el experimento Holiday Creator Features. Usa componentes personalizados en lugar de eventos de bloques y objetos."
+    },
+    "cavesAndCliffs": {
+      "name": "Cuevas y montañas",
+      "description": "Activa sugerencias para generar montañas en los biomas."
+    },
+    "holidayCreatorFeatures": {
+      "name": "Funciones festivas para creadores",
+      "description": "Activa sugerencias para las propiedades de objetos y bloques definidas mediante datos."
+    },
+    "creationOfCustomBiomes": {
+      "name": "Biomas personalizados",
+      "description": "Permite crear tus propios biomas."
+    },
+    "additionalModdingCapabilities": {
+      "name": "Opciones adicionales para mods",
+      "description": "Activa la API de scripts en el manifiesto y el autocompletado de scripts."
+    },
+    "upcomingCreatorFeatures": {
+      "name": "Próximas funciones para creadores",
+      "description": "Activa sugerencias para las funciones experimentales de creación."
+    },
+    "enableGameTestFramework": {
+      "name": "API beta",
+      "description": "Añade módulos beta de la API de scripts al manifiesto y activa el autocompletado."
+    },
+    "experimentalCreatorCameraFeatures": {
+      "name": "Cámaras experimentales",
+      "description": "Activa sugerencias para los ajustes experimentales de cámara."
+    },
+    "experimentalMolangFeatures": {
+      "name": "Molang experimental",
+      "description": "Activa sugerencias para consultas experimentales de Molang."
+    },
+    "focusTargetCamera": {
+      "name": "Cámara con objetivo",
+      "description": "Activa sugerencias para enfocar la cámara en una entidad."
+    },
+    "dataDrivenJigsawStructures": {
+      "name": "Estructuras modulares (jigsaw)",
+      "description": "Permite crear estructuras jigsaw, grupos de plantillas, listas de procesadores y conjuntos de estructuras."
+    },
+    "aimAssist": {
+      "name": "Ayuda de puntería",
+      "description": "Permite crear categorías y ajustes de ayuda de puntería."
+    },
+    "customComponentsV2": {
+      "name": "Componentes personalizados v2",
+      "description": "Permite usar parámetros en los componentes personalizados."
+    },
+    "renderDragonFeatures": {
+      "name": "RenderDragon para creadores",
+      "description": "Permite crear archivos de configuración de renderizado diferido."
+    },
+    "theWildUpdate": {
+      "name": "Actualización salvaje",
+      "description": "Activa sugerencias para las funciones de la Actualización salvaje, como los componentes de entidades."
+    },
+    "educationEdition": {
+      "name": "Activar Education Edition",
+      "description": "Activa sugerencias para las funciones educativas, como las recetas del reductor de materiales."
+    }
+  },
+  "taskManager": {
+    "tasks": {
+      "packIndexing": {
+        "title": "Indexando paquetes",
+        "description": "bridge. analiza el contenido del paquete para ofrecerte sugerencias."
+      },
+      "compiler": {
+        "title": "Compilando proyecto",
+        "description": "bridge. prepara el proyecto para importarlo en Minecraft."
+      },
+      "unzipper": {
+        "name": "Descomprimiendo ZIP",
+        "description": "bridge. está extrayendo los archivos del ZIP."
+      },
+      "loadingSchemas": {
+        "name": "Cargando sugerencias",
+        "description": "bridge. está cargando los datos de autocompletado."
+      }
+    }
+  },
+  "fileDropper": {
+    "importFiles": "Suelta aquí los archivos que quieras importar.",
+    "importFailed": "No se pudieron importar estos archivos",
+    "andMore": "…y otros más",
+    "importMethod": {
+      "name": "Método de importación",
+      "folder": {
+        "output": {
+          "name": "Carpeta de salida",
+          "description": "Usa esta carpeta como destino de la compilación."
+        },
+        "open": {
+          "name": "Abrir carpeta",
+          "description": "Abre esta carpeta en el explorador de bridge."
+        }
+      }
+    },
+    "mcaddon": {
+      "missingManifests": "No se encontró el manifiesto del paquete dentro del archivo .mcaddon o .mcpack. Comprueba que incluya manifest.json."
+    },
+    "saveToProject": {
+      "title": "Guardar en el proyecto",
+      "description1": "Guardar el archivo ",
+      "description2": " en tu proyecto."
+    },
+    "openFile": {
+      "title": "Abrir archivo",
+      "description1": "Abrir el archivo ",
+      "description2": " y guardar los cambios en el original."
+    }
+  },
+  "comMojang": {
+    "title": "Acceso a la carpeta com.mojang",
+    "permissionRequest": "bridge. necesita acceso a com.mojang para guardar allí los proyectos compilados.",
+    "linkFolder": "Vincular carpeta",
+    "linkedFolder": "Carpeta vinculada",
+    "status": {
+      "sucess": "La sincronización de proyectos con com.mojang está configurada.",
+      "deniedPermission": "Para sincronizar tus proyectos, permite que bridge. acceda a com.mojang.",
+      "notSetup": "Aún no has configurado la sincronización. Arrastra la carpeta com.mojang a bridge.",
+      "notSetupTauri": "Para sincronizar con com.mojang, pulsa «Vincular carpeta».",
+      "notAvailable": "La sincronización con com.mojang solo está disponible en Chrome y Edge."
+    }
+  },
+  "findAndReplace": {
+    "name": "Buscar y reemplazar",
+    "findOnly": "Buscar",
+    "search": "Buscar",
+    "replace": "Reemplazar",
+    "replaceAll": "Reemplazar todo",
+    "includeFiles": "Archivos que incluir",
+    "excludeFiles": "Archivos que excluir",
+    "noResults": "Sin resultados.",
+    "noSearch": "Escribe para ver los resultados aquí."
+  },
+  "preview": {
+    "name": "Vista previa",
+    "viewAnimation": "Ver animación",
+    "viewModel": "Ver modelo",
+    "viewParticle": "Ver partícula",
+    "viewEntity": "Ver entidad",
+    "viewBlock": "Ver bloque",
+    "simulateLoot": "Simular botín",
+    "failedClientEntityLoad": "No se pudo cargar la entidad de cliente vinculada.",
+    "invalidEntity": "Corrige los errores del JSON de la entidad y vuelve a abrir la vista previa.",
+    "chooseGeometry": "Elegir geometría",
+    "chooseTexture": "Elegir textura",
+    "noGeometry": "No se encontró una geometría válida. Revisa el JSON, la estructura del archivo y el identificador de la geometría.",
+    "noTextures": "No se encontró una textura válida. Revisa el JSON, la estructura del archivo y el vínculo entre la textura y la geometría.",
+    "lootTableSimulator": {
+      "emptyLootOutput": "Aún no hay resultados. Simula la tabla de botín para ver qué objetos genera.",
+      "data": {
+        "value": "Valor del dato",
+        "enchantments": "Encantamientos",
+        "blockStates": "Estados del bloque",
+        "itemAuxValue": "Valor auxiliar",
+        "eggIdentifier": "Entidad que aparece",
+        "bannerType": "Tipo de estandarte",
+        "bookData": {
+          "view": "Ver libro",
+          "title": "Título",
+          "author": "Autor"
+        },
+        "durability": "Durabilidad",
+        "lore": "Descripción del objeto",
+        "displayName": "Nombre visible",
+        "mapDestination": "Destino del mapa"
+      }
+    }
+  },
+  "initialSetup": {
+    "welcome": "¡Te damos la bienvenida a bridge. v2!",
+    "welcomeCaption": "Crea complementos para Minecraft",
+    "step": {
+      "installApp": {
+        "name": "Instalar bridge.",
+        "description": "Pulsa aquí para instalar bridge. v2 en tu dispositivo."
+      },
+      "bridge": {
+        "name": "Carpeta de bridge.",
+        "description": "Crea una carpeta para guardar los datos de la aplicación y tus proyectos."
+      },
+      "bridgeProject": {
+        "name": "Proyecto de bridge.",
+        "description": "¿Quieres crear un proyecto o importar un archivo .brproject?",
+        "createNew": {
+          "name": "Nuevo proyecto",
+          "description": "Empieza desde cero."
+        },
+        "importExisting": {
+          "name": "Importar proyecto",
+          "description": "Abre un proyecto que ya tengas."
+        }
+      },
+      "comMojang": {
+        "name": "Carpeta com.mojang",
+        "description": "La sincronización automática requiere la aplicación de escritorio de bridge. En Android, exporta el proyecto como .mcaddon e impórtalo en Minecraft."
+      },
+      "editorType": {
+        "name": "Elige un editor",
+        "description": "¿Cómo prefieres editar los archivos JSON? Puedes cambiar esta opción en los ajustes.",
+        "rawText": {
+          "name": "Editor de texto",
+          "description": "Escribe el código JSON directamente con autocompletado y detección de errores."
+        },
+        "treeEditor": {
+          "name": "Editor en árbol",
+          "description": "Edita los datos con menús y campos, sin escribir código JSON. Recomendado para empezar."
+        }
+      }
+    }
+  },
+  "editors": {
+    "treeEditor": {
+      "add": "Añadir",
+      "addObject": "Añadir objeto",
+      "addArray": "Añadir lista",
+      "addValue": "Añadir valor",
+      "forceValue": "Usar el valor de todos modos",
+      "edit": "Editar",
+      "childHasError": "Hay avisos o errores en los elementos de esta sección."
+    },
+    "langValidation": {
+      "noValue": {
+        "errorMessage": "Cada clave de idioma necesita un valor.",
+        "quickFix": "Añadir un valor a esta clave"
+      }
+    }
+  },
+  "validation": {
+    "mcfunction": {
+      "invalidArgument": {
+        "name": "El argumento {{$1}} no es válido aquí."
+      },
+      "unknownCommand": {
+        "name": "No existe el comando {{$1}}."
+      },
+      "missingArguments": {
+        "name": "Faltan argumentos para el comando {{$1}}."
+      },
+      "unknownSchema": {
+        "name": "El esquema no reconoce el valor {{$1}}."
+      },
+      "unknownSchemaInArgument": {
+        "name": "El valor {{$1}} no figura en el esquema del argumento {{$2}}."
+      },
+      "invalidSelectorBase": {
+        "name": "La base {{$1}} del selector de destino no es válida."
+      },
+      "unexpectedSymbol": {
+        "name": "Símbolo inesperado {{$1}}. Se esperaba {{$2}}."
+      },
+      "invalidSelectorArgument": {
+        "name": "Argumento de selector no válido {{$1}}."
+      },
+      "argumentNoSupport": {
+        "name": "El argumento {{$1}} no admite {{$2}}.",
+        "bothConditions": "Solo puedes repetir el argumento {{$1}} si niegas todas sus apariciones."
+      },
+      "invalidSelectorArgumentValue": {
+        "name": "El valor {{$1}} no es válido para el argumento {{$2}} del selector."
+      },
+      "conditions": {
+        "negation": "negación",
+        "multipleInstances": "varias apariciones"
+      },
+      "tokens": {
+        "selectorArgument": "argumento de selector"
+      }
+    }
+  },
+  "bottomPanel": {
+    "terminal": {
+      "name": "Terminal",
+      "inputPlaceholder": "Escribe un comando…"
+    },
+    "problems": {
+      "name": "Problemas"
+    },
+    "compiler": {
+      "name": "Compilador",
+      "noLogs": "Aún no hay registros."
+    }
+  },
+  "greet": {
+    "pin": "Fijar",
+    "unpin": "Desfijar"
+  }
+}
