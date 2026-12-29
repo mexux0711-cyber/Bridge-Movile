@@ -51,9 +51,19 @@ class ReleaseChecks(TestCase):
         with zipfile.ZipFile(self.apk) as z:
             names = z.namelist()
             for mutation in (names+['lib/x86/lib.so'], names+['classes2.dex'],
-                             [n for n in names if n != 'assets/quality-ui.js']):
+                             [n for n in names if n != 'assets/quality-ui.js'],
+                             [n for n in names if n != 'assets/ui-forms-worker.js'],
+                             [n for n in names if n != 'assets/ui-studio.css']):
                 with patch.object(z, 'namelist', return_value=mutation), self.assertRaises(ValueError):
                     v.inspect_archive(z, True)
+
+    def test_stale_designer(self):
+        with zipfile.ZipFile(self.apk) as z:
+            read = z.read
+            def stale(name, *args, **kwargs):
+                return b'/* stale */' if name == 'assets/ui-studio.js' else read(name, *args, **kwargs)
+            with patch.object(z, 'read', side_effect=stale), self.assertRaisesRegex(ValueError, 'Stale UI Designer'):
+                v.inspect_archive(z, True)
 
     def test_corruption(self):
         with tempfile.TemporaryDirectory() as temp:

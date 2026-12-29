@@ -19,6 +19,12 @@ PACKAGE = 'app.ime.bridgemobile'
 HISTORY = json.loads((HERE/'public.json').read_text())
 TOOLS = ROOT/('bin/win/android-15' if os.name == 'nt' else 'bin/android-15')
 NS = '{http://schemas.android.com/apk/res/android}'
+# Most UI Designer resources load lazily after project startup. Scanning the
+# script tags alone would miss the first editor open, forms worker and examples.
+DESIGNER = tuple('assets/ui-'+name+'.js' for name in (
+    'designer', 'canvas', 'model', 'forms', 'forms-worker', 'json', 'strings',
+    'project', 'action-board', 'inspector', 'studio'
+)) + ('assets/ui-canvas.css', 'assets/ui-studio.css', 'assets/img/sb_pixel.png', 'assets/img/sb_gem.png')
 
 
 def run(*cmd):
@@ -57,11 +63,23 @@ def inspect_archive(z, current):
         expected = {n[4:] for n in json.loads((ROOT/'dependencies.json').read_text()) if n.startswith('app/')}
         expected.update('assets/'+n for n in ['index.html', 'android.js', 'assets/toolbar.json', 'packages.zip',
                                                'catalog.json', 'live-ui.js', 'workshop.js', 'quality-ui.js'])
-        expected.update('assets/'+dep for dep in re.findall(r'(?:src|href)="/?([^"/:][^"]+\.(?:js|css))"', z.read('assets/index.html').decode()))
+        links = re.findall(r'(?:src|href)="/?([^"/:][^"]+\.(?:js|css))"', z.read('assets/index.html').decode())
+        check('ui-designer.js' in links, 'UI Designer launcher is not linked')
+        expected.update('assets/'+dep for dep in links)
+        expected.update(DESIGNER)
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
+        for path in DESIGNER:
+            source = (ROOT/'app'/path).read_bytes()
+            payload = z.read(path)
+            if path.endswith(('.js', '.css')):
+                source = source.replace(b'\r\n', b'\n')
+                payload = payload.replace(b'\r\n', b'\n')
+            check(source == payload, 'Stale UI Designer asset '+path)
         lang = json.loads(z.read('assets/assets/toolbar.json'))
         check(lang['languages'] and lang['strings']['en'], 'Missing localization')
+        label = 'Superior Bridge · beta '+metadata()[1].split('-beta')[1]
+        check(lang['strings']['en'].get(label) == label, 'Stale Android version label')
         with zipfile.ZipFile(io.BytesIO(z.read('assets/packages.zip'))) as packages:
             check(packages.namelist() and packages.testzip() is None, 'Invalid offline packages')
     return dict(entries=len(names), dexBytes=len(dex), dexVersion='038', nativeLibraries=0,
