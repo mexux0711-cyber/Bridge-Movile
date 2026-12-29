@@ -59,6 +59,23 @@ def uninstall():
     require('Success' in adb('uninstall', PACKAGE), 'Failed to reset disposable fixture')
 
 
+def collect_exit(name, attempt):
+    # Only the disposable AVD has been authorized for diagnostic collection.
+    # Capture both buffers before retrying, including during the cold window.
+    record('process-exit', case=name, attempt=attempt)
+    dump = shell('dumpsys', 'activity', 'exit-info', PACKAGE, check=False)
+    crash = adb('logcat', '-b', 'crash', '-d', check=False)
+    print(dump[:1800])
+    (OUT/f'{name}-{attempt}-exit.txt').write_text(dump[:12000])
+    (OUT/f'{name}-{attempt}-crash.txt').write_text(crash[-64000:])
+
+
+def require_uninterrupted():
+    events = map(json.loads, (OUT/'results.jsonl').read_text().splitlines())
+    failures = [row['case'] for row in events if row['event'] == 'process-exit']
+    require(not failures, 'Startup exited before readiness in '+', '.join(failures))
+
+
 def launch(name, restart=0):
     shell('rm', '-f', '/sdcard/qa.xml', check=False)
     result = shell('am', 'start', '-W', '-n', PACKAGE+'/.Main')
@@ -72,10 +89,7 @@ def launch(name, restart=0):
     for _ in range(cold):
         time.sleep(1)
         if not pid or shell('pidof', PACKAGE, check=False) != pid:
-            record('process-exit', case=name, attempt=restart+1)
-            dump = shell('dumpsys', 'activity', 'exit-info', PACKAGE, check=False)
-            print(dump[:1800])
-            (OUT/(name+'-exit.txt')).write_text(dump[:12000])
+            collect_exit(name, restart+1)
             if restart < 2:
                 return launch(name, restart+1)
             raise RuntimeError('Startup process failed repeatedly')
@@ -98,9 +112,7 @@ def launch(name, restart=0):
                 record('launcher-wait', case=name)
                 continue
         if PACKAGE not in ui and not shell('pidof', PACKAGE, check=False):
-            crash = adb('logcat', '-b', 'crash', '-d', check=False)
-            (OUT/(name+'-crash.txt')).write_text(crash[-16000:])
-            record('process-exit', case=name, attempt=restart+1)
+            collect_exit(name, restart+1)
             if restart < 2:
                 return launch(name, restart+1)
             break
@@ -234,6 +246,7 @@ def run():
     if os.environ['IMAGE'] == '36;default;x86_64':
         storage()
     record('complete', code=CODE, sha256=cfg['sha256'])
+    require_uninterrupted()
 
 
 if __name__ == '__main__':

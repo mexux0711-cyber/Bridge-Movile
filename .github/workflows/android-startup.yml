@@ -1,9 +1,44 @@
 name: Android 16 KB first launch investigation
 on:
   push:
-    paths: ['installation/startup.py']
+    paths: ['installation/startup.py', 'installation/upgrade_probe.py']
   workflow_dispatch:
 jobs:
+  upgrade-probe:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/ui-designer-beta16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [prior, candidate]
+    # Only the pinned download step needs to access the draft.
+    permissions:
+      contents: write
+    env:
+      IMAGE: 35;google_apis_ps16k;x86_64
+      AVD_RAM_MIB: 2048
+      VARIANT: ${{ matrix.variant }}
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 installation/test_startup_evidence.py
+      - name: Verify historical APKs and the signed candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - run: bash installation/boot.sh
+      - run: python3 -u installation/upgrade_probe.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: upgrade-${{ matrix.variant }}
+          path: build/evidence/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 10
   first-launch:
     strategy:
       fail-fast: false
