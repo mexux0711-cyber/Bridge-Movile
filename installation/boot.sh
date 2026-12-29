@@ -29,7 +29,9 @@ fi
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 adb start-server
-nohup "$ANDROID_HOME/emulator/emulator" -avd sbqa -port 5554 -no-window -no-metrics -no-snapshot -no-audio -no-boot-anim -gpu swiftshader -memory 2048 -cores 2 -accel on -camera-front none -camera-back none >build/emulator.log 2>&1 </dev/null &
+ram="${AVD_RAM_MIB:-2048}"
+case "$ram" in 2048|3072|4096|6144|8192) ;; *) exit 2 ;; esac
+nohup "$ANDROID_HOME/emulator/emulator" -avd sbqa -port 5554 -no-window -no-metrics -no-snapshot -no-audio -no-boot-anim -gpu swiftshader -memory "$ram" -cores 2 -accel on -camera-front none -camera-back none >build/emulator.log 2>&1 </dev/null &
 pid=$!
 for i in {1..180}; do
   if ! kill -0 "$pid"; then break; fi

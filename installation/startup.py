@@ -10,6 +10,8 @@ def observe():
     guard()
     old = max(row['code'] for row in json.loads(Path('installation/public.json').read_text()))
     code = old if os.environ['VARIANT'] == 'prior' else CODE
+    record('memory', requestedMiB=int(os.environ['AVD_RAM_MIB']),
+           total=shell('cat', '/proc/meminfo').splitlines()[:3])
     install(code)
     shell('am', 'start', '-W', '-n', PACKAGE+'/.Main')
     for second in range(40):
@@ -37,6 +39,8 @@ def observe():
     lines = [s[:480] for s in log.splitlines() if (PACKAGE in s or 'chromium' in s or 'lmkd' in s)
              and any(k in s.lower() for k in ('kill', 'crash', 'died', 'anr', 'fatal', 'terminat', 'exit', 'signal'))]
     print('\n'.join(lines[-20:]))
+    if code == CODE:
+        require('Superior Bridge ✓' in ui, 'Editor unavailable on first attempt')
     require(shell('pidof', PACKAGE, check=False).isnumeric(), 'Startup process exited')
 
 
