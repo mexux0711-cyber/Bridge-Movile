@@ -1,6 +1,6 @@
 # Bridge Mobile 2.7.54 beta 3
 
-Adaptación Android no oficial por Bundle Dev Studios. GPL v3. El proyecto se basa en [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). Consulta los [créditos y licencias](NOTICE.md). Los recursos compilados de https://editor.bridge-core.app se incluyen localmente. El arranque usa android.js, sin registro del service worker ni la fuente externa. El motor de la interfaz es Android System WebView. La capa Android está en Java. El Taller usa JavaScript y las API internas de bridge.
+Adaptación Android no oficial por IMe. GPL v3. El proyecto se basa en [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). Consulta los [créditos y licencias](NOTICE.md). Los recursos compilados de https://editor.bridge-core.app se incluyen localmente. El arranque usa android.js, sin registro del service worker ni la fuente externa. El motor de la interfaz es Android System WebView. La capa Android está en Java. El Taller usa JavaScript y las API internas de bridge.
 
 ## Uso
 

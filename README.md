@@ -4,7 +4,7 @@
 
 **Crea add-ons para Minecraft Bedrock en Android.** Empieza con un formulario, revisa los archivos que va a generar y, si quieres personalizarlos, ábrelos en el editor de bridge.
 
-Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) desarrollada por **Bundle Dev Studios**. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
+Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) desarrollada por **IMe**. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
 **Beta 3** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
