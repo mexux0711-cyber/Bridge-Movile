@@ -6,11 +6,21 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) desarrollada por **IMe**. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 6](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta6)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la beta 7](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md) · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
 
-## Beta 6 · Prueba una habilidad con recarga
+## Beta 7 · Usa una habilidad en dos proyectos
+
+Abre **Crear → Plantillas**. Las 14 plantillas incluidas funcionan sin conexión. Puedes buscar por nombre, filtrar por dificultad y comprobar qué necesita cada ejemplo.
+
+1. Elige **Habilidad con recarga**. Selecciona tu objeto, el efecto y los segundos de espera. Pulsa **Probar** para comprobar las dos ramas.
+2. Toca **Usar plantilla → Revisar cambios → Añadir al proyecto**. Elige **Guardar como plantilla** y ponle un nombre.
+3. Abre otro proyecto. En **Crear → Plantillas → Mis plantillas**, selecciona tu habilidad y elige un objeto del nuevo proyecto. La original queda intacta.
+
+**Comunidad** empieza con cuatro ejemplos de IMe. Puedes guardar una copia privada, actualizar la galería manualmente y [proponer tu propia plantilla](CONTRIBUTING.md) para revisión en GitHub. La [guía](LEEME.md#biblioteca-de-plantillas) explica cómo compartir un archivo individual sin enviar el proyecto.
+
+## Prueba una habilidad con recarga
 
 1. En un proyecto del taller, abre **Crear → Nodos → Habilidad con recarga**.
 2. Pulsa **Probar → Simular jugador → Sí**. La gema activa la visión nocturna.
@@ -54,7 +64,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 ## Guarda una copia de tu trabajo
 
-Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 6 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
+Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 7 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
 
 ## Estado de la beta
 
@@ -65,9 +75,7 @@ La app integra el editor local de bridge mediante Android System WebView. La sel
 - Los eventos usan `@minecraft/server` 2.12.0 estable y admiten hasta 40 nodos cada uno. El taller incluye tipos locales para las versiones estables 2.x admitidas de Server y Server UI.
 - Las pruebas automatizadas cubren los generadores, la simulación de ramas, los controles del taller y los archivos exportados. Quedan pendientes las pruebas en un teléfono Android físico y dentro de Minecraft.
 
-## En planificación
-
-La [hoja de ruta de plantillas](ROADMAP.md) propone ampliar los ejemplos incluidos, guardar plantillas propias para reutilizarlas entre proyectos y abrir una galería de la comunidad.
+Consulta el [estado del plan de plantillas](ROADMAP.md) y las comprobaciones pendientes.
 
 ## Desarrollo
 

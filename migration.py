@@ -1,4 +1,4 @@
-"""Upgrade test using the three APK asset sets and one persistent Chromium profile."""
+"""Upgrade test using the four APK asset sets and one persistent Chromium profile."""
 import os
 import zipfile
 from playwright.sync_api import sync_playwright
@@ -21,7 +21,8 @@ CHECK = """async () => {
 
 with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, \
         zipfile.ZipFile('BridgeMobile-beta5.apk') as middle, \
-        zipfile.ZipFile('BridgeMobile-beta6.apk') as new:
+        zipfile.ZipFile('BridgeMobile-beta6.apk') as new, \
+        zipfile.ZipFile('BridgeMobile-beta7.apk') as latest:
     browser = pw.chromium.launch(executable_path=os.path.abspath('chrome'), args=['--no-sandbox'])
     page = browser.new_page(viewport={'width':390, 'height':808}, is_mobile=True,
                             has_touch=True, locale='es-ES')
@@ -147,4 +148,17 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     assert page.evaluate("Object.keys(localStorage).every(k=>!k.startsWith('bridge.events.v1.'))")
     assert not errors, errors
     print('Beta 5 -> 6 preserved the entire project and restored an edit after reload. Only the selected effect changed.')
+    apk = latest
+    assert reopen()==six
+    tap('Plantillas')
+    tap('Mis plantillas')
+    tap('Guardar como plantilla')
+    page.locator('.rowTitle').filter(has_text='Habilidad con recarga').first.click()
+    tap('Guardar plantilla')
+    page.locator('.tpl-row').filter(has_text='Habilidad con recarga').first.wait_for()
+    assert reopen()==six
+    assert page.evaluate(fetch_power,power)==updated
+    assert page.evaluate('MobileTemplateStore.readLocal().rows.length')==1
+    assert not errors,errors
+    print('Beta 6 -> 7 preserved the complete project, including the script after saving it as a template.')
     browser.close()

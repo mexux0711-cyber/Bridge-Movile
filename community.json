@@ -1,0 +1,242 @@
+{
+  "format": "bridge-gallery/1",
+  "revision": 1,
+  "templates": [
+    {
+      "format": "bridge-template/1",
+      "id": "racha_minera",
+      "version": 1,
+      "kind": "script",
+      "name": "Racha minera",
+      "description": "Cada tres bloques de roca que rompas, recibes experiencia. Cada jugador tiene su propio contador.",
+      "category": "Eventos",
+      "level": "Avanzado",
+      "minVersion": "1.21.130",
+      "author": "IMe",
+      "license": "GPL-3.0-only",
+      "credits": [],
+      "options": {
+        "name": "Racha minera",
+        "flow": {
+          "v": 1,
+          "nodes": [
+            {
+              "id": "n1",
+              "type": "event",
+              "event": "break",
+              "next": "n2",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "n2",
+              "type": "block",
+              "value": "minecraft:cobblestone",
+              "next": "n3",
+              "x": 0,
+              "y": 174
+            },
+            {
+              "id": "n3",
+              "type": "change",
+              "op": "add",
+              "key": "racha_de_roca",
+              "amount": 1,
+              "next": "n4",
+              "x": 0,
+              "y": 348
+            },
+            {
+              "id": "n4",
+              "type": "compare",
+              "op": "gte",
+              "key": "racha_de_roca",
+              "amount": 3,
+              "next": "n5",
+              "x": 0,
+              "y": 522
+            },
+            {
+              "id": "n5",
+              "type": "change",
+              "op": "set",
+              "key": "racha_de_roca",
+              "amount": 0,
+              "next": "n6",
+              "x": 0,
+              "y": 696
+            },
+            {
+              "id": "n6",
+              "type": "xp",
+              "amount": 8,
+              "next": "n7",
+              "x": 0,
+              "y": 870
+            },
+            {
+              "id": "n7",
+              "type": "call",
+              "key": "n1",
+              "x": 0,
+              "y": 1044
+            }
+          ],
+          "functions": [
+            {
+              "id": "n1",
+              "name": "Celebrar la racha",
+              "steps": [
+                {
+                  "type": "sound",
+                  "value": "random.levelup"
+                },
+                {
+                  "type": "bar",
+                  "message": "¡Tres bloques de roca! Has ganado experiencia."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fields": [
+        "xp"
+      ]
+    },
+    {
+      "format": "bridge-template/1",
+      "id": "pluma_celeste",
+      "version": 1,
+      "kind": "item",
+      "name": "Pluma celeste",
+      "description": "Una pluma azul y violeta. Elígela como objeto en Salto de luna para darle una habilidad.",
+      "category": "Objetos",
+      "level": "Básico",
+      "minVersion": "1.21.130",
+      "author": "IMe",
+      "license": "GPL-3.0-only",
+      "credits": [],
+      "options": {
+        "name": "Pluma celeste",
+        "texture": "feather",
+        "stack": 1,
+        "shiny": false,
+        "art": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e2749ff1e2749ff1e2749ff1e2749ff000000000000000000000000000000000000000000000000000000000000000000000000000000001e2749ff1e2749ff55b1f1ff7be7faffddefffff1e2749ff0000000000000000000000000000000000000000000000000000000000000000000000001e2749ff55b1f1ff7be7faffddefffffddefffff7be7faff1e2749ff00000000000000000000000000000000000000000000000000000000000000001e2749ff55b1f1ff7be7fafffffce1ffddefffff7be7faffddefffff1e2749ff000000000000000000000000000000000000000000000000000000001e2749ff55b1f1ff7be7fafffffce1ffddefffff55b1f1ff7be7faff1e2749ff000000000000000000000000000000000000000000000000000000001e2749ff55b1f1ff7be7fafffffce1ffddefffff55b1f1ff1e2749ff1e2749ff000000000000000000000000000000000000000000000000000000001e2749ff55b1f1ff55b1f1fffffce1ffddefffff55b1f1ff55b1f1ff7be7faff1e2749ff000000000000000000000000000000000000000000000000000000001e2749ff536ae2fffffce1ffddefffff55b1f1ff55b1f1ff7be7faff1e2749ff000000000000000000000000000000000000000000000000000000001e2749ff1e2749ff536ae2fffffce1ff55b1f1ff55b1f1ff55b1f1ff1e2749ff000000000000000000000000000000000000000000000000000000001e2749ff536ae2ff536ae2fffffce1ffddefffff55b1f1ff1e2749ff1e2749ff00000000000000000000000000000000000000000000000000000000000000001e2749ff764daafffffce1ffddefffffb37fdbffb37fdbff1e2749ff0000000000000000000000000000000000000000000000000000000000000000000000001e2749fffffce1ffddefffff764daaff764daaff1e2749ff0000000000000000000000000000000000000000000000000000000000000000000000001e2749fffffce1ffddefffff1e2749ff1e2749ff1e2749ff0000000000000000000000000000000000000000000000000000000000000000000000001e2749ff7be7faffddefffff1e2749ff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e2749ff1e2749ff1e2749ff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "fields": [
+        "stack",
+        "shiny"
+      ]
+    },
+    {
+      "format": "bridge-template/1",
+      "id": "salto_de_luna",
+      "version": 1,
+      "kind": "script",
+      "name": "Salto de luna",
+      "description": "Por la noche, pulsa Agacharse con una pluma en la mano para saltar más alto durante diez segundos.",
+      "category": "Eventos",
+      "level": "Intermedio",
+      "minVersion": "1.21.130",
+      "author": "IMe",
+      "license": "GPL-3.0-only",
+      "credits": [],
+      "options": {
+        "name": "Salto de luna",
+        "flow": {
+          "v": 1,
+          "nodes": [
+            {
+              "id": "n1",
+              "type": "event",
+              "event": "sneak",
+              "next": "n2",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "n2",
+              "type": "item",
+              "value": "minecraft:feather",
+              "next": "n3",
+              "x": 0,
+              "y": 174
+            },
+            {
+              "id": "n3",
+              "type": "night",
+              "next": "n4",
+              "otherwise": "n5",
+              "x": 0,
+              "y": 348
+            },
+            {
+              "id": "n4",
+              "type": "cooldown",
+              "seconds": 20,
+              "next": "n6",
+              "otherwise": "n7",
+              "x": -118,
+              "y": 522
+            },
+            {
+              "id": "n5",
+              "type": "bar",
+              "message": "La pluma necesita luz de luna.",
+              "x": 118,
+              "y": 522
+            },
+            {
+              "id": "n6",
+              "type": "effect",
+              "value": "jump_boost",
+              "level": 2,
+              "seconds": 10,
+              "x": -118,
+              "y": 696
+            },
+            {
+              "id": "n7",
+              "type": "bar",
+              "message": "Espera a que la pluma recupere su poder.",
+              "x": 118,
+              "y": 696
+            }
+          ]
+        }
+      },
+      "fields": [
+        "effect",
+        "duration",
+        "level",
+        "cooldown"
+      ]
+    },
+    {
+      "format": "bridge-template/1",
+      "id": "mosaico_de_girasoles",
+      "version": 1,
+      "kind": "block",
+      "name": "Mosaico de girasoles",
+      "description": "Decora muros y caminos con flores doradas que emiten una luz suave.",
+      "category": "Bloques",
+      "level": "Básico",
+      "minVersion": "1.21.130",
+      "author": "IMe",
+      "license": "GPL-3.0-only",
+      "credits": [],
+      "options": {
+        "name": "Mosaico de girasoles",
+        "texture": "gold_block",
+        "light": 4,
+        "seconds": 1,
+        "art": "153429ff226343ff88c14cff439549ff226343ff153429ff153429ff226343ff226343ff153429ff153429ff226343ff439549ff88c14cff226343ff153429ff226343ff153429ff226343ff153429ff153429ffe59123ffe59123ffffd639ffffd639ffe59123ffe59123ff153429ff153429ff226343ff153429ff226343ff88c14cff226343ff153429ffe59123ffffd639ff153429ffffd639fffff195fffff195ffffd639ff153429ffffd639ffe59123ff153429ff226343ff88c14cff439549ff153429ffe59123ffffd639fffff195ff153429fffff195ffffd639ffffd639fffff195ff153429fffff195ffffd639ffe59123ff153429ff439549ff226343ff153429ffffd639fffff195fffff195ffffd639ffffd639ffe59123ffe59123ffffd639ffffd639fffff195fffff195ffffd639ff153429ff226343ff153429ff153429ffe59123fffff195ffffd639ff623225ff99512dff623225ff623225ff99512dff623225ffffd639fffff195ffe59123ff153429ff153429ff153429ffe59123ffffd639fffff195ffffd639ff623225ff623225ff99512dff99512dff623225ff623225ffffd639fffff195ffffd639ffe59123ff153429ff226343ffffd639fffff195ffffd639ffe59123ff623225ff99512dff623225ff623225ff99512dff623225ffe59123ffffd639fffff195ffffd639ff226343ff226343ffffd639fffff195ffffd639ffe59123ff623225ff99512dff623225ff623225ff99512dff623225ffe59123ffffd639fffff195ffffd639ff226343ff153429ffe59123ffffd639fffff195ffffd639ff623225ff623225ff99512dff99512dff623225ff623225ffffd639fffff195ffffd639ffe59123ff153429ff153429ff153429ffe59123fffff195ffffd639ff623225ff99512dff623225ff623225ff99512dff623225ffffd639fffff195ffe59123ff153429ff153429ff226343ff153429ffffd639fffff195fffff195ffffd639ffffd639ffe59123ffe59123ffffd639ffffd639fffff195fffff195ffffd639ff153429ff226343ff439549ff153429ffe59123ffffd639fffff195ff153429fffff195ffffd639ffffd639fffff195ff153429fffff195ffffd639ffe59123ff153429ff439549ff88c14cff226343ff153429ffe59123ffffd639ff153429ffffd639fffff195fffff195ffffd639ff153429ffffd639ffe59123ff153429ff226343ff88c14cff226343ff153429ff226343ff153429ff153429ffe59123ffe59123ffffd639ffffd639ffe59123ffe59123ff153429ff153429ff226343ff153429ff226343ff153429ff226343ff88c14cff439549ff226343ff153429ff153429ff226343ff226343ff153429ff153429ff226343ff439549ff88c14cff226343ff153429ff"
+      },
+      "fields": [
+        "light",
+        "seconds"
+      ]
+    }
+  ]
+}

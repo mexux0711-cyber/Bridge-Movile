@@ -1,14 +1,46 @@
-# Bridge Mobile 2.7.54 beta 6
+# Bridge Mobile 2.7.54 beta 7
 
 Guía para crear add-ons de Minecraft Bedrock en Android. Adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) por **IMe**. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)
 
 ## Instalar o actualizar
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 6 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta6).
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 7 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7).
 
-**Si usas la beta 4 o 5 de IMe**, guarda las pestañas y los eventos que quieras conservar. En la beta 5 los borradores solo duran una sesión. Pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. Instala la beta 6 sobre la versión actual sin desinstalarla.
+**Si usas la beta 4, 5 o 6 de IMe**, guarda las pestañas y los eventos que quieras conservar. En la beta 5 los borradores solo duran una sesión. Pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. Instala la beta 7 sobre la versión actual sin desinstalarla.
 
 Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
+
+## Biblioteca de plantillas
+
+Abre **Crear → Plantillas**. Puedes explorar la biblioteca antes de crear un proyecto. Las fichas indican la versión mínima de Bedrock y los archivos que necesitarás. **Filtros** permite elegir categoría, dificultad, versión mínima o compatibilidad con el proyecto abierto. La revisión final también comprueba el contenido real de los archivos.
+
+### Incluidas
+
+Hay 14 ejemplos sin conexión. Prueba **Anillo solar** para dibujar sobre una textura, **Farol nocturno** para elegir la luz, **Cofre de viaje** para cambiar ingredientes o **Vigía de cobre** para ajustar la vida de un gólem. En eventos, **Probar** permite simular el recorrido sin generar archivos. Elige **Usar plantilla** para abrir una copia en el editor. Si el nombre ya existe, el taller propone otro.
+
+### Mis plantillas
+
+1. Guarda un objeto en el primer proyecto. Abre **Plantillas → Habilidad con recarga**. Elige el objeto y cambia la recarga a 12 segundos.
+2. Pulsa **Probar → Simular jugador → Sí → Activar de nuevo**. Comprueba el aviso de espera y pulsa **Esperar 12 s y activar**.
+3. Vuelve al editor. Pulsa **Usar plantilla → Revisar cambios → Añadir al proyecto**. Toca **Guardar como plantilla**, ponle un nombre y elige qué ajustes quieres ver al reutilizarla. Para partir de una creación ya guardada, entra en **Mis plantillas → Guardar como plantilla**.
+4. En otro proyecto, añade **Anillo solar**. Abre tu habilidad en **Mis plantillas** y elige el anillo en **Objeto en la mano**. Puedes sustituir recursos por su nombre. El taller conserva las conexiones y las secuencias.
+5. Abre la copia con **Usar plantilla** y revisa los cambios antes de añadirla. Editar un proyecto conserva tanto la plantilla como la creación de origen.
+
+Se pueden guardar hasta 100 plantillas privadas en el dispositivo, aparte de los proyectos y sus copias `.brproject`. Si vas a borrar los datos de la aplicación o a cambiar de teléfono, exporta las que quieras conservar. **Eliminar** pide confirmación y solo borra la copia elegida.
+
+### Compartir e importar
+
+Abre una ficha de **Mis plantillas → Compartir plantilla**. Indica el autor y la licencia cuando corresponda. Pulsa **Revisar contenido** y despliega el contenido completo. Se incluyen los ajustes, los textos, los créditos, las conexiones y, si existe, el dibujo de 16 × 16. Las referencias propias se sustituyen por nombres genéricos. Comprueba que los textos que escribiste no contengan información privada. El archivo excluye los demás recursos del proyecto y los borradores.
+
+**Exportar archivo** guarda una plantilla `.brtemplate.json` en la carpeta que elijas. Puedes enviarla por tu cuenta. Quien la reciba debe abrir **Mis plantillas → Importar plantilla**, revisar la ficha y tocar **Guardar en Mis plantillas**. Se admiten archivos de datos del taller de hasta 96 KiB. Si falta un recurso, selecciona un sustituto. La app rechaza scripts externos, rutas y conexiones inválidas.
+
+### Comunidad
+
+La primera galería contiene **Racha minera**, **Pluma celeste**, **Salto de luna** y **Mosaico de girasoles**, creadas por IMe. Toca **Guardar copia** para conservar el original en Mis plantillas. Para guardar tus ajustes como variante, aplica la plantilla a una creación y usa **Guardar como plantilla**. Se conservan los créditos de origen.
+
+**Actualizar galería** consulta [el catálogo público](community.json) de GitHub. Si falla la conexión o la validación se mantiene la última galería disponible. Al actualizar una plantilla guardada, compara ambas versiones en **Revisar cambios**. La versión nueva se guarda por separado.
+
+Para contribuir, abre **Compartir plantilla → Revisar contenido → Proponer a la comunidad**. Copia la plantilla, abre la propuesta en GitHub y pega el contenido. El envío se hace público cuando lo confirmas en GitHub. Un responsable revisará la propuesta antes de incorporarla. También puedes **Reportar o solicitar retirada** desde la ficha. Evita incluir información personal en el reporte público.
 
 ## Tu primera habilidad
 
@@ -158,7 +190,7 @@ La app guarda los proyectos en almacenamiento privado, separado del navegador. G
 
 - **Revisar** examina los manifiestos guardados del proyecto, los UUID, las versiones, las referencias entre paquetes y la ruta del script inicial. Toca un archivo para abrirlo. El análisis es orientativo y no comprueba todas las reglas de Minecraft.
 - **IDs** busca por nombre en 3.448 entradas distribuidas en siete categorías. Un mismo identificador puede figurar en varias categorías. Toca una entrada para copiarla. Los resultados dependen del catálogo y no de la versión objetivo del proyecto.
-- **Datos** consulta la publicación estable más reciente de Mojang/bedrock-samples cuando pulsas Buscar actualización. Solo actualiza los datos del buscador. Descarga siete archivos JSON, valida las categorías y guarda la nueva versión localmente. Se puede restaurar la copia incluida. No descarga código ejecutable. El autocompletado, las plantillas y los esquemas se actualizan al compilar otra APK.
+- **Datos** consulta la publicación estable más reciente de Mojang/bedrock-samples cuando pulsas Buscar actualización. Solo actualiza los datos del buscador. Descarga siete archivos JSON, valida las categorías y guarda la nueva versión localmente. Se puede restaurar la copia incluida. No descarga código ejecutable. El autocompletado, las plantillas incluidas y los esquemas se actualizan al compilar otra APK. La galería de la comunidad tiene su propio botón de actualización.
 - Para crear un proyecto con scripts activa Behavior Pack, usa 1.26.70 y deja desactivada la opción experimental de GameTest. Activa Script API estable para generar un módulo JavaScript, un archivo inicial BP/scripts/main.js y dependencias de @minecraft/server 2.12.0 y @minecraft/server-ui 2.4.0. El flujo experimental antiguo es independiente. Revisa script-update/SCRIPT-API.md para las versiones incluidas.
 
 ## Datos y límites
