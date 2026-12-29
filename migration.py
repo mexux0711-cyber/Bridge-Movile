@@ -1,4 +1,4 @@
-"""Upgrade test using the four APK asset sets and one persistent Chromium profile."""
+"""Upgrade test using the five APK asset sets and one persistent Chromium profile."""
 import os
 import zipfile
 from playwright.sync_api import sync_playwright
@@ -22,7 +22,8 @@ CHECK = """async () => {
 with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, \
         zipfile.ZipFile('BridgeMobile-beta5.apk') as middle, \
         zipfile.ZipFile('BridgeMobile-beta6.apk') as new, \
-        zipfile.ZipFile('BridgeMobile-beta7.apk') as latest:
+        zipfile.ZipFile('BridgeMobile-beta7.apk') as latest, \
+        zipfile.ZipFile('BridgeMobile-beta8.apk') as localized:
     browser = pw.chromium.launch(executable_path=os.path.abspath('chrome'), args=['--no-sandbox'])
     page = browser.new_page(viewport={'width':390, 'height':808}, is_mobile=True,
                             has_touch=True, locale='es-ES')
@@ -161,4 +162,18 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     assert page.evaluate('MobileTemplateStore.readLocal().rows.length')==1
     assert not errors,errors
     print('Beta 6 -> 7 preserved the complete project, including the script after saving it as a template.')
+    apk = localized
+    assert reopen()==six
+    previous=page.evaluate('MobileTemplateStore.readLocal().rows')
+    assert len(previous)==1
+    page.evaluate("localStorage.setItem('bridge.mobile.language','pt')")
+    page.reload()
+    page.get_by_text("manifest.json",exact=True).first.wait_for()
+    page.evaluate("window.openWorkshop('Crear')")
+    page.get_by_role('button',name='Editor de nós',exact=True).wait_for()
+    assert page.evaluate(CHECK)==six
+    assert page.evaluate(fetch_power,power)==updated
+    assert page.evaluate('MobileTemplateStore.readLocal().rows')==previous
+    assert not errors,errors
+    print('Beta 7 -> 8 preserved files, cards, scripts and the local template after switching languages.')
     browser.close()

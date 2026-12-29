@@ -1,12 +1,21 @@
 # Bridge Mobile roadmap
 
+## App languages · Beta 8
+
+- [x] Follow Android's language preferences in order. Use English if none are supported.
+- [x] Let creators choose a language from the toolbar or workshop, keep their choice across restarts and switch back to **Use system language**. Warn about unsaved edits before restarting.
+- [x] Bundle English, Spanish, Brazilian Portuguese, French, German, Russian and Simplified Chinese for the editor, workshop and Android controls.
+- [x] Keep the original editor's Japanese, Korean, Dutch and Traditional Chinese options. Explain in the picker that these use English for the toolbar and workshop.
+
+**Acceptance test** · Open a project offline, save a private template, switch to Brazilian Portuguese and reopen the project. The saved files, event scripts and template should be unchanged. Switch back to the system language and verify the controls after restarting. See the [language and upgrade tests](BUILD.md#browser-tests).
+
 ## Creating and sharing templates
 
 **Beta 7** includes a [template library](GUIDE.md#template-library) under **Create → Templates** (**Crear → Plantillas**). The [six event examples](GUIDE.md#choose-a-template) are also available under **Nodes** (**Nodos**).
 
 | Tab | What you can do |
 | --- | --- |
-| **Included** (**Incluidas**) | Start offline with 14 templates for items, blocks, recipes, entities, and events. |
+| **Built-in** (**Incluidas**) | Start offline with 14 templates for items, blocks, recipes, entities, and events. |
 | **My templates** (**Mis plantillas**) | Save a creation as a private template and reuse it in another project. |
 | **Community** (**Comunidad**) | Try and adapt the four initial examples by IMe. Submit your own templates for review on GitHub. |
 
@@ -14,7 +23,7 @@
 
 - [x] Keep the six event examples in the node editor and add them to the library. Support filters for category, difficulty, and Bedrock version.
 - [x] Preview each template and show what it does, what it needs, and which files it will create. Let creators simulate events with **Test** (**Probar**).
-- [x] Offer simple controls. In **Ability with a cooldown** (**Habilidad con recarga**), creators can choose a project item, effect, duration, and cooldown without writing code.
+- [x] Offer simple controls. In **Ability with cooldown** (**Habilidad con recarga**), creators can choose a project item, effect, duration, and cooldown without writing code.
 - [x] Open the result in the appropriate editor. Warn about missing resources and duplicate identifiers before saving. Let creators choose a replacement resource or make a copy.
 
 **Acceptance test** · While offline, a first-time creator can select a custom item, give it an ability, test both branches, and export the add-on without editing files by hand.
@@ -37,8 +46,9 @@
 
 **Acceptance test** · One creator shares a template while keeping their project private. Another can see the credits, test the template before saving it, adapt it offline, and keep their copy when the author releases an update. If an import fails, the app explains the problem and leaves the project untouched.
 
-### Pending checks
+## Pending checks
 
+- [ ] On a phone, check system language changes, persistent manual selection and the standalone text editor. The browser tests simulate the Android interface.
 - [ ] Test the APK upgrade on a physical Android phone and try the generated add-on in Minecraft Bedrock.
 - [ ] Verify the Android document picker and download an update from the live public gallery on a phone. Automated gallery tests use simulated network responses.
 - [ ] Review the first external submission when it arrives. The initial gallery contains only examples by IMe.

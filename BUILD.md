@@ -23,13 +23,14 @@ bash build.sh
 
 Android requires a matching signature to update an installed copy. A local build signed with a new key cannot update a release signed by IMe. Before uninstalling the existing app, [back up your projects](GUIDE.md#projects-and-backups) and export any private templates you want to keep.
 
-The build writes **`BridgeMobile-beta7.apk`** to the repository root and runs `apksigner verify --verbose`. Different signing keys or timestamps can produce different APK hashes.
+The build writes **`BridgeMobile-beta8.apk`** to the repository root and runs `apksigner verify --verbose`. The [Android manifest](app/AndroidManifest.xml) sets `versionName` to `2.7.54-beta8` and `versionCode` to `8`. Different signing keys or timestamps can produce different APK hashes.
 
 ## Source map
 
 | Path | Responsibility |
 | --- | --- |
 | [app/Main.java](app/Main.java) | Android WebView, native controls, file picker and exports |
+| [Language.java](app/Language.java) and [language.js](app/assets/language.js) | Android language preferences, language picker and workshop labels |
 | [app/TextEditor.java](app/TextEditor.java) | Standalone text editor, drafts and JSON validation |
 | [workshop.js](app/assets/workshop.js) | Project management, checks and the Bedrock catalog |
 | [creator-ui.js](app/assets/creator-ui.js) and [workshop.css](app/assets/workshop.css) | Guided creation screens and bridge themes |
@@ -47,9 +48,15 @@ The build writes **`BridgeMobile-beta7.apk`** to the repository root and runs `a
 | [flow-preview.js](app/assets/flow-preview.js) | Local event simulation without running project code |
 | [changes/prepare.py](changes/prepare.py) | Patches for the pinned bridge. v2.7.54 modules |
 | [validator/multi.py](validator/multi.py) | Support for multiple projects and imports |
-| [v3](v3) | Spanish localization and generator tests |
+| [v3](v3) | Editor translations, mobile labels and generator tests |
 
 When moving to another version of bridge, check the internal APIs and modules the workshop imports. Update the patches and tests before changing the pinned versions. Edit the source files and rerun `python3 bootstrap.py` to regenerate the assets. The preparation step overwrites generated files.
+
+## Translation files
+
+[languages.json](v3/languages.json) maps each editor language to a mobile interface. English, Spanish, Brazilian Portuguese, French, German, Russian and Simplified Chinese cover the editor, workshop and Android controls. The original editor also offers Japanese, Korean, Dutch and Traditional Chinese. These four use English for the workshop and Android controls.
+
+Edit [mobile.json](v3/mobile.json) for workshop and Android labels. Each Spanish source phrase is a key. Keep the same number of line breaks in each translation. For editor changes, follow the keys and placeholders in [en.json](v3/en.json). During preparation, [labels.py](v3/labels.py) validates the translations, builds the offline catalogs and registers the editor languages. Rerun `python3 bootstrap.py` before testing a translation.
 
 ## Local checks
 
@@ -80,6 +87,7 @@ bash run-test beta4.py
 bash run-test beta5.py
 bash run-test beta6.py
 bash run-test beta7.py
+bash run-test beta8.py
 python3 canvas6.py
 CHROME="$PWD/chrome" bash script-update/test-offline.sh
 ```
@@ -92,17 +100,20 @@ The tests use sample projects in Chromium. They inspect exported ZIP files, simu
 | [Beta 5](beta5.py) | Connect and disconnect nodes, simulate branches, create a sequence, export scripts and resume editing in another profile. Check both light and dark themes. |
 | [Beta 6](beta6.py) and [canvas](canvas6.py) | Recover after reload, isolate projects, review IDs, use shortcuts, connect distant nodes, cancel gestures and navigate a 40-node canvas. |
 | [Beta 7](beta7.py) | Exercise all five editors, replace resources across two projects, export a template and import it into a fresh profile. Check gallery updates with simulated network responses. |
+| [Beta 8](beta8.py) | Check all 11 language choices offline, regional variants, fallback, template previews and narrow screens. Cancel a change, persist a manual choice across reloads and return to the system language. |
 
 ## Upgrade tests
 
-Place the four APKs in the repository root as `BridgeMobile-beta4.apk`, `BridgeMobile-beta5.apk`, `BridgeMobile-beta6.apk` and `BridgeMobile-beta7.apk`. Rename downloaded copies to match these filenames.
+Place the five APKs in the repository root as `BridgeMobile-beta4.apk`, `BridgeMobile-beta5.apk`, `BridgeMobile-beta6.apk`, `BridgeMobile-beta7.apk` and `BridgeMobile-beta8.apk`. Rename downloaded copies to match these filenames.
 
 ```bash
 python3 migration.py
 ```
 
-[migration.py](migration.py) loads the assets from each APK in the same Chromium profile. It checks that events created in betas 4 and 5 survive updates, restores a draft of the beta 5 event for editing in beta 6, then saves it as a beta 7 template without changing the project files.
+[migration.py](migration.py) loads the assets from each APK in the same Chromium profile. It checks that events created in betas 4 and 5 survive updates, restores a draft for editing in beta 6 and saves it as a private template in beta 7. In beta 8 it switches to Brazilian Portuguese and compares the project files, scripts, workshop entries and private template with their previous values.
 
 ## Test on Android
 
 Install the APK on a test phone and create a sample project. Check the keyboard, screen rotation, Back button and draft recovery. Export a backup through the system file picker, reopen it and confirm that your edits survived. Check the gallery update on the device. Export the add-on and try it in a Minecraft Bedrock test world.
+
+Save your edits before switching languages. Tap **Language** in the Android toolbar, choose another language and tap **Apply and restart**. Check the toolbar, standalone text editor, workshop and bridge editor. Reopen the app to verify that the choice persists. Select **Use system language**, apply the change and confirm that the app follows the phone's preferred supported language.

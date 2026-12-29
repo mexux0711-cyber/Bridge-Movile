@@ -1,4 +1,4 @@
-# Bridge Mobile 2.7.54 beta 7
+# Bridge Mobile 2.7.54 beta 8
 
 [English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md)
 
@@ -6,11 +6,20 @@ Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta ada
 
 ## Instalar o actualizar
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 7 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7).
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 8 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8).
 
-**Si usas la beta 4, 5 o 6 de IMe**, guarda las pestañas y los eventos que quieras conservar. En la beta 5 los borradores solo duran una sesión. Pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. Instala la beta 7 sobre la versión actual sin desinstalarla.
+**Si usas la beta 4, 5, 6 o 7 de IMe**, guarda las pestañas y los eventos que quieras conservar. En la beta 5 los borradores solo duran una sesión. Pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. Instala la beta 8 sobre la versión actual sin desinstalarla.
 
 Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
+
+## Cómo cambiar el idioma
+
+La primera vez, la app sigue el orden de idiomas de Android. Si ninguno está disponible, usa inglés. La selección funciona sin conexión.
+
+1. Guarda tus archivos y confirma los cambios del taller que quieras conservar.
+2. Pulsa **Idioma** en la barra superior o **Crear → Datos → Cambiar idioma**. Si la pantalla es estrecha, desliza la barra hacia un lado.
+3. Elige **Español**, **English**, **Português (Brasil)**, **Français**, **Deutsch**, **Русский** o **简体中文** para usar el mismo idioma en el editor, el taller y la barra. Para japonés, coreano, neerlandés y chino tradicional se usa el idioma elegido en el editor y el inglés en el taller y la barra.
+4. Pulsa **Aplicar y reiniciar**. Se conservarán los proyectos guardados, sus identificadores y los textos que hayas escrito. La elección se mantiene hasta que selecciones otro idioma o **Usar idioma del sistema**.
 
 ## Biblioteca de plantillas
 
@@ -172,7 +181,7 @@ La exportación del taller conserva la versión de los paquetes. Si ya has impor
 - **Evento** permite enviar mensajes, mostrar avisos sobre la barra de objetos, dar experiencia, aplicar efectos, entregar objetos, reproducir sonidos, crear partículas, modificar variables y añadir o quitar etiquetas.
 - Las plantillas se ofrecen para objetivos 1.21.130 en adelante. **Mis creaciones** permite editar o duplicar las últimas 100 fichas por proyecto. Guarda y cierra las pestañas que quieras actualizar.
 - **Revisar → Comprobar compatibilidad** busca algunos componentes de bloques y objetos obsoletos, identificadores repetidos y errores de lectura. Una advertencia requiere valorar el formato del archivo. Nunca migra esos archivos automáticamente.
-- **Idioma** añade español al selector de bridge y lo detecta en teléfonos configurados en español. También puedes activarlo en Crear → Datos → Usar bridge en español y volver a abrir la aplicación. Se incluyeron las 729 cadenas del catálogo original. Extensiones, contenido remoto, errores del compilador y ciertos textos internos pueden conservar su idioma de origen.
+- **Idioma** permite elegir el idioma de la aplicación o seguir el de Android. Algunas extensiones, diagnósticos y contribuciones externas pueden quedar en su idioma original.
 
 ## Copias y proyectos
 

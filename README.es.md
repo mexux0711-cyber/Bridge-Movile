@@ -6,7 +6,7 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 7](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta7)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la beta 8](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta8)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md)
 
@@ -17,7 +17,13 @@ En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [C�
 - [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
 - [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
 
-## Beta 7 · Usa una habilidad en dos proyectos
+## Beta 8 · Elige tu idioma
+
+La app usa el primer idioma compatible de la lista de Android. Si ninguno es compatible, usa inglés. Para cambiarlo, guarda tu trabajo y toca **Idioma** en la barra superior. Elige un idioma y pulsa **Aplicar y reiniciar**. La app recordará tu elección. Puedes volver a **Usar idioma del sistema** cuando quieras.
+
+La barra, el editor y el taller incluyen español, inglés, portugués de Brasil, francés, alemán, ruso y chino simplificado. También puedes elegir japonés, coreano, neerlandés o chino tradicional para el editor con la barra y el taller en inglés. Las traducciones funcionan sin conexión.
+
+## Usa una habilidad en dos proyectos
 
 Abre **Crear → Plantillas**. Las 14 plantillas incluidas funcionan sin conexión. Puedes buscar por nombre, filtrar por dificultad y comprobar qué necesita cada ejemplo.
 
@@ -67,11 +73,11 @@ Con la gema en la mano, pulsa **Agacharse** en Minecraft para recibir 30 segundo
 | Gólem | Seis materiales, vida, desplazamiento y animación al caminar |
 | Evento | Siete formas de activación, condiciones, efectos, mensajes, recompensas, variables, esperas y repeticiones |
 
-El taller permite editar y duplicar las creaciones guardadas en el dispositivo. **Revisar** comprueba manifiestos, UUID, dependencias y algunas incompatibilidades en bloques y objetos. **IDs** busca entre 3.448 entradas del catálogo incluido. **Datos** permite actualizar ese catálogo desde las muestras de Mojang y activar la traducción al español de bridge.
+El taller permite editar y duplicar las creaciones guardadas en el dispositivo. **Revisar** comprueba manifiestos, UUID, dependencias y algunas incompatibilidades en bloques y objetos. **IDs** busca entre 3.448 entradas del catálogo incluido. **Datos** permite actualizar ese catálogo desde las muestras de Mojang y cambiar el idioma de la app.
 
 ## Guarda una copia de tu trabajo
 
-Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 7 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
+Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 8 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
 
 ## Estado de la beta
 

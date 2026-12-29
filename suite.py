@@ -37,7 +37,7 @@ source += '''
  p.wait_for_timeout(650)
  print(p.locator("input[type=text]").evaluate_all("es=>es.map(e=>[e.id,e.value])"))
  p.locator("input[type=text]").nth(-4).fill("Muestra")
- p.get_by_text("Create",exact=True).last.click()
+ p.get_by_role("button",name="Crear",exact=True).last.click()
  p.wait_for_timeout(1800)
  assert p.evaluate("""async()=>(await import("/assets/main-eeb31a7b.js")).A.instance.project.name""")=="Muestra"
  p.reload()

@@ -1,6 +1,6 @@
 from pathlib import Path
 import io,zipfile,base64
-source=Path("trial.py").read_text().replace("en-US","es-CU").replace("New Project","Nuevo proyecto").split(' p.evaluate("window.openWorkshop()")')[0]
+source=Path("trial.py").read_text().split(' p.evaluate("window.openWorkshop()")')[0]
 source += '''
  p.set_default_timeout(7500)
  p.evaluate("window.openWorkshop('Crear')")
