@@ -73,6 +73,16 @@ def launch(name, restart=0):
         except subprocess.TimeoutExpired:
             continue
         ui = shell('cat', '/sdcard/qa.xml', check=False)
+        # AOSP sometimes shows a Quickstep launcher ANR just after boot.
+        # Only ask Android to wait for that system launcher. Never dismiss
+        # an application error or an installation/security prompt.
+        if "Quickstep isn't responding" in ui and 'package="android"' in ui:
+            wait = re.search(r'text="Wait"[^>]+bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui)
+            if wait:
+                x0, y0, x1, y1 = map(int, wait.groups())
+                shell('input', 'tap', str((x0+x1)//2), str((y0+y1)//2))
+                record('launcher-wait', case=name)
+                continue
         if PACKAGE not in ui and not shell('pidof', PACKAGE, check=False):
             crash = adb('logcat', '-b', 'crash', '-d', check=False)
             (OUT/(name+'-crash.txt')).write_text(crash[-16000:])
@@ -80,7 +90,7 @@ def launch(name, restart=0):
             if restart < 2:
                 return launch(name, restart+1)
             break
-        if (cfg.get('baseline') and PACKAGE in ui) or 'Superior Bridge ✓' in ui or 'Superior Bridge · Recovery' in ui:
+        if 'Superior Bridge ✓' in ui or 'Superior Bridge · Recovery' in ui:
             break
         time.sleep(3)
     (OUT/(name+'.xml')).write_text(ui)
@@ -94,7 +104,7 @@ def launch(name, restart=0):
     failures = re.findall(r'(?:INTERRUPTED_STARTS|PREVIOUS_NATIVE_CRASH|STARTUP_TIMEOUT|WEBVIEW_[A-Z_]+|EDITOR_[A-Z_]+|RENDERER_[A-Z_]+)', ui)
     record('launch', case=name, editor=ready, recovery=recovery, webview='android.webkit.WebView' in ui,
            issues=sorted(set(failures)))
-    require(cfg.get('baseline') or ready or recovery, 'Neither editor nor recovery available')
+    require(ready or recovery, 'Neither editor nor recovery available')
     return ready
 
 
@@ -109,9 +119,14 @@ def storage():
         return
     fixture = '/data/local/tmp/sbqa-storage-fixture'
     try:
-        shell('fallocate', '-l', str(reserve*1024*1024), fixture)
+        if shell('command -v fallocate', check=False).startswith('/'):
+            shell('fallocate', '-l', str(reserve*1024*1024), fixture)
+        else:
+            shell('dd', 'if=/dev/zero', 'of='+fixture, 'bs=1048576', 'count='+str(reserve), timeout=180)
+        remaining = int(shell('df', '-k', '/data').splitlines()[-1].split()[3])//1024
+        require(0 < remaining < 200, 'Unexpected space after allocation')
         result = adb('install', str(INPUT/f'{CODE}.apk'), check=False)
-        record('storage', result=result[-300:], freeMiB=144)
+        record('storage', result=result[-300:], freeMiB=remaining)
     finally:
         shell('rm', '-f', fixture)
     if 'Success' in result:

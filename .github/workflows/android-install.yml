@@ -45,6 +45,8 @@ jobs:
         if: matrix.image == '37.0;default;x86_64'
         run: |
           python3 -X utf8 bootstrap.py
+          bash build.sh --unsigned
+          python3 installation/compare.py
           bash build.sh --local
           python3 installation/test_verify.py
       - name: Check out the optional PC tool at its tested revision
@@ -70,3 +72,25 @@ jobs:
           path: build/evidence/
           if-no-files-found: ignore
           retention-days: 10
+          overwrite: true
+  compatibility:
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    needs: [prepare, device]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: android-*
+          path: build/runs
+      - name: Require the signed APK and the full installation record
+        run: python3 installation/report.py build/runs build/compatibility.md
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compatibility
+          path: build/compatibility.md
+          overwrite: true
+          if-no-files-found: error

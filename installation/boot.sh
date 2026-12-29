@@ -18,6 +18,13 @@ if ! test -e "$ANDROID_AVD_HOME/sbqa.ini"; then
   test -n "$ini"
   export ANDROID_AVD_HOME="$(dirname "$ini")"
 fi
+# The legacy Google APIs Android 10 image otherwise defaults to a 16 MiB
+# VM heap on some runner images and system_server dies during package scans.
+config="$ANDROID_AVD_HOME/sbqa.avd/config.ini"
+if [[ "$IMAGE" == '29;google_apis;x86' ]]; then
+  sed -i '/^vm.heapSize[ ]*=/d' "$config"
+  echo "vm.heapSize=192" >> "$config"
+fi
 "$ANDROID_HOME/emulator/emulator" -list-avds
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
@@ -27,7 +34,10 @@ pid=$!
 for i in {1..180}; do
   if ! kill -0 "$pid"; then break; fi
   if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+    # Let the launcher and package scanner settle after first boot.
     adb shell input keyevent 82
+    sleep 25
+    adb shell getprop dalvik.vm.heapsize
     exit 0
   fi
   sleep 2

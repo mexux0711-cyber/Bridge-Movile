@@ -20,5 +20,17 @@
     "32;default;x86_64",
     "33;default;x86_64",
     "34;default;x86_64"
+  ],
+  "requiredEditor": [
+    "37.0;default;x86_64",
+    "36;default;x86_64",
+    "35;default;x86_64",
+    "35;google_apis_ps16k;x86_64",
+    "36;google_apis_ps16k;x86_64",
+    "37.2;google_apis_ps16k;x86_64",
+    "38.0-beta2;google_apis_ps16k;x86_64",
+    "32;default;x86_64",
+    "33;default;x86_64",
+    "34;default;x86_64"
   ]
 }
