@@ -98,7 +98,7 @@ with sync_playwright() as pw:
   shot('templates5')
   click_item('.flow-template','Nuevo evento')
   tap('Volver')
-  text('Borradores de esta sesión')
+  text('Borradores')
   click_item('.flow-template','Mi evento')
   tap('Añadir después de Cuando')
   tap('+ Crear secuencia')

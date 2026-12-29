@@ -6,11 +6,21 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) desarrollada por **IMe**. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 5](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta5)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la beta 6](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta6)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md) · [Compilar y probar](BUILD.md) · [Cómo contribuir](CONTRIBUTING.md) · [Créditos y dependencias](NOTICE.md)
 
-## Beta 5 · Dale una habilidad a la Gema lunar
+## Beta 6 · Prueba una habilidad con recarga
+
+1. En un proyecto del taller, abre **Crear → Nodos → Habilidad con recarga**.
+2. Pulsa **Probar → Simular jugador → Sí**. La gema activa la visión nocturna.
+3. Toca **Activar de nuevo**. El recorrido explica por qué todavía hay que esperar. Con **Esperar 30 s y activar** verás el resultado al terminar la recarga sin esperar medio minuto.
+
+La lupa encuentra pasos por nombre o número y ayuda a conectar nodos lejanos. Puedes duplicar acciones, deshacer un cambio de nombre y corregir una conexión desde el aviso de revisión.
+
+El taller conserva los **borradores de eventos en el dispositivo**, separados por proyecto. Confirma los cambios de cada panel con **Listo**. Para que una habilidad forme parte de la copia del proyecto o del add-on, pulsa **Revisar cambios** y guárdala. En la [guía](LEEME.md) encontrarás cómo retomar una edición y cómo funciona la simulación.
+
+## Dale una habilidad a la Gema lunar
 
 Con la gema en la mano, pulsa **Agacharse** en Minecraft para recibir 30 segundos de visión nocturna. Así se prepara el ejemplo en el editor.
 
@@ -44,7 +54,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 ## Guarda una copia de tu trabajo
 
-Si usas la beta 4 pública de IMe, guarda tus archivos y usa **Proyectos → Guardar copia .brproject** antes de instalar la beta 5 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. La beta 5 también guarda la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
+Si ya usas una beta pública de IMe, guarda tus archivos y los eventos pendientes y pulsa **Proyectos → Guardar copia .brproject** antes de instalar la beta 6 sobre la versión actual. Conserva la copia fuera de la app. Desde la beta 4, las copias del taller incluyen hasta 100 fichas por proyecto. Desde la beta 5 también se guardan la distribución de los nodos y las secuencias. Para restaurarlas, pulsa **Abrir copia .brproject**. Para jugar, exporta el archivo `.mcaddon`.
 
 ## Estado de la beta
 

@@ -15,7 +15,7 @@ La primera orden prepara las herramientas y descarga los archivos enumerados en 
 
 El compilador solicita una contraseña de al menos seis caracteres en la terminal. En la primera ejecución crea una clave local en `sign.p12`. Conserva esa clave de forma privada para actualizar tus propias compilaciones. Una firma distinta impide instalar tu compilación sobre otra ya instalada. Exporta los proyectos antes de retirar una versión.
 
-El resultado se guarda en `BridgeMobile-beta5.apk`. El último paso comprueba la firma con apksigner. Las diferencias entre claves y marcas de tiempo hacen que dos compilaciones puedan tener distintos hashes.
+El resultado se guarda en `BridgeMobile-beta6.apk`. El último paso comprueba la firma con apksigner. Las diferencias entre claves y marcas de tiempo hacen que dos compilaciones puedan tener distintos hashes.
 
 ## Estructura
 
@@ -30,6 +30,7 @@ El resultado se guarda en `BridgeMobile-beta5.apk`. El último paso comprueba la
 | [app/assets/creation-files.js](app/assets/creation-files.js) | Preparación de cambios, comprobaciones y restauración |
 | [app/assets](app/assets) | Generadores de bloques, objetos, entidades y eventos |
 | [flow-model.js](app/assets/flow-model.js) y [flow-editor.js](app/assets/flow-editor.js) | Modelo común, plantillas, formulario, historial e inspectores |
+| [flow-drafts.js](app/assets/flow-drafts.js) | Borradores locales separados por proyecto y evento |
 | [flow-canvas.js](app/assets/flow-canvas.js) | Lienzo, conexiones, desplazamiento y zoom táctil |
 | [flow-engine.js](app/assets/flow-engine.js) | Validación, control de repeticiones y generación de JavaScript para Script API 2.12.0 |
 | [flow-preview.js](app/assets/flow-preview.js) | Simulación local del recorrido sin ejecutar código del proyecto |
@@ -58,10 +59,14 @@ bash run-test undo3.py
 bash run-test suite.py
 bash run-test beta4.py
 bash run-test beta5.py
+bash run-test beta6.py
+python3 canvas6.py
 CHROME="$PWD/chrome" bash script-update/test-offline.sh
 ```
 
-Se usan proyectos ficticios en Chromium. Las pruebas inspeccionan los archivos del ZIP exportado, simulan la recepción de datos en Android y comprueban la restauración de cambios. La prueba de la beta 4 dibuja, guarda, exporta y restaura una copia en un perfil nuevo. La de la beta 5 conecta y desconecta nodos, simula ramas, crea una secuencia, exporta los scripts y vuelve a editar tras restaurar en otro perfil. Prueba ambos temas. Para comprobar la migración de eventos anteriores, guarda `BridgeMobile-beta4.apk` y `BridgeMobile-beta5.apk` en la raíz y ejecuta `python3 migration.py`. Esta prueba usa Chromium y deja la instalación real para la comprobación en el teléfono.
+Se usan proyectos ficticios en Chromium. Las pruebas inspeccionan los archivos del ZIP exportado, simulan la recepción de datos en Android y comprueban la restauración de cambios. La prueba de la beta 4 dibuja, guarda, exporta y restaura una copia en un perfil nuevo. La de la beta 5 conecta y desconecta nodos, simula ramas, crea una secuencia, exporta los scripts y vuelve a editar tras restaurar en otro perfil. Prueba ambos temas. Las pruebas de la beta 6 cubren la recuperación tras recargar, el aislamiento por proyecto, la revisión de IDs, los atajos, las conexiones a distancia, la cancelación de gestos y un lienzo de 40 nodos.
+
+Para comprobar la migración de eventos anteriores, guarda las APK como `BridgeMobile-beta4.apk`, `BridgeMobile-beta5.apk` y `BridgeMobile-beta6.apk` en la raíz y ejecuta `python3 migration.py`. Se comprueba que un evento creado en la beta 4 y otro de la beta 5 sobreviven al cambio de versión. El último se edita tras recuperar el borrador. Esta prueba usa Chromium y deja la instalación real para la comprobación en el teléfono.
 
 ## Prueba en un teléfono
 

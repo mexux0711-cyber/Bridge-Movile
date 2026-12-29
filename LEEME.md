@@ -1,12 +1,12 @@
-# Bridge Mobile 2.7.54 beta 5
+# Bridge Mobile 2.7.54 beta 6
 
 Guía para crear add-ons de Minecraft Bedrock en Android. Adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) por **IMe**. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)
 
 ## Instalar o actualizar
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 5 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta5).
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 6 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta6).
 
-**Si vienes de la beta 4 pública de IMe**, guarda las pestañas abiertas y pulsa **Crear → Proyectos → Guardar copia .brproject** en cada proyecto. Elige una carpeta fuera de la app. Instala la beta 5 sobre la versión actual sin desinstalarla. Las fichas de eventos de la beta 4 se pueden abrir en el nuevo editor.
+**Si usas la beta 4 o 5 de IMe**, guarda las pestañas y los eventos que quieras conservar. En la beta 5 los borradores solo duran una sesión. Pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. Instala la beta 6 sobre la versión actual sin desinstalarla.
 
 Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 
@@ -25,7 +25,17 @@ Para probar la habilidad con un objeto ya creado, entra en **Crear → Nodos →
 
 ## Cómo editar los eventos
 
-**Crear → Evento** abre un formulario con una bienvenida de ejemplo. **Crear → Nodos → Nuevo evento** empieza con un solo nodo. Alterna entre **Guiado** y **Nodos** mientras trabajas. Ambas vistas editan el mismo evento. Abre **Nodos → Mis eventos** para retomar un evento guardado. Si sales de un evento nuevo, puedes volver a él en **Borradores de esta sesión**. Guárdalo antes de cerrar la aplicación. La copia del proyecto solo incluye fichas guardadas.
+**Crear → Evento** abre un formulario con una bienvenida de ejemplo. **Crear → Nodos → Nuevo evento** empieza con un solo nodo. Alterna entre **Guiado** y **Nodos** mientras trabajas. Ambas vistas editan el mismo evento. Abre **Nodos → Mis eventos** para retomar un evento guardado. Para continuar una edición pendiente, abre **Nodos → Borradores**.
+
+### Conserva tu trabajo
+
+- **Borrador local** indica que la app conserva los pasos y conexiones en este dispositivo, incluso si cierras la aplicación. Los borradores se separan por proyecto. El historial de deshacer se limita a la sesión.
+- En los paneles toca **Listo** para aplicar los cambios al borrador. Si pulsas Atrás con cambios pendientes, **Seguir editando** te devuelve al panel. Si la app se cierra antes de que confirmes, puedes perder lo escrito en ese panel.
+- Para pasar del borrador al proyecto pulsa **Revisar cambios**, lee **Cómo funciona el evento** y elige **Añadir al proyecto** o **Guardar cambios**. La copia y el add-on solo incluyen lo que hayas guardado en el proyecto.
+- Para quitar un borrador pulsa la **×** junto a su nombre y elige **Descartar**. La ficha guardada y los archivos del proyecto se conservan. Si el dispositivo se queda sin espacio, verás **Sin guardar**. No cierres la app hasta guardar los cambios.
+- Antes de desinstalar o borrar los datos de la aplicación, guarda cada evento, crea una copia y comprueba que el archivo esté fuera de la carpeta de la app.
+
+### Trabaja con el lienzo
 
 | Quiero… | Cómo hacerlo |
 | --- | --- |
@@ -33,12 +43,28 @@ Para probar la habilidad con un objeto ya creado, entra en **Crear → Nodos →
 | Añadir un paso | Pulsa **+** en una salida libre. Busca una acción, condición o espera y confirma con **Listo**. |
 | Insertar entre dos pasos | Abre el nodo anterior y pulsa **Insertar** en la salida correspondiente. |
 | Conectar dos nodos | Toca la salida del primero y la entrada del segundo, o arrastra el cable. Cada salida admite un destino. Varias ramas pueden llegar al mismo paso. |
+| Buscar un paso | Toca la lupa y escribe su número, su nombre o un detalle, como «visión nocturna». El lienzo lo centra y lo resalta. |
+| Conectar pasos lejanos | Toca una salida y después la lupa. Elige el destino en la lista. Puedes empezar también desde la entrada y elegir una salida disponible. |
+| Duplicar una acción | Toca el paso y elige **Duplicar paso**. Se inserta una copia a continuación. Si duplicas una llamada a una secuencia, ambas usan la misma secuencia. |
 | Quitar un enlace | Toca la salida ocupada y selecciona **Desconectar** o **Quitar**. También puedes elegir **Terminar aquí** en **Conexiones**. |
 | Moverme por el lienzo | Arrastra el fondo para desplazarte. Usa dos dedos para cambiar el zoom. Arrastra un nodo para moverlo y pulsa **Ordenar** para distribuirlos de arriba abajo. |
-| Corregir un cambio | Usa **Deshacer** o **Rehacer**. Si aparece **Pasos sin conectar**, vuelve a enlazarlos o elimina los que ya no necesitas. |
+| Corregir un cambio | Usa **Deshacer** o **Rehacer**. Si falta una conexión, pulsa **Revisar cambios** y usa el botón junto al aviso para elegir una salida o añadir el paso que falta. |
 | Ver el código | Pulsa **Revisar cambios → Ver archivos**. Si solo cambiaste la posición de los nodos, el taller puede guardar la ficha sin modificar el código. |
 
-**Probar** recorre las conexiones y muestra el orden de los pasos, las vueltas y el tiempo acumulado. Tú eliges las respuestas de cada condición. Las esperas se suman al instante. La simulación no lee el inventario ni calcula el estado real del jugador. Para comprobar que los objetos, sonidos y efectos funcionan, exporta el add-on y pruébalo en Minecraft.
+El botón **Buscar** de la barra de atajos o **Ctrl+F** abre la búsqueda. **Ctrl+Z** deshace y **Ctrl+Y** rehace. **Ctrl+S** confirma los datos del panel activo o te lleva a la revisión. Aún tendrás que confirmar el guardado.
+
+### Prueba el evento antes de exportar
+
+**Probar** recorre el evento paso a paso y suma las esperas al instante. Puedes elegir las ramas a mano. En eventos con recargas, variables o etiquetas, **Simular jugador** permite comprobar varias activaciones seguidas.
+
+1. Abre **Nodos → Habilidad con recarga → Probar → Simular jugador**.
+2. Elige **Sí** para indicar que el jugador lleva el objeto en la mano. La primera activación aplica el efecto.
+3. Pulsa **Activar de nuevo**. En el recorrido verás por qué se toma la rama **No** y aparece el aviso de recarga.
+4. Pulsa **Esperar 30 s y activar**. El tiempo avanza y la habilidad vuelve a estar disponible. **Reiniciar** comienza una prueba nueva.
+
+El jugador simulado empieza sin etiquetas ni recargas, con variables en cero. Los cambios duran mientras haces esa prueba. La simulación no ejecuta Minecraft ni lee el inventario real. Para comprobar sonidos, partículas, efectos y comportamiento en un mundo, exporta el add-on y pruébalo en el juego.
+
+Si usas un ID manual que el taller desconoce, verás un aviso antes de guardar. Puedes **Volver a editar** o continuar si viene de otro paquete o de una versión más reciente del juego.
 
 ### Elige una plantilla
 
@@ -61,7 +87,7 @@ También puedes comprobar la vida, la hora nocturna, una etiqueta, si el jugador
 
 ### Reutilizar y repetir acciones
 
-En **Añadir un paso**, toca **Crear secuencia**. Escribe un nombre, por ejemplo `Premio`, y añade **Dar experiencia** y **Reproducir sonido**. Confirma con **Listo**. Ahora puedes añadir **Premio** desde **Mis secuencias** en otras ramas de ese evento. Editar la secuencia actualiza todos sus usos dentro del mismo evento.
+En **Añadir un paso**, toca **Crear secuencia**. Escribe un nombre, por ejemplo `Premio`, y añade **Dar experiencia** y **Reproducir sonido**. Confirma con **Listo**. Ahora puedes añadir **Premio** desde **Mis secuencias** en otras ramas de ese evento. Editar la secuencia actualiza todos sus usos dentro del mismo evento. Si quitas su último uso, puedes recuperarla en **Mis secuencias** o eliminarla en **Añadir un paso → Secuencias sin usar**.
 
 Usa **Esperar** para hacer una pausa y **Tiempo de recarga** para limitar la frecuencia de una habilidad. El tiempo de recarga empieza al seguir la salida **Sí**. Al salir el jugador del mundo se cancelan sus esperas y se reinician sus recargas.
 

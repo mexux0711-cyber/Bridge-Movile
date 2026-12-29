@@ -1,4 +1,4 @@
-"""Upgrade test using the two APK asset sets and one persistent Chromium profile."""
+"""Upgrade test using the three APK asset sets and one persistent Chromium profile."""
 import os
 import zipfile
 from playwright.sync_api import sync_playwright
@@ -20,7 +20,8 @@ CHECK = """async () => {
 }"""
 
 with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, \
-        zipfile.ZipFile('BridgeMobile-beta5.apk') as new:
+        zipfile.ZipFile('BridgeMobile-beta5.apk') as middle, \
+        zipfile.ZipFile('BridgeMobile-beta6.apk') as new:
     browser = pw.chromium.launch(executable_path=os.path.abspath('chrome'), args=['--no-sandbox'])
     page = browser.new_page(viewport={'width':390, 'height':808}, is_mobile=True,
                             has_touch=True, locale='es-ES')
@@ -77,7 +78,7 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     assert len(before['cards'])==2 and all('flow' not in r['options'] for r in before['cards'])
 
     # Only the APK changes. The origin, project files and local storage stay the same.
-    apk = new
+    apk = middle
     assert reopen()==before, 'Opening the project must leave both packs and old cards untouched.'
     print('Beta 4 -> 5 preserved both manifests, target, item, event, imports and cards.')
     tap('Revisar')
@@ -111,4 +112,39 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     assert page.locator('.fc-node').count()==3
     assert not errors, errors
     print('Old event upgraded to three nodes, saved and reopened with one import.')
+    tap('Volver')
+    tap('Editor de nodos')
+    page.locator('.flow-template').filter(has_text='Habilidad con recarga').click()
+    assert page.locator('.fc-node').count()==5
+    save()
+    power = 'taller_habilidad_con_recarga.js'
+    fetch_power = "async name=>await (await (await import('/assets/main-eeb31a7b.js')).A.instance.project.fileSystem.readFile('BP/scripts/'+name)).text()"
+    original = page.evaluate(fetch_power,power)
+    assert 'night_vision' in original
+    five = page.evaluate(CHECK)
+    assert len(five['cards'])==3 and five['main'].count(power)==1
+    apk = new
+    assert reopen()==five
+    assert page.evaluate(fetch_power,power)==original
+    tap('Editor de nodos')
+    page.locator('.flow-template').filter(has_text='Habilidad con recarga').first.click()
+    assert page.locator('.fc-node').count()==5
+    page.locator('.fc-edit').filter(has_text='Aplicar efecto').click()
+    page.get_by_label('Efecto',exact=True).select_option('speed')
+    tap('Listo')
+    assert reopen()==five
+    assert page.evaluate(fetch_power,power)==original
+    tap('Editor de nodos')
+    page.locator('.flow-draft').filter(has_text='Habilidad con recarga').click()
+    page.get_by_text('Velocidad 1 · 30 s',exact=True).wait_for()
+    save(edit=True)
+    six = reopen()
+    for key in ['name','target','stable','bp','rp','item','main','script']:
+        assert six[key]==five[key],key
+    updated = page.evaluate(fetch_power,power)
+    assert updated==original.replace('night_vision','speed')
+    assert len(six['cards'])==3 and six['main'].count(power)==1
+    assert page.evaluate("Object.keys(localStorage).every(k=>!k.startsWith('bridge.events.v1.'))")
+    assert not errors, errors
+    print('Beta 5 -> 6 preserved the entire project and restored an edit after reload. Only the selected effect changed.')
     browser.close()
