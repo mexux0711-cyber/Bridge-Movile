@@ -1,1 +1,12 @@
-{"code":15,"baseline":true,"trial":4,"images":["26;default;x86","35;google_apis_ps16k;x86_64","37.0;default;x86_64"]}
+{
+  "code": 16,
+  "asset": 967609882,
+  "sha256": "659d5ed63a95261b1bfbf22d21dbc2d70b41ecd609611bbc3573fed667666b25",
+  "size": 16511777,
+  "images": [
+    "26;default;x86",
+    "35;google_apis_ps16k;x86_64",
+    "37.0;default;x86_64"
+  ],
+  "smoke": true
+}

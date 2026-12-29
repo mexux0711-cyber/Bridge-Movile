@@ -8,8 +8,16 @@ tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 pkg="system-images;android-$IMAGE"
 yes | "$tools/sdkmanager" --channel=0 --install "emulator" "platform-tools" "$pkg" >build/sdk.log || { tail -c 1200 build/sdk.log; exit 1; }
 tail -c 480 build/sdk.log
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 echo no | "$tools/avdmanager" create avd -n sbqa -k "$pkg" --device pixel
 mkdir -p build/evidence
+if ! test -e "$ANDROID_AVD_HOME/sbqa.ini"; then
+  ini=$(find "$HOME" -name sbqa.ini -print -quit)
+  test -n "$ini"
+  export ANDROID_AVD_HOME="$(dirname "$ini")"
+fi
+"$ANDROID_HOME/emulator/emulator" -list-avds
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 adb start-server
