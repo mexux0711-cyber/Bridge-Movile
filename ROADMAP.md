@@ -1,5 +1,16 @@
 # Bridge Mobile roadmap
 
+## Custom pack settings · Beta 10
+
+- [x] Route Manifest V1, V2, V3 and later integer formats in both editors. Keep V2 migration optional and show all file writes.
+- [x] Add five control types, a local interactive preview, per-pack translations and nine example templates.
+- [x] Connect behavior settings to guided events and nodes. Offer Molang expressions for resource settings.
+- [x] Test restoration, compatibility guards, mobile layouts and settings references offline.
+- [ ] Update a physical Beta 9 installation, check keyboard and rotation, and verify custom pack settings after reopening the same world.
+- [ ] Check BP and RP localization on a device, the optional preview signal with Beta APIs, and the in-game Molang results.
+
+See the [implementation record](BETA10.md), [settings guide](GUIDE.md#add-on-settings) and [version references](changes/MANIFEST.md).
+
 ## Component suggestions · Beta 9
 
 - [x] Restore block, item and entity completions for 1.26.30 through 1.26.70 in the tree and text editors, including 1.26.20 items.

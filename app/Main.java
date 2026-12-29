@@ -145,7 +145,7 @@ public class Main extends Activity {
   language=new Language(this);
   root=layout(this);
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Bridge Mobile · beta 9"))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Bridge Mobile · beta 10"))
    .setMessage(tr("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos, guardar los tuyos o consultar la comunidad. En Nodos, usa la lupa para encontrar pasos y Probar para simular una habilidad. Los borradores quedan en este dispositivo. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);

@@ -39,12 +39,7 @@ function remove(row){
  if(!row?.key?.startsWith(LIST))problem(tr('Esta plantilla no se puede eliminar.'));
  localStorage.removeItem(row.key);
 }
-function supports(version,min){
- const a=String(version||'').split('.').map(Number),b=min.split('.').map(Number);
- if(a.length<3||!a.slice(0,3).every(Number.isInteger))return false;
- for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]>b[i];
- return true;
-}
+const supports=model.supports;
 function gallery(raw){
  if(!raw||raw.format!=='bridge-gallery/1'||!Number.isSafeInteger(raw.revision)||raw.revision<1||
   !Array.isArray(raw.templates)||raw.templates.length>100||
@@ -111,7 +106,13 @@ function share(t,author,license){
  if(clean.author&&author!==clean.author||clean.license&&license!==clean.license)problem(tr('Conserva la autoría y la licencia de la plantilla original.'));
  const bindings=Object.create(null);
  model.refs(clean).forEach(({id,kind},i)=>bindings[id]='plantilla:'+(kind==='block'?'bloque':'objeto')+'_'+(i+1));
- const o=model.materialize(clean,{name:clean.options.name,namespace:'plantilla',slug:'ejemplo',bindings});
+ const packBindings=Object.create(null);
+ model.settingRefs(clean).forEach(({id},i)=>packBindings[id]='plantilla:setting_'+(i+1));
+ const o=model.materialize(clean,{name:clean.options.name,namespace:'plantilla',slug:'ejemplo',bindings,packBindings});
+ if(clean.kind==='settings'){
+  let i=0;
+  for(const s of o.settings)if(s.name)s.name='plantilla:setting_'+(++i);
+ }
  const result=model.create(clean.kind,o,{...clean,author,license});
  const json=JSON.stringify(result);
  model.parse(json);

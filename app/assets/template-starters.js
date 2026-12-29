@@ -195,5 +195,46 @@ function present(t){
  }
  return copy;
 }
-globalThis.MobileTemplateStarters={list,community,present};
+// These examples define choices. No animation, game rule or sound is
+// installed by selecting a template. Pack code decides how to use each value.
+function packHint(pack){
+ return pack==='BP'?tr('Una elección para todo el mundo. Conecta estos controles a tus eventos.'):
+  tr('Cada jugador decide. Usa estas opciones en tus recursos con Molang.');
+}
+function settings(){
+ const toggle=(id,text,value=true)=>({type:'toggle',name:'sample:'+id,text,default:value});
+ const slider=(id,text,value)=>({type:'slider',name:'sample:'+id,text,min:0,max:100,step:5,default:value});
+ const option=(name,text)=>({name,text});
+ const dropdown=(id,text,options)=>({type:'dropdown',name:'sample:'+id,text,options,default:options[1].name});
+ const example=(pack,id,name,settings)=>MobileTemplateModel.create('settings',{name,pack,settings},{
+  id:'settings_'+id,category:tr('Configuración del addon'),author:'IMe',license:'GPL-3.0-only',
+  description:packHint(pack)
+ });
+ return [
+  example('BP','abilities',tr('Habilidades especiales'),[toggle('abilities',tr('Activar habilidades'))]),
+  example('BP','difficulty',tr('Modo de dificultad'),[
+   dropdown('difficulty',tr('Dificultad'),[option('easy',tr('Fácil')),option('normal',tr('Normal')),option('hard',tr('Difícil'))])
+  ]),
+  example('BP','spawns',tr('Frecuencia de aparición de entidades'),[slider('spawn_chance',tr('Probabilidad de aparición (%)'),35)]),
+  example('BP','mechanics',tr('Mecánicas individuales'),[
+   {type:'label',text:tr('Reglas de la partida')},
+   toggle('bonus_loot',tr('Botín adicional'),false),toggle('extra_rewards',tr('Premios por explorar'))
+  ]),
+  example('RP','graphics',tr('Rendimiento gráfico'),[
+   dropdown('quality',tr('Calidad gráfica'),[option('low',tr('Baja')),option('medium',tr('Media')),option('high',tr('Alta'))])
+  ]),
+  example('RP','animations',tr('Animaciones'),[toggle('animations',tr('Activar animaciones'))]),
+  example('RP','sound',tr('Configuración de sonidos'),[
+   toggle('sounds',tr('Activar sonidos')),slider('volume',tr('Volumen (%)'),80)
+  ]),
+  example('RP','accessibility',tr('Accesibilidad'),[
+   toggle('reduce_motion',tr('Reducir movimiento'),false),toggle('reduce_flashes',tr('Reducir destellos'),true)
+  ]),
+  example('RP','effects',tr('Efectos visuales'),[{
+   type:'multiselect',name:'sample:effects',text:tr('Efectos visibles'),
+   options:[option('sparks',tr('Chispas')),option('trails',tr('Estelas')),option('smoke',tr('Humo'))],defaults:['sparks','trails']
+  }])
+ ];
+}
+globalThis.MobileTemplateStarters={list,settings,community,present,packHint};
 })();

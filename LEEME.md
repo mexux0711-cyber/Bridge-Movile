@@ -1,18 +1,16 @@
-# Bridge Mobile 2.7.54 beta 9
+# Bridge Mobile 2.7.54 beta 10
 
-[English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md)
+[English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md) · [Configuración del addon](#configuración-del-addon)
 
 Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). **IMe** y **Hirxs** forman el equipo de desarrollo. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)
 
 ## Instalar o actualizar
 
-**Conserva la beta 8 instalada.** La beta 9 tiene otra firma y otro identificador de aplicación (`app.ime.bridgemobile`). Android la instala junto a la beta 8 como **Bridge Mobile 9**. Cada aplicación conserva sus propios proyectos y ajustes.
+Necesitas Android 8 o posterior y Android System WebView actualizado. Busca `BridgeMobile-2.7.54-beta10.apk` en **Assets** de la [beta 10 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10).
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 9 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9).
+**Si ya tienes la beta 9, mantenla instalada.** Guarda los archivos y eventos. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. [Exporta las plantillas privadas](#compartir-e-importar) por separado. Abre la APK oficial y elige **Actualizar**. Android exige el mismo identificador (`app.ime.bridgemobile`) y certificado. Si rechaza la actualización, conserva la instalación actual y sus datos. Al terminar, abre un proyecto y comprueba los eventos, las plantillas y el idioma.
 
-1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
-2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Bridge Mobile 9**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En la beta 10 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
 
 Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 
@@ -25,13 +23,76 @@ La primera vez, la app sigue el orden de idiomas de Android. Si ninguno está di
 3. Elige **Español**, **English**, **Português (Brasil)**, **Français**, **Deutsch**, **Русский** o **简体中文** para usar el mismo idioma en el editor, el taller y la barra. Para japonés, coreano, neerlandés y chino tradicional se usa el idioma elegido en el editor y el inglés en el taller y la barra.
 4. Pulsa **Aplicar y reiniciar**. Se conservarán los proyectos guardados, sus identificadores y los textos que hayas escrito. La elección se mantiene hasta que selecciones otro idioma o **Usar idioma del sistema**.
 
+## Configuración del addon
+
+Crea un interruptor para que el propietario del mundo decida si los jugadores reciben visión nocturna al usar un objeto. En **Crear → Inicio rápido**, deja los eventos activados. Abre **Crear → Configuración del addon**. Si ya tienes un proyecto, guarda y cierra las pestañas de manifiestos y traducciones antes de editar esos archivos desde el taller.
+
+### Una habilidad con interruptor
+
+1. Pulsa **Comportamiento → Añadir control → Interruptor**. En **Nombre visible**, escribe `Activar habilidades`. El taller propone un **Identificador interno** con el prefijo del proyecto. Conserva ese ID cuando cambies el texto visible.
+2. Activa **Valor inicial** y pulsa **Aplicar al borrador**. En **Vista previa**, prueba ambas posiciones. **Restaurar valores iniciales** reinicia la simulación local sin modificar el borrador.
+3. Vuelve a la lista y [guarda los controles](#revisar-guardar-y-restaurar) antes de abrir los nodos. El borrador de esta pantalla dura solo durante la sesión actual.
+4. Abre **Crear → Nodos → Habilidad con interruptor**. El ejemplo aparece cuando hay un interruptor guardado en el paquete de comportamiento. Toca **Comprobar configuración**, selecciona **Activar habilidades**, elige **Sí** en **¿Está activado?** y pulsa **Listo**. La salida **Sí** lleva a **Aplicar efecto**. Deja **No** sin conectar para terminar sin efecto.
+5. Pulsa **Probar**. En **Configuración simulada**, apaga y enciende el interruptor. El recorrido debe mostrar cero acciones al apagarlo y una al encenderlo. Vuelve al editor y pulsa **Revisar cambios → Añadir al proyecto**.
+6. Pulsa **Exportar .mcaddon**, activa los dos paquetes en un mundo de prueba y busca el engranaje del paquete de comportamiento en las versiones compatibles. Lanza una bola de nieve para activar **Al usar un objeto**. Prueba primero con el interruptor apagado para que no quede un efecto activo de la prueba anterior.
+
+### Elegir y ordenar controles
+
+Cada manifiesto admite hasta 50 controles, incluidos los textos informativos. La [referencia de manifiestos](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest?view=minecraft-bedrock-stable) aún señala el formato 3 como preliminar. Usa los [avisos de versión](changes/MANIFEST.md#reference-versions) del taller y comprueba el menú y su comportamiento en la versión de Bedrock que vayas a utilizar.
+
+| Control | Qué configurar |
+| --- | --- |
+| **Texto informativo** | Título, separación o explicación. Carece de valor para los nodos. |
+| **Interruptor** | Activado o desactivado al empezar. |
+| **Deslizador** | Mínimo, máximo, incremento positivo y valor inicial dentro del intervalo. Admite decimales. |
+| **Lista desplegable** | De 2 a 20 opciones con nombres internos distintos. Elige una como predeterminada. |
+| **Selección múltiple** | De 2 a 20 opciones. Puedes marcar varias o dejar todas sin marcar. El taller indica 1.26.50 o posterior para este control y 1.26.60 para el **Texto de selección** opcional. |
+
+Arrastra el asa de puntos o tócala para **Subir** o **Bajar** un control. Toca una fila para editarla, duplicarla o eliminarla. Dentro de una lista, usa las flechas para ordenar las opciones. Confirma las eliminaciones y usa **Deshacer** o **Rehacer** en la lista del borrador.
+
+El editor lee automáticamente las configuraciones guardadas en el paquete elegido. Para copiar controles de otro archivo, abre **Importar y restaurar → Importar manifest.json**. Elige un manifiesto JSON o una lista de controles de hasta 1 MiB, revisa el contenido y pulsa **Añadir controles**. Se añaden al borrador y se ajustan los identificadores que ya estaban en uso. Revisa las referencias antes de guardar.
+
+### Revisar, guardar y restaurar
+
+- **Manifiesto 2**. Guarda primero una copia `.brproject`. Pulsa **Revisar migración**. Añade un autor si hace falta, ya que algunas versiones preliminares requieren `metadata.authors`. Pulsa **Ver cambios** y compara **Antes** y **Después**. Solo **Migrar y guardar** convierte el paquete elegido. Las versiones en listas pasan a texto, por ejemplo `"1.0.0"`. El taller conserva los UUID, las dependencias y las propiedades ajenas a la migración. Los experimentos quedan como estaban.
+- **Manifiesto 3**. Pulsa **Revisar cambios**, inspecciona los archivos y confirma con **Guardar cambios**. Si aparece **Actualizar versión mínima**, comprueba qué versiones de Minecraft quedarían fuera antes de marcar la casilla. Cada paquete se guarda por separado.
+- **Edición manual**. Abre `manifest.json` en el árbol o el editor JSON. Las sugerencias siguen `format_version`. En el formato 3, prueba `settings` y elige el tipo de control antes de editar sus opciones. El editor visual admite los formatos 2 y 3 en paquetes de comportamiento y recursos. Sigue editando los archivos de versión 1 en el editor habitual. Si hay comentarios o claves duplicadas que impiden guardar el JSON sin pérdidas, el taller pide revisarlo a mano.
+- **Recuperación**. En la pantalla de confirmación puedes pulsar **Deshacer este guardado**. Al migrar desde la versión 2 se guarda además `bridge-mobile-BP-v2-backup.json` o `bridge-mobile-RP-v2-backup.json` en la raíz del proyecto. **Importar y restaurar → Revertir migración** permite revisar cómo se recuperarán el manifiesto y las traducciones afectadas. Si un archivo migrado cambió después, el taller bloquea la restauración para proteger esas ediciones. Conserva la copia y compara los archivos manualmente.
+
+### Conectar el paquete de comportamiento a los eventos
+
+El propietario del mundo o servidor elige los valores del paquete de comportamiento (BP) para todo el mundo. En **Guiado** o **Nodos**, inserta **Comprobar configuración** antes de una acción. Selecciona un control guardado para comprobar un interruptor, comparar un número, verificar una opción o comprobar si una selección múltiple incluye una opción concreta. **Obtener configuración** copia el valor de un deslizador o de un interruptor (1 o 0) a una variable del jugador. Puedes usarla en **Comparar variable** y en otros eventos.
+
+El código generado lee [`world.getPackSettings()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable#getpacksettings) al activarse y conserva esos valores durante las esperas. Usa `@minecraft/server` 2.12.0 por defecto. No necesita consultar los ajustes en cada tick.
+
+**Al cambiar una configuración · API beta** usa el evento experimental [`packSettingChange`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/packsettingchangeafterevent?view=minecraft-bedrock-experimental). El evento indica el nombre y el valor del ajuste, sin identificar a ningún jugador. Por ello, las acciones se ejecutan **una vez por cada jugador conectado**. Para guardar este inicio hace falta una dependencia de servidor `2.13.0-beta` o `2.14.0-beta` compatible con tu versión de Minecraft. Activa las API beta manualmente en un mundo de prueba. En la versión estable 2.12.0, elige un inicio del jugador como **Al usar un objeto**.
+
+Si cambiar un ID o eliminar un control rompe referencias de eventos o borradores del taller, la revisión indica qué pasos se ven afectados. Deshaz el cambio, añade el nuevo control junto al anterior y guarda. En **Nodos**, cambia cada paso para que use el nuevo control, guarda los eventos y elimina el antiguo. Si editaste el manifiesto a mano, usa **Revisar cambios → Editar paso** para reparar una referencia. Comprueba también tus scripts manuales.
+
+### Usar el paquete de recursos con Molang
+
+Cada jugador elige sus valores del paquete de recursos (RP). En el editor de configuraciones, abre **Recursos → Molang** y pulsa **Copiar** junto a la expresión del control. Úsala en una animación, modelo, partícula o controlador de renderizado compatible. Sustituye los nombres de ejemplo por los tuyos.
+
+| Objetivo | [Expresión Molang](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions?view=minecraft-bedrock-stable) |
+| --- | --- |
+| Comprobar un interruptor | `query.is_pack_setting_enabled('isla:animaciones')` |
+| Leer un deslizador | `query.get_pack_setting('isla:volumen')` |
+| Comprobar una opción | `query.is_pack_setting_selected('isla:calidad', 'alta')` |
+| Comprobar si una selección múltiple incluye una opción | `query.is_pack_setting_selected('isla:efectos', 'chispas')` |
+
+### Traducir y reutilizar configuraciones
+
+En **Traducciones del addon → Idioma del juego**, escribe una línea por texto u opción. Pulsa **Aplicar al borrador** para cada idioma y cambia de idioma en **Vista previa** para comprobarlo. Antes de guardar, revisa las claves propuestas en `texts/<idioma>.lang` y la lista de idiomas en `texts/languages.json`. Cambiar el idioma de Bridge Mobile deja esos archivos intactos.
+
+La sección **Plantillas** del editor de configuraciones ofrece nueve ejemplos sin conexión para gráficos, animaciones, dificultad, aparición de entidades, habilidades, sonidos, accesibilidad, efectos visuales y mecánicas individuales. **Usar plantilla** añade controles al borrador. Conecta su comportamiento con nodos o Molang. **Guardar como plantilla** conserva los controles y sus textos en **Mis plantillas**. Los archivos de traducción quedan en el proyecto. Al reutilizar una plantilla de evento, selecciona controles compatibles en el paquete de destino.
+
 ## Biblioteca de plantillas
 
 Abre **Crear → Plantillas**. Puedes explorar la biblioteca antes de crear un proyecto. Las fichas indican la versión mínima de Bedrock y los archivos que necesitarás. **Filtros** permite elegir categoría, dificultad, versión mínima o compatibilidad con el proyecto abierto. La revisión final también comprueba el contenido real de los archivos.
 
 ### Incluidas
 
-Hay 14 ejemplos sin conexión. Prueba **Anillo solar** para dibujar sobre una textura, **Farol nocturno** para elegir la luz, **Cofre de viaje** para cambiar ingredientes o **Vigía de cobre** para ajustar la vida de un gólem. En eventos, **Probar** permite simular el recorrido sin generar archivos. Elige **Usar plantilla** para abrir una copia en el editor. Si el nombre ya existe, el taller propone otro.
+Hay 14 ejemplos de creación y una colección aparte con nueve más en [**Configuración del addon**](#configuración-del-addon). Todos funcionan sin conexión. Prueba **Anillo solar** para dibujar sobre una textura, **Farol nocturno** para elegir la luz, **Cofre de viaje** para cambiar ingredientes o **Vigía de cobre** para ajustar la vida de un gólem. En eventos, **Probar** permite simular el recorrido sin generar archivos. Elige **Usar plantilla** para abrir una copia en el editor. Si el nombre ya existe, el taller propone otro.
 
 ### Mis plantillas
 
@@ -115,6 +176,8 @@ Si usas un ID manual que el taller desconoce, verás un aviso antes de guardar. 
 
 ### Elige una plantilla
 
+En **Crear → Nodos** encontrarás estos seis ejemplos. Si guardas un interruptor en el paquete de comportamiento, aparece también [**Habilidad con interruptor**](#una-habilidad-con-interruptor).
+
 | Plantilla | Qué hace |
 | --- | --- |
 | Visión nocturna | Al pulsar **Agacharse** con el objeto elegido, aplica el efecto. |
@@ -153,7 +216,7 @@ Para hacer varias vueltas, añade **Repetir**. Conecta los pasos que quieras rep
 | Entrega de objetos | De 1 a 64 por acción y hasta 256 por activación |
 | Recorrido completo | Hasta 400 pasos y 10 minutos de espera acumulada por activación |
 
-Los eventos generan JavaScript para **`@minecraft/server` 2.12.0 estable**. Un proyecto importado necesita esa dependencia y un archivo de inicio `.js` directamente en la carpeta `scripts` del paquete de comportamiento. En proyectos sencillos con objetivo 1.26.70 el taller puede activar los scripts al guardar el primer evento. Conserva una copia antes de modificar los archivos a mano. El taller protege los cambios manuales cuando intentas guardar la ficha otra vez.
+Los eventos generan JavaScript para **`@minecraft/server` 2.12.0 estable** de forma predeterminada. El taller también reconoce [dos versiones beta](#conectar-el-paquete-de-comportamiento-a-los-eventos). Un proyecto importado con scripts necesita una dependencia compatible y un archivo de inicio `.js` directamente en la carpeta `scripts` del paquete de comportamiento. En proyectos sencillos con objetivo 1.26.70 el taller puede activar los scripts al guardar el primer evento. Conserva una copia antes de modificar los archivos a mano. El taller protege los cambios manuales cuando intentas guardar la ficha otra vez.
 
 ## Dibuja una gema y prepara su receta
 

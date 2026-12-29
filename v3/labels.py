@@ -80,6 +80,11 @@ def build(assets):
   locale['experimentalGameplay']['experimentalCustomProjectileFeatures']={'name':projectile,'description':hint}
   (folder/(code+'-mobile.js')).write_text('export default '+encode(locale)+';\n')
  rows=load('mobile.json')
+ for path in sorted(ROOT.glob('*-settings-i18n.json')):
+  for phrase,entry in load(path.name).items():
+   if phrase in rows and entry!=rows[phrase]:
+    raise ValueError('Conflicting translations for '+phrase)
+   rows[phrase]=entry
  supported={o['ui'] for o in LANGUAGES.values()}
  for key,row in rows.items():
   assert set(row)==supported-{'es'},(key,set(row)^supported)

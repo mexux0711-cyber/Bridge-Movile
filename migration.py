@@ -1,7 +1,7 @@
 """Upgrade test using the five APK asset sets and one persistent Chromium profile."""
 import os
 import zipfile
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 SITE = 'https://appassets.androidplatform.net/'
 MIME = {'wasm':'application/wasm', 'js':'application/javascript', 'html':'text/html',
@@ -92,12 +92,12 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     page.locator('.rowTitle').filter(has_text='Saludo').click()
     assert page.get_by_label('Texto para el jugador').input_value()=='Hola desde la beta 4'
     tap('Nodos')
-    assert page.locator('.fc-node').count()==2
+    expect(page.locator('.fc-node')).to_have_count(2)
     tap('Añadir después de Enviar mensaje')
     page.locator('.flow-option').filter(has_text='Dar experiencia').click()
     page.get_by_label('Puntos por activación').select_option('7')
     tap('Listo')
-    assert page.locator('.fc-node').count()==3
+    expect(page.locator('.fc-node')).to_have_count(3)
     save(edit=True)
 
     after = page.evaluate(CHECK)
@@ -111,13 +111,13 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     assert reopen()==after
     page.locator('.rowTitle').filter(has_text='Saludo').click()
     tap('Nodos')
-    assert page.locator('.fc-node').count()==3
+    expect(page.locator('.fc-node')).to_have_count(3)
     assert not errors, errors
     print('Old event upgraded to three nodes, saved and reopened with one import.')
     tap('Volver')
     tap('Editor de nodos')
     page.locator('.flow-template').filter(has_text='Habilidad con recarga').click()
-    assert page.locator('.fc-node').count()==5
+    expect(page.locator('.fc-node')).to_have_count(5)
     save()
     power = 'taller_habilidad_con_recarga.js'
     fetch_power = "async name=>await (await (await import('/assets/main-eeb31a7b.js')).A.instance.project.fileSystem.readFile('BP/scripts/'+name)).text()"
@@ -130,7 +130,7 @@ with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, 
     assert page.evaluate(fetch_power,power)==original
     tap('Editor de nodos')
     page.locator('.flow-template').filter(has_text='Habilidad con recarga').first.click()
-    assert page.locator('.fc-node').count()==5
+    expect(page.locator('.fc-node')).to_have_count(5)
     page.locator('.fc-edit').filter(has_text='Aplicar efecto').click()
     page.get_by_label('Efecto',exact=True).select_option('speed')
     tap('Listo')

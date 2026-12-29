@@ -11,9 +11,10 @@ const signals = {
   hit:      ['entityHitEntity', 'damagingEntity'],
   interact: ['playerInteractWithBlock', 'player'],
   hurt:     ['entityHurt', 'hurtEntity'],
-  sneak:    ['playerButtonInput', 'player']
+  sneak:    ['playerButtonInput', 'player'],
+  packSettingChange: ['packSettingChange', null]
 };
-const conditions = new Set(['item','block','tag','night','health','crouch','cooldown','compare']);
+const conditions = new Set(['item','block','tag','night','health','crouch','cooldown','compare','setting']);
 const actions = new Set(['message','bar','xp','effect','sound','particle','give','wait','change','addTag','removeTag']);
 const effects = ['night_vision','speed','strength','regeneration','jump_boost','invisibility','slow_falling','fire_resistance'];
 const sounds = ['random.orb','random.levelup','note.pling','random.pop'];
@@ -32,13 +33,53 @@ function ports(n) {
   if (n?.type === 'repeat') return ['body','next'];
   return conditions.has(n?.type) ? ['next','otherwise'] : ['next'];
 }
+// Keep project references separate from structural validation. A draft or a
+// template can still be reopened and repaired after a setting was renamed.
+const usesSetting = n => n?.type === 'setting' || n?.type === 'readSetting' ||
+  n?.type === 'event' && n.event === 'packSettingChange';
+const settingNodes = f => Array.isArray(f?.nodes) ? f.nodes.filter(usesSetting) : [];
+const comparison = {gte:'>=',lte:'<=',eq:'==='};
+function settingError(n, settings) {
+  if (!usesSetting(n)) return '';
+  const found = (Array.isArray(settings)?settings:[]).filter(s=>s?.name === n.setting && s?.type !== 'label');
+  if (found.length !== 1 || found[0].type !== n.kind)
+    return tr('Elige otra configuración del paquete de comportamiento. ') + n.setting;
+  if (n.type !== 'setting') return '';
+  const s = found[0];
+  if (n.kind === 'slider' && (n.amount < s.min || n.amount > s.max))
+    return tr('Elige un valor dentro del intervalo. ') + s.min + ' – ' + s.max;
+  if (['multiselect','dropdown'].includes(n.kind) && (!Array.isArray(s.options) || !s.options.some(opt=>opt?.name === n.value)))
+    return tr('Esta opción ya no existe. Elige otra. ') + n.value;
+  return '';
+}
+function validateSettings(flow, settings) {
+  for (const n of settingNodes(flow)) {
+    const message = settingError(n, settings);
+    if (message) fail(message,n);
+  }
+}
 function checkFields(n) {
   if (!n || typeof n !== 'object') fail(tr('Elige un paso válido.'));
   const {type,value,amount,seconds} = n;
   const check = (ok,msg) => { if (!ok) fail(msg,n) };
+  if (usesSetting(n)) {
+    check(text(n.setting,257) && (globalThis.PackRules?.id(n.setting) ??
+      matches(n.setting,/^[a-z0-9_.-]+:[a-z0-9_.-]+$/)) &&
+      ['toggle','slider','dropdown','multiselect'].includes(n.kind),tr('Elige una configuración del paquete de comportamiento.'));
+  }
   switch (type) {
     case 'event':
       check(typeof n.event === 'string' && Object.hasOwn(signals,n.event),tr('Elige cuándo se activa el evento.'));
+      break;
+    case 'setting':
+      if (n.kind === 'toggle') check(['on','off'].includes(value),tr('Elige una opción.'));
+      else if (n.kind === 'slider')
+        check(Number.isFinite(amount) && typeof n.op === 'string' && Object.hasOwn(comparison,n.op),tr('Elige una comparación y un número.'));
+      else check(text(value,256) && !/[\x00-\x1f]/.test(value),tr('Elige una opción.'));
+      break;
+    case 'readSetting':
+      check(['toggle','slider'].includes(n.kind),tr('Elige un interruptor o un valor numérico.'));
+      check(matches(n.key,/^[a-z][a-z0-9_]{0,31}$/),tr('Empieza la variable con una letra y usa hasta 32 minúsculas sin tildes, números o guion bajo.'));
       break;
     case 'message': case 'bar':
       check(text(n.message,130),tr('Escribe el mensaje para el jugador en un máximo de 130 caracteres.'));
@@ -177,7 +218,7 @@ function validate(flow) {
   }
   const [steps,items,seconds] = visit(root.id,null);
   for (const n of nodes) if (!memo.has(n.id)) fail(tr('Hay un nodo suelto. Conéctalo al inicio o elimínalo.'),n);
-  if (!nodes.some(n=>n.type === 'call' || (actions.has(n.type) && n.type !== 'wait')))
+  if (!nodes.some(n=>n.type === 'call' || n.type === 'readSetting' || (actions.has(n.type) && n.type !== 'wait')))
     fail(tr('Añade una acción para que el evento tenga un resultado.'),map.get(root.next));
   if (over[0]) fail(tr('Un recorrido puede llegar a ')+steps+tr(' pasos. Reduce las repeticiones o secuencias hasta ')+limits[0]+tr(' pasos por activación.'),over[0]);
   if (over[1]) fail(tr('Un recorrido puede entregar ')+items+tr(' objetos. Reduce las entregas a ')+limits[1]+tr(' objetos o menos por activación.'),over[1]);
@@ -195,7 +236,11 @@ function build(o) {
   const has = type => types.has(type);
   const timed = has('wait') || has('cooldown');
   const variable = has('change') || has('compare');
-  if (variable && !matches(o.namespace,/^[a-z][a-z0-9_]{0,47}$/)) fail(tr('Comprueba el prefijo del proyecto para guardar las variables.'));
+  const changeEvent = root.event === 'packSettingChange';
+  const reads = has('setting') || has('readSetting');
+  // Keep pre-settings scripts byte-identical so older backup cards can reopen.
+  const typed = reads || changeEvent;
+  if ((variable || has('readSetting')) && !matches(o.namespace,/^[a-z][a-z0-9_]{0,47}$/)) fail(tr('Comprueba el prefijo del proyecto para guardar las variables.'));
   const itemSource = {
     break: 'event.itemStackBeforeBreak',
     interact: 'event.beforeItemStack',
@@ -234,12 +279,19 @@ function build(o) {
   }
   function test(n) {
     switch (n.type) {
+      case 'setting': {
+        const ref = 'setting';
+        if (n.kind === 'toggle') return ref+' === '+(n.value === 'on');
+        if (n.kind === 'slider') return ref+' '+comparison[n.op]+' '+n.amount;
+        if (n.kind === 'multiselect') return ref+'.includes('+literal(n.value)+')';
+        return ref+' === '+literal(n.value);
+      }
       case 'item': return 'itemId === '+literal(n.value);
       case 'block': return 'blockId === '+literal(n.value);
       case 'crouch': return 'player.isSneaking';
       case 'night': return 'isNight()';
       case 'tag': return 'player.hasTag('+literal(n.value)+')';
-      case 'health': return 'player.getComponent("minecraft:health")?.currentValue <= '+n.amount;
+      case 'health': return (typed?'(player.getComponent("minecraft:health")?.currentValue ?? Infinity)':'player.getComponent("minecraft:health")?.currentValue')+' <= '+n.amount;
       case 'compare': return 'readNumber(player, '+key(n)+') '+({gte:'>=',lte:'<=',eq:'==='}[n.op])+' '+n.amount;
       case 'cooldown': return 'ready(session, '+literal(n.id)+', '+(n.seconds*20)+')';
       default: fail(tr('Falta elegir la condición.'),n);
@@ -250,11 +302,14 @@ function build(o) {
     '  const time = world.getTimeOfDay();',
     '  return time >= 13000 && time < 23000;',
     '}','');
+  const playerDoc='@param {import("@minecraft/server").Player} player';
+  if (typed && variable) emit('/** '+playerDoc+' @param {string} key */');
   if (variable) emit(
     'function readNumber(player, key) {',
     '  const value = player.getDynamicProperty(key);',
-    '  return Number.isFinite(value) ? value : 0;',
+    typed?'  return typeof value === "number" && Number.isFinite(value) ? value : 0;':'  return Number.isFinite(value) ? value : 0;',
     '}','');
+  if (typed && has('give')) emit('/** '+playerDoc+' @param {string} id @param {number} amount */');
   if (has('give')) emit(
     'function give(player, id, amount) {',
     '  while (amount > 0) {',
@@ -267,24 +322,37 @@ function build(o) {
     '  }',
     '}','');
   if (timed) {
+    if (typed) emit('/** @type {Map<string, { '+[has('wait')&&'pending: Set<number>',has('cooldown')&&'until: Map<string, number>'].filter(Boolean).join(', ')+' }>} */');
     emit('const sessions = new Map();',
       'world.afterEvents.playerLeave.subscribe(({ playerId }) => {');
     if (has('wait')) emit('  for (const handle of sessions.get(playerId)?.pending ?? []) system.clearRun(handle);');
     emit('  sessions.delete(playerId);','});','');
   }
+  if (typed && has('cooldown')) emit('/** @param {{ until: Map<string, number> }} session @param {string} key @param {number} ticks */');
   if (has('cooldown')) emit(
     'function ready(session, key, ticks) {',
     '  const now = system.currentTick;',
-    '  if (now < session.until.get(key)) return false;',
+    typed?'  if (now < (session.until.get(key) ?? 0)) return false;':'  if (now < session.until.get(key)) return false;',
     '  session.until.set(key, now + ticks);',
     '  return true;',
     '}','');
   for (const f of groups) {
-    emit('// '+literal(f.name),'function task_'+f.id+'(player) {');
+    emit('// '+literal(f.name));
+    if (typed) emit('/** '+playerDoc+' */');
+    emit('function task_'+f.id+'(player) {');
     for (const step of f.steps) emit('  '+action(step));
     emit('}','');
   }
-  emit('world.afterEvents.'+signal+'.subscribe(event => {');
+  if (changeEvent) {
+    // The beta signal has no actor. Run the same graph independently for
+    // each online player and use the value captured by this change event.
+    emit('world.afterEvents.packSettingChange.subscribe(event => {',
+         '  if (event.settingName !== '+literal(root.setting)+') return;');
+    if (reads) emit('  const settings = { ...world.getPackSettings(), [event.settingName]: event.settingValue };');
+    emit('  for (const player of world.getAllPlayers()) activate(player'+(reads?', settings':'')+');',
+         '});','','/** '+playerDoc+(reads?' @param {ReturnType<typeof world.getPackSettings>} settings':'')+' */',
+         'function activate(player'+(reads?', settings':'')+') {');
+  } else emit('world.afterEvents.'+signal+'.subscribe(event => {');
   if (root.event==='spawn') emit('  if (!event.initialSpawn) return;');
   if (root.event==='interact') emit('  if (!event.isFirstEvent) return;');
   if (root.event==='sneak') emit('  if (event.button !== InputButton.Sneak || event.newButtonState !== ButtonState.Pressed) return;');
@@ -293,8 +361,9 @@ function build(o) {
     emit('  const actor = event.'+source+';',
          '  if (!(actor instanceof Player)) return;',
          '  const player = actor;');
-  } else emit('  const player = event.'+source+';');
+  } else if (!changeEvent) emit('  const player = event.'+source+';');
   emit('  if (!player.isValid) return;');
+  if (reads && !changeEvent) emit('  const settings = world.getPackSettings();');
   // Snapshot the original item/block while the event is available, before
   // any delayed operation. Player state such as health stays live.
   if (has('item')) {
@@ -304,7 +373,9 @@ function build(o) {
   if (has('block')) emit('  const blockId = '+(root.event==='break'?'event.brokenBlockPermutation.type.id':'event.block.typeId')+';');
   if (timed) {
     const fields = [has('wait') && 'pending: new Set()',has('cooldown') && 'until: new Map()'].filter(Boolean);
-    emit('  let session = sessions.get(player.id);',
+    if (typed) emit('  const session = sessions.get(player.id) ?? { '+fields.join(', ')+' };',
+      '  if (!sessions.has(player.id)) sessions.set(player.id, session);');
+    else emit('  let session = sessions.get(player.id);',
       '  if (!session) {',
       '    session = { '+fields.join(', ')+' };',
       '    sessions.set(player.id, session);',
@@ -313,7 +384,9 @@ function build(o) {
   }
   // Use an explicit program counter. A delay can resume inside a repeat
   // without polling, scheduling a tick loop or growing the JS call stack.
+  if (typed) emit('  /** @type {string | null} */');
   emit('  let node = '+literal(root.next)+';');
+  if (typed && has('repeat')) emit('  /** @type {{remaining: number, body: string, after: string | null} | null} */');
   if (has('repeat')) emit('  let loop = null;');
   emit('  function run() {',
        '    if (!player.isValid) return;',
@@ -331,8 +404,18 @@ function build(o) {
     if (n === root) continue;
     const next = literal(n.next ?? null);
     emit('          case '+literal(n.id)+': {');
+    if (n.type === 'setting' || n.type === 'readSetting') {
+      line('const setting = settings['+literal(n.setting)+'];');
+      // Stop this activation if a manual manifest change removed the setting
+      // or changed its data type. Never silently follow the No branch.
+      if(n.kind === 'multiselect') line('if (!Array.isArray(setting)) return;');
+      else line('if (typeof setting !== "'+({slider:'number',toggle:'boolean',dropdown:'string'})[n.kind]+'") return;');
+    }
     if (conditions.has(n.type)) {
       line('node = '+test(n)+' ? '+next+' : '+literal(n.otherwise ?? null)+';');
+    } else if (n.type === 'readSetting') {
+      line('player.setDynamicProperty('+key(n)+', Number(setting));');
+      line('node = '+next+';');
     } else if (n.type === 'repeat') {
       line('loop = { remaining: '+n.amount+', body: '+literal(n.body)+', after: '+next+' };');
       line('node = loop.body;');
@@ -359,8 +442,8 @@ function build(o) {
        '    }',
        '  }',
        '  run();',
-       '});','');
+       changeEvent ? '}' : '});','');
   return lines.join('\n');
 }
-globalThis.MobileFlowEngine = {build,validate,ports,checkFields};
+globalThis.MobileFlowEngine = {build,validate,ports,checkFields,usesSetting,settingNodes,settingError,validateSettings};
 })();

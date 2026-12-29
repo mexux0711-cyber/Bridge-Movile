@@ -15,7 +15,7 @@ function syncTheme(){
 }
 new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['class']});
 syncTheme();
-root.innerHTML=`<link rel="stylesheet" href="/workshop.css"><link rel="stylesheet" href="/flow-editor.css"><link rel="stylesheet" href="/flow-canvas.css"><link rel="stylesheet" href="/template-ui.css">
+root.innerHTML=`<link rel="stylesheet" href="/workshop.css"><link rel="stylesheet" href="/flow-editor.css"><link rel="stylesheet" href="/flow-canvas.css"><link rel="stylesheet" href="/template-ui.css"><link rel="stylesheet" href="/pack-settings.css">
 <dialog><header><div></div><button id="close">×</button></header>
 <nav></nav><main></main><footer role="status"></footer></dialog>`;
 const $=s=>root.querySelector(s), dialog=$('dialog'), main=$('main'), footer=$('footer');

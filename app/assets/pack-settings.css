@@ -1,0 +1,32 @@
+/* IMe · GPL-3.0. Pack settings use the bridge theme and native inputs. */
+.pack-link,.ps-line,.ps-tools,.ps-tabs,.ps-default{display:flex;align-items:center;gap:8px}
+.pack-link{padding:10px 12px;background:var(--surface);margin:-7px 0 16px;min-height:56px}
+.pack-link b,.ps-open b{font-size:16px;font-weight:500;flex:1;min-width:0}
+.pack-link .meta,.ps-line>span{font-size:22px;padding-inline-end:4px}
+.ps-tools{flex-wrap:wrap;gap:4px 8px;margin-block:4px 10px}
+.ps-tools>b{margin-inline-end:auto}
+.ps-tools button,.ps-tabs button,.ps-actions button{min-width:40px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.ps-tabs{border-radius:6px;padding:3px;background:var(--surface);margin:12px 0 10px;gap:4px}
+.ps-tabs button{flex:1 1 50%;padding:4px 6px;min-height:42px;color:var(--muted)}
+.ps-tabs button[aria-pressed=true]{background:var(--bg);color:var(--active);box-shadow:0 1px 3px #0002}
+.ps-line{gap:0;background:var(--surface);border:2px solid transparent;border-radius:5px;margin-bottom:6px;padding-inline-end:6px}
+.ps-line.ps-drag{opacity:.6}.ps-line.ps-target{border-color:var(--primary)}
+.ps-open,.ps-grip{background:none;min-height:54px}
+.ps-grip{color:var(--muted);font-size:22px;touch-action:none;cursor:grab;flex:none;align-self:stretch;min-width:42px;padding:4px;text-align:center;user-select:none}
+.ps-open{overflow-wrap:anywhere;flex:1;min-width:0;padding:10px 4px}
+.ps-open small{font-size:13px}
+.ps-actions{flex-wrap:wrap;gap:5px}
+.ps-actions button{flex:1 1 100px;min-height:44px;padding:7px 4px}
+.ps-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+.ps-pair input{min-width:0}
+.ps-default{min-height:44px}
+.ps-default input{flex:none;width:19px;min-height:19px;margin:0;accent-color:var(--primary)}
+.ps-preview{padding:14px;border-radius:6px;background:var(--surface);margin-bottom:12px}
+.ps-test{border-top:1px solid var(--line);padding:9px 0;margin-top:8px}
+.ps-test label,.ps-test input,.ps-test select{margin-block:0}
+.ps-test .check{flex-direction:row-reverse;justify-content:space-between}
+.ps-test .field span{display:block;color:var(--text);margin-bottom:5px}
+.ps-choice .ps-tools{margin-bottom:0}
+.ps-choice .field{margin-top:0}
+.ps-choice .ps-tools button{flex:auto}
+@media (max-width:350px){.ps-tools{gap:3px}.ps-tabs button{font-size:13px;padding-inline:2px}.pack-link b{font-size:15px}}

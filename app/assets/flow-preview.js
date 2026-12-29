@@ -9,12 +9,19 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
  function begin(previous, event) {
   return {
    elapsed:previous.elapsed || 0, values:new Map(previous.values), tags:new Set(previous.tags),
+   settings:new Map(previous.settings),
    until:new Map(event === 'spawn' ? [] : previous.until)
   };
  }
  function apply(player, node) {
   const {type, key, op, amount, value} = node;
   if (type === 'wait') player.elapsed += node.seconds;
+  if (type === 'readSetting') {
+   const next=Number(player.settings.get(node.setting));
+   if(!Number.isFinite(next))throw Error(tr('Elige una configuración del paquete de comportamiento.'));
+   player.values.set(key,next);
+   return key + tr(' vale ') + next + '.';
+  }
   if (type === 'change') {
    const before = player.values.get(key) ?? 0;
    const changed = {set:amount, add:before + amount, sub:before - amount, mul:before * amount}[op];
@@ -31,6 +38,16 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
  }
  function decide(player, node, snapshots) {
   const {type, id, key, op, amount, value} = node;
+  if (type === 'setting') {
+   const actual=player.settings.get(node.setting);
+   if(actual===undefined)throw Error(tr('Elige una configuración del paquete de comportamiento.'));
+   const answer=node.kind==='toggle'?actual===(value==='on'):
+    node.kind==='dropdown'?actual===value:
+    node.kind==='multiselect'?Array.isArray(actual)&&actual.includes(value):
+    {gte:actual>=amount,lte:actual<=amount,eq:actual===amount}[op];
+   const display=Array.isArray(actual)?actual.join(', ')||'—':typeof actual==='boolean'?(actual?tr('Sí'):tr('No')):actual;
+   return {answer,reason:node.setting+tr(' vale ')+display+'.'};
+  }
   if (type === 'compare') {
    const actual = player.values.get(key) ?? 0;
    const answer = {gte:actual >= amount, lte:actual <= amount, eq:actual === amount}[op];
@@ -128,7 +145,7 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
   return result;
  }
 
- function render({parent, flow, describe, el, button, close}) {
+ function render({parent, flow, describe, el, button, close, pr, settings}) {
   const page = el(parent, 'section', '', 'flowPreview');
   el(page, 'style', `
    .flowPreview{min-width:0;overflow-wrap:anywhere}
@@ -155,17 +172,19 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
   const event = flow.nodes.find(n => n.type === 'event').event;
   const calls = new Set(flow.nodes.filter(n => n.type === 'call').map(n => n.key));
   const nodes = [...flow.nodes, ...(flow.functions || []).filter(f => calls.has(f.id)).flatMap(f => f.steps)];
-  const data = nodes.some(n => ['change','compare','addTag','removeTag','tag'].includes(n.type));
+  const data = nodes.some(n => ['change','compare','addTag','removeTag','tag','readSetting'].includes(n.type));
+  const packNodes=MobileFlowEngine.settingNodes(flow);
+  const sample=new Map();
   const timers = nodes.some(n => n.type === 'cooldown');
   const repeats = nodes.some(n => n.type === 'repeat');
-  const canSimulate = data || timers || ['item','block'].some(type =>
+  const canSimulate = packNodes.length || data || timers || ['item','block'].some(type =>
    nodes.filter(n => n.type === type).length > (repeats ? 0 : 1));
-  const playerHint = data
+  const playerHint = packNodes.length?'':data
    ? tr('Prueba sin Minecraft. Empiezas sin etiquetas y con variables en 0. Cada activación conserva los cambios.')
    : timers
     ? tr('La habilidad empieza lista. Actívala varias veces para probar la recarga sin entrar al juego.')
     : tr('Prueba sin Minecraft. El objeto y el bloque del inicio se mantienen durante cada activación.');
-  let starting = null, activation = 1;
+  let starting = packNodes.length?{}:null, activation = 1;
   const answers = [];
   const modes = [];
   if (canSimulate) {
@@ -178,6 +197,57 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
    }
   }
   const hint = el(page, 'p', '');
+  const controls=el(page,'div','','fpSettings');
+  controls.hidden=true;
+  function showSettings(list){
+   if(!page.isConnected)return;
+   const visited=new Set();
+   el(controls,'b',tr('Configuración simulada'));
+   el(controls,'p',tr('Solo para esta prueba. Los cambios no se guardan.'),'flow-tip');
+   if(event==='packSettingChange')el(controls,'p',tr('API beta. Se activa una vez por jugador conectado cuando cambia la configuración elegida.'),'flow-tip');
+   for(const node of packNodes){
+    const id=node.setting;
+    if(visited.has(id))continue;
+    visited.add(id);
+    const s=list.find(s=>s.name===id&&s.type===node.kind);
+    if(!s||PackRules.validate([s],{pack:'BP',format:3}).some(x=>x.level==='error')){
+     starting=null;
+     el(controls,'p',tr('Elige otra configuración del paquete de comportamiento. ')+id,'warning');
+     modes[1].disabled=true;
+     continue;
+    }
+    const name=s.text||id;
+    const update=value=>{
+     sample.set(id,value);answers.length=0;renderPath(false);
+    };
+    const label=el(controls,'label','',s.type==='toggle'?'check':'field');
+    sample.set(id,s.type==='multiselect'?[...(s.defaults||[])]:s.default);
+    if(s.type==='toggle'){
+     const box=el(label,'input','');box.type='checkbox';box.checked=!!s.default;
+     el(label,'span',name);box.onchange=()=>update(box.checked);
+    }else if(s.type==='slider'){
+     const title=el(label,'span',name+' · '+s.default);
+     const range=el(label,'input','');range.type='range';range.min=s.min;range.max=s.max;
+     range.step=s.step||1;range.value=s.default;
+     range.oninput=()=>{title.textContent=name+' · '+range.value;update(Number(range.value))};
+    }else if(s.type==='dropdown'){
+     el(label,'span',name);
+     const select=el(label,'select','');
+     for(const o of s.options||[])select.add(new Option(o.text||o.name,o.name));
+     select.value=s.default;select.onchange=()=>update(select.value);
+    }else{
+     el(label,'span',name);
+     const values=new Set(sample.get(id));
+     for(const o of s.options||[]){
+      const line=el(controls,'label','','check'),box=el(line,'input','');
+      box.type='checkbox';box.checked=values.has(o.name);
+      el(line,'span',o.text||o.name);
+      box.onchange=()=>{if(box.checked)values.add(o.name);else values.delete(o.name);update([...values])};
+     }
+    }
+   }
+   renderPath(false);
+  }
   const state = el(page, 'div', '');
   state.setAttribute('aria-live', 'polite');
   const path = el(page, 'div', '');
@@ -211,11 +281,13 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
    state.replaceChildren();
    path.replaceChildren();
    modes.forEach((b,i) => b.setAttribute('aria-pressed', String(Boolean(i) === !!starting)));
+   controls.hidden=!packNodes.length||!starting&&!modes[1]?.disabled;
    hint.textContent = starting
     ? playerHint
     : tr('Prueba sin ejecutar Minecraft. Elige Sí o No en cada condición. Las esperas se suman al instante.');
+   hint.hidden=!hint.textContent;
    let result;
-   try { result = trace(flow, answers, starting); }
+   try { result = trace(flow, answers, starting?{...starting,settings:sample}:null); }
    catch (err) {
     el(state, 'p', err.message, 'error');
     button(state, tr('Volver al editor'), close, 'flat');
@@ -249,9 +321,9 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
      button(row, tr('Esperar ') + pause + tr(' s y activar'), () => replay(result,pause), '');
     } else if (pauses.length) el(state,'small',tr('Al volver a entrar se reinicia la recarga.'));
    }
-   const controls = el(state, 'div', '', 'fpButtons');
-   if (answers.length || player && (!pending || activation > 1)) button(controls, tr('Reiniciar'), () => reset(!!starting), 'flat');
-   button(controls, tr('Volver al editor'), close, 'flat');
+   const buttons = el(state, 'div', '', 'fpButtons');
+   if (answers.length || player && (!pending || activation > 1)) button(buttons, tr('Reiniciar'), () => reset(!!starting), 'flat');
+   button(buttons, tr('Volver al editor'), close, 'flat');
    el(path, 'div', tr('Recorrido'), 'steps');
    if (steps.length > 6) button(path, tr('Ir al último paso'), () => end(), 'flat fpEnd');
    const list = el(path, 'ol', '');
@@ -289,7 +361,10 @@ const tr=globalThis.BridgeLocale?.text||(s=>s);
    if (steps.length > 6) button(path, tr('Volver arriba'), top, 'flat fpEnd');
    if (focus) top();
   }
-  renderPath(false);
+  if(!packNodes.length)renderPath(false);
+  else if(settings)showSettings(settings);
+  else if(pr)CreationFiles.settings(pr).catch(()=>[]).then(showSettings);
+  else showSettings([]);
  }
  globalThis.MobileFlowPreview = {render, trace};
 })();

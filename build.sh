@@ -6,6 +6,9 @@ case "$mode" in
   --local|--unsigned|--release) ;;
   *) echo "Usage: bash build.sh [--local|--unsigned|--release]" >&2; exit 2 ;;
 esac
+case "${OS:-}" in
+  Windows_NT) export PYTHONUTF8=1; exec python build-windows.py "$mode" ;;
+esac
 # Public updates must use the existing signing identity. Never generate one here.
 key_file="${BRIDGE_KEYSTORE:-sign.p12}"
 release_cert=2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b
@@ -16,6 +19,7 @@ fi
 [[ -f bin/ecj.jar && -f app/assets/packages.zip ]] || { echo "Run python3 bootstrap.py first." >&2; exit 1; }
 export PATH="$PWD/bin/android-15:$PATH"
 node beta9.cjs
+node changes/manifest-worker.cjs
 # Avoid including stale classes after a package rename.
 mkdir -p build/classes build/dex
 find build/classes -type f -name '*.class' -delete
@@ -49,4 +53,4 @@ if [[ "$mode" == --release ]]; then
     exit 1
   fi
 fi
-mv build/signed.apk BridgeMobile-beta9.apk
+mv build/signed.apk BridgeMobile-beta10.apk

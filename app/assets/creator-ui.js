@@ -11,6 +11,7 @@ const types={
  recipe:[tr('Receta'),tr('Elige los ingredientes y el resultado'),tr('Gema de la luna'),'#0073ff']
 };
 const drawings={
+ settings:'<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 9h6m9 0h17M4 20h17m9 0h6M4 31h10m9 0h13"/><circle cx="14.5" cy="9" r="4"/><circle cx="25.5" cy="20" r="4"/><circle cx="18.5" cy="31" r="4"/></g>',
  templates:'<path fill="currentColor" d="M3 4h9v32H3zM15 4h7v32h-7zM24 7l7-2 7 29-7 2z"/><path d="M5 12h5m7 0h3M5 28h5m7 0h3" stroke="var(--surface)" stroke-width="2"/>',
  block:'<path d="m20 2 17 9v18l-17 9-17-9V11zm0 4-12 6 12 6 12-6zm-14 9v12l12 6V21zm28 0-12 6v12l12-6z" fill="currentColor" />',
  item:'<path d="m3 14 8-9h18l8 9-17 21zm7-1h7l-3-5zm10-4-3 5h6zm4 4h7l-5-5zm-9 4 5 12 5-12z" fill="currentColor" />',
@@ -118,6 +119,12 @@ function autoId(v){
  const text=F.slug(v);
  return !text?'':F.valid(text)?text:('mi_'+text).slice(0,48);
 }
+function settingsButton(parent,pr){
+ const title=tr('Configuración del addon');
+ const b=button(parent,'',()=>MobileSettingsEditor.open(pr,{},start),'block pack-link');
+ symbol(b,'settings','var(--active)');el(b,'b',title);el(b,'span','›','meta');
+ b.setAttribute('aria-label',title);
+}
 function start(){
  screen(null);
  const pr=project();
@@ -139,6 +146,7 @@ function start(){
  el(name,'small',tr('PROYECTO ACTUAL'));el(name,'b',pr.displayName);
  button(row,tr('Cambiar'),()=>show('Proyectos'),'');
  if(!F.root(pr,'BP')||!F.target(pr)){
+  if(F.root(pr,'BP')||F.root(pr,'RP'))settingsButton(main,pr);
   info(tr('Para usar las plantillas necesitas un paquete de comportamiento y un objetivo de 1.21.130 o posterior. Puedes seguir editando tu proyecto en bridge.'));
   button(main,tr('Inicio rápido'),quick,'primary block');button(main,tr('Plantillas'),()=>templates.open());return
  }
@@ -165,6 +173,7 @@ function start(){
  library.setAttribute('aria-label',tr('Plantillas'));
  const title=el(library,'span','','optionTitle');
  symbol(title,'templates','var(--active)');el(title,'b',tr('Plantillas'));el(library,'span',tr('Biblioteca y comunidad'),'meta');
+ settingsButton(main,pr);
  const list=F.records(pr);
  if(list.length){
   const line=el(main,'div','','job');el(line,'b',tr('Mis creaciones'));
@@ -305,7 +314,7 @@ function confirmPlan(k,pr,o,old,plan,key,slot){
    const parent=el(main,'div','','card');
    main.querySelector('.preview-steps').replaceWith(parent);
    const names=MobileFlowUI.materialNames(MobileFlowUI.assets(pr));
-   MobileFlowPreview.render({parent,flow:o.flow,el,button,describe:n=>FlowModel.describe(o.flow,n,names),close:()=>confirmPlan(k,pr,o,old,plan,key,slot)});
+   MobileFlowPreview.render({parent,pr,flow:o.flow,el,button,describe:n=>FlowModel.describe(o.flow,n,names),close:()=>confirmPlan(k,pr,o,old,plan,key,slot)});
   },'block preview-steps');
   if(plan.unverified?.length){
    const warning=el(main,'div','','hint long');
@@ -373,6 +382,7 @@ function confirmPlan(k,pr,o,old,plan,key,slot){
    status(recorded?caution||warning:tr('Se guardaron los archivos, pero no se pudo guardar la ficha local.')+(slot?tr(' El borrador sigue disponible en Nodos.'):''));
  }));
 }
+globalThis.MobileSettingsEditor=installPackSettings({main,dialog,el,button,field,combo,check,screen,start,protect,same,status,copy});
 const templates=installTemplates({main,dialog,el,button,field,combo,check,catalog,project,screen,start,quick,autoId,symbol,types,status,
  openEditor(k,pr,o,previous){origins.set(o,previous);configure(k,pr,null,o,k==='script'?'guide':null)}
 });

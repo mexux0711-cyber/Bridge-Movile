@@ -4,7 +4,7 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. You can also open the generated files in the bridge editor.
 
-**[Download the Beta 9 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta9/BridgeMobile-2.7.54-beta9.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9) · Android 8 or later with an up-to-date Android System WebView
+**[Download the Beta 10 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10) · Android 8 or later with an up-to-date Android System WebView
 
 [Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [GPL v3](LICENSE)
 
@@ -17,9 +17,17 @@ Bridge Mobile is an independent Android adaptation of [bridge. v2.7.54](https://
 - [**IMe**](https://github.com/mexux0711-cyber) · Creator and developer
 - [**Hirxs**](https://github.com/Hirxs) · Developer
 
+## Beta 10 · Add-on settings
+
+Open **Create → Add-on settings** in a project. Choose the behavior pack for world rules or the resource pack for player preferences. Try a switch, slider, label, dropdown or multiselect. Preview the controls and review every file before saving. The editor keeps your existing manifest until you approve the migration.
+
+For a first example, add a toggle called **Enable abilities**. Save it in the behavior pack, open **Nodes** and pick the switch ability example. Connect the Yes branch to an effect. Test both values in the simulator. Resource packs offer Molang expressions instead. Learn more in the [settings guide](GUIDE.md#add-on-settings) and [version notes](changes/MANIFEST.md).
+
+**Updating from Beta 9** · Save open files and back up projects, then install the signed APK over the existing app. Keep the existing installation. See [changes and known limits](CHANGELOG.md). The settings change event needs a supported beta Script API. The editor leaves your experiments and API versions alone.
+
 ## Beta 9 · Component suggestions
 
-**Keep Beta 8 installed.** Beta 9 uses a new signing certificate and package ID (`app.ime.bridgemobile`). Android installs it alongside Beta 8 as **Bridge Mobile 9**. Projects and settings stay with each installation.
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Bridge Mobile 10. Beta 9 and Beta 10 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -74,6 +82,7 @@ Open **Create → Templates**. The [template library](GUIDE.md#template-library)
 | Recipe | Shaped or shapeless crafting, ingredients on a 3 × 3 grid, and output quantity |
 | Golem | Six materials, health, movement speed, and walking animation |
 | Event | Seven triggers, conditions, effects, messages, rewards, variables, delays, and loops |
+| Add-on settings | Behavior and resource controls, translations and a local preview |
 
 Switch between **Guided** and **Nodes** to edit the same event. Search by step name or number, connect distant nodes, duplicate actions, and undo edits. The [six event examples](GUIDE.md#choose-a-template) include a mining reward and a low-health rescue.
 
@@ -83,7 +92,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Bridge Mobile 9**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Bridge Mobile 10**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |

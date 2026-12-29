@@ -1,6 +1,6 @@
-# Bridge Mobile 2.7.54 Beta 9 · Creator guide
+# Bridge Mobile 2.7.54 Beta 10 · Creator guide
 
-[Project home](README.md) · [Español](LEEME.md) · [Download Beta 9](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9)
+[Project home](README.md) · [Español](LEEME.md) · [Beta 10 release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.
 
@@ -14,6 +14,7 @@ These instructions use the English interface. Follow the arrows to tap controls 
 | --- | --- |
 | Follow Android’s language preferences or pick a language | [**Language** on the toolbar](#change-the-app-language) |
 | Create an item, block, recipe or event | **Create** |
+| Give players a choice, such as enabling an ability | [**Create → Add-on settings**](#add-on-settings) |
 | Start from an example or share a creation | [**Create → Templates**](#template-library) |
 | Connect steps or resume a draft | [**Create → Nodes**](#edit-events) |
 | Switch projects or save a backup | [**Create → Projects**](#projects-and-backups) |
@@ -21,13 +22,11 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 ## Install or update
 
-**Keep Beta 8 installed.** Beta 9 uses a new signing certificate and package ID (`app.ime.bridgemobile`). Android installs it alongside Beta 8 as **Bridge Mobile 9**. Projects and settings stay with each installation.
+You need Android 8 or later and an up-to-date Android System WebView. Look for `BridgeMobile-2.7.54-beta10.apk` under **Assets** on the [Beta 10 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10).
 
-You need Android 8 or later and an up-to-date Android System WebView. Download `BridgeMobile-2.7.54-beta9.apk` under **Assets** on the [Beta 9 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9).
+**Already using Beta 9?** Keep it installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
 
-1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
-2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Bridge Mobile 9**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Beta 10 use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
 
 Open Bridge Mobile and tap **Create** in the top bar. The workshop uses the same light or dark theme as bridge. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
 
@@ -49,6 +48,69 @@ On first launch, Bridge Mobile reads Android’s language list in order. It sele
 
 Your saved files, names, IDs, scripts and messages stay as written. For example, if you created a gem in another language, look for it under its original name in **My creations**. Extensions, community submissions and some compiler messages may also keep their original wording.
 
+## Add-on settings
+
+Give the world owner a switch that enables night vision when someone uses an item. Start with **Create → Quick start**, leave events enabled and open **Create → Add-on settings**. Existing projects can use the same steps. Save and close open manifest and language files before editing them in the workshop.
+
+### Make an ability optional
+
+1. Select **Behavior → Add control → Toggle**. Enter `Enable abilities` under **Display name**. The workshop suggests an **Internal ID** based on the project prefix. Keep that ID when changing the visible wording.
+2. Turn on **Default value** and tap **Apply to draft**. Open **Preview** and try both positions. **Restore defaults** resets the simulation. The preview runs locally and leaves the draft unchanged.
+3. Return to the list and [save the settings](#review-save-and-restore) before opening the node editor. A draft in this screen lasts for the current session only.
+4. Open **Create → Nodes → Toggleable ability**. This example appears when the behavior pack has a saved toggle. Tap **Check setting**, select **Enable abilities**, choose **Yes** under **Is it enabled?** and tap **Done**. The **Yes** output leads to **Apply effect**. Leaving **No** empty ends the event with no effect.
+5. Tap **Test**. In **Simulated settings**, turn the switch off and on. The trace should show zero actions when off and one when on. Return to the editor and tap **Review changes → Add to project**.
+6. **Export .mcaddon**, activate both packs in a test world and use the gear beside the behavior pack to change the setting where supported. Throw a snowball to trigger **On using an item**. Try the disabled case first so an earlier effect does not mask the result.
+
+### Choose and arrange controls
+
+Each manifest can contain up to 50 controls, including labels. The [manifest reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest?view=minecraft-bedrock-stable) still flags format 3 as Preview. Use the editor’s [version hints](changes/MANIFEST.md#reference-versions) to choose controls. Check the menu and gameplay in your target Bedrock build.
+
+| Control | What to set |
+| --- | --- |
+| **Label** | A heading, divider or explanation. It has no value to read in nodes. |
+| **Toggle** | An on or off default. |
+| **Slider** | Minimum, maximum, positive step and a starting value in range. Decimal values are allowed. |
+| **Dropdown** | Two to 20 options with distinct internal names. Pick one default. |
+| **Multiple selection** | Two to 20 options. Check any number of defaults, including none. The editor targets 1.26.50+ for this control and 1.26.60+ for optional **Selection text**. |
+
+Drag the dotted handle or tap it to **Move up** or **Move down**. Tap a row to edit, duplicate or delete it. Inside a list, use the arrows to reorder options. Confirm deletions and use **Undo** or **Redo** on the draft list.
+
+The editor reads saved settings from the selected pack automatically. To copy controls from elsewhere, use **Import and restore → Import manifest.json**. Pick a JSON manifest or settings array up to 1 MiB, review the list and tap **Add controls**. This appends entries to the draft and gives conflicting IDs new names. Check references before saving.
+
+### Review, save and restore
+
+- **Manifest 2**. Make a `.brproject` backup first. Tap **Review migration**. Add an author if needed, as some Preview builds require `metadata.authors`. Tap **View changes** and compare **Before** with **After**. Only **Migrate and save** converts the selected pack. Version arrays become strings such as `"1.0.0"`. The workshop keeps UUIDs, dependencies and unrelated properties. It does not turn on experiments.
+- **Manifest 3**. Choose **Review changes**, inspect the proposed files and confirm **Save changes**. If **Update minimum version** appears, review which Minecraft versions would be excluded before checking it. Changes to the behavior and resource packs need separate saves.
+- **Manual editing**. Open `manifest.json` in the tree or JSON editor. Suggestions follow `format_version`. In V3, try `settings` and select a control type before editing its options. The visual editor works with behavior and resource packs in versions 2 and 3. Keep V1 files in the regular editor. If the workshop cannot safely rewrite JSON with comments or duplicate keys, it stops for manual review.
+- **Recovery**. Use **Undo this save** on the confirmation screen. A V2 migration also stores `bridge-mobile-BP-v2-backup.json` or `bridge-mobile-RP-v2-backup.json` at the project root. **Import and restore → Undo migration** previews restoration of the original manifest and affected language files. If a migrated file changed later, the workshop blocks restoration to protect those edits. Keep the backup and compare the files manually.
+
+### Connect behavior pack settings to events
+
+The world or server owner sets behavior pack values for the whole world. In **Guided** or **Nodes**, insert **Check setting** before an action. Pick a saved control to test a toggle, compare a number, match a dropdown option or check whether a multiple selection includes one option. **Get setting** copies a slider value or toggle (1 or 0) to a player variable for **Compare variable** and other events.
+
+Generated events read [`world.getPackSettings()`](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable#getpacksettings) at activation and reuse that snapshot across waits. The normal workshop dependency is `@minecraft/server` 2.12.0. No per-tick polling is needed.
+
+**When a setting changes · Beta APIs** uses the experimental [`packSettingChange` event](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/packsettingchangeafterevent?view=minecraft-bedrock-experimental). It provides a setting name and value without a player, so the generated actions run **once per connected player**. Saving this trigger requires a matching `2.13.0-beta` or `2.14.0-beta` server dependency and a game build supporting it. Enable Beta APIs yourself in a test world. On stable 2.12.0, choose a player trigger such as **On using an item**.
+
+If a rename or deletion would break a saved workshop event or local draft, the review identifies the affected steps. Undo the change, add the replacement alongside the old control and save. Reassign each step in **Nodes**, save the events, then remove the old control. If you edited the manifest by hand, use **Review changes → Edit step** to repair a missing reference. Check hand-written scripts separately.
+
+### Use resource pack settings with Molang
+
+Each player can choose resource pack values independently. Open **Resources → Molang** in the settings editor and tap **Copy** beside the expression for your control. Use it in a compatible animation, model, particle or render controller. Replace the sample names with your own.
+
+| Purpose | [Molang expression](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions?view=minecraft-bedrock-stable) |
+| --- | --- |
+| Test a toggle | `query.is_pack_setting_enabled('island:animations')` |
+| Read a slider | `query.get_pack_setting('island:volume')` |
+| Check a choice | `query.is_pack_setting_selected('island:quality', 'high')` |
+| Check membership in a multiple selection | `query.is_pack_setting_selected('island:effects', 'sparks')` |
+
+### Translate and reuse settings
+
+**Add-on translations → Game language** edits the pack’s own text. Enter one line per translated label or option, tap **Apply to draft** for each language and choose **Preview** to switch languages. Review the proposed keys in `texts/<locale>.lang` and the locale list in `texts/languages.json` before saving. Changing Bridge Mobile’s interface language leaves these files untouched.
+
+**Templates** in the settings editor offers nine offline starting points covering graphics, animations, difficulty, spawn rate, abilities, sounds, accessibility, visual effects and individual mechanics. **Use template** adds controls to the draft. Connect their behavior separately using nodes or Molang. **Save as template** keeps controls and their text in **My templates**. Translation files stay with the project. When reusing an event template, select matching controls in its destination pack.
+
 ## Your first ability
 
 Make a **Moon Gem** that grants 30 seconds of night vision when the player presses Sneak while holding it. Holding a different item ends the event without granting the effect.
@@ -68,7 +130,7 @@ Open **Create → Templates**. You can browse before creating a project. Each ca
 
 ### Included templates
 
-**Built-in** contains 14 offline examples. Try **Solar Ring** to paint a texture, **Night Lantern** to adjust light, **Travel Chest** to change ingredients or **Copper Watcher** to set a golem’s health.
+**Built-in** contains 14 creation examples and a separate [**Add-on settings**](#add-on-settings) collection with nine more. Try **Solar Ring** to paint a texture, **Night Lantern** to adjust light, **Travel Chest** to change ingredients or **Copper Watcher** to set a golem’s health.
 
 For events, **Test** lets you simulate the steps before generating any files. Tap **Use template** to open a copy in the editor. If the name is taken, the workshop suggests a new one.
 
@@ -152,7 +214,7 @@ If you enter an unfamiliar ID manually, the workshop warns you before saving. Ta
 
 ### Choose a template
 
-Open **Create → Nodes** to find these six event examples.
+Open **Create → Nodes** to find these six examples. A saved toggle in the behavior pack also unlocks [**Toggleable ability**](#make-an-ability-optional).
 
 | Template | Default behavior |
 | --- | --- |
@@ -196,7 +258,7 @@ Choose `Reward` under **My sequences** on another branch of that event. Editing 
 | Items | 1–64 items per action, up to 256 per activation |
 | Complete path | Up to 400 steps and 10 minutes of accumulated waits per activation |
 
-The workshop generates JavaScript for stable `@minecraft/server` 2.12.0. Imported projects need that dependency and a `.js` entry point directly inside the behavior pack’s `scripts` folder. For simple projects targeting 1.26.70, the workshop can enable scripts when saving the first event. Back up your project before editing generated files by hand. The workshop checks for manual changes before saving a card again.
+The workshop defaults to stable `@minecraft/server` 2.12.0 and also recognizes the [two beta versions listed above](#connect-behavior-pack-settings-to-events). Imported script projects need a supported dependency and a `.js` entry point directly inside the behavior pack’s `scripts` folder. For simple projects targeting 1.26.70, the workshop can enable scripts when saving the first event. Back up your project before editing generated files by hand. The workshop checks for manual changes before saving a card again.
 
 ## Draw a gem and create its recipe
 
@@ -264,7 +326,7 @@ When creating a project in the advanced editor, enable **Behavior Pack**, choose
 
 ## Compatibility and testing
 
-Bridge Mobile runs a local copy of the [bridge. editor](https://editor.bridge-core.app) in Android System WebView. The Android layer uses Java. The workshop uses JavaScript and the internal APIs of bridge. Some extensions and remote services require internet access.
+Bridge Mobile runs a local copy of the [bridge. editor](https://editor.bridge-core.app) in Android System WebView. The Android layer uses Java. The workshop uses JavaScript and the internal APIs of bridge. Some extensions and remote services require internet access. Browser tests exercise the editors and simulate the Android picker. Installing the update on a physical phone and running the exported packs in Minecraft still need device testing.
 
 ### Component suggestions in Beta 9
 

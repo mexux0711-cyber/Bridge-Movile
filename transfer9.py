@@ -16,11 +16,12 @@ from urllib.parse import urlparse, unquote
 from zipfile import ZipFile
 import sys
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://appassets.androidplatform.net/"
-CHROME = ROOT / "chrome"
+import os
+CHROME = Path(os.environ.get('CHROME',ROOT / "chrome"))
 NEW = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "app/assets"
 OLD = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else ROOT / "BridgeMobile-beta8.apk"
 
@@ -54,7 +55,7 @@ TEMPLATES = 'MobileTemplateStore.readLocal().rows.map(r=>r.t)'
 
 
 @contextmanager
-def launch(pw, profile, source):
+def launch(pw, profile, source, fresh=True):
     archive = ZipFile(source) if source.is_file() else None
 
     def route(req):
@@ -84,11 +85,16 @@ def launch(pw, profile, source):
         p.route("**/*", route)
         p.add_init_script(ANDROID)
         p.goto(SITE + "index.html")
-        p.get_by_text("Nuevo proyecto", exact=True).first.wait_for()
-        p.evaluate("openWorkshop('Proyectos')")
-        p.get_by_text("Mis proyectos · 0", exact=True).wait_for()
-        assert p.evaluate(TEMPLATES) == []
-        assert p.evaluate("Object.keys(localStorage).every(k=>!k.startsWith('workshop.v3.'))")
+        if fresh:
+            p.get_by_text("Nuevo proyecto", exact=True).first.wait_for()
+            p.evaluate("openWorkshop('Proyectos')")
+            p.get_by_text("Mis proyectos · 0", exact=True).wait_for()
+            assert p.evaluate(TEMPLATES) == []
+            assert p.evaluate("Object.keys(localStorage).every(k=>!k.startsWith('workshop.v3.'))")
+        else:
+            p.wait_for_function("typeof window.openWorkshop==='function'")
+            p.evaluate("openWorkshop('Crear')")
+            p.get_by_text('Mis creaciones',exact=True).wait_for()
         yield p
         assert not errors, errors
     except Exception:
@@ -151,7 +157,7 @@ def prepare(p):
     tap(p, "Editor de nodos")
     p.locator(".flow-template").filter(has_text="Habilidad con recarga").first.click()
     p.locator(".fc-node").first.wait_for()
-    assert p.locator(".fc-node").count() == 5
+    expect(p.locator(".fc-node")).to_have_count(5)
     save(p)
     tap(p, "Guardar como plantilla")
     p.get_by_label("Nombre de la plantilla", exact=True).fill("Poder portátil")
@@ -179,7 +185,7 @@ def prepare(p):
         assert before['files'] == files and before['target'] == '1.26.70'
         assert before['cards'] == json.loads(z.read("bridge-mobile-cards.json"))["rows"]
         assert len(before['cards']) == 4 and before['projectCount'] == 1
-    print(f"Beta 8 exported {backup['name']} ({len(files)} pack files, 4 cards) and {template['name']}.", flush=True)
+    print(f"Source profile exported {backup['name']} ({len(files)} pack files, 4 cards) and {template['name']}.", flush=True)
     return backup, template, before
 
 
@@ -187,8 +193,8 @@ def confirm(p, before):
     now = p.evaluate(STATE, list(before["files"]))
     for key in before:
         assert before[key] == now[key], f"Transfer changed {key}"
-    assert p.locator(".rowTitle").count() == 4
-    assert p.locator(".rowTitle canvas").count() == 2
+    expect(p.locator(".rowTitle")).to_have_count(4)
+    expect(p.locator(".rowTitle canvas")).to_have_count(2)
 
 
 def restore(p, backup, template, before):
@@ -213,7 +219,7 @@ def restore(p, backup, template, before):
     p.locator(".rowTitle").filter(has_text="Habilidad con recarga").first.click()
     tap(p, "Nodos")
     p.locator(".fc-node").first.wait_for()
-    assert p.locator(".fc-node").count() == 5
+    expect(p.locator(".fc-node")).to_have_count(5)
     print("Fresh profile and reload preserved both manifests, all pack files byte for byte, "
           "both drawings, recipe, block, item, five-node script and personal template.", flush=True)
 

@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, zipfile, subprocess, sys, hashlib
 import bedrock
+import manifest
 from upstream_fixes import fix_entry,fix_locale
 here=Path('changes')
 assets=Path('app/assets')
@@ -24,6 +25,7 @@ with zipfile.ZipFile(data) as z,zipfile.ZipFile(here/'updated.zip','w') as w:
   if name=='packages/minecraftBedrock/schemas.json':
    d=json.loads(raw)
    patterns=bedrock.patch(d,config)
+   manifest.patch(d)
    enums=d['file:///data/packages/minecraftBedrock/schema/general/vanilla/identifiers.json']['definitions']
    for g,k in zip(groups,['block','item','entity','biome']):
     for prefix in ['prefixed_', '' if k=='biome' else 'unprefixed_']:
@@ -42,7 +44,7 @@ def single(s,old,new):
 for path in (here/'original').glob('*.js'):
  s=path.read_text()
  assert '1041613' in s and 'savedDataForVersion' in s
- s=s.replace('1041613',size).replace('savedDataForVersion','savedDataForVersionMobile9_'+revision)
+ s=s.replace('1041613',size).replace('savedDataForVersion','savedDataForVersionMobile10_'+revision)
  if path.name.startswith('main-'):
   s=bedrock.tree_support(labels.apply(fix_locale(s)),patterns)
   toggles=zipfile.ZipFile(data).read("packages/minecraftBedrock/experimentalGameplay.json").decode()

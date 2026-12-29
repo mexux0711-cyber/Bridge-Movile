@@ -1,5 +1,5 @@
 """Touch editor, branches, history, JS, export and restoration from a clean profile."""
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from pathlib import Path
 from base64 import b64decode
 import io, json, os, zipfile
@@ -37,10 +37,10 @@ with sync_playwright() as pw:
  try:
   def click_item(selector, text): p.locator(selector).filter(has_text=text).first.click()
   def text(s):p.get_by_text(s,exact=True).first.wait_for()
-  def graph():return p.locator('.fc-node').count()
+  def graph(count):expect(p.locator('.fc-node')).to_have_count(count)
   def material_check():
    text('Gema lunar')
-   assert graph()==3
+   graph(3)
   tap('Seguir un ejemplo · Gema lunar')
   tap('Crear proyecto')
   save()
@@ -75,11 +75,11 @@ with sync_playwright() as pw:
   click_item('.flow-option','Texto sobre la barra')
   p.get_by_label('Texto para el jugador').fill('Busca la gema')
   tap('Listo')
-  assert graph()==4
+  graph(4)
   tap('Deshacer')
-  assert graph()==3
+  graph(3)
   tap('Rehacer')
-  assert graph()==4
+  graph(4)
   tap('Ordenar')
   shot('nodes5')
   tap('Probar')
@@ -114,7 +114,7 @@ with sync_playwright() as pw:
   tap('Añadir después de Secuencia')
   click_item('.flow-option','Premio')
   tap('Encuadrar todos')
-  assert graph()==3
+  graph(3)
   tap('Probar')
   text('4 acciones · 0 s de espera')
   tap('Volver al editor')
@@ -141,7 +141,7 @@ with sync_playwright() as pw:
   tap('Editor de nodos')
   click_item('.flow-template','Poder de Gema lunar')
   p.locator('.fc-node').nth(3).wait_for()
-  assert graph()==4
+  graph(4)
   shot('light5')
   click_item('.fc-edit','Aplicar efecto')
   p.get_by_label('Efecto',exact=True).select_option('speed')

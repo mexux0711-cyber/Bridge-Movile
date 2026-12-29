@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict')
+require('../app/assets/pack-rules.js')
 require('../app/assets/validate.js')
 const id = n => 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa'+n
 const pack = n => ({
@@ -39,6 +40,38 @@ const run = async () => {
   await test(d=>{d.format_version=3;d.metadata={authors:['N']};d.modules[0].version=d.header.version='1.0.0';d.header.min_engine_version='1.26.50'})
   await test(d=>{d.format_version=3;d.metadata={authors:['N']}},['error','error','error'])
   await test((d,_,a)=>a.data=null,['error'])
+  const modern = (d,settings) => {
+    d.format_version=3
+    d.header.version=d.modules[0].version='1.0.0'
+    d.header.min_engine_version='1.26.70'
+    d.settings=settings
+    d.metadata={authors:['N']}
+  }
+  const toggle={type:'toggle',name:'example:ability',text:'setting.ability',default:false}
+  const v3test=(change,levels=[])=>test((d,b)=>{
+    modern(d,[toggle])
+    change(d,b)
+  },levels)
+  await v3test(()=>{})
+  await test(d=>{d.settings=[toggle]},['error'])
+  await test((a,b)=>{modern(b,[toggle])})
+  await v3test(d=>d.modules[0].type='skin_pack',['error'])
+  await v3test(d=>d.settings.push(toggle),['error'])
+  await v3test(d=>d.header.min_engine_version='1.20.0',['warning'])
+  await v3test(d=>delete d.metadata.authors,['info'])
+  await v3test(d=>d.metadata.authors='A',['error'])
+  await v3test(d=>d.header.version='01.0.0',['error'])
+  await v3test(d=>d.header.pack_scope='personal',['error'])
+  await v3test(d=>d.header.platform_locked='yes',['error'])
+  await v3test(d=>d.metadata.generated_with={tool:'1.0.0'},['error'])
+  await v3test(d=>d.dependencies[0].version=[1,0,0],['error'])
+  await v3test(d=>d.dependencies.push({module_name:'@minecraft/server',version:'2.13.0-beta',optional:false}))
+  await v3test(d=>d.dependencies.push({module_name:'@minecraft/server',version:'beta'}))
+  await v3test(d=>d.dependencies.push({module_name:'@minecraft/server',version:'2.12.0',optional:'no'}),['error'])
+  await v3test(d=>d.subpacks=[{name:'Ultra',folder_name:'ultra',memory_performance_tier:5}])
+  await v3test(d=>d.subpacks=[{name:'Ultra',folder_name:'ultra',memory_performance_tier:6}],['error'])
+  await v3test(d=>d.capabilities='pbr',['error'])
+  await v3test(d=>d.format_version=4,['info'])
   console.log('Manifest validator tests passed:', count)
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

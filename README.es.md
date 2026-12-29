@@ -6,7 +6,7 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 9](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la beta 10](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md)
 
@@ -17,9 +17,17 @@ En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [C�
 - [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
 - [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
 
+## Beta 10 · Configuración del addon
+
+Abre **Crear → Configuración del addon**. Elige **Comportamiento** para las reglas del mundo o **Recursos** para las preferencias de cada jugador. Prueba un interruptor, un deslizador, una lista, una selección múltiple o un texto. Revisa la vista previa y los archivos antes de guardar. El manifiesto se migra solo con tu confirmación.
+
+Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre **Nodos** y elige **Habilidad con interruptor**. Conecta la rama Sí a un efecto y simula los dos estados. En Recursos puedes copiar consultas de Molang. Consulta la [guía de configuración](LEEME.md#configuración-del-addon).
+
+**Para actualizar desde la beta 9**, guarda los archivos y haz una copia de cada proyecto. Instala la APK firmada sobre la app existente sin desinstalarla. El evento de cambio requiere una versión beta compatible de Script API. El editor conserva los experimentos y las versiones de tus dependencias.
+
 ## Beta 9 · Sugerencias de componentes
 
-**Conserva la beta 8 instalada.** La beta 9 tiene otra firma y otro identificador de aplicación (`app.ime.bridgemobile`). Android la instala junto a la beta 8 como **Bridge Mobile 9**. Cada aplicación conserva sus propios proyectos y ajustes.
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Bridge Mobile 10. Las betas 9 y 10 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -82,6 +90,7 @@ Con la gema en la mano, pulsa **Agacharse** en Minecraft para recibir 30 segundo
 | Receta | Mesa de 3 × 3, con patrón o sin él, ingredientes y cantidad resultante |
 | Gólem | Seis materiales, vida, desplazamiento y animación al caminar |
 | Evento | Siete formas de activación, condiciones, efectos, mensajes, recompensas, variables, esperas y repeticiones |
+| Configuración del addon | Controles de comportamiento y recursos, traducciones y vista previa |
 
 El taller permite editar y duplicar las creaciones guardadas en el dispositivo. **Revisar** comprueba manifiestos, UUID, dependencias y algunas incompatibilidades en bloques, objetos y entidades. **IDs** busca entre 3.448 entradas del catálogo incluido. **Datos** permite actualizar ese catálogo desde las muestras de Mojang y cambiar el idioma de la app.
 
@@ -89,7 +98,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Bridge Mobile 9**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Bridge Mobile 10**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

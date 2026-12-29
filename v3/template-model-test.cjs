@@ -1,7 +1,7 @@
 // IMe · Bridge Mobile · GPL-3.0
 'use strict';
 const assert=require('node:assert/strict');
-for(const file of ['blocks','entity','events','flow-engine','flow-model','recipes','pixel-art','creation-files','template-model'])
+for(const file of ['pack-rules','blocks','entity','events','flow-engine','flow-model','recipes','pixel-art','creation-files','template-model'])
  require('../app/assets/'+file+'.js');
 const T=MobileTemplateModel;
 const clone=FlowModel.clone;
@@ -100,6 +100,7 @@ for(const type of Object.keys(FlowModel.titles)){
  if(['event','repeat','call'].includes(type))continue;
  const flow={v:1,nodes:[{id:'n1',type:'event',event:'break',next:'n2'},
   {...FlowModel.newStep(type),id:'n2',next:'n3'},{id:'n3',type:'xp',amount:2}]};
+ if(MobileFlowEngine.usesSetting(flow.nodes[1]))flow.nodes[1].setting='example:enabled';
  FlowModel.arrange(flow);
  roundTrip(T.create('script',{name:'Evento',flow}));
 }

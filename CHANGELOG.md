@@ -1,0 +1,25 @@
+# Bridge Mobile changelog
+
+## 2.7.54-beta10 · Add-on settings and Manifest V3
+
+**IMe** · Creator and developer
+**Hirxs** · Developer
+
+- Design behavior or resource pack settings in **Create → Add-on settings**. Add a label, toggle, slider, dropdown or multiselect. Drag to reorder, duplicate choices, undo edits and try values without running project code.
+- Review an optional V2 to V3 migration with the actual file contents. Keep UUIDs, custom fields and dependencies. Reverse the migration from a project backup while the affected files still match.
+- Edit game translations independently of the app language. Copy Molang expressions for resource packs. Choose a setting by name in a guided event or node graph and test either branch locally.
+- Try nine settings templates, save a private copy, move a template to another project and review community updates.
+- Get contextual completion and validation for manifest settings in tree and JSON editors while keeping existing V1/V2 projects editable.
+- Detect broken setting references in saved workshop events and drafts. The editor guards against changed files during review and rolls back failed writes.
+
+### Compatibility and installation
+
+Install the signed APK over Beta 9. Save open files and export a .brproject backup first. The new APK keeps the original application ID and signing identity. Beta 8 and older installations use another identity. Transfer their projects with .brproject and export personal templates separately.
+
+The reviewed editor target is 1.26.70. Multiselect needs 1.26.50 or later, and selection_text needs 1.26.60 or later. The guided event generator targets Server 2.12.0 for stable reads. The optional change signal requires a supported beta dependency and Beta APIs. It runs for each online player. No experiment is turned on by the editor. See [manifest rules](changes/MANIFEST.md) for preview caveats.
+
+Tests use simulated touch, picker and app storage in Chromium. Physical Android upgrade, keyboard, live gallery and Minecraft world behavior still require device checks.
+
+## 2.7.54-beta9
+
+Restored version-specific component suggestions for blocks, items and entities. Added fallback for newer numeric formats and preserved file versions during compatibility checks. Established the current Android application ID and signing identity. [Previous release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta9).

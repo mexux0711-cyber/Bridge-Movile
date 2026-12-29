@@ -5,7 +5,8 @@ const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const dir = process.argv[2] || 'app/assets';
-const pack = file => JSON.parse(execFileSync('unzip', ['-p', dir+'/packages.zip', 'packages/'+file+'.json'],
+const pack = file => JSON.parse(execFileSync(process.platform==='win32'?'tar.exe':'unzip',
+    [process.platform==='win32'?'-xOf':'-p', dir+'/packages.zip', 'packages/'+file+'.json'],
     {encoding:'utf8',maxBuffer:32*1024*1024}));
 const worker = fs.readFileSync(dir+'/assets/json.worker-f2d70086.js', 'utf8');
 const ctx = vm.createContext({self:{},console,setTimeout,clearTimeout,URL,TextEncoder,TextDecoder,

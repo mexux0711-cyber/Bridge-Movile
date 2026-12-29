@@ -8,9 +8,10 @@ const params={
  block:['texture','light','seconds','art'],
  entity:['texture','health','speed'],
  recipe:['mode','grid','result','count'],
- script:['flow']
+ script:['flow'],
+ settings:['pack','settings']
 };
-const kinds={item:'Objeto',block:'Bloque',entity:'Gólem',recipe:'Receta',script:'Evento'};
+const kinds={item:'Objeto',block:'Bloque',entity:'Gólem',recipe:'Receta',script:'Evento',settings:'Configuración del addon'};
 const keys=['format','id','version','kind','name','description','category','level','minVersion','author','license','credits','options','fields'];
 const reserved=['__proto__','prototype','constructor'];
 const fail=message=>{throw Error(message)};
@@ -51,7 +52,7 @@ function title(s){
  return s.trim();
 }
 function checkKind(kind){
- if(typeof kind!=='string'||!has(params,kind))fail(tr('Elige una plantilla de objeto, bloque, gólem, receta o evento.'));
+ if(typeof kind!=='string'||!has(params,kind))fail(tr('Elige un archivo de plantilla compatible con bridge Mobile.'));
 }
 function resource(id){
  if(typeof id!=='string'||!/^[a-z0-9_-][a-z0-9_.-]{0,127}:[a-z0-9_-][a-z0-9_.-]{0,127}$/.test(id)||id.includes('..'))
@@ -63,6 +64,7 @@ function step(n,node){
  if(typeof n.type!=='string'||!has(FlowModel.titles,n.type))fail(tr('El evento contiene un paso desconocido.'));
  const allowed=Object.keys(FlowModel.newStep(n.type));
  if(n.type==='call')allowed.push('key');
+ if(n.type==='event'&&n.event==='packSettingChange')allowed.push('setting','kind');
  const ports=node?MobileFlowEngine.ports(n):[];
  if(node)allowed.push('id','x','y',...ports);
  const copy={};
@@ -73,6 +75,10 @@ function step(n,node){
   copy[key]=value;
  }
  if(['item','give','block'].includes(n.type))resource(n.value);
+ if(MobileFlowEngine.usesSetting(n)){
+  text(n.setting,257,true);
+  if(n.type==='setting'&&has(n,'value'))text(n.value,256);
+ }
  if(has(n,'message'))text(n.message,130,true);
  return copy;
 }
@@ -86,11 +92,43 @@ function graph(flow){
   return {id:g.id,name:text(g.name,56,true),steps:list(g.steps,8,s=>step(s,false))};
  });
  MobileFlowEngine.validate(f);
+ const seen=new Map();
+ for(const n of MobileFlowEngine.settingNodes(f)){
+  if(seen.has(n.setting)&&seen.get(n.setting)!==n.kind)malformed();
+  seen.set(n.setting,n.kind);
+ }
  return f;
 }
-function options(kind,o){
+// Templates carry a list of controls, never an entire manifest or a language file.
+// Enforce the portable data boundaries before running the editor's version rules.
+function packSettings(o,version){
+ if(!PackRules.packs.includes(o.pack))malformed();
+ const settings=list(o.settings,PackRules.limits.settings,s=>{
+  record(s);
+  if(typeof s.type!=='string'||!has(PackRules.controls,s.type))malformed();
+  record(s,PackRules.controls[s.type].fields);
+  const out={};
+  for(const [key,v] of Object.entries(s)){
+   if(key==='options')out.options=list(v,PackRules.limits.options,x=>{
+    record(x,['name','text']);
+    return {name:text(x.name,256,true),text:text(x.text,1024,true)};
+   });
+   else if(key==='defaults')out.defaults=list(v,PackRules.limits.options,x=>text(x,256,true));
+   else if(typeof v==='string')out[key]=text(v,1024,!['text','selection_text'].includes(key));
+   else if(typeof v==='boolean'||Number.isFinite(v))out[key]=v;
+   else malformed();
+  }
+  return out;
+ });
+ if(!settings.length)fail(tr('Añade un control antes de guardar esta plantilla.'));
+ const issue=PackRules.validate(settings,{pack:o.pack,version}).find(x=>x.level==='error');
+ if(issue)fail(issue.field+' · '+issue.message);
+ return settings;
+}
+function options(kind,o,version){
  record(o,['name',...params[kind]]);
  const out={name:title(o.name)};
+ if(kind==='settings')return {...out,pack:o.pack,settings:packSettings(o,version)};
  for(const key of params[kind]){
   if(key==='art'&&!has(o,key))continue;
   if(key==='flow')out.flow=graph(o.flow);
@@ -121,7 +159,8 @@ function checkSize(s){
  if(s.length>MAX_BYTES||new TextEncoder().encode(s).length>MAX_BYTES)
   fail(tr('La plantilla supera el límite de 96 KiB.'));
 }
-function validate(t){
+function validate(t){return checkTemplate(t,false)}
+function checkTemplate(t,creating){
  record(t,keys);
  if(t.format!==FORMAT)fail(tr('Elige un archivo de plantilla compatible con bridge Mobile.'));
  checkKind(t.kind);
@@ -140,9 +179,27 @@ function validate(t){
  const clean={format:FORMAT,id:t.id,version:t.version,kind:t.kind,name:title(t.name),
   description:text(description,280),category:text(category,40,true).trim(),level,minVersion,
   author:text(author,64).trim(),license:text(license,80).trim(),credits:list(credits,16,c=>text(c,220,true).trim()),
-  options:options(t.kind,t.options),fields:quick};
+  options:options(t.kind,t.options,minVersion),fields:quick};
+ const required=minimum(clean.kind,clean.options);
+ if(!supportsMinimum(minVersion,required)){
+  if(!creating)malformed();
+  clean.minVersion=required;
+ }
  checkSize(JSON.stringify(clean));
  return clean;
+}
+function supportsMinimum(version,min){
+ const a=String(version||'').split('.').map(Number),b=min.split('.').map(Number);
+ if(a.length<3||!a.slice(0,3).every(Number.isInteger))return false;
+ for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]>b[i];
+ return true;
+}
+function minimum(kind,o){
+ const rows=kind==='settings'?o.settings:kind==='script'?
+  MobileFlowEngine.settingNodes(o.flow).map(n=>({type:n.kind})):[];
+ if(!rows.length)return MIN;
+ const required=PackRules.minimum(rows);
+ return supportsMinimum(MIN,required)?MIN:required;
 }
 function parse(raw){
  if(typeof raw!=='string')fail(tr('Elige un archivo de plantilla en formato JSON.'));
@@ -168,7 +225,7 @@ function create(kind,o,meta={}){
  const id=meta.id??(reserved.includes(auto)?kind+'_'+auto:auto);
  const t={format:FORMAT,id,version:meta.version??1,kind,name,options:src};
  for(const k of ['description','category','level','minVersion','author','license','credits','fields'])if(has(meta,k))t[k]=meta[k];
- return validate(t);
+ return checkTemplate(t,true);
 }
 function resources(kind,o,replace){
  if(kind==='recipe'){
@@ -191,13 +248,44 @@ function refs(t){
  });
  return Array.from(types,([id,kind])=>({id,kind}));
 }
+// A control may have the same ID as a material. Keep both sets of bindings separate.
+function settingRefs(t){
+ if(t.kind!=='script')return [];
+ const {flow}=validate(t).options;
+ const groups=new Map();
+ for(const n of MobileFlowEngine.settingNodes(flow)){
+  if(!groups.has(n.setting))groups.set(n.setting,{id:n.setting,kind:n.kind,nodes:[]});
+  const group=groups.get(n.setting);
+  group.nodes.push(n);
+ }
+ return [...groups.values()];
+}
 function materialize(t,settings={}){
- const {kind,options:o}=validate(t);
+ const {kind,options:o,minVersion}=validate(t);
  record(settings);
  const {name=o.name,namespace='taller',bindings={}}=settings;
  const cleanName=title(name), auto=CreationFiles.slug(cleanName)||kind;
  const slug=settings.slug??(CreationFiles.valid(auto)?auto:(kind+'_'+auto).slice(0,48));
  if(![namespace,slug].every(s=>typeof s==='string'&&CreationFiles.valid(s)))fail(tr('Revisa el prefijo y el identificador de tu nueva creación.'));
+ if(kind==='settings'){
+  // Preserve distinct names when controls from two namespaces have the same suffix.
+  const taken=new Set();
+  for(const s of o.settings){
+   if(!s.name)continue;
+   const prefix=namespace+':'+s.name.slice(s.name.indexOf(':')+1);
+   s.name=prefix;
+   for(let i=2;taken.has(s.name);i++)s.name=prefix+'_'+i;
+   taken.add(s.name);
+  }
+  return options(kind,{...o,name:cleanName},minVersion);
+ }
+ if(kind==='script'){
+  const map=record(settings.packBindings||{});
+  for(const n of MobileFlowEngine.settingNodes(o.flow)){
+   if(!has(map,n.setting)||!PackRules.id(map[n.setting]))fail(tr('Elige una configuración compatible del proyecto.'));
+   n.setting=map[n.setting];
+  }
+ }
  record(bindings);
  resources(kind,o,id=>{
   if(has(bindings,id))return resource(bindings[id]);
@@ -207,5 +295,5 @@ function materialize(t,settings={}){
  o.name=cleanName;
  return {...options(kind,o),namespace,slug,...(kind==='recipe'?{labels:{}}:{})};
 }
-globalThis.MobileTemplateModel={FORMAT,MAX_BYTES,create,validate,parse,refs,materialize};
+globalThis.MobileTemplateModel={FORMAT,MAX_BYTES,create,validate,parse,refs,settingRefs,materialize,supports:supportsMinimum};
 })();

@@ -23,6 +23,7 @@ const choices=obj=>Object.entries(obj).map(([id,label])=>({id,label}));
 const numeric=(min,max)=>Array.from({length:max-min+1},(_,i)=>({id:i+min,label:String(i+min)}));
 const normalized=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const tip=(n)=>({
+ packSettingChange:tr('API beta. Se activa una vez por jugador conectado cuando cambia la configuración elegida.'),
  use:tr('Se activa al usar con éxito un objeto, como una bola de nieve. Para una gema decorativa, elige «Al pulsar Agacharse» y añade una condición de objeto.'),
  sneak:tr('Cada pulsación cuenta una vez. Para una habilidad, añade la condición «Objeto en la mano».'),
  interact:tr('Cuenta la primera interacción válida con el bloque, por ejemplo al abrir un cofre.'),
@@ -119,6 +120,13 @@ function templates({main,el,button,pr,drafts,resume,discard,open,create}){
   }
   empty.hidden=groups.some(g=>!g.header.hidden);
  };
+ CreationFiles.settings(pr).then(settings=>{
+  const toggle=settings.find(s=>s.type==='toggle');
+  if(!toggle||!group.isConnected)return;
+  const action=row('test',tr('Habilidad con interruptor'),tr('Al usar un objeto, activa una habilidad si está permitido.'),
+   ()=>open('ability',{setting:toggle.name}),'test');
+  entry(action);group.insertBefore(action,empty);search.oninput();
+ }).catch(()=>{});
 
 }
 // Summarize the actual links, including shared destinations, without expanding loops.
@@ -151,6 +159,15 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  const state=cache.get(o);
  if(mode)state.mode=mode;
  const flow=o.flow, materials=assets(pr), names=materialNames(materials);
+ let controls=[];
+ const ready=CreationFiles.settings(pr).then(list=>{
+  controls=list;
+  for(const s of list){
+   names.set('setting:'+s.name,s.text||s.name);
+   if(Array.isArray(s.options))for(const item of s.options)if(item?.name)
+    names.set('option:'+s.name+':'+item.name,item.text||item.name);
+  }
+ },()=>{});
  const describe=n=>M.describe(flow,n,names);
  const by=id=>get(flow,id);
  const say=text=>status(text||'');
@@ -221,7 +238,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   }
  }
  function check(){
-  try{E.validate(flow);return true}
+  try{E.validate(flow);E.validateSettings(flow,controls);return true}
   catch(e){
    hide();
    const node=by(e.nodeId);
@@ -257,10 +274,12 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   if(parent.children.length===1)el(parent,'p',tr('No hay una salida compatible. Revisa los pasos de la repetición.'));
   button(parent,tr('Editar paso suelto'),()=>edit(head.id),'flat');
  }
- function test(){
+ async function test(){
+  if(E.settingNodes(flow).length)await ready;
+  if(shut)return;
   if(!check())return;
   const parent=sheet(tr('Probar evento'));
-  MobileFlowPreview.render({parent,flow,el,button,describe,close:hide});
+  MobileFlowPreview.render({parent,flow,el,button,describe,close:hide,pr,settings:controls});
  }
  function option(parent,ico,title,subtitle,fn,color='var(--active)'){
   const b=button(parent,'',fn,'flow-option');
@@ -366,6 +385,69 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  function triggerHint(n){
   return flow.nodes.some(x=>x.type==='block')?tr('Para elegir otros inicios, primero quita la condición «Tipo de bloque».'):tip(n);
  }
+ function chooseSetting(parent,n){
+  const box=el(parent,'div','','flow-setting');
+  ready.then(()=>{
+   if(!box.isConnected)return;
+   const list=controls.filter(s=>(n.type!=='readSetting'||['slider','toggle'].includes(s.type))&&
+    !PackRules.validate([s],{pack:'BP',format:3}).some(x=>x.level==='error'));
+   if(!list.length){
+    el(box,'p',n.type==='readSetting'?tr('Elige un interruptor o un valor numérico.'):tr('Elige una configuración del paquete de comportamiento.'),'warning');
+    el(box,'p',tr('Abre Configuración del addon y añade un ajuste al paquete de comportamiento con manifiesto v3.'),'flow-tip');
+    return;
+   }
+   function select(s){
+    n.setting=s.name;n.kind=s.type;
+    if(n.type==='setting'){
+     n.value=s.type==='toggle'?'on':s.type==='dropdown'?s.default:s.type==='multiselect'?(s.defaults?.[0]??s.options?.[0]?.name):'';
+     n.amount=s.type==='slider'?s.default:0;n.op='gte';
+    }
+   }
+   if(!n.setting)select(list[0]);
+   const options=list.map(s=>({id:s.name,label:(s.text||s.name)+(s.text?' · '+s.name:'')}));
+   if(!list.some(s=>s.name===n.setting&&s.type===n.kind))
+    options.unshift({id:'',label:tr('Elige una configuración del paquete de comportamiento.')});
+   const pick=combo(box,tr('Configuración del addon'),options,options[0].id?n.setting:'',id=>{
+    const selected=list.find(s=>s.name===id);
+    if(selected)select(selected);
+    draw();
+   });
+   if(!options[0].id)pick.options[0].disabled=true;
+   const details=el(box,'div','');
+   function draw(){
+    details.replaceChildren();
+    const s=list.find(s=>s.name===n.setting&&s.type===n.kind);
+    const problem=E.settingError(n,controls);
+    const warning=el(details,'p',problem,'warning');
+    warning.hidden=!problem;
+    const validate=()=>{
+     warning.textContent=E.settingError(n,controls);warning.hidden=!warning.textContent;
+    };
+    if(!s)return;
+    if(n.type==='event'){
+     el(details,'p',tr('Para detectar cambios necesitas las API beta y @minecraft/server ')+PackRules.script.change.join(' / ')+'.','flow-tip');
+    }else if(n.type==='readSetting'){
+     field(details,tr('Nombre de la variable'),n.key,v=>n.key=v.trim(),32).autocapitalize='none';
+     el(details,'p',tr('Guarda el valor al inicio del evento. Un interruptor vale 1 o 0.'),'flow-tip');
+    }else if(s.type==='toggle'){
+     combo(details,tr('¿Está activado?'),[{id:'on',label:tr('Sí')},{id:'off',label:tr('No')}],n.value,v=>n.value=v);
+    }else if(s.type==='slider'){
+     combo(details,tr('Operación'),choices({gte:tr('Mayor o igual a'),lte:tr('Menor o igual a'),eq:tr('Igual a')}),n.op,v=>n.op=v);
+     const number=field(details,tr('Valor')+' · '+s.min+' – '+s.max,n.amount,v=>{n.amount=v===''?NaN:Number(v);validate()},24);
+     number.type='number';number.min=s.min;number.max=s.max;number.step='any';number.inputMode='decimal';
+    }else{
+     const choices=Array.isArray(s.options)?s.options.filter(o=>o?.name).map(o=>({id:o.name,label:o.text||o.name})):[];
+     combo(details,s.type==='multiselect'?tr('Incluye la opción'):tr('Opción seleccionada'),choices,n.value,v=>{n.value=v;validate()});
+    }
+   }
+   draw();
+  });
+ }
+ function checkStep(n){
+  E.checkFields(n);
+  const problem=E.settingError(n,controls);
+  if(problem)throw Error(problem);
+ }
  function params(parent,n){
   const text=s=>el(parent,'p',s,'flow-tip');
   const select=(name,k,map)=>combo(parent,name,choices(map),n[k],v=>n[k]=v);
@@ -381,8 +463,15 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   }else switch(n.type){
   case 'event':{
    const sel=combo(parent,tr('Cuando ocurra…'),eventChoices(n),n.event,v=>n.event=v),hint=text(triggerHint(n));
-   sel.addEventListener('change',()=>hint.textContent=triggerHint(n));break;
+   const target=el(parent,'div','');
+   function redraw(){
+    hint.textContent=triggerHint(n);target.replaceChildren();
+    if(n.event==='packSettingChange')chooseSetting(target,n);
+    else{delete n.setting;delete n.kind}
+   }
+   sel.addEventListener('change',redraw);redraw();break;
   }
+  case 'setting':case 'readSetting':chooseSetting(parent,n);break;
   case 'message':case 'bar':field(parent,tr('Texto para el jugador'),n.message,v=>n.message=v,130);break;
   case 'xp':num(tr('Puntos por activación'),'amount',1,20);break;
   case 'health':num(tr('Vida igual o inferior a'),'amount',1,1000);text(tr('Dos puntos equivalen a un corazón.'));break;
@@ -488,11 +577,11 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const n=by(id), occupied=n[p];
   if(flow.nodes.length>=40){say(tr('Ya hay 40 nodos. Reúne acciones en una secuencia o elimina un paso para añadir otro.'));return}
   const inside=M.inLoop(flow,id,p);
-  const groups=[[tr('Acciones'),actions],[tr('Condiciones'),conditions],[tr('Tiempo y repetición'),inside?['wait']:['wait','repeat']]];
+  const groups=[[tr('Acciones'),[...actions,'readSetting']],[tr('Condiciones'),conditions],[tr('Tiempo y repetición'),inside?['wait']:['wait','repeat']]];
   const funcs=(flow.functions||[]).map(f=>({type:'call',key:f.id}));
   if(funcs.length)groups.unshift([tr('Mis secuencias'),funcs]);
   function place(payload,fn){
-   E.checkFields(payload);
+   checkStep(payload);
    let created;
    mutate(()=>{
     if(fn)(flow.functions??=[]).push(fn);
@@ -543,11 +632,12 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    return true;
   }catch(e){say(e.message);return false}
  }
- function edit(id){
+ function edit(id,eventChoice){
   const node=by(id),n=clone(node);
+  if(eventChoice)n.event=eventChoice;
   const title=n.type==='event'?tr('Cuándo se activa'):describe(n).title;
   const parent=sheet(title,()=>{
-   E.checkFields(n);
+   checkStep(n);
    mutate(()=>{M.update(flow,id,n)});paint();
   });
   guard(n);
@@ -569,12 +659,12 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   }
   const options=el(parent,'div','','flow-buttons');
   for(const p of ports(n))button(options,(node[p]?tr('Insertar'):tr('Añadir'))+' · '+portName(n,p),()=>{
-   try{E.checkFields(n);mutate(()=>M.update(flow,id,n));paint();add(id,p)}
+   try{checkStep(n);mutate(()=>M.update(flow,id,n));paint();add(id,p)}
    catch(e){overlay.querySelector('.flow-panel-error').textContent=e.message}
   },'flat');
   if(n.type!=='event'&&ports(n).length===1)button(options,tr('Duplicar paso'),()=>{
    try{
-    E.checkFields(n);
+    checkStep(n);
     const {id:ignore,x,y,next,...payload}=n;
     let copy;
     mutate(()=>{M.update(flow,id,n);copy=M.insert(flow,id,'next',payload);M.arrange(flow);resetView()});
@@ -604,10 +694,14 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    const d=describe(n);
    if(n===trigger){
     const event=combo(sectionEl,tr('Cuando ocurra…'),eventChoices(n),n.event,v=>{
-     mutate(()=>n.event=v);hint.textContent=triggerHint(n);
+     if(v==='packSettingChange'){event.value=n.event;edit(n.id,v);return}
+     mutate(()=>{n.event=v;delete n.setting;delete n.kind});
+     hint.textContent=triggerHint(n);
+     sectionEl.querySelector('.flow-trigger-setting')?.remove();
     });
     const hint=el(sectionEl,'p',triggerHint(n),'flow-tip');
     event.setAttribute('aria-label',tr('Cuando ocurra…'));
+    if(n.event==='packSettingChange')button(sectionEl,n.setting,()=>edit(n.id),'flat flow-trigger-setting');
    }else if(n===by(trigger.next)&&['bar','message','xp'].includes(n.type)){
     combo(sectionEl,tr('Haz lo siguiente'),MobileEvents.actions,n.type,type=>{
      mutate(()=>{
@@ -715,6 +809,8 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   if(wide)iconButton(dock,tr('Ordenar'),'organize',()=>{mutate(()=>M.arrange(flow));resetView();paint();canvas.fit()},true);
   else el(dock,'small',flow.nodes.length+(flow.nodes.length===1?tr(' nodo'):tr(' nodos')),'flow-status');
   reviewButton=button(dock,tr('Revisar cambios'),async()=>{
+   if(E.settingNodes(flow).length)await ready;
+   if(shut)return;
    if(!check())return;
    o.name=o.name.trim();
    if(!o.slug&&!state.manual)o.slug=autoId(o.name);

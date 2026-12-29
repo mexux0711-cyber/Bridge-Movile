@@ -158,6 +158,57 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
  }
  refs.forEach(picker);
 
+ // One binding per control, even if several conditions read it. The pack may
+ // use different option names or slider ranges in the destination project.
+ const packRefs=MobileTemplateModel.settingRefs(template),packBindings=Object.create(null);
+ let packOptions,packError='';
+ if(packRefs.length){
+  const panel=el(parent,'div','','card');
+  el(panel,'b',tr('Configuración del addon'));
+  const hint=el(panel,'small',tr('Leyendo los controles del proyecto…'));
+  const missing=tr('Crea y guarda un control compatible en el paquete de comportamiento.');
+  if(!pr)hint.textContent=packError=missing;
+  else CreationFiles.settings(pr).then(settings=>{
+   packOptions=settings;
+   hint.textContent=tr('Elige una configuración compatible del proyecto.');
+   for(const {id,kind,nodes} of packRefs){
+    const choices=settings.filter(s=>s.type===kind);
+    if(!choices.length){el(panel,'small',id+' · '+kind+' · '+missing,'warning');continue}
+    const selected=choices.some(s=>s.name===id)?id:'';
+    const label=id+' · '+kind;
+    const items=choices.map(s=>({id:s.name,label:(s.text||s.name)+' · '+s.name}));
+    combo(panel,label,[{id:'',label:tr('Elige una opción.')},...items],selected,choose);
+    const values=el(panel,'div','');
+    function choose(name){
+     packBindings[id]=name;
+     values.replaceChildren();
+     const s=choices.find(x=>x.name===name);
+     if(s)for(const original of nodes){
+      if(original.type!=='setting')continue;
+      const index=o.flow.nodes.findIndex(n=>n.id===original.id),node=o.flow.nodes[index];
+      const title=tr('paso ')+(index+1)+' · '+s.text;
+      if(kind==='slider'){
+       const input=field(values,title+' ('+s.min+'–'+s.max+')',String(node.amount),v=>{
+        node.amount=v===''?null:Number(v);changed();
+       });
+       Object.assign(input,{type:'number',inputMode:'decimal',min:s.min,max:s.max,step:'any'});
+      }else if(kind==='dropdown'||kind==='multiselect'){
+       const options=Array.isArray(s.options)?s.options.filter(x=>typeof x?.name==='string'):[];
+       const items=options.map(x=>({id:x.name,label:x.text||x.name}));
+       node.value=options.some(x=>x.name===original.value)?original.value:'';
+       combo(values,title+' · '+original.value,[{id:'',label:tr('Elige una opción.')},...items],node.value,v=>{
+        node.value=v;changed();
+       });
+      }
+     }
+     changed();
+    }
+    choose(selected);
+   }
+   changed();
+  }).catch(e=>{packError=hint.textContent=e.message||missing;changed()});
+ }
+
  const fields=controls(kind,o).filter(x=>template.fields.includes(x.id));
  for(const {id,target,key,where} of fields){
   let label=target.type==='bar'?tr('Texto sobre la barra'):labels[id];
@@ -196,8 +247,17 @@ function render({parent,t,pr,el,button,combo,field,check,catalog,included=false,
    if(max===1)throw Error(tr('Solo se puede fabricar una unidad de «')+name+tr('» por vez.'));
    throw Error(tr('Elige una cantidad entre 1 y ')+max+tr(' para fabricar «')+name+'».');
   }
+  if(packRefs.length){
+   if(packError||!packOptions)throw Error(packError||tr('Leyendo los controles del proyecto…'));
+   for(const n of MobileFlowEngine.settingNodes(o.flow)){
+    const setting=packBindings[n.setting];
+    if(!setting)throw Error(tr('Elige una configuración compatible del proyecto.'));
+    const error=MobileFlowEngine.settingError({...n,setting},packOptions);
+    if(error)throw Error(error);
+   }
+  }
   if(kind==='script')MobileFlowEngine.validate(o.flow);
-  return {template:FlowModel.clone(template),bindings:{...bindings}};
+  return {template:FlowModel.clone(template),bindings:{...bindings},packBindings:{...packBindings}};
  }
  return {read};
 }
