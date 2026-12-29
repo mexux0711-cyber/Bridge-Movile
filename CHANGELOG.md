@@ -1,5 +1,12 @@
 # Superior Bridge changelog
 
+## Android Beta 14 · Unreleased
+
+- Add [Minecraft Live Sync](quality/LIVE-SYNC.md) with explicit UUID matching, first-sync previews, incremental writes, recovery and a local history.
+- Compile saved project content in an isolated Dash worker. Support manual, on-save, project-refresh and watch triggers.
+- Add a persistent Android folder grant and Quick Deploy through a temporary read-only URI. Keep the original project manifest versions.
+- Connect reload guidance, Project Diagnostics and Content Log Analyzer. See [review results](quality/LIVE-RESULTS.md).
+
 ## 2.7.54-beta13 · Android `versionCode` 14 · 29 December 2026
 
 [Download the Beta 13 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk) · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Verification results](quality/RESULTS.md)

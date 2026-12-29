@@ -2,6 +2,10 @@
 
 IMe and hirxs maintain both projects. The approved [Android Beta 13 and Windows Beta 1 r4 builds](RELEASE.md) shipped on 29 December 2026. Keep the Android package, certificate, Windows profile, installation and workspace identifiers unchanged.
 
+## Live Sync follow-up · Android Beta 14
+
+Implementation and test procedures are tracked in [Live Sync](LIVE-SYNC.md), [Dash](compile.md) and [the review record](LIVE-RESULTS.md). The earlier public builds and their signed data channel remain separate.
+
 ## Baseline and scope
 
 - Starting points: Bridge-Movile 29a124b and Bridge-PC 8be05bd. Of 190 common tracked paths, 178 match byte for byte. Differences are documentation and the platform-specific type downloader. Both prepared package archives contain the same 584 entries, including 2,438 schema documents. Archive timestamps differ.

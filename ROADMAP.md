@@ -1,5 +1,10 @@
 # Superior Bridge roadmap
 
+## Minecraft Live Sync · Android Beta 14 review
+
+- [x] Add isolated Dash compilation, guarded writes and project-specific controls on both platforms.
+- [ ] Verify the device and in-game checks in [the test record](quality/LIVE-RESULTS.md) with a disposable world before relying on hot reload.
+
 ## Android Beta 13 · Released
 
 - [x] Correct the [versioned component rules](changes/BEDROCK.md) and test the packaged JSON worker and shared generation logic.

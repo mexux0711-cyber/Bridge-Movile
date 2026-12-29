@@ -1,5 +1,9 @@
 # Superior Bridge for Android · Creator guide
 
+## Testing a saved change in Minecraft · Android Beta 14 review
+
+Choose **Projects → Link to Minecraft**. Start with a spare world and a backup. Confirm each UUID, review the compiled files, then enable an automatic mode if desired. [Read the Live Sync guide](quality/LIVE-SYNC.md) before updating an existing pack.
+
 ## Checking a project before export · Android Beta 13
 
 Read the [release notes](quality/RELEASE.md) or [install the update](#install-or-update).

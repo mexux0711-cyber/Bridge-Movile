@@ -6,6 +6,10 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Minecraft Live Sync · Android Beta 14 review
+
+Open **Projects → Link to Minecraft** to preview the compiled packs. If the system picker blocks access to the game folder, use Quick Deploy and confirm the import inside Minecraft. [Guide](quality/LIVE-SYNC.md) · [Checks and limits](quality/LIVE-RESULTS.md). Public downloads below still point to the previous release.
+
 ## Android Beta 13
 
 **[Download the signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Windows x64](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
