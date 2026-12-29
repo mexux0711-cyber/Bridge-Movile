@@ -1,0 +1,182 @@
+[
+  {
+    "name": "@minecraft/server",
+    "version": "2.0.0",
+    "file": "server-2.0.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.0.0.tgz",
+    "integrity": "sha512-X2LmT82eO0oCjOFaFgg6zoGenAUSyrG+YvIbe7/FSPj9hpMt4BtOIs7axoQUUvMx2NNbq8uEsnQadMMrDDBmUA==",
+    "dts_sha256": "9d59690cdabd54010961974eb1856e80a9f636e8b5acd566d411827146e8e210"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.1.0",
+    "file": "server-2.1.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.1.0.tgz",
+    "integrity": "sha512-yT7MH47hqhJ3C208Y3g7bEo52aT5q9DZApxH5y3+qQ9voqazF35t3FeTd6aw2S7C07HA6yZOmNZ7p79b3PCJXg==",
+    "dts_sha256": "38e989f3f0371967c1df82a12d5f37a3832cbff3944e38be8bb51638ed0e771d"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.2.0",
+    "file": "server-2.2.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.2.0.tgz",
+    "integrity": "sha512-Tn+Sr7IK71LptVOumTSWWXpjYgCqgCCwB8BosnU1fUltJV3JsNTnRtQMHlzQwSDGwTF0P0HJFhDALoOMlG/j2Q==",
+    "dts_sha256": "629a81c05f9f62b7f23f07753a45a23c924935bb9312a1224b13a403afaf2c9b"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.3.0",
+    "file": "server-2.3.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.3.0.tgz",
+    "integrity": "sha512-2SXAjZPb67TRjVGVhSXST8ha9p9zrRw0LiCY6+Ul4RN62+j3BbeCMtvOlVLvZV/KjGJyw3fFxIw7SsTzi2szYw==",
+    "dts_sha256": "6b25fd6582cc6bf927b8705536ce47191be09de03d7bbaf324278dc6d18f2ab8"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.4.0",
+    "file": "server-2.4.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.4.0.tgz",
+    "integrity": "sha512-xd9dOWQ4RhPQBCt2aui9tp/GCnjvXpi6ZHVxaUr0SPDHfh/GkMRWnyf2Ud6D3pEThp/0giOEtHY1sx2HN9Qd+A==",
+    "dts_sha256": "4082c2cf2c99ea61966193105b9fd922d885f1893022a57e3c7f7766187943fd"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.5.0",
+    "file": "server-2.5.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.5.0.tgz",
+    "integrity": "sha512-fh+1lByNo5tav75Xz0StOjBLUnWEQabg4K+RV7B7acGjdO5YkPnpXa2vw1ABuppgLuiBb2+E5letoCAj89bUBQ==",
+    "dts_sha256": "300471a8bf01e736fc7bce4707fb16db558b6d2d5b0bc948b848335f7dbfb262"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.6.0",
+    "file": "server-2.6.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.6.0.tgz",
+    "integrity": "sha512-/l1gbUHcTl/3gb3cB7Ilb8pfW1QytoAc+iMXUPSzvv8cxGluf6M635jl29P8Bid3iVmUB9hWyCUZtRUVVlk5ew==",
+    "dts_sha256": "f374c5a30ca0fdaab78cc64499178a6065269567a5102d12a3f382fdcc003e18"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.7.0",
+    "file": "server-2.7.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.7.0.tgz",
+    "integrity": "sha512-2gI80wxSBQ/U6JvGVYVDlbbSOywU8WPy6b5lvfetkWCKU+c//7UdY6dDAU2DkKmR/DzxmPqyy7YAKXwGJduRWQ==",
+    "dts_sha256": "09349a6f6325aeb2b692656686af52b498d45dedc7e554a1bd11a877f946d4af"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.8.0",
+    "file": "server-2.8.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.8.0.tgz",
+    "integrity": "sha512-5VPlToP3IihUWrLHQJdNPSq++vPYnB+IZUVdO6kJ/VWVE29pN230f9SiCD28XU+Ujfh/EdjU3anktXG77pjWLA==",
+    "dts_sha256": "67594350fe4a579e41f8eabaf6a7208a96a55f49b951fc417e71c23365cd91bb"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.9.0",
+    "file": "server-2.9.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.9.0.tgz",
+    "integrity": "sha512-tzPwJbcXs4H3daAy5v0KldOMUwgSr4cc5x6TpEvsr3Jto9XtvsBcNUVLVdni5NEZCizQ0mzBwnLCXgxyYpR91A==",
+    "dts_sha256": "21abb5fe1b5d8a74e83c50267aa5eae4574699458c63114ca8be7a6c396ab9d2"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.10.0",
+    "file": "server-2.10.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.10.0.tgz",
+    "integrity": "sha512-d3t8upGn+q4veQdlT6glfllm5ws3gKmTkKhOiL/fkSuoovJVNfyQn76pXVTZm8HVkWYrC8fbKUjOKHWHU3Xmqw==",
+    "dts_sha256": "1b17763641d52e2e3dedb9d27fcf8b690f49ad39ce233df280e133462106c01d"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.11.0",
+    "file": "server-2.11.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.11.0.tgz",
+    "integrity": "sha512-w3iTWtltjahU95RSIkGXtFxf9gABY8OGMzruLq5A5WnLbrA2lwwsdA47ymXo0F4z290wuK8lOs9Emsv2yAg4Yg==",
+    "dts_sha256": "62d606f497f8a4272fcbe559428ee11d064137e5a731a8356aeb0fcff60fee51"
+  },
+  {
+    "name": "@minecraft/server",
+    "version": "2.12.0",
+    "file": "server-2.12.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server/-/server-2.12.0.tgz",
+    "integrity": "sha512-w2occc15UEZ0gA4ECQ21x2bC6IhZcr2oV3oG65IddrhfuYevu3jm3Ud1lOjPpadhHPU+KAhkcIz2ZVcNjlxMMQ==",
+    "dts_sha256": "b0e1b594f5efb8e5b4510b73b0ac73b4e255fc15f465092eaaaa4d9c241ae95d"
+  },
+  {
+    "name": "@minecraft/server-ui",
+    "version": "2.0.0",
+    "file": "server-ui-2.0.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server-ui/-/server-ui-2.0.0.tgz",
+    "integrity": "sha512-K1xFK1OEJSNfIgyRElaoxDTW/nbEqjBp1YnUdyPCs4kGDglwoXNyFz3wzMOkvT04CJXSifZGcTJeWda4C6OkXw==",
+    "dts_sha256": "02ad54bc74b07f656abe597427ca9b382dd0eb1afacf31a5bc92d0fc1defd531"
+  },
+  {
+    "name": "@minecraft/server-ui",
+    "version": "2.1.0",
+    "file": "server-ui-2.1.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server-ui/-/server-ui-2.1.0.tgz",
+    "integrity": "sha512-7zXyqK6HI62aH0RlfObLitBc7EldpoAH3AeC8JWOaI6CCNoCi2DG2U78ELdq+NrUIjvCE87Bix/I+hgXsQ5AdA==",
+    "dts_sha256": "ddfe0668f114f8c312c0f48e993074609dceae5bad76defdbea49b166ce5e97a"
+  },
+  {
+    "name": "@minecraft/server-ui",
+    "version": "2.2.0",
+    "file": "server-ui-2.2.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server-ui/-/server-ui-2.2.0.tgz",
+    "integrity": "sha512-jzFieMDz3Js5XP8K9IN7dnpf4lOnk8BzkkZP9pCzMURGsorJpJdNDssBvQ/tikcTYltvBUMRb5KTk0p0lA/ruA==",
+    "dts_sha256": "a16f068ec64c6b0da53b8dca038f00cc74c91c5adf0e4b16d15cc067888ce980"
+  },
+  {
+    "name": "@minecraft/server-ui",
+    "version": "2.3.0",
+    "file": "server-ui-2.3.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server-ui/-/server-ui-2.3.0.tgz",
+    "integrity": "sha512-ziMm+Vww85F8xblLh3TdeuH79axWvPoaFamhBmaTxQdvjs9CyytMsd0HSCwQNrAqVyJEohD9JqL40RxqSJnLiw==",
+    "dts_sha256": "e24eb079eb34c4e025e38268149ee033674d5318344a3aca75fb241b3f0b3704"
+  },
+  {
+    "name": "@minecraft/server-ui",
+    "version": "2.4.0",
+    "file": "server-ui-2.4.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/server-ui/-/server-ui-2.4.0.tgz",
+    "integrity": "sha512-URtni305a9z1yzTwwCDGluL+qHF5nyIESE1DkA/erdZE4p9bHqNyQf9REfGwvc/5yL9x2WlGmb+ip5xeoyXFaA==",
+    "dts_sha256": "fd4875748d354908855cc56c7ad3cfdef6ab2aa5ee1f1b2767f5c7c1f55fe9d1"
+  },
+  {
+    "name": "@minecraft/vanilla-data",
+    "version": "1.26.70",
+    "file": "vanilla-data-1.26.70.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/vanilla-data/-/vanilla-data-1.26.70.tgz",
+    "integrity": "sha512-LAAogBCLjHxLHzseAeZffEB8za5eK+vJ6V8H0g5hYjCsDi+9UQR/uFrt3azSMc5nUVEb/S/sqvGrHItNd6Q/xw==",
+    "dts_sha256": "ce2451913bd0c2f54592e58470a3336139cbe7c1c013bda076ef2224d0f762fb"
+  },
+  {
+    "name": "@minecraft/common",
+    "version": "1.3.0",
+    "file": "common-1.3.0.d.ts",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/@minecraft/common/-/common-1.3.0.tgz",
+    "integrity": "sha512-GLT8USFhvEyeTTFHZAgszbrnoT007hmXmK+aO4l+2A1up9/zwZ+4e8R8F0KcKrCWDjLEqkOJtPow0hQCcNJ++Q==",
+    "dts_sha256": "37c63f2e2880c1f37a8e78318433218a6dd390777f690a90e3073b1bdd82d96c"
+  }
+]
