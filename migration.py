@@ -1,49 +1,114 @@
-import os, zipfile
+"""Upgrade test using the two APK asset sets and one persistent Chromium profile."""
+import os
+import zipfile
 from playwright.sync_api import sync_playwright
-with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta3.apk') as old,zipfile.ZipFile('BridgeMobile-beta4.apk') as new:
- b=pw.chromium.launch(executable_path=os.path.abspath("chrome"),args=["--no-sandbox"])
- p=b.new_page(viewport={"width":390,"height":808},is_mobile=True,has_touch=True)
- p.set_default_timeout(17000)
- apk=old
- site="https://appassets.androidplatform.net/"
- def route(r):
-  u=r.request.url
-  if not u.startswith(site):return r.abort()
-  f='assets/'+(u[len(site):].split('?')[0] or 'index.html')
-  mime={'wasm':'application/wasm','js':'application/javascript','html':'text/html','css':'text/css','woff2':'font/woff2','svg':'image/svg+xml','json':'application/json'}.get(f.split('.')[-1],'application/octet-stream')
-  if f not in apk.namelist():return r.fulfill(status=404)
-  r.fulfill(body=apk.read(f),content_type=mime)
- p.route("**/*",route)
- p.goto(site+'index.html')
- p.get_by_text("New Project",exact=True).first.click()
- p.locator("input[type=text]").first.fill("Anterior")
- p.get_by_text("Create",exact=True).last.click()
- p.get_by_text('manifest.json',exact=True).first.wait_for()
- check="""async()=>{let a=(await import('/assets/main-eeb31a7b.js')).A.instance;return [a.project.name,a.project.config.get().targetVersion,await (await a.project.fileSystem.readFile('BP/manifest.json')).text(),(await a.dataLoader.readJSON('data/packages/minecraftBedrock/formatVersions.json')).currentStable]}"""
- p.evaluate("window.openWorkshop('Crear')")
- p.locator('.option').filter(has_text='Objeto').click()
- p.get_by_label('Nombre en el juego').fill('Amuleto')
- p.get_by_role('button',name='Revisar cambios',exact=True).click()
- p.get_by_role('button',name='Añadir al proyecto',exact=True).click()
- p.get_by_text('GUARDADO EN',exact=False).first.wait_for()
- before=p.evaluate(check)
- apk=new
- p.reload()
- p.get_by_text('manifest.json',exact=True).first.wait_for()
- after=p.evaluate(check)
- assert before[:3]==after[:3] and after[3]=='1.26.70'
- print('Beta 3 -> 4',before[:2],after[:2],before[3],after[3],'manifest unchanged')
- p.evaluate('window.openWorkshop()')
- p.get_by_text('Mis proyectos · 1',exact=True).wait_for()
- p.get_by_text('Revisar',exact=True).click()
- p.get_by_text('Sin problemas en las comprobaciones',exact=False).wait_for()
- print('Review in upgraded project OK')
- p.get_by_role('button',name='Crear',exact=True).click()
- p.locator('.rowTitle').filter(has_text='Amuleto').click()
- assert p.get_by_label('Nombre en el juego').input_value()=='Amuleto'
- p.get_by_label('Dibujar textura').check()
- p.get_by_role('button',name='Revisar cambios',exact=True).click()
- p.get_by_role('button',name='Guardar cambios',exact=True).click()
- p.get_by_text('GUARDADO EN',exact=False).first.wait_for()
- print('Beta 3 item reopened and updated with a custom beta 4 texture')
- b.close()
+
+SITE = 'https://appassets.androidplatform.net/'
+MIME = {'wasm':'application/wasm', 'js':'application/javascript', 'html':'text/html',
+        'css':'text/css', 'woff2':'font/woff2', 'svg':'image/svg+xml', 'json':'application/json'}
+CHECK = """async () => {
+  const a = (await import('/assets/main-eeb31a7b.js')).A.instance;
+  const project = a.project;
+  const read = async path => (await project.fileSystem.readFile(path)).text();
+  return {
+    name:project.name, target:project.config.get().targetVersion,
+    stable:(await a.dataLoader.readJSON('data/packages/minecraftBedrock/formatVersions.json')).currentStable,
+    bp:await read('BP/manifest.json'), rp:await read('RP/manifest.json'),
+    item:await read('BP/items/amuleto.json'), main:await read('BP/scripts/main.js'),
+    script:await read('BP/scripts/taller_saludo.js'), cards:CreationFiles.records(project)
+  };
+}"""
+
+with sync_playwright() as pw, zipfile.ZipFile('BridgeMobile-beta4.apk') as old, \
+        zipfile.ZipFile('BridgeMobile-beta5.apk') as new:
+    browser = pw.chromium.launch(executable_path=os.path.abspath('chrome'), args=['--no-sandbox'])
+    page = browser.new_page(viewport={'width':390, 'height':808}, is_mobile=True,
+                            has_touch=True, locale='es-ES')
+    page.set_default_timeout(17000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('dialog', lambda d: d.accept() if d.type == 'beforeunload' else d.dismiss())
+    apk = old
+
+    def route(request):
+        url = request.request.url
+        if not url.startswith(SITE):
+            return request.abort()
+        path = 'assets/' + (url[len(SITE):].split('?')[0] or 'index.html')
+        if path not in apk.namelist():
+            return request.fulfill(status=404)
+        return request.fulfill(body=apk.read(path),
+                               content_type=MIME.get(path.split('.')[-1], 'application/octet-stream'))
+
+    def tap(label):
+        page.get_by_role('button', name=label, exact=True).click()
+
+    def save(edit=False):
+        tap('Revisar cambios')
+        tap('Guardar cambios' if edit else 'Añadir al proyecto')
+        page.get_by_text('GUARDADO EN', exact=False).first.wait_for()
+
+    def reopen():
+        page.reload()
+        page.wait_for_function("typeof window.openWorkshop === 'function'")
+        page.evaluate("window.openWorkshop('Crear')")
+        page.get_by_text('Mis creaciones', exact=True).wait_for()
+        return page.evaluate(CHECK)
+
+    page.route('**/*', route)
+    page.goto(SITE+'index.html')
+    page.get_by_text('Nuevo proyecto', exact=True).first.wait_for()
+    page.evaluate("window.openWorkshop('Crear')")
+    tap('Inicio rápido')
+    page.get_by_label('Nombre del proyecto').fill('Anterior')
+    tap('Crear proyecto')
+    page.locator('.option').filter(has_text='Objeto').click()
+    page.get_by_label('Nombre en el juego').fill('Amuleto')
+    save()
+    tap('Crear otra cosa')
+    page.locator('.option').filter(has_text='Evento').click()
+    page.get_by_label('Nombre del evento').fill('Saludo')
+    page.get_by_label('Texto para el jugador').fill('Hola desde la beta 4')
+    save()
+    before = page.evaluate(CHECK)
+    assert before['name']=='Anterior' and before['target']==before['stable']=='1.26.70'
+    assert before['main'].count('import "./taller_saludo.js";')==1
+    assert 'Hola desde la beta 4' in before['script']
+    assert len(before['cards'])==2 and all('flow' not in r['options'] for r in before['cards'])
+
+    # Only the APK changes. The origin, project files and local storage stay the same.
+    apk = new
+    assert reopen()==before, 'Opening the project must leave both packs and old cards untouched.'
+    print('Beta 4 -> 5 preserved both manifests, target, item, event, imports and cards.')
+    tap('Revisar')
+    page.get_by_text('Sin problemas en las comprobaciones', exact=False).wait_for()
+    tap('Crear')
+    page.locator('.rowTitle').filter(has_text='Amuleto').click()
+    assert page.get_by_label('Nombre en el juego').input_value()=='Amuleto'
+    tap('Crear')
+    page.locator('.rowTitle').filter(has_text='Saludo').click()
+    assert page.get_by_label('Texto para el jugador').input_value()=='Hola desde la beta 4'
+    tap('Nodos')
+    assert page.locator('.fc-node').count()==2
+    tap('Añadir después de Enviar mensaje')
+    page.locator('.flow-option').filter(has_text='Dar experiencia').click()
+    page.get_by_label('Puntos por activación').select_option('7')
+    tap('Listo')
+    assert page.locator('.fc-node').count()==3
+    save(edit=True)
+
+    after = page.evaluate(CHECK)
+    for key in ['name','target','stable','bp','rp','item','main']:
+        assert after[key]==before[key], key
+    assert after['main'].count('taller_saludo.js')==1
+    assert 'Hola desde la beta 4' in after['script'] and 'player.addExperience(7)' in after['script']
+    assert len(after['cards'])==2
+    script = next(r['options'] for r in after['cards'] if r['kind']=='script')
+    assert script['slug']=='saludo' and len(script['flow']['nodes'])==3
+    assert reopen()==after
+    page.locator('.rowTitle').filter(has_text='Saludo').click()
+    tap('Nodos')
+    assert page.locator('.fc-node').count()==3
+    assert not errors, errors
+    print('Old event upgraded to three nodes, saved and reopened with one import.')
+    browser.close()

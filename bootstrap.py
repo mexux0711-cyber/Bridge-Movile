@@ -1,4 +1,4 @@
-"""Prepare the pinned inputs for Bridge Mobile beta 4. Run from the repository root."""
+"""Prepare the pinned inputs for Bridge Mobile beta 5. Run from the repository root."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import hashlib

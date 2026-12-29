@@ -1,18 +1,94 @@
-# Bridge Mobile 2.7.54 beta 4
+# Bridge Mobile 2.7.54 beta 5
 
-Adaptación Android no oficial por IMe. GPL v3. El proyecto se basa en [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54). Consulta los [créditos y licencias](NOTICE.md). Los recursos compilados de https://editor.bridge-core.app se incluyen localmente. El arranque usa android.js, sin registro del service worker ni la fuente externa. El motor de la interfaz es Android System WebView. La capa Android está en Java. El Taller usa JavaScript y las API internas de bridge.
+Guía para crear add-ons de Minecraft Bedrock en Android. Adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) por **IMe**. [GPL v3](LICENSE) · [Créditos y licencias](NOTICE.md)
 
-## Uso
+## Instalar o actualizar
 
-Android 8 o superior con WebView moderno. Instala el APK y abre Bridge Mobile. Pulsa **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. Si vienes de la beta 3 publicada por IMe, guarda una copia de cada proyecto y actualiza sobre la instalación existente. Para configurar el proyecto con las opciones avanzadas de bridge usa Proyectos → Nuevo proyecto. El objetivo predeterminado es 1.26.70. No se cambia la versión de los proyectos existentes al abrirlos. Para importar usa los controles de bridge y el selector de Android. La app tiene almacenamiento privado, separado del navegador. Para guardar una exportación pulsa el aviso de descarga de bridge y elige el destino. El envío de archivos blob admite hasta 512 MiB y depende de la memoria libre. Haz copias fuera de la app antes de borrar datos o desinstalar. Extensiones y servicios remotos pueden requerir Internet.
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga la APK en **Assets** de la [beta 5 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta5).
 
-Atajos envía Ctrl+S, Ctrl+Z, Ctrl+Y, Ctrl+F y Esc al control activo. Ampliar oculta la barra y Atrás la recupera. Archivo abre un editor Android independiente. Abre un único archivo UTF-8 de hasta 2 MiB. Guardar sobrescribe el archivo elegido y Guardar como crea una copia. Prueba primero con copias. El borrador privado se guarda tras una pausa al escribir y al salir a segundo plano. Al recuperarlo elige Guardar como. JSON comprueba sintaxis y admite comentarios, sin verificar esquemas de Minecraft.
+**Si vienes de la beta 4 pública de IMe**, guarda las pestañas abiertas y pulsa **Crear → Proyectos → Guardar copia .brproject** en cada proyecto. Elige una carpeta fuera de la app. Instala la beta 5 sobre la versión actual sin desinstalarla. Las fichas de eventos de la beta 4 se pueden abrir en el nuevo editor.
 
-## Empieza con una gema y su receta
+Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 
-1. Pulsa **Crear → Seguir un ejemplo · Gema lunar → Crear proyecto**. Si ya tienes otro proyecto abierto, pulsa **Crear → Inicio rápido → Usar un ejemplo**. Pon un nombre diferente si ya guardaste el ejemplo.
+## Tu primera habilidad
+
+Vas a darle visión nocturna al jugador cuando pulse **Agacharse** con la Gema lunar en la mano. Si sostiene otro objeto, el evento termina sin aplicar el efecto.
+
+1. Toca **Crear → Seguir un ejemplo · Gema lunar → Crear proyecto**. Si tienes otro proyecto abierto, usa **Crear → Inicio rápido → Usar un ejemplo**, elige un nombre nuevo y pulsa **Crear proyecto**.
+2. Personaliza la gema si quieres. Toca **Revisar cambios → Añadir al proyecto**. Pulsa **Copiar comando** para conseguirla después en el juego.
+3. Toca **Crear habilidad para Gema lunar**. Verás tres pasos conectados. **Cuando** detecta la pulsación, **Objeto en la mano** comprueba la gema y **Aplicar efecto** concede visión nocturna durante 30 segundos. Toca el efecto para cambiar su duración y confirma con **Listo**.
+4. Pulsa **Probar**. Elige **Sí** para seguir el camino que activa el efecto. Toca **Sí · Cambiar** y elige **No** para probar la otra salida. Pulsa **Volver al editor**.
+5. Pulsa **Revisar cambios → Añadir al proyecto**. Si el proyecto necesita activar los scripts, revisa los cambios propuestos y usa **Activar y añadir evento**.
+6. Pulsa **Exportar .mcaddon**. Cuando aparezca el aviso de descarga, elige dónde guardarlo. Abre el archivo en Minecraft y activa ambos paquetes en un mundo de prueba con trucos. Pega el comando en el chat, selecciona la gema en la barra y pulsa **Agacharse**.
+
+Para probar la habilidad con un objeto ya creado, entra en **Crear → Nodos → Visión nocturna**. La plantilla propone el último objeto guardado en el taller o un fragmento de amatista. Toca **Objeto en la mano**, busca otro por su nombre y confirma con **Listo**.
+
+## Cómo editar los eventos
+
+**Crear → Evento** abre un formulario con una bienvenida de ejemplo. **Crear → Nodos → Nuevo evento** empieza con un solo nodo. Alterna entre **Guiado** y **Nodos** mientras trabajas. Ambas vistas editan el mismo evento. Abre **Nodos → Mis eventos** para retomar un evento guardado. Si sales de un evento nuevo, puedes volver a él en **Borradores de esta sesión**. Guárdalo antes de cerrar la aplicación. La copia del proyecto solo incluye fichas guardadas.
+
+| Quiero… | Cómo hacerlo |
+| --- | --- |
+| Cambiar cuándo se activa | Toca **Cuando** o elige **Cuando ocurra…** en la vista guiada. |
+| Añadir un paso | Pulsa **+** en una salida libre. Busca una acción, condición o espera y confirma con **Listo**. |
+| Insertar entre dos pasos | Abre el nodo anterior y pulsa **Insertar** en la salida correspondiente. |
+| Conectar dos nodos | Toca la salida del primero y la entrada del segundo, o arrastra el cable. Cada salida admite un destino. Varias ramas pueden llegar al mismo paso. |
+| Quitar un enlace | Toca la salida ocupada y selecciona **Desconectar** o **Quitar**. También puedes elegir **Terminar aquí** en **Conexiones**. |
+| Moverme por el lienzo | Arrastra el fondo para desplazarte. Usa dos dedos para cambiar el zoom. Arrastra un nodo para moverlo y pulsa **Ordenar** para distribuirlos de arriba abajo. |
+| Corregir un cambio | Usa **Deshacer** o **Rehacer**. Si aparece **Pasos sin conectar**, vuelve a enlazarlos o elimina los que ya no necesitas. |
+| Ver el código | Pulsa **Revisar cambios → Ver archivos**. Si solo cambiaste la posición de los nodos, el taller puede guardar la ficha sin modificar el código. |
+
+**Probar** recorre las conexiones y muestra el orden de los pasos, las vueltas y el tiempo acumulado. Tú eliges las respuestas de cada condición. Las esperas se suman al instante. La simulación no lee el inventario ni calcula el estado real del jugador. Para comprobar que los objetos, sonidos y efectos funcionan, exporta el add-on y pruébalo en Minecraft.
+
+### Elige una plantilla
+
+| Plantilla | Qué hace |
+| --- | --- |
+| Visión nocturna | Al pulsar **Agacharse** con el objeto elegido, aplica el efecto. |
+| Habilidad con recarga | Comprueba el objeto y permite activar la habilidad cada 30 segundos por jugador. Mientras se recarga, muestra un aviso. |
+| Rescate | Al recibir daño con seis puntos de vida o menos, da regeneración durante cinco segundos. Si queda más vida, muestra un aviso. |
+| Premio al minar | Da cinco puntos de experiencia al romper piedra. También puedes guardar un bloque propio y tocar **Crear evento al romper** para usarlo en lugar de la piedra. |
+| Corazones | Al pulsar **Agacharse**, crea una partícula de corazón tres veces con pausas de un segundo. |
+| Bienvenida | Al entrar al mundo, envía un saludo y reproduce un sonido. No se repite al reaparecer. |
+
+### Cómo elegir el inicio y las condiciones
+
+Puedes empezar al entrar al mundo, romper un bloque, pulsar **Agacharse**, interactuar con un bloque, golpear a una criatura o jugador, recibir daño o usar un objeto. **Al usar un objeto** requiere una acción de uso efectiva, como lanzar una bola de nieve. Para una gema decorativa, elige **Al pulsar Agacharse** y comprueba **Objeto en la mano**.
+
+Una condición abre dos caminos. **Sí** se sigue cuando se cumple y **No** cuando falla. Puedes dejar una salida libre para terminar en ese punto. **Tipo de bloque** solo está disponible al romper un bloque o interactuar con él. Para una interacción, cuenta la primera activación válida, como abrir un cofre.
+
+También puedes comprobar la vida, la hora nocturna, una etiqueta, si el jugador está agachado, el tiempo de recarga o una variable. **Cambiar variable** permite fijar, sumar, restar o multiplicar un valor. Cada jugador empieza en cero. Para compartir ese valor entre dos eventos del proyecto, usa el mismo prefijo y nombre de variable en ambos.
+
+### Reutilizar y repetir acciones
+
+En **Añadir un paso**, toca **Crear secuencia**. Escribe un nombre, por ejemplo `Premio`, y añade **Dar experiencia** y **Reproducir sonido**. Confirma con **Listo**. Ahora puedes añadir **Premio** desde **Mis secuencias** en otras ramas de ese evento. Editar la secuencia actualiza todos sus usos dentro del mismo evento.
+
+Usa **Esperar** para hacer una pausa y **Tiempo de recarga** para limitar la frecuencia de una habilidad. El tiempo de recarga empieza al seguir la salida **Sí**. Al salir el jugador del mundo se cancelan sus esperas y se reinician sus recargas.
+
+Para hacer varias vueltas, añade **Repetir**. Conecta los pasos que quieras repetir a la salida **Repetir** y deja que esa rama termine por sí sola. Conecta lo que debe ocurrir al final a la salida **Luego**. El editor rechaza los cables que vuelven a un paso anterior y las repeticiones dentro de otra repetición.
+
+### Límites del editor de eventos
+
+| Elemento | Límite |
+| --- | --- |
+| Evento | Un inicio y hasta 40 nodos conectados, con al menos una acción |
+| Secuencias | Hasta 8 por evento, cada una con 1 a 8 acciones sin esperas ni llamadas a otras secuencias |
+| Repetición | De 2 a 10 vueltas |
+| Espera y recarga | De 1 a 60 segundos por espera y de 1 a 3600 por recarga |
+| Efecto | De 1 a 600 segundos, niveles 1 a 5 |
+| Mensajes y experiencia | Hasta 130 caracteres por mensaje y de 1 a 20 puntos por recompensa |
+| Entrega de objetos | De 1 a 64 por acción y hasta 256 por activación |
+| Recorrido completo | Hasta 400 pasos y 10 minutos de espera acumulada por activación |
+
+Los eventos generan JavaScript para **`@minecraft/server` 2.12.0 estable**. Un proyecto importado necesita esa dependencia y un archivo de inicio `.js` directamente en la carpeta `scripts` del paquete de comportamiento. En proyectos sencillos con objetivo 1.26.70 el taller puede activar los scripts al guardar el primer evento. Conserva una copia antes de modificar los archivos a mano. El taller protege los cambios manuales cuando intentas guardar la ficha otra vez.
+
+## Dibuja una gema y prepara su receta
+
+Si ya te gusta la textura de tu gema, abre **Crear → Receta**, ponle nombre a la receta, selecciona **Cambiar resultado → Gema lunar** y pasa al punto 4.
+
+1. Si ya guardaste la gema, ábrela en **Crear → Mis creaciones**. Para empezar de cero, pulsa **Crear → Seguir un ejemplo · Gema lunar → Crear proyecto**.
 2. Activa **Dibujar textura** y elige un diseño. Toca un color y desliza el dedo sobre el dibujo. **Rellenar** cambia toda una zona del mismo color. **Tomar color** copia el color de un píxel. Usa **Deshacer** o **Rehacer** para corregir el dibujo.
-3. Pulsa **Revisar cambios → Añadir al proyecto → Crear receta para Gema lunar**. La receta de ejemplo lleva un fragmento de amatista en el centro y un lingote de hierro a cada lado, arriba y abajo.
+3. Pulsa **Revisar cambios** y elige **Añadir al proyecto** o **Guardar cambios**. Toca **Crear receta para Gema lunar**. La receta de ejemplo lleva un fragmento de amatista en el centro y cuatro lingotes de hierro, uno arriba, otro abajo y uno a cada lado.
 4. En **Cambiar ingrediente**, busca un material por su nombre. Toca una casilla para colocarlo. Toca otra vez el mismo material para quitarlo. Elige **Con patrón** para exigir esa forma o **Sin patrón** si solo importan los ingredientes y las cantidades.
 5. Elige cuántas gemas obtienes. Pulsa **Revisar cambios → Añadir al proyecto → Exportar .mcaddon**. Abre el archivo en Minecraft, activa los dos paquetes en un mundo nuevo y coloca los ingredientes en una mesa de trabajo.
 
@@ -30,23 +106,38 @@ La exportación del taller conserva la versión de los paquetes. Si ya has impor
 
 ## Qué puedes hacer
 
-- **Bloques** ofrece 12 materiales, luz y tiempo de rotura. **Objetos** ofrece 12 apariencias, brillo y tamaño de pila. Ambos permiten dibujar una textura propia y usan el formato 1.21.90.
+- **Bloque** ofrece 12 materiales, luz y tiempo de rotura. **Objeto** ofrece 12 apariencias, brillo y tamaño de pila. Ambos permiten dibujar una textura propia y usan el formato 1.21.90.
 - **Receta** permite elegir entre 42 materiales de Minecraft y los objetos y bloques disponibles en **Mis creaciones**. La cantidad del resultado respeta el límite de la pila.
 - **Gólem** crea una criatura pequeña con seis materiales, vida, velocidad, huevo de aparición y animación si camina. Usa un modelo propio, texturas vanilla y el idioma de respaldo en_US. Aparece por huevo o comando.
-- **Evento** conecta la entrada al mundo, la rotura de un bloque o el uso efectivo de un objeto con un mensaje, texto sobre la barra o puntos de experiencia. La acción se aplica cada vez que se activa el evento. Usa @minecraft/server 2.12.0 y una entrada JavaScript directa en scripts. En proyectos 1.26.70 sencillos sin módulo de script puedes activarlo al confirmar el primer evento. Revisa las dependencias si importaste un proyecto creado con otra versión.
-- Las plantillas se ofrecen para objetivos 1.21.130 en adelante. **Mis creaciones** permite editar o duplicar las últimas 100 fichas por proyecto. El taller incluye esas fichas y sus dibujos al guardar una copia .brproject desde la beta 4. Si un archivo generado se modificó manualmente, la edición guiada no lo sustituye. Guarda y cierra las pestañas que quieras actualizar.
+- **Evento** permite enviar mensajes, mostrar avisos sobre la barra de objetos, dar experiencia, aplicar efectos, entregar objetos, reproducir sonidos, crear partículas, modificar variables y añadir o quitar etiquetas.
+- Las plantillas se ofrecen para objetivos 1.21.130 en adelante. **Mis creaciones** permite editar o duplicar las últimas 100 fichas por proyecto. Guarda y cierra las pestañas que quieras actualizar.
 - **Revisar → Comprobar compatibilidad** busca algunos componentes de bloques y objetos obsoletos, identificadores repetidos y errores de lectura. Una advertencia requiere valorar el formato del archivo. Nunca migra esos archivos automáticamente.
 - **Idioma** añade español al selector de bridge y lo detecta en teléfonos configurados en español. También puedes activarlo en Crear → Datos → Usar bridge en español y volver a abrir la aplicación. Se incluyeron las 729 cadenas del catálogo original. Extensiones, contenido remoto, errores del compilador y ciertos textos internos pueden conservar su idioma de origen.
 
+## Copias y proyectos
+
+La app guarda los proyectos en almacenamiento privado, separado del navegador. Guarda y cierra las pestañas antes de cambiar de proyecto. Abre **Proyectos** para pasar de uno a otro. Usa nombres diferentes si quieres conservar dos versiones.
+
+- **Guardar copia .brproject** conserva los archivos guardados y excluye la carpeta `builds`. Desde la beta 4, las copias del taller incluyen hasta 100 fichas con sus dibujos. La beta 5 guarda también los nodos, sus posiciones y las secuencias. Las copias de la beta 3 solo incluían los archivos.
+- **Abrir copia .brproject** recupera las fichas compatibles cuyo archivo principal sigue coincidiendo con el generado. Al importar proyectos antiguos se omiten los ajustes y extensiones globales.
+- **Exportar .mcaddon** prepara los paquetes para jugar. Incluye los scripts generados y deja fuera las fichas editables. Conserva también tu copia `.brproject` si quieres seguir trabajando en los nodos.
+
+## Herramientas de Android
+
+**Atajos** envía Ctrl+S, Ctrl+Z, Ctrl+Y, Ctrl+F y Esc al control activo. **Ampliar** oculta la barra y **Atrás** la recupera. Usa el selector de Android para importar y guardar archivos. La transferencia de archivos desde el editor admite hasta 512 MiB y depende de la memoria libre.
+
+**Archivo** abre un editor independiente para un archivo UTF-8 de hasta 2 MiB. **Guardar** sobrescribe el archivo elegido y **Guardar como** crea una copia. El borrador privado se guarda tras una pausa al escribir y al salir a segundo plano. Al recuperarlo, elige **Guardar como**. **JSON** comprueba la sintaxis y admite comentarios, sin verificar los esquemas de Minecraft.
+
 ## Taller
 
-- **Proyectos** permite crear y alternar proyectos locales. Guarda los archivos abiertos antes de cambiar de proyecto. Los nombres duplicados se rechazan. Para conservar ambas versiones, usa nombres distintos. Guarda una copia .brproject fuera de la aplicación. La copia incluye archivos guardados y excluye la carpeta builds. Toca **Abrir copia .brproject** en el taller para restaurarla. El taller recupera fichas compatibles cuyo archivo principal sigue coincidiendo con el generado. Las copias de versiones anteriores solo incluían los archivos. La exportación .mcaddon para jugar excluye las fichas. Al importar proyectos antiguos se omiten los ajustes y extensiones globales.
 - **Revisar** examina los manifiestos guardados del proyecto, los UUID, las versiones, las referencias entre paquetes y la ruta del script inicial. Toca un archivo para abrirlo. El análisis es orientativo y no comprueba todas las reglas de Minecraft.
 - **IDs** busca por nombre en 3.448 entradas distribuidas en siete categorías. Un mismo identificador puede figurar en varias categorías. Toca una entrada para copiarla. Los resultados dependen del catálogo y no de la versión objetivo del proyecto.
 - **Datos** consulta la publicación estable más reciente de Mojang/bedrock-samples cuando pulsas Buscar actualización. Solo actualiza los datos del buscador. Descarga siete archivos JSON, valida las categorías y guarda la nueva versión localmente. Se puede restaurar la copia incluida. No descarga código ejecutable. El autocompletado, las plantillas y los esquemas se actualizan al compilar otra APK.
 - Para crear un proyecto con scripts activa Behavior Pack, usa 1.26.70 y deja desactivada la opción experimental de GameTest. Activa Script API estable para generar un módulo JavaScript, un archivo inicial BP/scripts/main.js y dependencias de @minecraft/server 2.12.0 y @minecraft/server-ui 2.4.0. El flujo experimental antiguo es independiente. Revisa script-update/SCRIPT-API.md para las versiones incluidas.
 
 ## Datos y límites
+
+La interfaz usa Android System WebView y una copia local de los recursos de [bridge.](https://editor.bridge-core.app). La capa de Android está en Java. El taller usa JavaScript y las API internas de bridge. Algunas extensiones y servicios remotos requieren Internet. Las pruebas automatizadas de esta beta cubren el editor en Chromium y la generación de scripts. Quedan pendientes las pruebas en un teléfono físico y en Minecraft.
 
 El paquete de esquemas base llega a 1.26.20. Las sugerencias para identificadores incluyen datos de 1.26.70. Elegir una versión objetivo no garantiza compatibilidad de todos los componentes ni modifica el compilador de bridge.
 

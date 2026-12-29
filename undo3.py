@@ -24,6 +24,7 @@ source+="""
  assert before==p.evaluate("async()=>(await fs.readFile('BP/manifest.json')).text()")
  print("undo and manifest activation OK")
  p.evaluate('''async()=>{await fs.writeJSON("BP/blocks/viejo.json",{"format_version":"1.26.70","minecraft:block":{description:{identifier:"prueba:antiguo"},components:{"minecraft:unit_cube":{}}}})}''')
+ go("Volver")
  go("Revisar")
  go("Comprobar compatibilidad")
  p.get_by_text("minecraft:unit_cube es antiguo",exact=False).wait_for()
