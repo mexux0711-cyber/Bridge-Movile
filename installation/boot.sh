@@ -10,6 +10,8 @@ yes | "$tools/sdkmanager" --channel=0 --install "emulator" "platform-tools" "$pk
 tail -c 480 build/sdk.log
 echo no | "$tools/avdmanager" create avd -n sbqa -k "$pkg" --device pixel
 mkdir -p build/evidence
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 adb start-server
 nohup "$ANDROID_HOME/emulator/emulator" -avd sbqa -port 5554 -no-window -no-metrics -no-snapshot -no-audio -no-boot-anim -gpu swiftshader -memory 2048 -cores 2 -accel on -camera-front none -camera-back none >build/emulator.log 2>&1 </dev/null &
 pid=$!
