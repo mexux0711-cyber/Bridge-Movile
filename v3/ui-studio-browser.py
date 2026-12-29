@@ -177,15 +177,48 @@ def exercise(browser, base, profile, dest):
         click('Code', ui.locator('.toolbar'))
         assert source.input_value().startswith('// keep this comment') and 'Reviewed' in source.input_value()
         click('Interfaces')
-        click('Resume draft')
+        # A separate design must not replace the unsaved import.
+        card(1)
+        click('Interfaces')
+        assert ui.locator('button[data-action="Resume draft"]').count() == 2
+        ui.locator('.banner').filter(has_text='inspect').locator('button[data-action="Resume draft"]').click()
         assert label.input_value() == 'Reviewed'
         check_save('RP/ui/inspect.json')
+        assert ui.locator('button[data-action="Resume draft"]').count() == 1
         card(0)
         if mobile:
             click('Library', ui.locator('.foot'))
         click('Progress bar', ui.locator('.library'))
         click('Code', ui.locator('.toolbar'))
         assert 'meter_2' in source.input_value()
+        # A full storage area cannot turn Close into silent data loss.
+        page.evaluate("""() => {
+          window.writeOriginal=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){
+            if(k.startsWith('superior.ui.draft.'))throw new DOMException('Full','QuotaExceededError');
+            return writeOriginal.call(this,k,v);
+          };
+        }""")
+        click('Close', ui.locator('.top'))
+        click('Cancel', ui.locator('.popup'))
+        assert 'meter_2' in source.input_value()
+        page.evaluate('() => {Storage.prototype.setItem=window.writeOriginal}')
+        click('Interfaces')
+        assert ui.locator('button[data-action="Resume draft"]').count() == 2
+        card(2)
+        click('Code', ui.locator('.toolbar'))
+        source.fill(source.input_value()+'\n// Keep this comment\n')
+        page.wait_for_function("""() => {
+          const root=document.querySelector('[data-ui-designer]').shadowRoot;
+          return root.querySelector('.status').textContent===SBUIStrings('Updated preview')
+        }""", timeout=30000)
+        click('Save')
+        review = ui.locator('.popup .pane')
+        review.wait_for()
+        paths = review.locator('summary').all_text_contents()
+        assert any('shop_2.js' in v for v in paths), paths
+        assert any('main.js' in v for v in paths), paths
+        assert '// Keep this comment' in review.text_content()
         assert not errors, errors
         print('Passed offline studio', profile, browser.version)
     except Exception:

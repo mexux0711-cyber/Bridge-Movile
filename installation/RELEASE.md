@@ -2,9 +2,9 @@
 
 **Universal APK** · Android 8 or later · versionCode 17 · IMe and Hirxs
 
-`SuperiorBridge-2.7.54-beta16.apk` · 16,664,327 bytes
+`SuperiorBridge-2.7.54-beta16.apk` · 16,668,423 bytes
 
-SHA-256 `61ed0b2693c773e91d764471318e34bad2ccf56071db236da6ff040cc5d57e6f`
+SHA-256 `90b451bf0bdd8550f64a5c58f5dfdc1314c8d801826ea9ddd8bb6936d9cdb1b5`
 
 ## UI Designer
 
