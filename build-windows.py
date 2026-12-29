@@ -3,8 +3,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,7 +13,6 @@ os.chdir(ROOT)
 TOOLS = Path('bin/win/android-15')
 WIN_URL = 'https://dl.google.com/android/repository/build-tools_r35_windows.zip'
 WIN_SHA256 = '5753c679a1b90bcf6fbc9945a2ce39dfb9e74f1df0831a1e1866ae5b594326f0'
-CERT = '2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b'
 run = lambda *args, **kw: subprocess.run(list(map(str,args)), check=True, **kw)
 
 
@@ -32,12 +29,12 @@ def obtain(path, url, sha256):
 
 
 def main():
-    if len(sys.argv)!=2 or sys.argv[1] not in ('--unsigned','--release'):
-        sys.exit('Use --unsigned or --release on Windows.')
-    release = sys.argv[1]=='--release'
+    if len(sys.argv)!=2 or sys.argv[1] not in ('--unsigned','--release','--local'):
+        sys.exit('Use --local, --unsigned or --release on Windows.')
+    mode = sys.argv[1][2:]
     password = os.environ.pop('KEY_PASS', None)
     key = Path(os.environ.pop('BRIDGE_KEYSTORE','')).resolve()
-    if release and (not key.is_file() or ROOT in key.parents):
+    if mode == "release" and (not key.is_file() or ROOT in key.parents):
         sys.exit('Set BRIDGE_KEYSTORE to the original keystore outside the repository.')
     if not __debug__:
         sys.exit('Keep Python assertions enabled.')
@@ -69,36 +66,22 @@ def main():
             '-d',classes,*sorted(Path('app').glob('*.java')))
         run(java,'-cp',TOOLS/'lib/d8.jar','com.android.tools.r8.D8','--min-api',26,
             '--lib','bin/api.jar','--output',dex,*sorted(classes.rglob('*.class')))
-        base,aligned,signed=(temp/f'{n}.apk' for n in ['base','aligned','signed'])
-        run(TOOLS/'aapt.exe','package','-f','-M','app/AndroidManifest.xml','-I','bin/api.jar',
+        base,aligned=temp/'base.apk',temp/'aligned.apk'
+        manifest=run(sys.executable,'installation/package.py','manifest',mode,capture_output=True,text=True).stdout.strip()
+        run(TOOLS/'aapt.exe','package','-f','-M',manifest,'-I','bin/api.jar',
             '-S','app/res','-A','app/assets','-F',base)
         with zipfile.ZipFile(base,'a',compression=zipfile.ZIP_DEFLATED) as apk:
             apk.write(dex/'classes.dex','classes.dex')
         align=TOOLS/'zipalign.exe'
         run(align,'-f','4',base,aligned)
         run(align,'-c','4',aligned)
-        if not release:
-            aligned.replace('build/aligned.apk')
-            print('Unsigned build ready at build/aligned.apk')
-            return
-        if password is None:
-            from getpass import getpass
-            password=getpass('Existing signing password: ')
-        signer=[java,'-jar',TOOLS/'lib/apksigner.jar']
-        run(*signer,'sign','--ks',key,'--ks-key-alias','mobile','--ks-pass','env:KEY_PASS',
-            '--out',signed,aligned,env={**os.environ,'KEY_PASS':password})
-        report=run(*signer,'verify','--verbose','--print-certs',signed,capture_output=True,text=True).stdout
-        if re.findall(r'^Signer #\d+ certificate SHA-256 digest: (\w+)',report,re.M)!=[CERT]:
-            sys.exit('Unexpected signing certificate')
-        for scheme in ('v2','v3'):
-            if not re.search('Verified using '+scheme+r' scheme .*: true',report):
-                sys.exit('Missing '+scheme+' signature')
-        run(align,'-c','4',signed)
-        info=run(TOOLS/'aapt.exe','dump','badging',signed,capture_output=True).stdout.decode('utf8')
-        if "package: name='app.ime.bridgemobile' versionCode='15' versionName='2.7.54-beta14'" not in info:
-            sys.exit('Unexpected package metadata')
-        print(report,info.splitlines()[0])
-        signed.replace('SuperiorBridge-beta14.apk')
+        aligned.replace('build/aligned.apk')
+        sign_env = os.environ.copy()
+        if mode == 'release':
+            sign_env['BRIDGE_KEYSTORE'] = str(key)
+            if password:
+                sign_env['KEY_PASS'] = password
+        run(sys.executable,'installation/package.py','finish',mode,'build/aligned.apk',env=sign_env)
 
 
 if __name__=='__main__':

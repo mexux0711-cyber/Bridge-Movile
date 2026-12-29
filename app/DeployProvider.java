@@ -15,7 +15,7 @@ import java.util.zip.ZipFile;
 /** A temporary, read-only URI grant for one generated .mcaddon in private cache. */
 public final class DeployProvider extends ContentProvider {
  private static final String GAME="com.mojang.minecraftpe", MIME="application/octet-stream";
- private static final String AUTHORITY="app.ime.bridgemobile.deploy";
+ private static String authority(Context c){return c.getPackageName()+".deploy";}
  private static final long LIFE=60L*60*1000;
  private static final String NAME="[a-zA-Z0-9_ -]{1,64}\\.mcaddon";
  private static final String KEY="[0-9a-f-]{36}\\.mcaddon";
@@ -36,7 +36,7 @@ public final class DeployProvider extends ContentProvider {
   String key=UUID.randomUUID().toString();
   File file=new File(dir,key+".mcaddon");
   PackFiles.require(!file.exists()&&temp.renameTo(file),"permission");
-  return new Uri.Builder().scheme("content").authority(AUTHORITY).appendPath(key).appendPath(name).build();
+  return new Uri.Builder().scheme("content").authority(authority(c)).appendPath(key).appendPath(name).build();
  }
  static boolean send(Main main,Uri uri){
   // Android accepts the handoff even if Minecraft later rejects an archive.
@@ -56,7 +56,7 @@ public final class DeployProvider extends ContentProvider {
  }
  private static File resolve(Context c,Uri uri)throws FileNotFoundException{
   List<String> parts=uri.getPathSegments();
-  if(!"content".equals(uri.getScheme())||!AUTHORITY.equals(uri.getAuthority())||parts.size()!=2
+  if(!"content".equals(uri.getScheme())||!authority(c).equals(uri.getAuthority())||parts.size()!=2
       ||!parts.get(1).matches(NAME)||!(parts.get(0)+".mcaddon").matches(KEY))
    throw new FileNotFoundException();
   File file=new File(folder(c),parts.get(0)+".mcaddon");

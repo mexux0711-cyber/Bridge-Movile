@@ -127,7 +127,8 @@ public class Main extends Activity {
   }
   if(Build.VERSION.SDK_INT>=30){
    int mask=WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-   window.getInsetsController().setSystemBarsAppearance(night?0:mask,mask);
+   WindowInsetsController controller=window.getInsetsController();
+   if(controller!=null)controller.setSystemBarsAppearance(night?0:mask,mask);
   }else{
    View decor=window.getDecorView();
    int mask=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -147,17 +148,257 @@ public class Main extends Activity {
    paint(this,root,dark);
   }
  }
+ // The recovery UI uses only platform widgets. It remains available even
+ // when no WebView provider can be constructed.
+ private static final int REPORT=5;
+ private static final String PAGE="https://"+HOST+"/index.html";
+ private final Handler timer=new Handler(Looper.getMainLooper());
+ private final Runnable timeout=()->{
+  if(web!=null&&!this.ready)showRecovery("STARTUP_TIMEOUT");
+ };
+ private SharedPreferences startup;
+ private Button create;
+ private AlertDialog panel;
+ private int mode,nextMode,generation;
+ private boolean foreground,ready,finished,low,suggestLow,started,accelerated;
+ private String failure="";
+ private long totalRam;
+ private void start(Bundle state){
+  startup=getSharedPreferences("bridge.startup",MODE_PRIVATE);
+  ActivityManager am=getSystemService(ActivityManager.class);
+  ActivityManager.MemoryInfo memory=new ActivityManager.MemoryInfo();
+  am.getMemoryInfo(memory);
+  totalRam=memory.totalMem;
+  suggestLow=Recovery.modest(am.isLowRamDevice(),totalRam);
+  low=startup.getBoolean("reduced",suggestLow);
+  mode=state==null?Recovery.NORMAL:state.getInt("nextBoot",Recovery.NORMAL);
+  nextMode=mode;
+  if(startup.getInt("attempts",0)>=2){
+   showRecovery("INTERRUPTED_STARTS");
+   return;
+  }
+  markStart();
+  try{startEditor(state);}
+  catch(RuntimeException|LinkageError error){lost("WEBVIEW_INIT "+error.getClass().getSimpleName());}
+ }
+ private void markStart(){
+  if(!started){
+   started=true;
+   startup.edit().putInt("attempts",startup.getInt("attempts",0)+1).apply();
+  }
+ }
+ private void clearStart(){
+  started=false;
+  startup.edit().remove("attempts").apply();
+ }
+ @Override protected void onSaveInstanceState(Bundle state){
+  state.putInt("nextBoot",nextMode);
+  super.onSaveInstanceState(state);
+ }
+ @Override protected void onResume(){
+  super.onResume();
+  foreground=true;
+  if(web!=null&&!ready){markStart();watch();}
+ }
+ @Override protected void onPause(){
+  foreground=false;
+  timer.removeCallbacksAndMessages(null);
+  generation++;
+  if(started)clearStart();
+  super.onPause();
+ }
+ private void watch(){
+  timer.removeCallbacksAndMessages(null);
+  int token=++generation;
+  if(!foreground||ready||web==null)return;
+  timer.postDelayed(timeout,low?Recovery.SLOW_TIMEOUT:Recovery.TIMEOUT);
+  if(finished)timer.post(()->probe(token));
+ }
+ private void probe(int token){
+  if(token!=generation||web==null||ready)return;
+  try{
+   web.evaluateJavascript(Recovery.PROBE,result->{
+    if(token!=generation||web==null||ready)return;
+    if("-1".equals(result)){showRecovery("EDITOR_START");return;}
+    if(!"1".equals(result)){timer.postDelayed(()->probe(token),750);return;}
+    web.postVisualStateCallback(token,new WebView.VisualStateCallback(){
+     @Override public void onComplete(long id){
+      if(id!=generation||web==null||ready)return;
+      timer.removeCallbacksAndMessages(null);
+      ready=true;failure="";clearStart();
+      create.setContentDescription(create.getText()+" · Superior Bridge ✓");
+      effects();
+      if(mode==Recovery.BACKUP)chooseProject();
+     }
+    });
+   });
+  }catch(RuntimeException e){showRecovery("EDITOR_PROBE");}
+ }
+ private void effects(){
+  if(web!=null&&finished)web.evaluateJavascript(low||mode!=Recovery.NORMAL?Recovery.REDUCE:Recovery.RESTORE,null);
+ }
+ private void releaseIdle(){
+  if(web!=null&&ready&&!export.active()&&!scripts.busy()&&!sync.busy())
+   web.evaluateJavascript(Recovery.TRIM,null);
+ }
+ @Override public void onTrimMemory(int level){
+  super.onTrimMemory(level);
+  if(level>=TRIM_MEMORY_BACKGROUND||level==TRIM_MEMORY_RUNNING_LOW||level==TRIM_MEMORY_RUNNING_CRITICAL||
+    (level==TRIM_MEMORY_UI_HIDDEN&&(low||mode!=Recovery.NORMAL)))releaseIdle();
+ }
+ private void disposeEditor(){
+  generation++;timer.removeCallbacksAndMessages(null);
+  scripts.destroy();sync.detach();export.cancel();chooser=null;
+  WebView old=web;
+  web=null;
+  if(old!=null){
+   root.removeView(old);
+   old.destroy();
+  }
+ }
+ private void lost(String code){
+  if(isDestroyed()||isFinishing())return;
+  disposeEditor();ready=false;finished=false;
+  root.removeAllViews();
+  showRecovery(code);
+ }
+ private void reboot(int next){
+  if(export.active()||sync.busy()||scripts.busy()||chooser!=null){occupied();return;}
+  Runnable restart=()->{
+   if(panel!=null)panel.dismiss();
+   clearStart();nextMode=next;
+   recreate();
+  };
+  if(web==null)restart.run();
+  else show(dialog(this,dark).setMessage(tr("Guarda los cambios antes de reiniciar. Se perderán los cambios sin guardar."))
+    .setNegativeButton(tr("Cerrar"),null).setPositiveButton(tr("Reiniciar editor"),(d,w)->restart.run()),dark);
+ }
+ private void chooseProject(){
+  if(!ready||web==null)return;
+  int token=generation;
+  web.evaluateJavascript(Recovery.PROJECTS,result->{
+   if(token!=generation||web==null)return;
+   try{
+    org.json.JSONArray rows=new org.json.JSONArray(result);
+    String[] names=new String[rows.length()];
+    for(int i=0;i<names.length;i++)names[i]=rows.getString(i);
+    if(names.length==0){note(tr("No se encontraron proyectos accesibles."));return;}
+    show(dialog(this,dark).setTitle(tr("Guardar copia .brproject")).setNegativeButton(tr("Cerrar"),null)
+     .setItems(names,(dialog,index)->{
+      if(web==null||token!=generation||export.active()||scripts.busy()||sync.busy()){occupied();return;}
+      note(tr("Preparando una copia de los archivos guardados…"));
+      web.evaluateJavascript(Recovery.backup(index),ok->{if(!"true".equals(ok))occupied();});
+     }),dark);
+   }catch(org.json.JSONException e){note(tr("No se encontraron proyectos accesibles."));}
+  });
+ }
+ private String diagnostics(){
+  String provider="unavailable",version="?";
+  try{
+   android.content.pm.PackageInfo info=WebView.getCurrentWebViewPackage();
+   if(info!=null)provider=info.packageName+" "+info.versionName;
+  }catch(RuntimeException|LinkageError e){provider=e.getClass().getSimpleName();}
+  try{version=getPackageManager().getPackageInfo(getPackageName(),0).versionName;}
+  catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
+  return "Superior Bridge "+version+"\nAndroid API "+Build.VERSION.SDK_INT+"\nWebView "+provider+
+   "\nRAM "+(totalRam>>20)+" MiB · heap "+(Runtime.getRuntime().maxMemory()>>20)+" MiB"+
+   "\nHW "+accelerated+" · reduced "+low+" · safe "+(mode!=Recovery.NORMAL)+
+   "\n"+(failure.isEmpty()?(ready?"READY":"STARTING"):failure);
+ }
+ private void saveReport(){
+  try{
+   startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+    .setType("text/plain").putExtra(Intent.EXTRA_TITLE,"Superior-Bridge-startup.txt"),REPORT);
+  }catch(RuntimeException e){note(tr("No se pudo abrir el selector"));}
+ }
+ private void writeReport(Uri uri){
+  if(uri==null||!"content".equals(uri.getScheme()))return;
+  String report=diagnostics();
+  new Thread(()->{
+   try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
+    if(out==null)throw new IOException();
+    out.write(report.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+   }catch(Exception e){note(tr("Error de guardado. Vuelve a exportar."));return;}
+   note(tr("Archivo exportado"));
+  },"Startup report").start();
+ }
+ private void option(LinearLayout box,String label,Runnable run){
+  Button b=new Button(this,null,android.R.attr.borderlessButtonStyle);
+  b.setAllCaps(false);b.setText(label);b.setTextColor(active(dark));
+  b.setMinHeight(dp(this,48));b.setOnClickListener(v->run.run());
+  box.addView(b,new LinearLayout.LayoutParams(-1,-2));
+ }
+ private TextView line(LinearLayout box,String label,int size){
+  TextView t=new TextView(this);
+  t.setTextSize(size);t.setText(label);t.setTextColor(label(dark));
+  int pad=dp(this,8);t.setPadding(pad,pad,pad,pad);
+  box.addView(t);
+  return t;
+ }
+ private void showRecovery(String code){
+  if(isFinishing()||isDestroyed())return;
+  if(!code.isEmpty()){
+   failure=code;
+   timer.removeCallbacks(timeout);
+  }
+  if(panel!=null)panel.dismiss();
+  ScrollView scroll=new ScrollView(this);
+  scroll.setBackgroundColor(background(dark));
+  LinearLayout box=new LinearLayout(this);
+  box.setOrientation(LinearLayout.VERTICAL);
+  int pad=dp(this,12);box.setPadding(pad,pad,pad,pad);
+  scroll.addView(box,new FrameLayout.LayoutParams(-1,-2));
+  TextView title=line(box,"Superior Bridge · "+tr("Recuperación"),21);
+  title.setTextColor(active(dark));title.setTypeface(Typeface.DEFAULT_BOLD);
+  title.setContentDescription("Superior Bridge · Recovery");
+  if(!failure.isEmpty())line(box,
+   failure.startsWith("RENDERER")?tr("Android cerró el editor o el proceso falló. Los cambios sin guardar pueden haberse perdido."):
+   failure.equals("STARTUP_TIMEOUT")?tr("El inicio tarda más de lo normal. Puedes cerrar este panel y seguir esperando."):
+   tr("No se pudo iniciar el editor. Comprueba si hay actualizaciones de WebView en tu dispositivo."),16);
+  TextView status=line(box,diagnostics(),14);
+  status.setTextIsSelectable(true);
+  option(box,tr("Comprobar WebView"),()->status.setText(diagnostics()));
+  option(box,tr("Exportar diagnóstico"),this::saveReport);
+  CheckBox reduced=new CheckBox(this);reduced.setText(tr("Reducir efectos y liberar la caché inactiva al salir"));
+  reduced.setTextColor(label(dark));reduced.setChecked(low);reduced.setMinHeight(dp(this,48));
+  reduced.setOnCheckedChangeListener((b,value)->{
+   low=value;startup.edit().putBoolean("reduced",low).apply();effects();status.setText(diagnostics());
+  });
+  box.addView(reduced);
+  option(box,tr("Reintentar inicio"),()->reboot(Recovery.NORMAL));
+  line(box,tr("El modo seguro omite la reapertura del proyecto y las pestañas. Recuperar crea una copia de los archivos guardados si WebView funciona."),15);
+  option(box,tr("Iniciar en modo seguro"),()->reboot(Recovery.SAFE));
+  option(box,tr("Recuperar proyectos"),()->{
+   if(ready){if(panel!=null)panel.dismiss();chooseProject();}
+   else reboot(Recovery.BACKUP);
+  });
+  option(box,tr("Restablecer solo los intentos de inicio"),()->{
+   clearStart();note(tr("Historial de inicio restablecido. Se conservaron los proyectos y ajustes."));
+  });
+  option(box,tr("Archivo"),()->startActivity(new Intent(this,TextEditor.class)));
+  if(web==null){
+   root.removeAllViews();root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
+   paint(this,root,dark);
+  }else{
+   panel=dialog(this,dark).setView(scroll).setPositiveButton(tr("Cerrar"),null).show();
+   panel.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(active(dark));
+  }
+ }
  public void onCreate(Bundle state){
   dark=currentDark(getResources().getConfiguration());
   setTheme(activityTheme(dark));
   super.onCreate(state);
   language=new Language(this);
   root=layout(this);
+  start(state);
+ }
+ private void startEditor(Bundle state){
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 14"))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 15"))
    .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
-  action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
+  create=action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
+  create.setActivated(true);
   syncIndicator=action(bar,"",()->web.evaluateJavascript("window.LiveSyncUI?.open()",null));
   syncIndicator.setMaxWidth(dp(this,168));
   syncIndicator.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -181,6 +422,7 @@ public class Main extends Activity {
    bar.setVisibility(View.GONE);
    note(tr("Pulsa Atrás para recuperar la barra"));
   });
+  action(bar,tr("Recuperación"),()->showRecovery(""));
   web=new WebView(this);
   root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
   paint(this,root,dark);
@@ -189,8 +431,28 @@ public class Main extends Activity {
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.addJavascriptInterface(export,"AndroidExport");
   web.setWebViewClient(new WebViewClient(){
-   public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){scripts.detach();sync.detach();indicateSync("");}
-   public void onPageFinished(WebView v,String url){scripts.attach(url);sync.attach(url);}
+   @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
+    if(v!=web)return;
+    scripts.detach();sync.detach();indicateSync("");
+    ready=false;finished=false;create.setContentDescription(null);watch();
+   }
+   @Override public void onPageFinished(WebView v,String url){
+    if(v!=web||!PAGE.equals(url)||finished)return;
+    finished=true;accelerated=v.isHardwareAccelerated();
+    try{scripts.attach(url);sync.attach(url);effects();watch();}
+    catch(RuntimeException e){showRecovery("EDITOR_PORTS "+e.getClass().getSimpleName());}
+   }
+   @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){
+    if(v==web)lost(detail.didCrash()?"RENDERER_CRASH":"RENDERER_KILLED");
+    return true;
+   }
+   @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){
+    if(v==web&&r.isForMainFrame())showRecovery("LOAD "+e.getErrorCode());
+   }
+   @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse response){
+    if(v==web&&(r.isForMainFrame()||("/"+Recovery.MODULE).equals(r.getUrl().getPath())))
+      showRecovery("EDITOR_ASSET "+response.getStatusCode());
+   }
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
     if(!r.isForMainFrame())return false;
     Uri u=r.getUrl();
@@ -200,7 +462,9 @@ public class Main extends Activity {
    public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
     Uri u=r.getUrl();
     if(!HOST.equals(u.getHost()))return null;
-    String p=u.getPath().substring(1);
+    String p=u.getPath();
+    if(p==null)return null;
+    if(p.startsWith("/"))p=p.substring(1);
     if(p.isEmpty())p="index.html";
     String ext=p.substring(p.lastIndexOf('.')+1);
     String mime=MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
@@ -215,7 +479,9 @@ public class Main extends Activity {
     }
     try{
      if(p.contains(".."))throw new IOException();
-     return new WebResourceResponse(mime==null?"application/octet-stream":mime,null,getAssets().open(p));
+     InputStream data=getAssets().open(p);
+     if(mode!=Recovery.NORMAL&&Recovery.MODULE.equals(p))data=Recovery.safeModule(data);
+     return new WebResourceResponse(mime==null?"application/octet-stream":mime,null,data);
     }catch(IOException e){return new WebResourceResponse("text/plain","UTF-8",404,"Missing",null,null);}
    }
   });
@@ -231,7 +497,7 @@ public class Main extends Activity {
   web.loadUrl("https://"+HOST+"/index.html");
   if(state==null)scripts.view(getIntent());
  }
- protected void onNewIntent(Intent intent){super.onNewIntent(intent);scripts.view(intent);}
+ protected void onNewIntent(Intent intent){super.onNewIntent(intent);if(web!=null)scripts.view(intent);}
  void shortcut(int key){
   web.requestFocus();
   long now=SystemClock.uptimeMillis();
@@ -240,12 +506,18 @@ public class Main extends Activity {
  }
  void external(Uri u){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){note(tr("No se pudo abrir el enlace"));}}
  public void onBackPressed(){
+  if(web==null){finish();return;}
   if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
   else web.evaluateJavascript("window.closeWorkshop?.() === true",handled->{if(!"true".equals(handled) && !isFinishing()) moveTaskToBack(true);});
  }
- protected void onDestroy(){scripts.destroy();sync.detach();web.destroy();super.onDestroy();}
+ protected void onDestroy(){
+  if(panel!=null)panel.dismiss();
+  disposeEditor();
+  super.onDestroy();
+ }
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
+  if(code==REPORT){if(result==RESULT_OK&&data!=null)writeReport(data.getData());return;}
   if(code==MinecraftTarget.PICK){sync.result(result,data);return;}
   if(code==ScriptDocuments.PICK){scripts.result(result,data);return;}
   if(code==1 && chooser!=null){
