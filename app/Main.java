@@ -17,6 +17,8 @@ import java.io.*;
 import java.util.*;
 
 public class Main extends Activity {
+ Language language;
+ String tr(String key){return language.text(key);}
  WebView web;
  LinearLayout root;
  Bar bar;
@@ -140,29 +142,31 @@ public class Main extends Activity {
   dark=currentDark(getResources().getConfiguration());
   setTheme(activityTheme(dark));
   super.onCreate(state);
+  language=new Language(this);
   root=layout(this);
   bar=new Bar(root);
-  action(bar,"Info",()->show(dialog(this,dark).setTitle("Bridge Mobile · beta 7")
-   .setMessage("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos, guardar los tuyos o consultar la comunidad. En Nodos, usa la lupa para encontrar pasos y Probar para simular una habilidad. Los borradores quedan en este dispositivo. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")
-   .setPositiveButton("Cerrar",null).setNeutralButton("Código original",(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
-  action(bar,"Crear",()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
-  action(bar,"Archivo",()->startActivity(new Intent(this,TextEditor.class)));
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Bridge Mobile · beta 8"))
+   .setMessage(tr("Adaptación no oficial de bridge. 2.7.54 por IMe. GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos, guardar los tuyos o consultar la comunidad. En Nodos, usa la lupa para encontrar pasos y Probar para simular una habilidad. Los borradores quedan en este dispositivo. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on. El taller también permite cambiar de proyecto, crear copias, revisar manifiestos y buscar IDs. Los proyectos se guardan dentro de esta app. Exporta una copia antes de desinstalar. Pulsa la notificación de exportación de bridge para guardar el archivo.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
+   .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
+  action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
+  action(bar,tr("Idioma"),()->web.evaluateJavascript("window.BridgeLocale?.open()",null));
+  action(bar,tr("Archivo"),()->startActivity(new Intent(this,TextEditor.class)));
   Bar keys=new Bar(root);keys.setVisibility(View.GONE);
-  shortcuts=action(bar,"Atajos",()->{
+  shortcuts=action(bar,tr("Atajos"),()->{
    boolean open=keys.getVisibility()==View.GONE;
    keys.setVisibility(open?View.VISIBLE:View.GONE);
    shortcuts.setSelected(open);
   });
-  action(keys,"Guardar",()->shortcut(KeyEvent.KEYCODE_S));
-  action(keys,"Deshacer",()->shortcut(KeyEvent.KEYCODE_Z));
-  action(keys,"Rehacer",()->shortcut(KeyEvent.KEYCODE_Y));
-  action(keys,"Buscar",()->shortcut(KeyEvent.KEYCODE_F));
-  action(keys,"Esc",()->shortcut(KeyEvent.KEYCODE_ESCAPE));
-  action(bar,"Ampliar",()->{
+  action(keys,tr("Guardar"),()->shortcut(KeyEvent.KEYCODE_S));
+  action(keys,tr("Deshacer"),()->shortcut(KeyEvent.KEYCODE_Z));
+  action(keys,tr("Rehacer"),()->shortcut(KeyEvent.KEYCODE_Y));
+  action(keys,tr("Buscar"),()->shortcut(KeyEvent.KEYCODE_F));
+  action(keys,tr("Esc"),()->shortcut(KeyEvent.KEYCODE_ESCAPE));
+  action(bar,tr("Ampliar"),()->{
    keys.setVisibility(View.GONE);
    shortcuts.setSelected(false);
    bar.setVisibility(View.GONE);
-   note("Pulsa Atrás para recuperar la barra");
+   note(tr("Pulsa Atrás para recuperar la barra"));
   });
   web=new WebView(this);
   root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
@@ -216,7 +220,7 @@ public class Main extends Activity {
   int modifiers=key==KeyEvent.KEYCODE_ESCAPE?0:KeyEvent.META_CTRL_ON|KeyEvent.META_CTRL_LEFT_ON;
   for(int action=0;action<2;action++)web.dispatchKeyEvent(new KeyEvent(now,now,action,key,0,modifiers));
  }
- void external(Uri u){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){note("No se pudo abrir el enlace");}}
+ void external(Uri u){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){note(tr("No se pudo abrir el enlace"));}}
  public void onBackPressed(){
   if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
   else web.evaluateJavascript("window.closeWorkshop?.() === true",handled->{if(!"true".equals(handled) && !isFinishing()) moveTaskToBack(true);});
@@ -240,15 +244,22 @@ public class Main extends Activity {
      try(InputStream in=new FileInputStream(export.file);OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
       byte[] buf=new byte[65536];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);
       out.flush();
-     }catch(Exception e){note("Error de guardado. Vuelve a exportar.");return;}
+     }catch(Exception e){note(tr("Error de guardado. Vuelve a exportar."));return;}
      finally{export.reset();}
-     note("Archivo exportado");
+     note(tr("Archivo exportado"));
     }).start();
    }else export.reset();
   }
  }
  public class Export {
   File file;OutputStream stream;String name;long remaining;
+  @JavascriptInterface public String preferredLanguage(){return language.preferred;}
+  @JavascriptInterface public String systemLanguage(){return language.system;}
+  @JavascriptInterface public synchronized boolean saveLanguage(String value){
+   if(file!=null||!language.save(value))return false;
+   runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())recreate();});
+   return true;
+  }
   @JavascriptInterface public void theme(boolean night){
    runOnUiThread(()->{
     if(isFinishing() || isDestroyed())return;
@@ -277,9 +288,9 @@ public class Main extends Activity {
    try{stream.close();stream=null;if(remaining!=0)throw new IOException();
     runOnUiThread(()->{
      try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE,name),2);}
-     catch(Exception e){reset();note("No se pudo abrir el selector");}
+     catch(Exception e){reset();note(tr("No se pudo abrir el selector"));}
     });
-   }catch(IOException e){reset();note("Exportación incompleta");}
+   }catch(IOException e){reset();note(tr("Exportación incompleta"));}
   }
   @JavascriptInterface public synchronized void cancel(){if(stream!=null)reset();}
   synchronized void reset(){if(stream!=null)try{stream.close();}catch(IOException ignored){}stream=null;if(file!=null)file.delete();file=null;}

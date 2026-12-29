@@ -5,10 +5,13 @@ final class JsonCheck {
  final String s;
  int p;
  static final Pattern atom=Pattern.compile("true|false|null|-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?");
- JsonCheck(String input){s=input;}
+ final java.util.function.UnaryOperator<String> tr;
+ JsonCheck(String input){this(input,message->message);}
+ JsonCheck(String input,java.util.function.UnaryOperator<String> translator){s=input;tr=translator;}
  char ch(){return p<s.length()?s.charAt(p):0;}
  boolean take(char c){if(ch()!=c)return false;p++;return true;}
- void fail(String message){throw new IllegalArgumentException(message);}
+ void fail(String message){fail(message,"");}
+ void fail(String message,String suffix){throw new IllegalArgumentException(tr.apply(message)+suffix);}
  void space(){
   for(;;){
    while(" \t\n\r".indexOf(ch())>=0)p++;
@@ -41,7 +44,7 @@ final class JsonCheck {
     value(level+1);space();
     if(take(close))return;
    }while(take(','));
-   fail("Se esperaba una coma o "+close);
+   fail("Se esperaba una coma o", " "+close);
   }
   Matcher m=atom.matcher(s).region(p,s.length());if(!m.lookingAt())fail("Se esperaba un valor");p=m.end();
  }
