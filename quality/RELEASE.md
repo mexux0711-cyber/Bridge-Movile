@@ -1,12 +1,12 @@
-# Superior Bridge · Bedrock reliability review
+# Superior Bridge · Bedrock reliability update
 
-[View nine screenshots from the packaged editors](https://github.com/mexux0711-cyber/Bridge-Movile/tree/review/bedrock-beta13/evidence/bedrock)
+[View nine screenshots from the packaged editors](https://github.com/mexux0711-cyber/Bridge-Movile/tree/9e0a85a286b29563adc8fdc63313ab15129b918a/evidence/bedrock)
 
 **Android 2.7.54 Beta 13** (version code 14) · **Windows x64 0.1.0 Beta 1 r4**
 
-Review candidates · 29 December 2026 · IMe and hirxs
+Pre-releases · 29 December 2026 · IMe and hirxs
 
-These builds are awaiting approval. The public Android beta and Windows downloads are unchanged.
+[Download the Android APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk) · [Android release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Windows installer and portable ZIP](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
 ## What changed
 
@@ -19,7 +19,7 @@ These builds are awaiting approval. The public Android beta and Windows download
 - The apps share one verified editor snapshot and work offline. A separately signed data channel supports small additions between app releases. Scheduled checks prepare review data. They cannot silently alter installed definitions.
 - Both platforms check project archive paths for collisions and unsafe names before transfer. The built-in artwork for newly generated packs now uses the red Superior Bridge icon. User artwork stays intact.
 
-## Before trying the candidate
+## Before updating
 
 Save your work. Export a **.brproject** backup and any private templates you need. Review a copy in a separate Minecraft world before updating a production pack. A game pack is not a substitute for an editable project backup.
 

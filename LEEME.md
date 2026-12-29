@@ -1,6 +1,6 @@
 # Superior Bridge para Android · Guía para creadores
 
-[**Android Beta 13 · 2.7.54-beta13 · Review candidate**](README.es.md) · [Project Diagnostics & Content Log Analyzer (EN)](quality/GUIDE.md)
+[**Android beta 13 · 2.7.54-beta13**](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Project Diagnostics & Content Log Analyzer (EN)](quality/GUIDE.md)
 
 [English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md) · [Configuración del addon](#configuración-del-addon) · [Importar y reparar scripts](#importar-y-reparar-scripts)
 
@@ -8,13 +8,13 @@ Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta ada
 
 ## Instalar o actualizar
 
-**Superior Bridge 2.7.54 beta 12** (`versionCode` 13) actualiza Bridge Mobile con un nuevo nombre, un icono y detalles en rojo. Tus proyectos y copias de seguridad mantienen su formato.
+**Superior Bridge 2.7.54 beta 13** (`versionCode` 14) incorpora comprobaciones de componentes de Bedrock y scripts. Tus proyectos y copias de seguridad mantienen su formato.
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga [`SuperiorBridge-2.7.54-beta12.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk) desde la [página de la beta 12 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12).
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga [`SuperiorBridge-2.7.54-beta13.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk) desde la [página de la beta 13 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13).
 
-**Si tienes Bridge Mobile beta 9, cualquiera de las dos compilaciones de la beta 10 o la beta 11, mantén la app instalada.** Guarda los archivos y eventos. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. [Exporta las plantillas privadas](#compartir-e-importar) por separado. Abre la APK oficial y elige **Actualizar**. Android exige el mismo identificador (`app.ime.bridgemobile`) y certificado. Si rechaza la actualización, conserva la instalación actual y sus datos. Al terminar, abre un proyecto y comprueba los eventos, las plantillas y el idioma.
+**Si tienes Bridge Mobile beta 9, cualquiera de las dos compilaciones de la beta 10, la beta 11 o Superior Bridge beta 12, mantén la app instalada.** Guarda los archivos y eventos. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. [Exporta las plantillas privadas](#compartir-e-importar) por separado. Abre la APK oficial y elige **Actualizar**. Android exige el mismo identificador (`app.ime.bridgemobile`) y certificado. Si rechaza la actualización, conserva la instalación actual y sus datos. Al terminar, abre un proyecto y comprueba los eventos, las plantillas y el idioma.
 
-**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En Superior Bridge beta 12 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
+**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En Superior Bridge beta 13 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
 
 Abre **Superior Bridge**. Toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro del editor. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 

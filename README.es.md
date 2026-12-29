@@ -8,23 +8,19 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-## En revisión · Android beta 13
+## Android beta 13
 
-Esta rama prepara la versión `2.7.54-beta13` de Android (`versionCode` 14). La publicación sigue pendiente de aprobación. Las descargas de abajo corresponden a la versión pública.
+**[Descargar la APK firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Windows x64](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
+
+Superior Bridge `2.7.54-beta13` (`versionCode` 14) requiere Android 8 o superior con Android System WebView actualizado. Conserva el identificador `app.ime.bridgemobile` de Bridge Mobile, la ubicación de los proyectos y el formato de las copias de seguridad.
 
 Guarda los archivos y abre **Crear → Revisar → Diagnóstico del proyecto**. Revisa cada cambio antes de aplicarlo. Por ejemplo, los bloques con formato 1.26.20 o posterior usan una lista como `["dr:wood"]`. Los objetos y biomas conservan la lista dentro de un objeto.
 
 El **Analizador de registros** agrupa mensajes repetidos y ayuda a localizar el archivo afectado. En **Definiciones de Bedrock** puedes revisar actualizaciones de datos firmadas sin reinstalar la aplicación.
 
-En inglés · [Notas de la versión candidata](quality/RELEASE.md) · [Guía de herramientas](quality/GUIDE.md) · [Pruebas y límites](quality/RESULTS.md) · [Cambios en componentes](changes/BEDROCK.md)
+En inglés · [Novedades](quality/RELEASE.md) · [Guía de herramientas](quality/GUIDE.md) · [Pruebas y límites](quality/RESULTS.md) · [Cambios en componentes](changes/BEDROCK.md)
 
-## Descarga pública · Android beta 12
-
-**Bridge Mobile ahora se llama Superior Bridge.** La beta 12 para Android (`2.7.54-beta12`, `versionCode` 13) estrena un icono y detalles en rojo en los temas claro y oscuro. Conserva el identificador `app.ime.bridgemobile`, la ubicación de los proyectos y los formatos de las copias de seguridad.
-
-**[Descargar Superior Bridge beta 12 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
-
-**¿Actualizas desde Bridge Mobile beta 9, 10 u 11?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
+**¿Tienes instalada alguna de las betas 9 a 12?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
 
 [Guía para creadores](LEEME.md)
 
@@ -53,7 +49,7 @@ Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre *
 
 ## Beta 9 · Sugerencias de componentes
 
-**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 12. Las betas 9 a 12 comparten firma e identificador (`app.ime.bridgemobile`).
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 13. Las betas 9 a 13 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -124,7 +120,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Superior Bridge beta 12**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Superior Bridge beta 13**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

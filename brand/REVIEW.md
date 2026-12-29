@@ -1,6 +1,6 @@
 # Superior Bridge · Visual review
 
-The approved identity ships in [Android 2.7.54 Beta 12](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) and [Windows 0.1.0 Beta 1 r3](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). The published files match the reviewed builds byte for byte. The source revisions used for packaging are [Android a12b49e](https://github.com/mexux0711-cyber/Bridge-Movile/tree/a12b49e2093fddbc405fd391bc9351102111240c) and [Windows ef8267f](https://github.com/mexux0711-cyber/Bridge-PC/tree/ef8267f7e81a02bdef7985e44ac15cab151a3bf9).
+The approved identity debuted in [Android 2.7.54 Beta 12](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) and Windows 0.1.0 Beta 1 r3. The Windows artifacts below are historical. See the [current Windows release](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) for downloads. The source revisions used for packaging are [Android a12b49e](https://github.com/mexux0711-cyber/Bridge-Movile/tree/a12b49e2093fddbc405fd391bc9351102111240c) and [Windows ef8267f](https://github.com/mexux0711-cyber/Bridge-PC/tree/ef8267f7e81a02bdef7985e44ac15cab151a3bf9).
 
 ## Checks on 2026-12-29
 

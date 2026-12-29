@@ -1,8 +1,10 @@
 # Superior Bridge changelog
 
-## 2.7.54-beta13 · Android `versionCode` 14 · In review
+## 2.7.54-beta13 · Android `versionCode` 14 · 29 December 2026
 
-The Android Beta 13 candidate has no public download yet. See [candidate notes](quality/RELEASE.md) and [verification results](quality/RESULTS.md).
+[Download the Beta 13 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta13/SuperiorBridge-2.7.54-beta13.apk) · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta13) · [Verification results](quality/RESULTS.md)
+
+Back up your projects and private templates before [updating from Beta 9 through Beta 12](GUIDE.md#install-or-update).
 
 - Correct block tag arrays from format 1.26.20 and entity timer ranges from 1.26.50 in the text and tree editors. Preserve older formats, item and biome tag objects, and fixed timer values. See [component changes](changes/BEDROCK.md).
 - Add Project Diagnostics with saved-file checks, upgrade previews, selected fixes, a backup and undo. Keep Script API checks tied to the declared dependencies.
