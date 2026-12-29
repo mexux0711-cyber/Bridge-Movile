@@ -96,3 +96,42 @@ main.flow-main{display:flex;flex-direction:column;overflow:hidden;position:relat
 .flow-bar .flow-name .flow-ico{width:18px;height:18px}
 .flow-name span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .flow-templates h3{font-size:17px}
+
+/* The line under the event name distinguishes a local draft from a saved event. */
+.flow-bar .flow-name{line-height:1.2;padding:2px 4px;gap:5px}
+.flow-title{text-align:left}
+.flow-title small{font-size:12px;line-height:1.25;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.flow-draft{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;background:var(--surface);margin-bottom:8px;border-radius:4px}
+.flow-draft .flow-template{margin:0;padding-right:0}
+.flow-draft .flow-remove{display:grid;place-items:center;color:var(--muted)}
+.flow-confirm{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 12px;gap:6px;border-top:1px solid var(--line)}
+.flow-confirm span{flex-basis:100%;font-size:14px}
+.flow-confirm button{padding:4px 10px}
+.flow-confirm .error,.flow-draft .error,.flow-discard .error{color:var(--error)}
+.flow-discard{position:absolute;inset:0;margin:auto;height:max-content;max-height:calc(100% - 16px);overflow:auto;width:min(90%,340px);padding:20px 20px 8px;border-radius:5px;background:var(--bg);box-shadow:0 0 0 100vmax #0009,0 8px 24px #0004}
+.flow-discard b{font-size:17px}
+.flow-discard button{text-align:center}
+.flow-outline{margin-bottom:8px;padding:0}
+.flow-path{margin:0 0 6px;padding:7px 12px;border-left:3px solid var(--flow-color);background:var(--surface);border-radius:3px;font-size:14px}
+.flow-path b{color:var(--active);font-weight:500;margin-right:10px}
+.flow-path small{margin-top:2px}
+.flow-search{font-size:15px}
+.flow-template:focus-visible,.flow-choice:focus-visible{outline:2px solid var(--focus)}
+dialog.flow-focus footer .flat{display:inline-block;padding:2px 6px;margin-left:3px;min-height:40px}
+.flow-panel .flow-line b{font-weight:500}
+.flow-resume{margin:-2px 0 10px}
+.flow-wrap .flow-status{white-space:nowrap}
+@media(max-width:350px){
+ .flow-dock button{font-size:13px;padding-inline:4px}
+ .flow-dock .flow-ico{width:18px}
+ .flow-bar .flow-name{font-size:14px}
+ .flow-bar .flow-name .flow-ico{display:none}
+}
+.flow-section.flow-located{outline:2px solid var(--active);outline-offset:2px}
+@media(max-height:330px){
+ .flow-main:has(.fc-menu input:focus) .flow-bar,.flow-main:has(.fc-menu input:focus) .flow-tabs,.flow-main:has(.fc-menu input:focus) .flow-dock{display:none}
+ .flow-main:has(.flow-scroller input:focus) .flow-tabs,.flow-main:has(.flow-scroller input:focus) .flow-dock{display:none}
+}
+.flow-start{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 14px;background:var(--surface)}
+.flow-start button{flex-shrink:0}
+@media(max-height:460px){.flow-start{display:none}}

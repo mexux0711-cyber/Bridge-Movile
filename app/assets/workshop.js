@@ -272,7 +272,7 @@ for(const tab of Object.keys(tabs)){
 dialog.onclose=()=>{creator.reset();generation++};
 window.closeWorkshop=()=>{if(!dialog.open)return false;if(creator.onBack())return true;close();return true};
 window.openWorkshop=async preferred=>{
- if(dialog.open){if(!creator.locked())close();return}
+ if(dialog.open){if(dialog.classList.contains('flow-focus'))window.closeWorkshop();else if(!creator.locked())close();return}
  syncTheme();dialog.showModal();main.replaceChildren();status('Abriendo el taller…');
  try{
   const {A}=await import('/assets/main-eeb31a7b.js');app=await A.getApp();

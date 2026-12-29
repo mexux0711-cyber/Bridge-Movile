@@ -17,11 +17,12 @@ const drawings={
  recipe:'<path d="M5 5h30v30H5zM15 5v30M25 5v30M5 15h30M5 25h30" fill="none" stroke="currentColor" stroke-width="3"/>'
 };
 let back=null,busy=false,editor;
-const returnTo=new WeakMap();
-const newEvents=new WeakMap();
-function sessions(pr){
- if(!newEvents.has(pr))newEvents.set(pr,new Set());
- return newEvents.get(pr);
+const book=pr=>FlowDrafts.book(pr);
+function uniqueName(pr,label){
+ const taken=new Set([...F.records(pr).filter(r=>r.kind==='script').map(r=>r.options.slug),...book(pr).list().map(d=>d.o.slug)]);
+ let name=label;
+ for(let i=2;taken.has(autoId(name));i++)name=label.slice(0,40)+' '+i;
+ return name;
 }
 function leaveEditor(){editor?.destroy();editor=null}
 const projectDrafts=new WeakMap();
@@ -137,6 +138,14 @@ function start(){
   info('Para usar las plantillas necesitas un paquete de comportamiento y un objetivo de 1.21.130 o posterior. Puedes seguir editando tu proyecto en bridge.');
   button(main,'Inicio rápido',quick,'primary block');return
  }
+ const unfinished=book(pr).list();
+ if(unfinished.length){
+  const total=unfinished.length;
+  button(main,total===1?'Retomar borrador · '+(unfinished[0].o.name||'Evento sin nombre'):'Ver borradores de eventos ('+total+')',()=>{
+   if(total>1)return show('Nodos');
+   resumeEvent(pr,unfinished[0]);
+  },'flat block flow-resume');
+ }
  head('¿Qué quieres crear?');
  const grid=el(main,'div','','options');
  for(const [k,[title,sub,,color]] of Object.entries(types)){
@@ -157,7 +166,7 @@ function start(){
    const b=button(parent,'',()=>configure(r.kind,pr,r.options),'block rowTitle');
    if(r.options.art)MobileArt.preview(el(b,'span','','thumb'),r.options);
    else symbol(b,r.kind,types[r.kind][3]);
-   const tx=el(b,'span','');el(tx,'b',r.options.name);el(tx,'span',types[r.kind][0]+' · Editar','meta');
+   const tx=el(b,'span','');el(tx,'b',r.options.name);el(tx,'span',types[r.kind][0]+(r.kind==='script'&&book(pr).find(r.options)?' · Retomar borrador':' · Editar'),'meta');
   };
   list.slice(0,3).forEach(r=>showEntry(main,r));
   if(list.length>3){const box=extra('Ver las demás ('+(list.length-3)+')');list.slice(3).forEach(r=>showEntry(box,r))}
@@ -166,11 +175,19 @@ function start(){
  button(main,'Inicio rápido',quick);
  note('La exportación usa los archivos guardados y conserva la versión del paquete.');
 }
+function resumeEvent(pr,d){
+ const original=book(pr).source(d);
+ configure('script',pr,original||null,d.o,d.mode||'canvas');
+ if(!original&&d.origin!=='null')status('La ficha original ha cambiado. Guarda este borrador con un nombre nuevo para conservar las dos versiones.');
+}
 function nodes(){
  screen(null);
  const pr=project();
- const drafts=pr?[...sessions(pr)]:[];
- MobileFlowUI.templates({main,el,button,pr,drafts,resume:draft=>configure('script',pr,null,draft,'canvas'),create:()=>show('Crear').then(()=>quick()),open:async(key,material,old)=>{
+ const drafts=pr?book(pr).list():[];
+ MobileFlowUI.templates({main,el,button,pr,drafts,
+  discard:d=>{book(pr).forget(d);nodes();status('Borrador descartado. Los archivos del proyecto no han cambiado.')},
+  resume:d=>resumeEvent(pr,d),
+  create:()=>show('Crear').then(()=>quick()),open:async(key,material,old)=>{
   await F.entryPoint(pr);
   if(!dialog.open||!main.querySelector('.flow-templates'))return;
   if(old)configure('script',pr,old,null,'canvas');
@@ -179,9 +196,7 @@ function nodes(){
 }
 function fromTemplate(pr,key,material){
  const draft=FlowModel.template(key,material);
- const label=draft.name;
- const taken=new Set([...F.records(pr).filter(r=>r.kind==='script').map(r=>r.options.slug),...[...sessions(pr)].map(o=>o.slug)]);
- for(let i=2;taken.has(autoId(draft.name));i++)draft.name=label.slice(0,40)+' '+i;
+ draft.name=uniqueName(pr,draft.name);
  draft.slug=autoId(draft.name);
  draft.namespace=F.slug(pr.config.get().namespace)||'taller';
  configure('script',pr,null,draft,'canvas');
@@ -193,23 +208,23 @@ function configure(k,pr,old=null,draft=null,mode=null){
  const key=JSON.stringify([k,old?.namespace,old?.slug]);
  const isScript=k==='script', isEntity=k==='entity', isRecipe=k==='recipe', title=types[k][0];
  const textures=isScript||isRecipe?[]:isEntity?MobileEntity.textures:BedrockBasics[k].textures;
- const o=draft||drafts.get(key)||(old?JSON.parse(JSON.stringify(old)):{name:'',slug:'',namespace:F.slug(pr.config.get().namespace)||'taller',texture:textures[0]?.id,
+ const o=draft||(isScript?book(pr).find(old)?.o:drafts.get(key))||(old?JSON.parse(JSON.stringify(old)):{name:'',slug:'',namespace:F.slug(pr.config.get().namespace)||'taller',texture:textures[0]?.id,
   light:7,seconds:1.5,stack:64,shiny:false,health:20,speed:0.2,event:'spawn',action:'message',amount:1,message:'¡Bienvenido!',...(isRecipe?MobileRecipes.defaults(pr):{})});
- drafts.set(key,o);
+ if(!isScript)drafts.set(key,o);
  if(isScript){
-  if(!old)sessions(pr).add(o);
-  if(mode==='canvas'&&root.querySelector('nav .active')?.textContent==='Nodos')returnTo.set(o,nodes);
-  if(!returnTo.has(o))returnTo.set(o,start);
-  const exit=returnTo.get(o);
-  const duplicate=()=>{
-   const name=o.name.slice(0,41)+' copia';
-   configure('script',pr,null,{...JSON.parse(JSON.stringify(o)),name,slug:autoId(name)});
+  const slot=book(pr).begin(o,old);
+  const exit=root.querySelector('nav .active')?.textContent==='Nodos'?nodes:start;
+  const duplicate=(label=o.name)=>{
+   const name=uniqueName(pr,(label.trim()||'Evento').slice(0,41)+' copia');
+   configure('script',pr,null,{...FlowModel.clone(o),name,slug:autoId(name)},'canvas');
   };
-  editor=MobileFlowUI.open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,duplicate,exit,mode,
+  editor=MobileFlowUI.open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,duplicate,exit,mode:mode||slot.mode,manual:slot.manual,
+   checkpoint:(mode,manual)=>book(pr).save(slot,mode,manual),
    review:()=>protect(async()=>{
     same(pr);status('Comprobando las conexiones y los archivos…');
-    const plan=await F.plan(pr,k,o,old);
-    confirmPlan(k,pr,o,old,plan,key);
+    const inventory=await catalog().catch(()=>null);
+    const plan=await F.plan(pr,k,o,old,inventory);
+    confirmPlan(k,pr,o,old,plan,key,slot);
    })
   });
   back=()=>editor?.back();return;
@@ -265,7 +280,7 @@ function configure(k,pr,old=null,draft=null,mode=null){
   confirmPlan(k,pr,o,old,plan,key);
  }));
 }
-function confirmPlan(k,pr,o,old,plan,key){
+function confirmPlan(k,pr,o,old,plan,key,slot){
  const drafts=projectDrafts.get(pr);
  screen(()=>configure(k,pr,old,o));center('2 DE 2   /   REVISIÓN');
  el(main,'h3',o.name,'long');note(k==='script'?'Evento para '+pr.displayName:plan.id+' · '+pr.displayName);
@@ -275,13 +290,20 @@ function confirmPlan(k,pr,o,old,plan,key){
    k==='block'?'Bloque de construcción. Emite '+o.light+' de luz y tarda '+o.seconds+' s en romperse como base.':
    'Objeto con pilas de '+o.stack+(o.shiny?' y brillo.':' sin brillo.'));
  if(k==='script'){
+  MobileFlowUI.outline({main,el,o,pr});
   button(main,'Probar recorrido',()=>{
    const parent=el(main,'div','','card');
    main.querySelector('.preview-steps').replaceWith(parent);
    const names=MobileFlowUI.materialNames(MobileFlowUI.assets(pr));
-   MobileFlowPreview.render({parent,flow:o.flow,el,button,describe:n=>FlowModel.describe(o.flow,n,names),close:()=>confirmPlan(k,pr,o,old,plan,key)});
+   MobileFlowPreview.render({parent,flow:o.flow,el,button,describe:n=>FlowModel.describe(o.flow,n,names),close:()=>confirmPlan(k,pr,o,old,plan,key,slot)});
   },'block preview-steps');
-  if(plan.unverified?.length)info('Comprueba estos identificadores antes de probar el evento. No aparecen en el catálogo ni en las fichas del proyecto. '+plan.unverified.join(', '));
+  if(plan.unverified?.length){
+   const warning=el(main,'div','','hint long');
+   el(warning,'b','Revisa estos identificadores','warning');
+   el(warning,'p','No se encontraron en el catálogo disponible ni en las fichas del proyecto. Si vienen de otro paquete, puedes continuar.');
+   for(const id of plan.unverified)el(warning,'div',id,'id');
+   button(warning,'Volver a editar',()=>configure(k,pr,old,o),'flat');
+  }
   if(!plan.ops.length)note('Solo se modificará la ficha del evento. El código no cambia.');
  }
  const changes=extra('Ver archivos ('+plan.ops.length+')');changes.hidden=!plan.ops.length;
@@ -299,7 +321,10 @@ function confirmPlan(k,pr,o,old,plan,key){
    const warning=await F.commit(pr,plan.ops);
    let recorded=true;
    try{F.remember(pr,k,o)}catch{recorded=false}
-   if(k==='script')sessions(pr).delete(o);
+   let caution='';
+   if(slot&&recorded){
+    try{book(pr).forget(slot)}catch{caution='El evento se guardó, pero queda una copia en Borradores.'}
+   }
    drafts.delete(key);screen(start);center('GUARDADO EN '+pr.displayName.toUpperCase());
    el(main,'h3',o.name,'signal long');
    if(k==='recipe'){
@@ -331,9 +356,10 @@ function confirmPlan(k,pr,o,old,plan,key){
      same(pr);status('Restaurando archivos…');
      await F.commit(pr,[...plan.ops].reverse().map(x=>({path:x.path,before:x.after,after:x.before})));
      if(recorded)F.restore(pr,rows);
-     drafts.set(key,o);configure(k,pr,old,o);status('Se deshizo el guardado. Puedes ajustar tu borrador.');
+     if(!slot)drafts.set(key,o);
+     configure(k,pr,old,o);status('Se deshizo el guardado. Puedes ajustar tu borrador.');
    }));
-   status(recorded?warning:'Se guardaron los archivos, pero no se pudo guardar la ficha local.');
+   status(recorded?caution||warning:'Se guardaron los archivos, pero no se pudo guardar la ficha local.'+(slot?' El borrador sigue disponible en Nodos.':''));
  }));
 }
 dialog.addEventListener('cancel',e=>{if(busy||back){e.preventDefault();if(!busy)back()}});

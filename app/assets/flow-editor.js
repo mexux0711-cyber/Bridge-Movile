@@ -42,7 +42,7 @@ function materialNames(materials){
  for(const a of materials)names.set(a.id,a.name);
  return names;
 }
-function templates({main,el,button,pr,drafts,resume,open,create}){
+function templates({main,el,button,pr,drafts,resume,discard,open,create}){
  const item=pr&&assets(pr).find(a=>a.kind==='item');
  el(main,'strong','Editor de nodos');
  el(main,'p','Elige un ejemplo, toca sus pasos y prueba qué pasaría en el juego.');
@@ -56,19 +56,49 @@ function templates({main,el,button,pr,drafts,resume,open,create}){
   const b=button(group,'',fn,'flow-template block');
   const left=el(b,'span','');icon(left,ico).style.color='var(--flow-'+color+')';
   const text=el(b,'span','');el(text,'b',title);el(text,'small',hint);
-  icon(b,'next').style.color='var(--muted)';
+  icon(b,'next').style.color='var(--muted)';return b;
  };
  row('add','Nuevo evento','Elige cuándo empezar y añade el primer paso.',()=>open('empty'),'action');
+ const book=FlowDrafts.book(pr);
+ if(book.unread)el(group,'p','No se pudieron leer todos los borradores en este dispositivo. Los archivos del proyecto siguen intactos.','warning');
+ const groups=[];
+ const search=el(group,'input','','flow-search');
+ search.type='search';search.placeholder='Buscar eventos y plantillas';
+ search.setAttribute('aria-label',search.placeholder);
+ search.hidden=saved.length+drafts.length<3;
+ function category(title){
+  const header=el(group,'h3',title);
+  groups.push({header,rows:[]});
+ }
+ function entry(node){
+  groups.at(-1).rows.push({node,label:normalized(node.textContent)});
+ }
  if(drafts.length){
-  el(group,'h3','Borradores de esta sesión');
-  el(group,'p','Revisa y guarda cada evento antes de cerrar la aplicación.');
-  for(const draft of drafts)row('edit',draft.name||'Evento sin nombre',M.summary(draft),()=>resume(draft),'control');
+  category('Borradores');
+  for(const d of drafts){
+   const name=d.o.name||'Evento sin nombre';
+   const line=el(group,'div','','flow-draft');
+   const meta=d.local?(d.origin==='null'?'Nuevo':'En edición'):'Solo esta sesión';
+   const edit=row('edit',name,meta+' · '+M.summary(d.o),()=>resume(d),'control');
+   line.append(edit);
+   const remove=button(line,'',()=>{
+    if(line.querySelector('.flow-confirm'))return;
+    const box=el(line,'div','','flow-confirm');box.setAttribute('role','group');
+    el(box,'span','¿Descartar «'+name+'»? Solo se perderán los cambios del borrador.');
+    const keep=button(box,'Conservar',()=>{box.remove();remove.focus()},'flat');
+    button(box,'Descartar',()=>discard(d),'flat error');
+    keep.focus();
+   },'flat flow-remove');
+   remove.setAttribute('aria-label','Descartar borrador de '+name);icon(remove,'close');
+   entry(line);
+  }
  }
- if(saved.length){
-  el(group,'h3','Mis eventos');
-  saved.forEach(r=>row('nodes',r.options.name,M.summary(r.options),()=>open(null,null,r.options),'event'));
+ const complete=saved.filter(r=>!book.find(r.options));
+ if(complete.length){
+  category('Mis eventos');
+  complete.forEach(r=>entry(row('nodes',r.options.name,M.summary(r.options),()=>open(null,null,r.options),'event')));
  }
- el(group,'h3','Plantillas');
+ category('Plantillas');
  const gem=item?.name||'un fragmento de amatista';
  for(const [key,ico,label,hint,color,material] of [
   ['gem','action','Visión nocturna','Pulsa Agacharse con '+gem+' en la mano.','event',item],
@@ -77,27 +107,70 @@ function templates({main,el,button,pr,drafts,resume,open,create}){
   ['gift','nodes','Premio al minar','Recibe experiencia por romper piedra.','action'],
   ['sparks','time','Corazones','Repite un efecto tres veces con pausas.','control'],
   ['welcome','list','Bienvenida','Saluda al jugador y reproduce un sonido.','action']
- ])row(ico,label,hint,()=>open(key,material),color);
+ ])entry(row(ico,label,hint,()=>open(key,material),color));
+ const empty=el(group,'p','Sin coincidencias. Busca por nombre o por la acción que quieras crear.');
+ empty.hidden=true;
+ search.oninput=()=>{
+  const q=normalized(search.value);
+  for(const {header,rows} of groups){
+   for(const {node,label} of rows)node.hidden=!label.includes(q);
+   header.hidden=rows.every(r=>r.node.hidden);
+  }
+  empty.hidden=groups.some(g=>!g.header.hidden);
+ };
+
 }
-function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,review,duplicate,exit,mode}){
+// Summarize the actual links, including shared destinations, without expanding loops.
+function outline({main,el,o,pr}){
+ const f=o.flow,names=materialNames(assets(pr)),seen=new Set();
+ const details=el(main,'details','','flow-outline');
+ details.open=f.nodes.length<=6;
+ el(details,'summary','Cómo funciona el evento');
+ function walk(n,route='',depth=0){
+  const line=el(details,'div','','flow-path');
+  const {color,title,detail}=M.describe(f,n,names);
+  line.style.setProperty('--flow-color',color);
+  line.style.marginLeft=Math.min(3,depth)*12+'px';
+  if(route)el(line,'b',route);
+  if(seen.has(n.id)){el(line,'span','Continúa en el paso '+n.id.slice(1));return}
+  seen.add(n.id);
+  el(line,'span',n.id.slice(1)+' · '+title);
+  el(line,'small',detail);
+  const split=ports(n).length>1;
+  for(const p of ports(n)){
+   if(n[p])walk(get(f,n[p]),split?portName(n,p):'',depth+Number(split));
+   else if(conditions.includes(n.type))el(line,'small',portName(n,p)+' · Termina aquí');
+  }
+ }
+ walk(root(f));
+}
+function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,review,duplicate,exit,mode,checkpoint,manual}){
  if(!o.flow)o.flow=M.legacy(o);
- if(!cache.has(o))cache.set(o,{past:[],future:[],view:{},manual:!!old||!!o.slug&&o.slug!==autoId(o.name),mode:'guide'});
+ if(!cache.has(o))cache.set(o,{past:[],future:[],view:{},manual:manual??(!!old||!!o.slug&&o.slug!==autoId(o.name)),mode:'guide'});
  const state=cache.get(o);
  if(mode)state.mode=mode;
  const flow=o.flow, materials=assets(pr), names=materialNames(materials);
  const describe=n=>M.describe(flow,n,names);
  const by=id=>get(flow,id);
  const say=text=>status(text||'');
+ let indicator,reviewButton;
+ function persist(){
+  const result=checkpoint(state.mode,state.manual);
+  if(!indicator)return;
+  indicator.textContent={clean:'En el proyecto',saved:'Borrador local',error:'Sin guardar'}[result];
+  indicator.classList.toggle('warning',result==='error');
+  if(result==='error')say('No hay espacio para guardar el borrador local. Guarda el evento en tu proyecto antes de cerrar la app.');
+ }
  let canvas=null,undoBtn,redoBtn,overlay=null,wrapper,scroller,shut=false;
  const history=()=>{
   undoBtn.disabled=!state.past.length;redoBtn.disabled=!state.future.length;
  };
- const snapshot=()=>JSON.stringify(flow);
+ const snapshot=()=>JSON.stringify({flow,name:o.name,slug:o.slug,namespace:o.namespace,manual:state.manual});
  function record(before){
   if(before===snapshot())return false;
   state.past.push(before);
   if(state.past.length>50)state.past.shift();
-  state.future.length=0;history();return true;
+  state.future.length=0;history();persist();return true;
  }
  function mutate(fn){
   const before=snapshot();
@@ -106,7 +179,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  }
  function restore(json){
   for(const k of Object.keys(flow))delete flow[k];
-  Object.assign(flow,JSON.parse(json));
+  const data=JSON.parse(json);
+  Object.assign(flow,data.flow);
+  o.name=data.name;o.slug=data.slug;o.namespace=data.namespace;state.manual=data.manual;
  }
  function travel(from,to){
   if(!from.length)return;
@@ -119,6 +194,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  function hide(){
   if(!overlay)return;
   overlay.remove();overlay=null;wrapper.inert=false;
+ }
+ function guard(value,initial=JSON.stringify(value)){
+  overlay.changed=()=>JSON.stringify(value)!==initial;
  }
  function sheet(title,apply){
   hide();say('');
@@ -135,11 +213,48 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  function resetView(){state.view={}}
  function focus(id){
   if(canvas)canvas.focus(id);
-  else scroller?.querySelector('[data-step="'+id+'"]')?.scrollIntoView({block:'center'});
+  else{
+   scroller?.querySelector('.flow-located')?.classList.remove('flow-located');
+   const active=scroller?.querySelector('[data-step="'+id+'"]');
+   active?.classList.add('flow-located');active?.scrollIntoView({block:'center'});
+  }
  }
  function check(){
   try{E.validate(flow);return true}
-  catch(e){hide();if(e.nodeId)focus(e.nodeId);say(e.message);return false}
+  catch(e){
+   hide();
+   const node=by(e.nodeId);
+   if(node)focus(node.id);
+   say(e.message);
+   const footer=dialog.querySelector('footer');
+   if(!node||!footer)return false;
+   const fix=(label,fn)=>button(footer,label,()=>{say('');fn()},'flat');
+   if(!M.reachable(flow).has(node.id))fix('Conectar paso',()=>reattach(node));
+   else if(node.type==='event'&&!node.next)fix('Añadir primer paso',()=>add(node.id,'next'));
+   else if(node.type==='repeat'&&!node.body)fix('Añadir acción',()=>add(node.id,'body'));
+   else if(conditions.includes(node.type)&&!node.next&&!node.otherwise){
+    fix('Añadir en Sí',()=>add(node.id,'next'));
+    fix('Añadir en No',()=>add(node.id,'otherwise'));
+   }else fix('Editar paso',()=>edit(node.id));
+   return false;
+  }
+ }
+ function reattach(node){
+  const parent=sheet('Conectar paso');
+  const seen=M.reachable(flow);
+  const head=flow.nodes.find(t=>!seen.has(t.id)&&M.reachable(flow,t).has(node.id)&&!flow.nodes.some(x=>ports(x).some(p=>x[p]===t.id)))||node;
+  el(parent,'p','¿Después de qué paso debe ir «'+describe(head).title+'»? Elige una salida libre.');
+  for(const src of flow.nodes){
+   if(!seen.has(src.id))continue;
+   for(const port of ports(src))if(!src[port]&&M.canLink(flow,src.id,port,head.id)){
+    const d=describe(src);
+    option(parent,'nodes',src.id.slice(1)+' · '+d.title+' · '+portName(src,port),d.detail,()=>{
+     if(connect(src.id,port,head.id)){paint();focus(head.id)}
+    },d.color);
+   }
+  }
+  if(parent.children.length===1)el(parent,'p','No hay una salida compatible. Revisa los pasos de la repetición.');
+  button(parent,'Editar paso suelto',()=>edit(head.id),'flat');
  }
  function test(){
   if(!check())return;
@@ -152,24 +267,42 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const text=el(b,'span','');el(text,'b',title);if(subtitle)el(text,'small',subtitle);
   return b;
  }
- function nameForm(parent){
-  const name=field(parent,'Nombre del evento',o.name,v=>{
-   o.name=v;if(!state.manual){o.slug=autoId(v);id.value=o.slug}
+ // Consecutive typing is one undoable change, including keyboard edits before focus leaves.
+ function typing(input,write){
+  const change=input.oninput;
+  let fresh=true;
+  input.onfocus=()=>fresh=true;
+  input.oninput=()=>{
+   const before=snapshot();
+   (write||change)();
+   if(fresh){if(record(before))fresh=false}
+   else persist();
+  };
+  input.onblur=()=>fresh=true;
+ }
+ function nameForm(parent,data=o){
+  const name=field(parent,'Nombre del evento',data.name,v=>{
+   data.name=v;if(!(data===o?state.manual:data.manual)){data.slug=autoId(v);id.value=data.slug}
   });
   name.placeholder='Ej. Poder de la gema';
   const details=el(parent,'details','');el(details,'summary',old?'Identificador fijo':'Editar identificador (opcional)');
-  const ns=field(details,'Prefijo',o.namespace,v=>o.namespace=v,48);
-  const id=field(details,'Identificador',o.slug,v=>{state.manual=true;o.slug=v},48);
+  const ns=field(details,'Prefijo',data.namespace,v=>data.namespace=v,48);
+  const id=field(details,'Identificador',data.slug,v=>{if(data===o)state.manual=true;else data.manual=true;data.slug=v},48);
   ns.disabled=id.disabled=!!old;ns.autocapitalize=id.autocapitalize='none';
-  if(old)button(details,'Duplicar con otro nombre',duplicate,'flat');
+  if(data===o)for(const input of [name,ns,id])typing(input);
+  if(old&&data===o)button(details,'Duplicar con otro nombre',()=>duplicate(o.name),'flat');
   return {name,details};
  }
  function settings(){
-  const before=[o.name,o.slug,o.namespace,state.manual];
-  const parent=sheet('Datos del evento',()=>{o.name=o.name.trim();if(!o.name)throw Error('Escribe un nombre.');paint()});
-  const {name}=nameForm(parent);
-  const box=overlay;
-  box.cancelEdit=()=>{[o.name,o.slug,o.namespace,state.manual]=before};
+  const data={name:o.name,slug:o.slug,namespace:o.namespace,manual:state.manual};
+  const parent=sheet('Datos del evento',()=>{
+   data.name=data.name.trim();
+   if(!data.name)throw Error('Escribe un nombre.');
+   mutate(()=>{o.name=data.name;o.slug=data.slug;o.namespace=data.namespace;state.manual=data.manual});paint();
+  });
+  const {name}=nameForm(parent,data);
+  guard(data);
+  if(old)button(parent,'Duplicar con otro nombre',()=>duplicate(data.name),'flat');
   name.focus();
  }
  function pickMaterial(parent,n,notify){
@@ -187,13 +320,16 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const dictionary={dirt:'Tierra',grass_block:'Bloque de césped',diamond_ore:'Mineral de diamante',gold_block:'Bloque de oro',snowball:'Bola de nieve'};
   for(const [k,v] of Object.entries(dictionary))names.set('minecraft:'+k,v);
   const ids=new Set(common.map(k=>'minecraft:'+k));
-  let limit=9;
+  let limit=9,inventory;
   function render(){
    selection.replaceChildren();
    const active=el(selection,'div','','flow-line');
+   active.setAttribute('role','status');
    const art=local.find(a=>a.id===n.value)?.options;
    if(art?.art)MobileArt.preview(el(active,'i','','flow-asset-preview'),art);
    el(active,'b',names.get(n.value)||n.value||'Sin elegir');
+   if(n.value.startsWith('minecraft:')&&inventory&&!inventory.includes(n.value))
+    el(selection,'p','No se encontró este ID en el catálogo. Comprueba la escritura y la versión.','warning');
    results.replaceChildren();
    const q=normalized(search.value);
    let total=0;
@@ -216,9 +352,18 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   search.oninput=()=>{limit=9;render()};render();
   catalog().then(c=>{
    if(!parent.isConnected)return;
-   for(const s of c.groups[block?'blocks':'items'])ids.add(s);
+   inventory=c.groups[block?'blocks':'items'];
+   for(const s of inventory)ids.add(s);
    render();
   }).catch(()=>{});
+ }
+ function eventChoices(n){
+  const options=choices(M.events);
+  if(!flow.nodes.some(x=>x.type==='block'))return options;
+  return options.filter(x=>['break','interact',n.event].includes(x.id));
+ }
+ function triggerHint(n){
+  return flow.nodes.some(x=>x.type==='block')?'Para elegir otros inicios, primero quita la condición «Tipo de bloque».':tip(n);
  }
  function params(parent,n){
   const text=s=>el(parent,'p',s,'flow-tip');
@@ -234,8 +379,8 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    text('Usa el mismo nombre al añadir, comprobar o quitar la etiqueta de un jugador.');
   }else switch(n.type){
   case 'event':{
-   const sel=select('Cuando ocurra…','event',M.events),hint=text(tip(n));
-   sel.addEventListener('change',()=>hint.textContent=tip(n));break;
+   const sel=combo(parent,'Cuando ocurra…',eventChoices(n),n.event,v=>n.event=v),hint=text(triggerHint(n));
+   sel.addEventListener('change',()=>hint.textContent=triggerHint(n));break;
   }
   case 'message':case 'bar':field(parent,'Texto para el jugador',n.message,v=>n.message=v,130);break;
   case 'xp':num('Puntos por activación','amount',1,20);break;
@@ -264,6 +409,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  function compatible(type){
   return type!=='block'||['interact','break'].includes(root(flow).event);
  }
+ const synonyms={xp:'xp niveles recompensa',bar:'mensaje hud aviso',item:'sostener llevar equipar objeto',give:'dar obtener recompensa',health:'salud corazones daño',effect:Object.values(M.effects).join(' ')+' poción',sound:'audio música',change:'sumar restar contador multiplicar puntos',compare:'contador valor igual menor mayor',wait:'pausa retraso segundos temporizador',cooldown:'enfriamiento cooldown reutilización temporizador',repeat:'bucle varias veces',particle:'partículas corazones llama',block:'romper minar bloque',crouch:'agacharse',night:'día hora'};
  function choose(title,groups,onPick){
   const parent=sheet(title);
   const search=el(parent,'input','','flow-input');search.type='search';
@@ -285,7 +431,12 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
      const n=typeof type==='string'?M.newStep(type):type;
      const desc=describe(n);
      const title=n.type==='call'?desc.detail:desc.title;
-     if(!compatible(n.type)||!normalized(heading+' '+title+' '+desc.detail).includes(query))continue;
+     const terms=normalized(heading+' '+title+' '+desc.detail+' '+(synonyms[n.type]||''));
+     if(!compatible(n.type)||!query.split(/ +/).every(q=>terms.includes(q)))continue;
+     if(query&&n.type==='effect'){
+      const effect=Object.entries(M.effects).find(([key,name])=>normalized(name).includes(query));
+      if(effect){n.value=effect[0];desc.detail=describe(n).detail}
+     }
      if(!label)label=el(list,'b',heading,'flow-group');
      option(list,conditions.includes(n.type)?'test':n.type==='call'?'nodes':['wait','repeat'].includes(n.type)?'time':'action',
       title,n.type==='call'?'Usar secuencia':desc.detail,()=>onPick(n),desc.color);
@@ -298,6 +449,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  function sequence(key,done){
   const original=flow.functions?.find(f=>f.id===key);
   const fn=original?clone(original):{id:M.nextId(flow.functions||[]),name:'Mi secuencia',steps:[]};
+  const originalState=JSON.stringify(fn);
   function draw(){
    const parent=sheet('Secuencia reutilizable',()=>{
     fn.name=fn.name.trim();
@@ -305,6 +457,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     if(flow.functions?.some(f=>f.id!==fn.id&&f.name===fn.name))throw Error('Ya hay una secuencia con ese nombre.');
     done(fn);
    });
+   guard(fn,originalState);
    field(parent,'Nombre de la secuencia',fn.name,v=>fn.name=v);
    const count=flow.nodes.filter(n=>n.type==='call'&&n.key===key).length;
    el(parent,'p',original?'Este cambio se aplica a todos sus usos en este evento ('+count+').':'Combina hasta 8 acciones. Podrás usarlas juntas en distintas ramas de este evento.');
@@ -312,7 +465,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
     const step=clone(s);
     const view=sheet(M.titles[step.type],()=>{E.checkFields(step);fn.steps[i]=step;draw()});
     params(view,step);
-    button(view,'Volver a la secuencia',draw,'flat');
+    guard(step);button(view,'Volver a la secuencia',dismiss,'flat');
     overlay.onDismiss=draw;
    };
    fn.steps.forEach((s,i)=>{
@@ -332,7 +485,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  }
  function add(id,p){
   const n=by(id), occupied=n[p];
-  const groups=[['Acciones',actions],['Condiciones',conditions],['Tiempo y repetición',['wait','repeat']]];
+  if(flow.nodes.length>=40){say('Ya hay 40 nodos. Reúne acciones en una secuencia o elimina un paso para añadir otro.');return}
+  const inside=M.inLoop(flow,id,p);
+  const groups=[['Acciones',actions],['Condiciones',conditions],['Tiempo y repetición',inside?['wait']:['wait','repeat']]];
   const funcs=(flow.functions||[]).map(f=>({type:'call',key:f.id}));
   if(funcs.length)groups.unshift(['Mis secuencias',funcs]);
   function place(payload,fn){
@@ -350,7 +505,7 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    else{
     const view=sheet(M.titles[n.type],()=>place(n));
     params(view,n);
-    button(view,'Elegir otro paso',()=>add(id,p),'flat');
+    guard(n);button(view,'Elegir otro paso',dismiss,'flat');
     overlay.onDismiss=()=>add(id,p);
    }
   });
@@ -358,7 +513,18 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    const create=button(parent,'+ Crear secuencia',()=>sequence(null,f=>place({type:'call',key:f.id},f)),'flat');
    parent.insertBefore(create,parent.children[2]);
   }
-  const orphans=flow.nodes.filter(x=>x.type!=='event'&&!M.reachable(flow).has(x.id)&&!M.reachable(flow,x).has(id));
+  if(inside)el(parent,'p','Dentro de Repetir puedes añadir pausas. Para iniciar otra repetición, usa la salida Luego.','flow-tip');
+  if(funcs.length===8)el(parent,'p','Hay 8 secuencias en este evento. Para crear otra, elimina alguna que ya no uses.');
+  const unused=(flow.functions||[]).filter(f=>!flow.nodes.some(x=>x.type==='call'&&x.key===f.id));
+  if(unused.length){
+   const details=el(parent,'details','');
+   el(details,'summary','Secuencias sin usar ('+unused.length+')');
+   for(const f of unused)button(details,'Eliminar «'+f.name+'»',()=>{
+    mutate(()=>flow.functions.splice(flow.functions.indexOf(f),1));paint();say('Secuencia eliminada. Puedes deshacer el cambio.');
+   },'flat error');
+   parent.insertBefore(details,parent.querySelector('.flow-filters').nextSibling);
+  }
+  const orphans=flow.nodes.filter(x=>x.type!=='event'&&!M.reachable(flow).has(x.id)&&M.canLink(flow,id,p,x.id));
   if(!occupied&&orphans.length){
    const reconnect=el(parent,'div','');
    el(reconnect,'b','Pasos sin conectar','flow-group');
@@ -381,8 +547,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const title=n.type==='event'?'Cuándo se activa':describe(n).title;
   const parent=sheet(title,()=>{
    E.checkFields(n);
-   mutate(()=>Object.assign(node,n));paint();
+   mutate(()=>{M.update(flow,id,n)});paint();
   });
+  guard(n);
   if(n.type==='call'){
    const fn=flow.functions.find(x=>x.id===n.key);
    el(parent,'b',fn.name);
@@ -394,15 +561,24 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const links=el(parent,'details','');
   el(links,'summary','Conexiones');
   for(const p of ports(n)){
-   const targets=flow.nodes.filter(t=>t.type!=='event'&&!M.reachable(flow,t).has(id));
+   const targets=flow.nodes.filter(t=>M.canLink(flow,id,p,t.id));
    combo(links,portName(n,p),[{id:'',label:'Terminar aquí'},...targets.map(t=>({id:t.id,label:t.id.slice(1)+' · '+describe(t).title+' · '+describe(t).detail}))],n[p]||'',v=>{
     n[p]=v||null;
    });
   }
   const options=el(parent,'div','','flow-buttons');
   for(const p of ports(n))button(options,(node[p]?'Insertar':'Añadir')+' · '+portName(n,p),()=>{
-   try{E.checkFields(n);mutate(()=>Object.assign(node,n));paint();add(id,p)}
+   try{E.checkFields(n);mutate(()=>M.update(flow,id,n));paint();add(id,p)}
    catch(e){overlay.querySelector('.flow-panel-error').textContent=e.message}
+  },'flat');
+  if(n.type!=='event'&&ports(n).length===1)button(options,'Duplicar paso',()=>{
+   try{
+    E.checkFields(n);
+    const {id:ignore,x,y,next,...payload}=n;
+    let copy;
+    mutate(()=>{M.update(flow,id,n);copy=M.insert(flow,id,'next',payload);M.arrange(flow);resetView()});
+    paint();focus(copy.id);
+   }catch(e){overlay.querySelector('.flow-panel-error').textContent=e.message}
   },'flat');
   if(n.type!=='event')button(options,'Eliminar paso',()=>{
    mutate(()=>M.remove(flow,id));paint();
@@ -418,11 +594,6 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    block.dataset.step=n.id;block.style.setProperty('--flow-color',describe(n).color);
    return block;
   };
-  function watchInput(input,update){
-   let before;
-   input.addEventListener('focus',()=>before=snapshot());
-   input.addEventListener('change',()=>{if(before)record(before);update?.()});
-  }
   function render(parent,n){
    if(seen.has(n.id)){
     button(parent,'Continuar en '+n.id.slice(1)+' · '+describe(n).title,()=>focus(n.id),'flat');return;
@@ -431,21 +602,23 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    const sectionEl=section(parent,n);
    const d=describe(n);
    if(n===trigger){
-    const event=combo(sectionEl,'Cuando ocurra…',choices(M.events),n.event,v=>{
-     mutate(()=>n.event=v);hint.textContent=tip(n);
+    const event=combo(sectionEl,'Cuando ocurra…',eventChoices(n),n.event,v=>{
+     mutate(()=>n.event=v);hint.textContent=triggerHint(n);
     });
-    const hint=el(sectionEl,'p',tip(n),'flow-tip');
+    const hint=el(sectionEl,'p',triggerHint(n),'flow-tip');
     event.setAttribute('aria-label','Cuando ocurra…');
    }else if(n===by(trigger.next)&&['bar','message','xp'].includes(n.type)){
     combo(sectionEl,'Haz lo siguiente',MobileEvents.actions,n.type,type=>{
      mutate(()=>{
       const {x,y,id,next}=n;
-      flow.nodes[flow.nodes.indexOf(n)]={id,x,y,next,...M.newStep(type)};
+      const replacement={id,x,y,next,...M.newStep(type)};
+      if(type!=='xp'&&n.type!=='xp')replacement.message=n.message;
+      flow.nodes[flow.nodes.indexOf(n)]=replacement;
      });
      paint();
     });
     if(n.type==='xp')combo(sectionEl,'Puntos por activación',numeric(1,20),n.amount,v=>mutate(()=>n.amount=Number(v)));
-    else watchInput(field(sectionEl,'Texto para el jugador',n.message,v=>n.message=v,130));
+    else typing(field(sectionEl,'Texto para el jugador',n.message,v=>n.message=v,130));
     button(sectionEl,'Más opciones',()=>edit(n.id),'flat');
    }else{
     el(sectionEl,'div',n.id.slice(1)+' · '+(conditions.includes(n.type)?'SI SE CUMPLE':n.type==='repeat'?'REPETICIÓN':'ACCIÓN'),'flow-caption');
@@ -472,8 +645,20 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
  }
  function dismiss(){
   if(!overlay)return false;
-  const done=overlay.onDismiss||overlay.cancelEdit;
-  hide();done?.();return true;
+  const panel=overlay,done=panel.onDismiss;
+  if(panel.abortPrompt){panel.abortPrompt();return true}
+  if(!panel.changed?.()){hide();done?.();return true}
+  const box=panel.firstElementChild,previous=main.getRootNode().activeElement;
+  box.inert=true;
+  const prompt=el(panel,'section','','flow-discard');
+  prompt.setAttribute('role','alertdialog');prompt.setAttribute('aria-modal','true');
+  prompt.setAttribute('aria-label','Cambios sin confirmar');
+  el(prompt,'b','¿Descartar los cambios de este panel?');
+  el(prompt,'p','Para conservarlos, sigue editando y pulsa Listo.');
+  panel.abortPrompt=()=>{prompt.remove();box.inert=false;panel.abortPrompt=null;previous?.focus({preventScroll:true})};
+  const keep=button(prompt,'Seguir editando',panel.abortPrompt,'primary block');
+  button(prompt,'Descartar cambios',()=>{hide();done?.()},'flat block error');
+  keep.focus();return true;
  }
  function help(){
   const parent=sheet('Cómo conectar pasos');
@@ -482,12 +667,15 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    ['Añade con +','Elige una acción, una condición o una espera. Cada salida admite un cable.'],
    ['Conecta con el dedo','Toca una salida y luego la entrada de otro nodo, o arrastra el cable. Toca una salida ocupada para desconectarla.'],
    ['Ordena el lienzo','Arrastra los nodos, mueve el fondo o usa dos dedos para cambiar el zoom. Ordenar coloca los pasos de arriba abajo.'],
+   ['Busca un paso','Usa la lupa para encontrar un nodo o conectar una salida con un paso lejano.'],
+   ['Retoma tu borrador','Los cambios del lienzo y de Guiado se guardan en este dispositivo. Confirma cada panel con Listo. Pulsa Revisar cambios y guarda el evento para incluirlo en copias y exportaciones.'],
    ['Reutiliza acciones','En Añadir un paso, toca Crear secuencia. Ponle nombre y úsala en varias ramas del mismo evento.'],
    ['Comprueba el resultado','Probar permite explorar las ramas. Revisa y guarda el evento, exporta el add-on y pruébalo en un mundo.']
   ]){el(parent,'b',title);el(parent,'p',detail)}
  }
  function paint(){
-  const scroll=scroller?.scrollTop||0;
+  if(scroller)state.scroll=scroller.scrollTop;
+  const scroll=state.scroll||0;
   canvas?.destroy();canvas=null;scroller=null;overlay=null;
   main.replaceChildren();say('');
   const wide=state.mode==='canvas';
@@ -497,7 +685,9 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   const bar=el(wrapper,'div','','flow-bar');
   iconButton(bar,'Volver','back',exit);
   const title=button(bar,'',settings,'flat flow-name');
-  el(title,'span',wide?o.name||'Nombre del evento':'Editar evento');
+  const caption=el(title,'span','','flow-title');
+  el(caption,'span',wide?o.name||'Nombre del evento':'Editar evento');
+  indicator=el(caption,'small','');
   title.setAttribute('aria-label','Editar nombre del evento');icon(title,'edit');
   undoBtn=iconButton(bar,'Deshacer','undo',()=>travel(state.past,state.future));
   redoBtn=iconButton(bar,'Rehacer','redo',()=>travel(state.future,state.past));
@@ -509,6 +699,11 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
    b.setAttribute('aria-pressed',String(key===state.mode));
   }
   if(wide){
+   if(flow.nodes.length===1){
+    const start=el(wrapper,'div','','flow-start');
+    el(start,'span','Toca Cuando para elegir el inicio. Después, añade una acción.');
+    button(start,'Añadir paso',()=>add(root(flow).id,'next'),'flat');
+   }
    const host=el(wrapper,'div','','flow-board-host');
    canvas=MobileFlowCanvas.mount({parent:host,flow,describe,ports,edit,connect,add,
     move:(id,x,y)=>mutate(()=>Object.assign(by(id),{x:Math.round(x),y:Math.round(y)})),
@@ -518,26 +713,55 @@ function open({main,dialog,pr,o,old,el,button,field,combo,status,catalog,autoId,
   iconButton(dock,'Probar','play',test,true);
   if(wide)iconButton(dock,'Ordenar','organize',()=>{mutate(()=>M.arrange(flow));resetView();paint();canvas.fit()},true);
   else el(dock,'small',flow.nodes.length+(flow.nodes.length===1?' nodo':' nodos'),'flow-status');
-  button(dock,'Revisar cambios',async()=>{
+  reviewButton=button(dock,'Revisar cambios',async()=>{
    if(!check())return;
    o.name=o.name.trim();
    if(!o.slug&&!state.manual)o.slug=autoId(o.name);
+   persist();
    if(!o.name||!CreationFiles.valid(o.slug)||!CreationFiles.valid(o.namespace)){
     state.mode='guide';paint();
     const label=scroller.querySelector('input');
     scroller.querySelector('details').open=!!o.name;
-    label.focus();say(o.name?'Revisa el prefijo y el identificador.':'Escribe un nombre para este evento.');return;
+    (o.name?[...scroller.querySelectorAll('details input')].find(n=>!CreationFiles.valid(n.value))||label:label).focus();say(o.name?'Revisa el prefijo y el identificador.':'Escribe un nombre para este evento.');return;
    }
    await review();
   },'primary');
   if(scroller)scroller.scrollTop=scroll;
+  persist();
  }
+ // Hardware keyboards and the Android shortcut bar must act on the current
+ // event instead of editing a background bridge tab.
+ function shortcut(e){
+  if(!dialog.open||shut||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  const key=e.key.toLowerCase();
+  if(!['z','y','s','f'].includes(key))return;
+  e.stopImmediatePropagation();
+  const input=e.composedPath()[0]?.matches?.('input,textarea');
+  if(input&&(key==='z'||key==='y'))return;
+  e.preventDefault();
+  if(e.repeat||reviewButton.disabled)return;
+  if(overlay){
+   if(key==='s'&&!overlay.abortPrompt)overlay.querySelector('header .primary')?.click();
+   if(key==='f')overlay.querySelector('input[type=search]')?.focus();
+   return;
+  }
+  if(key==='f'){
+   if(!canvas){state.mode='canvas';paint()}
+   if(!wrapper.querySelector('.fc-menu'))wrapper.querySelector('.fc-find:not([hidden])')?.click();
+   wrapper.querySelector('.fc-menu input')?.focus();return;
+  }
+  if(canvas?.cancel())return;
+  if(key==='s')reviewButton.click();
+  else if(key==='y'||e.shiftKey)redoBtn.click();
+  else undoBtn.click();
+ }
+ window.addEventListener('keydown',shortcut,true);
  main.classList.add('flow-main');
  paint();
  return {
   back(){if(dismiss()||canvas?.cancel())return;exit()},
-  destroy(){if(shut)return;shut=true;canvas?.destroy();dialog.classList.remove('flow-wide','flow-focus');main.classList.remove('flow-main')}
+  destroy(){if(shut)return;shut=true;window.removeEventListener('keydown',shortcut,true);canvas?.destroy();dialog.classList.remove('flow-wide','flow-focus');main.classList.remove('flow-main')}
  };
 }
-globalThis.MobileFlowUI={open,templates,assets,materialNames};
+globalThis.MobileFlowUI={open,templates,assets,materialNames,outline};
 })();

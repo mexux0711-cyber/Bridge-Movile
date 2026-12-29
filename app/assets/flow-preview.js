@@ -3,19 +3,73 @@
 (() => {
  'use strict';
  const LIMIT = 400;
- function trace(flow, answers = []) {
+ // Recalculate from a private copy on each answer. Changing a decision must
+ // never award a second point or consume an extra cooldown in the preview.
+ function begin(previous, event) {
+  return {
+   elapsed:previous.elapsed || 0, values:new Map(previous.values), tags:new Set(previous.tags),
+   until:new Map(event === 'spawn' ? [] : previous.until)
+  };
+ }
+ function apply(player, node) {
+  const {type, key, op, amount, value} = node;
+  if (type === 'wait') player.elapsed += node.seconds;
+  if (type === 'change') {
+   const before = player.values.get(key) ?? 0;
+   const changed = {set:amount, add:before + amount, sub:before - amount, mul:before * amount}[op];
+   const after = Math.min(1000000, Math.max(-1000000, changed));
+   player.values.set(key, after);
+   return key + ' pasa de ' + before + ' a ' + after + (after === changed ? '.' : ' (límite alcanzado).');
+  }
+  if (type === 'addTag') {
+   const had = player.tags.has(value);
+   player.tags.add(value);
+   return had ? 'Ya tenía la etiqueta.' : 'Etiqueta añadida.';
+  }
+  if (type === 'removeTag') return player.tags.delete(value) ? 'Etiqueta eliminada.' : 'No tenía la etiqueta.';
+ }
+ function decide(player, node, snapshots) {
+  const {type, id, key, op, amount, value} = node;
+  if (type === 'compare') {
+   const actual = player.values.get(key) ?? 0;
+   const answer = {gte:actual >= amount, lte:actual <= amount, eq:actual === amount}[op];
+   return {answer, reason:key + ' vale ' + actual + '.'};
+  }
+  if (type === 'tag') {
+   const answer = player.tags.has(value);
+   return {answer, reason:answer ? 'Tiene la etiqueta.' : 'Le falta la etiqueta.'};
+  }
+  if (type === 'cooldown') {
+   const left = (player.until.get(id) || 0) - player.elapsed;
+   if (left > 0) return {answer:false, reason:'Recarga pendiente de ' + left + ' s.'};
+   player.until.set(id, player.elapsed + node.seconds);
+   return {answer:true, reason:'Disponible. Empieza la recarga de ' + node.seconds + ' s.'};
+  }
+  // The exported script snapshots the original item and block once. It
+  // still checks the live player's health, posture and time after a delay.
+  const snapshot = snapshots.get(type);
+  if (snapshot && (snapshot.selected || snapshot.excluded.has(value))) {
+   return {answer:snapshot.selected === value, reason:type === 'item'
+    ? 'Se comprueba el objeto del inicio.' : 'Se comprueba el bloque del inicio.'};
+  }
+ }
+ function trace(flow, answers = [], previous = null) {
   const nodes = new Map(flow.nodes.map(n => [n.id, n]));
   const functions = new Map((flow.functions || []).map(f => [f.id, f]));
   const steps = [];
-  let id = flow.nodes.find(n => n.type === 'event')?.id;
+  const root = flow.nodes.find(n => n.type === 'event');
+  let id = root?.id;
   if (!id) throw Error('Elige un evento para iniciar la prueba.');
+  const player = previous ? begin(previous, root.event) : null;
+  const snapshots = new Map(['item','block'].map(k => [k,{excluded:new Set()}]));
   let loop = null, seconds = 0, decisions = 0, pending = null, actions = 0;
   function record(node, role) {
    if (steps.length >= LIMIT) throw Error('El recorrido supera los 400 pasos. Reduce las repeticiones.');
-   const step = {node, role, time:seconds, round:loop?.round, rounds:loop?.rounds};
+   const step = {node, role, time:player?.elapsed ?? seconds, round:loop?.round, rounds:loop?.rounds};
    steps.push(step);
    if (role === 'action') {
     actions++;
+    if (player) step.reason = apply(player, node);
     if (node.type === 'wait') seconds += node.seconds;
    }
    return step;
@@ -34,13 +88,22 @@
    const node = nodes.get(id);
    if (!node) throw Error('Hay un enlace sin destino. Revisa las conexiones.');
    if (MobileFlowEngine.ports(node).includes('otherwise')) {
-    if (typeof answers[decisions] !== 'boolean') {
+    const auto = player && decide(player, node, snapshots);
+    if (!auto && typeof answers[decisions] !== 'boolean') {
      pending = {node, round:loop?.round, rounds:loop?.rounds};
      break;
     }
     const step = record(node, 'choice');
-    step.index = decisions;
-    step.answer = answers[decisions++];
+    if (auto) Object.assign(step,auto);
+    else {
+     step.index = decisions;
+     step.answer = answers[decisions++];
+     const snapshot = player && snapshots.get(node.type);
+     if (snapshot) {
+      if (step.answer) snapshot.selected = node.value;
+      else snapshot.excluded.add(node.value);
+     }
+    }
     id = step.answer ? node.next : node.otherwise;
    } else if (node.type === 'repeat') {
     if (loop || !node.body || !Number.isInteger(node.amount) || node.amount < 2 || node.amount > 10)
@@ -59,7 +122,9 @@
     id = node.next;
    }
   }
-  return {steps, seconds, pending, actions, decisions};
+  const result = {steps, seconds, pending, actions, decisions};
+  if (player) result.player = player;
+  return result;
  }
 
  function render({parent, flow, describe, el, button, close}) {
@@ -69,6 +134,13 @@
    .flowPreview .fpButtons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
    .flowPreview .fpButtons button{flex:1;min-height:44px;text-align:center}
    .flowPreview .fpButtons button:not(.flat,.primary){border:1px solid var(--line)}
+   .flowPreview .fpMode button{border-radius:0;border-bottom:2px solid var(--line);color:var(--muted)}
+   .flowPreview .fpMode button[aria-pressed=true]{border-color:var(--primary);color:var(--active)}
+   .flowPreview .fpButtons.fpPlay button{padding:5px 8px;font-size:14px}
+   .flowPreview .fpButtons.fpPlay{margin-top:8px;align-items:stretch}
+   .flowPreview .fpReason{font-weight:500;color:var(--text);display:block;margin-top:3px}
+   .flowPreview .fpSummary{margin:4px 0 6px;color:var(--text)}
+   .flowPreview .fpEnd{width:100%;text-align:center;min-height:44px}
    .flowPreview .fpPoint{border-left:3px solid var(--primary);padding:8px 12px;margin:0 0 8px}
    .flowPreview .fpPoint b{display:block;font-weight:500}
    .flowPreview .fpPoint .meta{font-size:14px}
@@ -79,11 +151,53 @@
    .flowPreview li .fpChild{margin-left:12px}
    .flowPreview li button{margin-top:4px;min-height:44px}
   `);
-  el(page, 'p', 'Simulación sin ejecutar el add-on. Elige Sí o No para probar cada camino. Los tiempos de espera se suman al instante.');
+  const event = flow.nodes.find(n => n.type === 'event').event;
+  const calls = new Set(flow.nodes.filter(n => n.type === 'call').map(n => n.key));
+  const nodes = [...flow.nodes, ...(flow.functions || []).filter(f => calls.has(f.id)).flatMap(f => f.steps)];
+  const data = nodes.some(n => ['change','compare','addTag','removeTag','tag'].includes(n.type));
+  const timers = nodes.some(n => n.type === 'cooldown');
+  const repeats = nodes.some(n => n.type === 'repeat');
+  const canSimulate = data || timers || ['item','block'].some(type =>
+   nodes.filter(n => n.type === type).length > (repeats ? 0 : 1));
+  const playerHint = data
+   ? 'Prueba sin Minecraft. Empiezas sin etiquetas y con variables en 0. Cada activación conserva los cambios.'
+   : timers
+    ? 'La habilidad empieza lista. Actívala varias veces para probar la recarga sin entrar al juego.'
+    : 'Prueba sin Minecraft. El objeto y el bloque del inicio se mantienen durante cada activación.';
+  let starting = null, activation = 1;
+  const answers = [];
+  const modes = [];
+  if (canSimulate) {
+   const row = el(page, 'div', '', 'fpButtons fpMode');
+   for (const simulate of [false, true]) {
+    const b = button(row, simulate ? 'Simular jugador' : 'Elegir ramas', () => {
+     if (simulate !== !!starting) reset(simulate);
+    }, 'flat');
+    modes.push(b);
+   }
+  }
+  const hint = el(page, 'p', '');
   const state = el(page, 'div', '');
   state.setAttribute('aria-live', 'polite');
   const path = el(page, 'div', '');
-  const answers = [];
+  function reset(simulate) {
+   starting = simulate ? {} : null;
+   activation = 1;
+   answers.length = 0;
+   renderPath(true);
+  }
+  function replay({steps, player}, pause) {
+   starting = {...player, elapsed:player.elapsed + pause};
+   activation++;
+   // Keep the initial choices (e.g. the gem) for a one-tap retry. Once a
+   // state-dependent branch can differ, request new answers for that path.
+   answers.length = 0;
+   for (const step of steps) if (step.role === 'choice') {
+    if (step.index === undefined) break;
+    answers.push(step.answer);
+   }
+   renderPath(true);
+  }
   function point(holder, node, name) {
    const {title, detail, color} = describe(node);
    const box = el(holder, 'div', '', 'fpPoint');
@@ -95,16 +209,21 @@
   function renderPath(focus) {
    state.replaceChildren();
    path.replaceChildren();
+   modes.forEach((b,i) => b.setAttribute('aria-pressed', String(Boolean(i) === !!starting)));
+   hint.textContent = starting
+    ? playerHint
+    : 'Prueba sin ejecutar Minecraft. Elige Sí o No en cada condición. Las esperas se suman al instante.';
    let result;
-   try { result = trace(flow, answers); }
+   try { result = trace(flow, answers, starting); }
    catch (err) {
     el(state, 'p', err.message, 'error');
     button(state, 'Volver al editor', close, 'flat');
     return;
    }
-   const {steps, seconds, pending, actions} = result;
+   const {steps, seconds, pending, actions, player} = result;
    const title = el(state, 'div', pending ? 'Decisión ' + (answers.length + 1) + ' · ¿Se cumple?' : 'Fin del recorrido', 'steps');
    title.tabIndex = -1;
+   if (player) el(state, 'small', 'Activación ' + activation + ' · ' + player.elapsed + ' s en total');
    if (pending) {
     if (pending.round) el(state, 'small', 'Vuelta ' + pending.round + ' de ' + pending.rounds);
     point(state, pending.node);
@@ -119,12 +238,27 @@
      el(state, 'p', 'La salida «' + (last.answer ? 'Sí' : 'No') + '» termina aquí.');
     else if (!actions) el(state, 'p', 'Este camino termina sin acciones.');
    }
-   el(state, 'p', actions + (actions === 1 ? ' acción' : ' acciones') + ' · ' + seconds + ' s de espera');
+   el(state, 'p', actions + (actions === 1 ? ' acción' : ' acciones') + ' · ' + seconds + ' s de espera','fpSummary');
+   if (player && !pending) {
+    const row = el(state, 'div', '', 'fpButtons fpPlay');
+    button(row, event === 'spawn' ? 'Volver a entrar' : 'Activar de nuevo', () => replay(result,0), 'primary');
+    const pauses = [...player.until.values()].map(t => t - player.elapsed).filter(t => t > 0);
+    if (pauses.length && event !== 'spawn') {
+     const pause = Math.min(...pauses);
+     button(row, 'Esperar ' + pause + ' s y activar', () => replay(result,pause), '');
+    } else if (pauses.length) el(state,'small','Al volver a entrar se reinicia la recarga.');
+   }
    const controls = el(state, 'div', '', 'fpButtons');
-   if (answers.length) button(controls, 'Reiniciar', () => { answers.length = 0; renderPath(true); }, 'flat');
+   if (answers.length || player && (!pending || activation > 1)) button(controls, 'Reiniciar', () => reset(!!starting), 'flat');
    button(controls, 'Volver al editor', close, 'flat');
    el(path, 'div', 'Recorrido', 'steps');
+   if (steps.length > 6) button(path, 'Ir al último paso', () => end(), 'flat fpEnd');
    const list = el(path, 'ol', '');
+   function end() {
+    list.lastElementChild.tabIndex = -1;
+    list.lastElementChild.focus({preventScroll:true});
+    path.lastElementChild.scrollIntoView({block:'end'});
+   }
    let round;
    for (const step of steps) {
     const row = el(list, 'li', '');
@@ -134,7 +268,11 @@
     round = step.round;
     const box = point(col, step.node, step.name);
     if (step.inside) box.classList.add('fpChild');
-    if (step.role === 'choice') {
+    if (step.reason) {
+     const decision = step.role === 'choice' ? (step.answer ? 'Sí' : 'No') + ' · ' : '';
+     el(box,'small',decision + step.reason,'fpReason');
+    }
+    if (step.index !== undefined) {
      const value = step.answer ? 'Sí' : 'No';
      const change = button(box, value + ' · Cambiar', () => {
       answers.length = step.index;
@@ -143,10 +281,12 @@
      change.setAttribute('aria-label', 'Cambiar respuesta ' + (step.index + 1) + ' · ' + value);
     }
    }
-   if (focus) {
+   function top() {
     title.focus({preventScroll:true});
     page.scrollIntoView({block:'start'});
    }
+   if (steps.length > 6) button(path, 'Volver arriba', top, 'flat fpEnd');
+   if (focus) top();
   }
   renderPath(false);
  }

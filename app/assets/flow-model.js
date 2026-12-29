@@ -47,12 +47,48 @@ function reachable(f,start=root(f),seen=new Set()){
  for(const child of targets(f,start))reachable(f,child,seen);
  return seen;
 }
+// A repeated branch has one continuation. It cannot share steps with the
+// main path or a second loop, including when editing a disconnected chain.
+function inLoop(f,id,port){
+ return f.nodes.some(n=>n.type==='repeat'&&((n.id===id&&port==='body')||
+  (n.body&&reachable(f,get(f,n.body)).has(id))));
+}
+function checkLoops(f){
+ const owners=new Map();
+ for(const loop of f.nodes){
+  if(loop.type!=='repeat'||!loop.body)continue;
+  for(const id of reachable(f,get(f,loop.body))){
+   if(get(f,id).type==='repeat')throw Error('Usa la salida Luego para empezar una segunda repetición.');
+   if(owners.has(id))throw Error('La acción pertenece a otra repetición. Duplica el paso para reutilizarlo.');
+   owners.set(id,loop.id);
+  }
+ }
+ for(const src of f.nodes)for(const p of ports(src)){
+  if(!src[p])continue;
+  const owner=p==='body'?src.id:owners.get(src.id);
+  if(owner!==owners.get(src[p]))throw Error('La rama Repetir termina sola. Conecta los pasos posteriores a la salida Luego.');
+ }
+}
 function link(f,id,port,to){
  const n=get(f,id),t=get(f,to);
  if(!n||!ports(n).includes(port)||to!=null&&!t)throw Error('Elige un conector disponible.');
  if(t&&(t.type==='event'||reachable(f,t).has(id)))throw Error('Ese cable formaría un círculo. Usa Repetir para indicar cuántas veces.');
- if(t)n[port]=t.id;
- else delete n[port];
+ if(t){
+  const before=n[port];n[port]=t.id;
+  try{checkLoops(f)}catch(e){if(before==null)delete n[port];else n[port]=before;throw e}
+ }else delete n[port];
+}
+function canLink(f,id,port,to){
+ if(!to||to===id||get(f,to)?.type==='event')return false;
+ try{link({nodes:f.nodes.map(n=>({...n}))},id,port,to);return true}catch{return false}
+}
+function update(f,id,patch){
+ const node=get(f,id);
+ if(!node||node.id!==patch.id||node.type!==patch.type)throw Error('No se encontró el paso que quieres editar.');
+ const copy={nodes:f.nodes.map(n=>n.id===id?{...patch}:n)};
+ for(const child of targets(copy,patch))if(reachable(copy,child).has(id))throw Error('Esa conexión formaría un círculo. Usa Repetir.');
+ checkLoops(copy);
+ Object.assign(node,patch);
 }
 function nextId(list){
  let i=1;
@@ -82,6 +118,7 @@ function insert(f,from,port,payload){
  if(f.nodes.length>=40)throw Error('Este evento admite hasta 40 nodos. Agrupa las acciones en una secuencia.');
  const src=get(f,from);
  if(!src||!ports(src).includes(port))throw Error('Elige otra salida.');
+ if(payload.type==='repeat'&&inLoop(f,from,port))throw Error('Usa la salida Luego para empezar una segunda repetición.');
  const id=nextId(f.nodes),forward=get(f,src[port])?.id;
  const n={...payload,id,x:src.x,y:src.y+174};
  if(forward)n.next=forward;
@@ -112,8 +149,8 @@ function template(key,material){
   welcome:['Bienvenida',[start('spawn'),{...newStep('message'),id:'n2',next:'n3'},{...newStep('sound'),id:'n3'}]],
   gift:['Premio al minar',[start('break'),{type:'block',value:material?.id||'minecraft:stone',id:'n2',next:'n3'},{...newStep('xp'),id:'n3'}]],
   gem:['Poder de '+gem,[start('sneak'),{type:'item',value:item,id:'n2',next:'n3'},effect]],
-  power:['Habilidad con recarga',[start('sneak'),{type:'item',value:item,id:'n2',next:'n4'},effect,
-   {...newStep('cooldown'),id:'n4',next:'n3',otherwise:'n5'},{id:'n5',type:'bar',message:'Espera a que se recargue.'}]],
+  power:['Habilidad con recarga',[start('sneak'),{type:'item',value:item,id:'n2',next:'n3'},
+   {...newStep('cooldown'),id:'n3',next:'n4',otherwise:'n5'},{...effect,id:'n4'},{id:'n5',type:'bar',message:'Espera a que se recargue.'}]],
   rescue:['Rescate',[start('hurt'),{...newStep('health'),id:'n2',next:'n3',otherwise:'n4'},{...effect,value:'regeneration',seconds:5},{type:'bar',id:'n4',message:'Vigila tu salud.'}]],
   sparks:['Corazones',[start('sneak'),{...newStep('repeat'),id:'n2',body:'n3'},{...newStep('particle'),id:'n3',next:'n4'},{type:'wait',id:'n4',seconds:1}]],
   empty:['Mi evento',[{type:'event',event:'spawn',id:'n1'}]]
@@ -126,8 +163,8 @@ function template(key,material){
 function summary(o){
  if(!o.flow)return MobileEvents.events.find(e=>e.id===o.event)?.label||'Evento';
  const f=o.flow;
- return events[root(f).event]+' · '+f.nodes.length+' nodos';
+ return events[root(f).event]+' · '+f.nodes.length+(f.nodes.length===1?' nodo':' nodos');
 }
 const portName=(n,p)=>n.type==='repeat'?(p==='body'?'Repetir':'Luego'):conditions.includes(n.type)?(p==='next'?'Sí':'No'):'Después';
-globalThis.FlowModel={clone,ports,conditions,effects,sounds,particles,events,titles,newStep,describe,get,root,reachable,link,nextId,arrange,insert,remove,legacy,template,summary,portName};
+globalThis.FlowModel={clone,ports,conditions,effects,sounds,particles,events,titles,newStep,describe,get,root,reachable,link,canLink,update,inLoop,nextId,arrange,insert,remove,legacy,template,summary,portName};
 })();

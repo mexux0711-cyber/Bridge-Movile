@@ -1,12 +1,13 @@
 // Bridge Mobile · IMe · GPL-3.0. Gesture state is separate from the saved graph.
 (() => {
  'use strict';
- const W=208, H=116, MAX_ZOOM=2.5, MIN_ZOOM=0.035;
+ const W=208, H=116, MAX_ZOOM=2.5, MIN_ZOOM=0.01, OVERVIEW=.56;
  const svgNS='http://www.w3.org/2000/svg';
  const paths={
   plus:'M12 5v14M5 12h14',minus:'M5 12h14',cancel:'M6 6l12 12M18 6 6 18',
   fit:'M9 3H3v6m12-6h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8Z',
-  grip:'M8 5v.1M16 5v.1M8 12v.1M16 12v.1M8 19v.1M16 19v.1',
+  find:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6',
+  loose:'M12 3 2 21h20L12 3ZM12 10v4m0 3v.1',
   event:'M14 2 4 14h7l-1 8 10-12h-7z',
   condition:'M12 2 2 12l10 10 10-10zM12 8v4m0 3v.1',
   repeat:'M5 11V7h14m-4-4 4 4-4 4m4 2v4H5m4-4-4 4 4 4',
@@ -37,7 +38,7 @@
   return v;
  }
  function icon(parent,key){
-  const s=vector(parent,'svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':key==='grip'?4:2,
+  const s=vector(parent,'svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,
    'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true});
   vector(s,'path',{d:paths[key]||paths.action});
   return s;
@@ -85,6 +86,8 @@
   stage.setAttribute('aria-label','Nodos. Toca un nodo para editarlo. Arrastra el fondo para desplazarte o usa dos dedos para ampliar.');
   const wires=vector(scene,'svg',{class:'fc-wires',width:1,height:1,'aria-hidden':true});
   const controls=el(board,'div','fc-tools');
+  const readout=el(controls,'span','fc-readout');
+  const find=button(controls,'fc-find','Buscar nodo','find');
   const zoomOut=button(controls,'','Alejar','minus');
   const center=button(controls,'fc-fit','Encuadrar todos','fit');
   const zoomIn=button(controls,'','Acercar','plus');
@@ -92,12 +95,14 @@
   prompt.hidden=true;
   const hint=el(prompt,'span');
   hint.setAttribute('role','status');
+  const choose=button(prompt,'fc-find','Elegir destino','find');
   const cut=button(prompt,'fc-cut','Desconectar');
   el(cut,'span','fc-cut-label','Desconectar');
   el(cut,'span','fc-cut-short','Quitar');
   const stop=button(prompt,'fc-cancel','Cancelar conexión','cancel');
   const nodes=new Map(),lines=[],touches=new Map();
-  let width=0,height=0,disposed=false,gesture=null,selection=null,ghost=null,hover=null;
+  let width=0,height=0,disposed=false,gesture=null,selection=null,ghost=null,hover=null,menu=null;
+  let bounds=null,renderScale=0;
   const world=p=>({x:(p.x-view.x)/view.scale,y:(p.y-view.y)/view.scale});
   const position=e=>{
    const r=stage.getBoundingClientRect();
@@ -105,7 +110,21 @@
   };
   const camera=()=>{
    if(disposed)return;
+   // Leave part of the graph in reach when panning past its outer edges.
+   if(bounds){
+    const padX=Math.min(middle().x,68*view.scale),padY=Math.min(middle().y,46*view.scale);
+    view.x=clamp(view.x,padX-bounds.right*view.scale,2*middle().x-padX-bounds.left*view.scale);
+    view.y=clamp(view.y,padY-bounds.bottom*view.scale,2*middle().y-padY-bounds.top*view.scale);
+   }
    const {x,y,scale}=view;
+   if(renderScale!==scale){
+    renderScale=scale;
+    readout.textContent=scale<OVERVIEW?'Toca un nodo para acercar':
+     nodes.size+(nodes.size===1?' nodo':' nodos')+' · '+Math.round(scale*100)+' %';
+    board.classList.toggle('fc-overview',scale<OVERVIEW);
+    board.classList.toggle('fc-small',scale<.9);
+    scene.style.setProperty('--reach',clamp(45/scale,44,57)+'px');
+   }
    scene.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
    let step=18*scale;
    while(step<11&&step>0)step*=2;
@@ -120,35 +139,46 @@
    camera();
   }
   const compact=()=>width>=320&&height<360;
-  const middle=()=>compact()?{x:(width-56)/2,y:height/2}:{x:width/2,y:Math.max(0,height-48)/2};
+  const middle=()=>compact()?{x:(width-(height<200?98:72))/2,y:height/2}:{x:width/2,y:Math.max(0,height-48)/2};
   function zoom(factor,p=middle()){view.mode='free';lookAt(p,world(p),view.scale*factor)}
+  function measure(){
+   if(!nodes.size)return;
+   const all=[...nodes.values()];
+   bounds={left:Math.min(...all.map(n=>n.x)),right:Math.max(...all.map(n=>n.x))+W,
+    top:Math.min(...all.map(n=>n.y)),bottom:Math.max(...all.map(n=>n.y))+H};
+  }
   function fit(initial=false){
    if(!width||!height||!nodes.size)return;
    view.mode=initial?'start':'fit';
    const all=[...nodes.values()];
-   const left=Math.min(...all.map(n=>n.x)),right=Math.max(...all.map(n=>n.x))+W;
-   const top=Math.min(...all.map(n=>n.y)),bottom=Math.max(...all.map(n=>n.y))+H;
+   const {left,right,top,bottom}=bounds;
    const scale=Math.min(1.12,(2*middle().x-32)/(right-left),(2*middle().y-40)/(bottom-top));
    if(initial&&scale<.63){
     // Keep large graphs readable on first open, with the event in view.
     const start=all.find(n=>n.type==='event')||all[0];
-    const z=clamp((2*middle().x-32)/W,.65,1);
-    lookAt({x:middle().x,y:22},{x:start.x+W/2,y:start.y},z);
+    const available=2*middle().y-40;
+    const rows=Math.max(1,Math.floor((available/.72-H)/174)+1);
+    const z=clamp(Math.min((2*middle().x-32)/W,available/(H+174*(rows-1))),.65,1);
+    lookAt({x:middle().x,y:19},{x:start.x+W/2,y:start.y},z);
    }else lookAt(middle(),{x:(left+right)/2,y:(top+bottom)/2},scale);
   }
   function focus(id){
    const n=nodes.get(id);
    if(!n||!width||!height)return;
    view.mode='free';
-   lookAt(middle(),{x:n.x+W/2,y:n.y+H/2},Math.min((2*middle().x-28)/W,Math.max(1,view.scale)));
+   const z=Math.min((2*middle().x-28)/W,(2*middle().y-40)/H,Math.max(1,view.scale));
+   lookAt(middle(),{x:n.x+W/2,y:n.y+H/2},Math.max(.65,z));
+   scene.querySelector('.fc-located')?.classList.remove('fc-located');
+   n.box.classList.add('fc-located');
   }
   function resize(){
-   const w=stage.clientWidth,h=stage.clientHeight;
+   const w=board.clientWidth,h=board.clientHeight;
    if(!w||!h||disposed)return;
    width=width||view.width||w;height=height||view.height||h;
    const prior=middle();
    width=view.width=w;height=view.height=h;
    board.classList.toggle('fc-compact',compact());
+   board.classList.toggle('fc-short',height<200);
    if(view.mode==='start'||![view.x,view.y,view.scale].every(Number.isFinite)||view.scale<=0){fit(true);return}
    if(view.mode==='fit'){fit();return}
    view.x+=middle().x-prior.x;view.y+=middle().y-prior.y;
@@ -168,7 +198,7 @@
    path.setAttribute('d',curve(a,b,lane)+' m-5 -15 l5 6 5 -6');
   }
   function relocate(n,x,y){
-   n.x=x;n.y=y;place(n);
+   n.x=x;n.y=y;place(n);measure();
    for(const line of lines)if(line.from===n||line.to===n)renderLine(line);
   }
   function makeNode(model){
@@ -179,7 +209,8 @@
    const box=el(scene,'div','fc-node');
    box.dataset.node=id;box.classList.toggle('fc-repeat',type==='repeat');box.style.setProperty('--node-color',desc.color||'var(--active)');
    box.setAttribute('role','group');box.setAttribute('aria-label',title);
-   const n={id,type,x,y,outputs,box,model,sockets:{}};
+   const number=id.replace(/^n/,'');
+   const n={id,type,x,y,outputs,box,model,sockets:{},title,detail,number,links:new Map()};
    nodes.set(id,n);
    const body=button(box,'fc-edit','Editar '+title+(detail?' · '+detail:''));
    body.dataset.action='edit';
@@ -187,7 +218,7 @@
    icon(head,type==='repeat'?'repeat':outputs.length===2?'condition':
     type==='addTag'||type==='removeTag'?'tag':type);
    el(head,'span','fc-title',title);
-   icon(head,'grip').classList.add('fc-grip');
+   el(head,'span','fc-number',number).setAttribute('aria-hidden',true);
    if(detail)el(body,'span','fc-detail',detail);
    if(type!=='event'){
     const input=button(box,'fc-input fc-socket','Entrada de '+title);
@@ -210,24 +241,132 @@
    }
    place(n);
   }
+  // Share validation with the guided editor. Cache until the next graph
+  // change so dragging a wire never revalidates all the same connections.
+  function canLink(from,port,to){
+   if(!to.input||from===to)return false;
+   const key=port+':'+to.id;
+   if(!from.links.has(key))from.links.set(key,FlowModel.canLink(flow,from.id,port,to.id));
+   return from.links.get(key);
+  }
+  function indexLinks(){
+   const linked=FlowModel.reachable(flow);
+   for(const n of nodes.values()){
+    n.loose=!linked.has(n.id);
+    n.box.setAttribute('aria-label','Paso '+n.number+' · '+n.title+(n.loose?' · Sin conectar':''));
+    if(n.loose){
+     n.box.classList.add('fc-loose');
+     const badge=icon(n.box.querySelector('.fc-head'),'loose');
+     badge.classList.add('fc-warning');
+    }
+    for(const [p,b] of Object.entries(n.sockets)){
+     if(n.model[p]||[...nodes.values()].some(t=>canLink(n,p,t)))continue;
+     if(n.outputs.length===1)b.textContent='Añadir paso';
+     b.dataset.action='add';
+     b.title='Añadir paso a '+n.title+(n.outputs.length>1?' · '+portName(n,p):'');
+     b.setAttribute('aria-label',b.title);
+    }
+   }
+  }
+  function candidate(s,n){
+   return s.port?canLink(s.node,s.port,n):n.outputs.some(p=>canLink(n,p,s.node));
+  }
+  function options(s){
+   return [...nodes.values()].filter(n=>!s||candidate(s,n));
+  }
+  function closeMenu(returnFocus=true){
+   if(!menu)return;
+   menu.remove();menu=null;stage.inert=false;
+   controls.hidden=!!selection;prompt.hidden=!selection;
+   if(returnFocus)(selection?choose:find).focus({preventScroll:true});
+  }
+  function openMenu(){
+   if(menu||gesture)return;
+   const s=selection;
+   const title=!s?'Ir a un nodo':s.port?'Elegir destino':'Elegir salida';
+   menu=el(board,'section','fc-menu');
+   menu.setAttribute('role','dialog');menu.setAttribute('aria-label',title);
+   menu.tabIndex=-1;stage.inert=true;controls.hidden=true;prompt.hidden=true;
+   const top=el(menu,'div','fc-menu-top');
+   el(top,'strong','',title);
+   button(top,'','Cerrar búsqueda','cancel').onclick=()=>closeMenu();
+   const query=el(menu,'input');
+   query.type='search';query.placeholder='Buscar por nombre o número';
+   query.setAttribute('aria-label',query.placeholder);query.autocomplete='off';
+   const results=el(menu,'div','fc-results');
+   const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   const choices=options(s).sort((a,b)=>Number(b.loose)-Number(a.loose)||a.y-b.y||a.x-b.x);
+   function draw(){
+    results.replaceChildren();results.scrollTop=0;
+    const term=fold(query.value.trim());
+    for(const n of choices){
+     for(const p of s&&!s.port?n.outputs:[null]){
+      if(p&&!canLink(n,p,s.node))continue;
+      const label=p&&n.outputs.length===2?' · '+portName(n,p):'';
+      const detail=(n.loose?'Sin conectar · ':'')+n.detail;
+      if(/^[0-9]+$/.test(term)?term!==n.number:!fold(n.title+label+' '+detail).includes(term))continue;
+      const active=s?.port?s.node.model[s.port]===n.id:p&&n.model[p]===s.node.id;
+      const info=active?'Conexión actual':p&&n.model[p]?'Reemplaza la conexión':'';
+      const caption=n.number+' · '+n.title+label;
+      const row=button(results,'fc-result',[caption,detail,info].filter(Boolean).join(' · '));
+      el(row,'span','fc-number',n.number).style.color=n.box.style.getPropertyValue('--node-color');
+      const body=el(row,'span','fc-match');
+      el(body,'span','',n.title+label);
+      if(detail)el(body,'small',n.loose?'fc-warn':'',detail);
+      if(info)el(body,'small',active?'fc-current':'fc-warn',info);
+      row.onclick=()=>{
+       closeMenu(false);
+       if(s?.port)attach(s.node,s.port,n);
+       else if(s)attach(n,p,s.node);
+       focus(n.id);stage.focus({preventScroll:true});
+      };
+     }
+    }
+    if(!results.childElementCount)el(results,'p','',term?'No hay coincidencias. Prueba con otro nombre.':'No hay conexiones disponibles.');
+   }
+   query.oninput=draw;
+   menu.onkeydown=e=>{
+    if(e.key==='Escape')return;
+    e.stopPropagation();
+    if(e.key==='Enter'&&!e.isComposing&&e.target===query&&results.childElementCount===1){
+     e.preventDefault();results.querySelector('button')?.click();
+    }
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     const next=e.key==='ArrowDown'?(e.target===query?results.firstElementChild:e.target.nextElementSibling)
+      :(e.target.previousElementSibling||query);
+     if(next?.matches('button,input')){next.focus();e.preventDefault()}
+    }
+   };
+   draw();menu.focus({preventScroll:true});
+  }
+  find.onclick=choose.onclick=openMenu;
   function select(s){
+   closeMenu(false);
    selection=s;
    stage.classList.toggle('fc-linking',!!s);prompt.hidden=!s;controls.hidden=!!s;
    hint.textContent=s?(s.port?'Toca el destino':'Toca una salida'):'';
    cut.hidden=!s?.port||!s.node.model[s.port];
+   choose.title=s?.port?'Elegir destino':'Elegir salida';
+   choose.setAttribute('aria-label',choose.title);
    for(const n of nodes.values()){
     n.box.classList.toggle('fc-marked',s?.node===n);
-    n.box.classList.toggle('fc-candidate',!!s&&n!==s.node&&(!s.port||!!n.input));
+    n.box.classList.toggle('fc-candidate',!!s&&candidate(s,n));
     if(n.input)n.input.setAttribute('aria-pressed',String(s?.node===n&&!s.port));
-    for(const [p,b] of Object.entries(n.sockets))b.setAttribute('aria-pressed',String(s?.node===n&&s.port===p));
+    for(const [p,b] of Object.entries(n.sockets)){
+     b.setAttribute('aria-pressed',String(s?.node===n&&s.port===p));
+     b.classList.toggle('fc-incompatible',!!s&&!s.port&&s.node!==n&&!canLink(n,p,s.node));
+    }
    }
   }
   function cancel(){
+   if(menu){closeMenu();return true}
+   if(gesture){resetPointers();select(null);return true}
    if(!selection)return false;
    select(null);return true;
   }
   function attach(from,port,to){
    if(from===to||to&&!to.input){notify('Elige otro nodo como destino.');return}
+   if(to&&!canLink(from,port,to)){hint.textContent='Elige una salida disponible';return}
    select(null);
    if(from.model[port]===to?.id)return;
    // A rejected change may restore a new copy of the graph from undo history.
@@ -237,12 +376,16 @@
    if(!n){cancel();return}
    if(selection){
     const prev=selection;
-    if(prev.node===n&&prev.port===port&&kind!=='edit'){cancel();return}
-    if(prev.port&&prev.node!==n&&n.input&&(kind==='input'||kind==='edit')){attach(prev.node,prev.port,n);return}
-    if(!prev.port&&prev.node!==n&&(kind==='output'||kind==='edit')){
+    if(prev.node===n&&prev.port===port&&kind!=='edit'&&kind!=='add'){cancel();return}
+    if(prev.node!==n&&!candidate(prev,n)){
+     hint.textContent=n.type==='event'&&prev.port?'El inicio no admite entradas':'Elige un paso resaltado';
+     return;
+    }
+    if(prev.port&&prev.node!==n){attach(prev.node,prev.port,n);return}
+    if(!prev.port&&prev.node!==n){
      const output=port||(n.outputs.length===1?n.outputs[0]:null);
      if(output)attach(n,output,prev.node);
-     else notify('Elige la salida que quieres conectar.');
+     else hint.textContent='Elige una de las dos salidas';
      return;
     }
    }
@@ -258,7 +401,7 @@
   function detect(pos,g){
    // Pointer capture keeps drags alive over empty space, including in a shadow root.
    const p=world(pos);
-   return [...nodes.values()].reverse().find(n=>n!==g.node&&(!g.port||!!n.input)&&
+   return [...nodes.values()].reverse().find(n=>(g.port?canLink(g.node,g.port,n):canLink(n,nearestOutput(n,pos),g.node))&&
     p.x>=n.x-5&&p.x<=n.x+W+5&&p.y>=n.y-17&&p.y<=n.y+H+12);
   }
   function nearestOutput(n,pos){
@@ -284,9 +427,10 @@
    if(frame)cancelAnimationFrame(frame);
    frame=0;
    const speed=d=>clamp((24-d)/24,0,1);
-   const dx=speed(p.x)-speed(width-p.x),dy=speed(p.y)-speed(height-p.y);
+   const w=middle().x*2,h=middle().y*2;
+   const dx=speed(p.x)-speed(w-p.x),dy=speed(p.y)-speed(h-p.y);
    if(!dx&&!dy)return;
-   const eligible=[...nodes.values()].filter(n=>n!==g.node&&(!g.port||!!n.input));
+   const eligible=options(g);
    if(!eligible.length)return;
    const edge=(axis,d,span)=>d>0?Math.min(...eligible.map(n=>n[axis])):Math.max(...eligible.map(n=>n[axis]))+span;
    const endX=edge('x',dx,W),endY=edge('y',dy,H);
@@ -303,8 +447,8 @@
     if(disposed||!stage.isConnected||gesture!==g||g.mode!=='wire')return;
     const amount=clamp(now-previous,0,34)*.32*Math.min(1,view.scale);
     previous=now;
-    const x=step(amount,dx,'x',W,width,endX);
-    const y=step(amount,dy,'y',H,height,endY);
+    const x=step(amount,dx,'x',W,w,endX);
+    const y=step(amount,dy,'y',H,h,endY);
     if(amount&&!x&&!y)return;
     view.mode='free';view.x+=x;view.y+=y;
     camera();preview(g,p);
@@ -338,9 +482,11 @@
     const path=vector(wires,'path',{stroke:portColor(from,port)});
     const line={from,port,to,path};lines.push(line);renderLine(line);
    }
-   select(null);
+   measure();indexLinks();select(null);renderScale=0;
+   if(width&&height)camera();
   }
   function startPinch(){
+   if(gesture?.mode==='wire')select(null);
    clearDrag();
    const [p,q]=touches.values();
    view.mode='free';gesture={mode:'pinch',anchor:world(midpoint(p,q)),dist:Math.max(distance(p,q),1),scale:view.scale};
@@ -348,6 +494,7 @@
   stage.onpointerdown=e=>{
    if(e.button!==0||disposed)return;
    e.preventDefault();
+   scene.querySelector('.fc-located')?.classList.remove('fc-located');
    const p=position(e);
    stage.setPointerCapture(e.pointerId);
    touches.set(e.pointerId,p);
@@ -365,8 +512,9 @@
     return;
    }
    if(g.mode==='tap'){
-    if(distance(g.start,p)<6)return;
-    if(g.kind==='output'||g.kind==='input'){
+    if(distance(g.start,p)<(e.pointerType==='touch'?9:5))return;
+    if(view.scale<OVERVIEW)g.mode='pan';
+    else if(g.kind==='output'||g.kind==='input'){
      select({node:g.node,port:g.port});g.mode='wire';
     }else if(g.kind==='edit'&&!selection){
      g.mode='move';g.node.box.classList.add('fc-dragging');
@@ -387,19 +535,24 @@
    }
    const g=gesture,pos=position(e),n=g.node,x=n?.x,y=n?.y;
    clearDrag();
-   if(g.mode==='tap')action(n,g.kind,g.port);
+   if(g.mode==='tap'){
+    if(view.scale<OVERVIEW&&n)focus(n.id);
+    else action(n,g.kind,g.port);
+   }
    if(g.mode==='move'&&(n.model.x!==x||n.model.y!==y)){
     if(move(n.id,x,y)!==false&&!disposed)relocate(n,x,y);
    }
    if(g.mode==='wire'){
     const dest=detect(pos,g);
-    if(!dest)return;
+    if(!dest){select(null);return}
     if(g.port)attach(n,g.port,dest);
     else attach(dest,nearestOutput(dest,pos),n);
    }
   };
   stage.onpointercancel=stage.onlostpointercapture=e=>{
-   if(touches.has(e.pointerId))resetPointers();
+   if(!touches.has(e.pointerId))return;
+   if(gesture?.mode==='wire')select(null);
+   resetPointers();
   };
   // A WebView may synthesize a zero-count click after a tap on a scaled node.
   // Keep it away from a panel that has just opened under the finger.
@@ -415,7 +568,7 @@
    const {node}=target(e);
    if(!node)return;
    const x=view.x+node.x*view.scale,y=view.y+node.y*view.scale;
-   if(x<0||y<16||x+W*view.scale>middle().x*2||y+H*view.scale>middle().y*2)focus(node.id);
+   if(view.scale<OVERVIEW||x<0||y<16||x+W*view.scale>middle().x*2||y+H*view.scale>middle().y*2)focus(node.id);
   };
   stage.onwheel=e=>{
    e.preventDefault();e.stopPropagation();
@@ -426,6 +579,7 @@
    if(e.ctrlKey||e.altKey||e.metaKey||gesture)return;
    if(e.key.startsWith('Arrow'))view.mode='free';
    switch(e.key){
+    case '/':openMenu();break;
     case '+':case '=':zoom(1.2);break;
     case '-':zoom(1/1.2);break;
     case '0':fit();break;
@@ -442,7 +596,7 @@
   zoomIn.onclick=()=>zoom(1.25);zoomOut.onclick=()=>zoom(.8);center.onclick=()=>fit();
   refresh();resize();
   const observer=new ResizeObserver(resize);
-  observer.observe(stage);
+  observer.observe(board);
   return {
    fit:()=>fit(),focus,refresh,cancel,
    destroy(){

@@ -1,4 +1,4 @@
-// Bridge Mobile beta 5. GPL-3.0. Validate and preview all writes before committing them.
+// Bridge Mobile. GPL-3.0. Validate and preview all writes before committing them.
 (() => {
 'use strict';
 const fail=m=>{throw Error(m)};
@@ -94,15 +94,20 @@ async function entryPoint(pr){
 }
 // Only project materials registered with the workshop have predictable paths.
 // External packs can supply other IDs. Flag these for review without rewriting them.
-async function references(pr,flow){
- const nodes=[...flow.nodes,...(flow.functions||[]).flatMap(f=>f.steps)];
+async function references(pr,flow,inventory){
+ const used=new Set(flow.nodes.filter(n=>n.type==='call').map(n=>n.key));
+ const nodes=[...flow.nodes,...(flow.functions||[]).filter(f=>used.has(f.id)).flatMap(f=>f.steps)];
  const needed=nodes.filter(n=>['item','block','give'].includes(n.type));
  const custom=new Map(records(pr).filter(r=>['item','block'].includes(r.kind))
   .map(r=>[r.options.namespace+':'+r.options.slug,r]));
  const unknown=new Set(),checked=new Set();
  for(const n of needed){
   const id=n.value;
-  if(id.startsWith('minecraft:'))continue;
+  if(id.startsWith('minecraft:')){
+   const group=n.type==='block'?'blocks':'items';
+   if(inventory?.groups?.[group]&&!inventory.groups[group].includes(id))unknown.add(id);
+   continue;
+  }
   const saved=custom.get(id);
   if(!saved){unknown.add(id);continue}
   if(n.type==='block'&&saved.kind!=='block')fail('«'+saved.options.name+'» es un objeto. Elige un bloque para esa condición.');
@@ -115,7 +120,7 @@ async function references(pr,flow){
  }
  return [...unknown];
 }
-async function plan(pr,kind,o,old){
+async function plan(pr,kind,o,old,inventory){
  if(!target(pr))fail('Se necesita un proyecto con objetivo 1.21.130 o posterior. Elige Inicio rápido para crear uno compatible.');
  const fs=pr.fileSystem, paths={BP:root(pr,'BP'),RP:root(pr,'RP')};
  await getManifest(pr,'BP');
@@ -123,7 +128,7 @@ async function plan(pr,kind,o,old){
  if(kind==='recipe')await MobileRecipes.validateProject(pr,o);
  if(old&&(old.slug!==o.slug||old.namespace!==o.namespace))fail('El ID se conserva al editar una creación.');
  const next=output(kind,o), prior=old?output(kind,old):{};
- const unverified=kind==='script'&&o.flow?await references(pr,o.flow):[];
+ const unverified=kind==='script'&&o.flow?await references(pr,o.flow,inventory):[];
  const ops=[];
  const resolve=path=>path.replace(/^(BP|RP)\//,(_,k)=>paths[k]+'/');
  const id=o.namespace+':'+o.slug;
@@ -256,7 +261,7 @@ async function recover(pr,freshImport=false){
      typeof o.slug!=='string'||typeof o.namespace!=='string'||!valid(o.slug)||!valid(o.namespace))continue;
    if(o.art&&(typeof o.art!=='string'||!['item','block'].includes(kind)))continue;
    if(kind==='recipe'&&(!Array.isArray(o.grid)||o.grid.length!==9))continue;
-   if(JSON.stringify(o).length>(kind==='script'?32000:8000))continue;
+   if(JSON.stringify(o).length>(kind==='script'?60000:8000))continue;
    const [path,expected]=Object.entries(output(kind,o))[0];
    if(await read(pr.fileSystem,path.replace(/^BP\//,root(pr,'BP')+'/'))!==expected)continue;
    rows.push({kind,options:o});

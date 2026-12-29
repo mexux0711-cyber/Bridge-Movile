@@ -32,6 +32,7 @@ function ports(n) {
   return conditions.has(n?.type) ? ['next','otherwise'] : ['next'];
 }
 function checkFields(n) {
+  if (!n || typeof n !== 'object') fail('Elige un paso válido.');
   const {type,value,amount,seconds} = n;
   const check = (ok,msg) => { if (!ok) fail(msg,n) };
   switch (type) {
@@ -97,17 +98,25 @@ function validate(flow) {
   for (const f of functions) {
     if (!validId(f?.id) || groups.has(f.id) || !text(f.name,56)) fail('Dale un nombre de hasta 56 caracteres a cada secuencia y evita identificadores repetidos.');
     if (!Array.isArray(f.steps) || !integer(f.steps.length,1,8)) fail('Una secuencia necesita de 1 a 8 acciones.');
-    for (const step of f.steps) {
-      if (!actions.has(step?.type) || step.type === 'wait' || ['next','body','otherwise'].some(p=>step[p]!=null))
-        fail('Dentro de una secuencia usa solo acciones consecutivas, sin esperas ni conexiones.');
-      checkFields(step);
+    for (const [i,step] of f.steps.entries()) {
+      try {
+        if (!actions.has(step?.type) || step.type === 'wait' || ['next','body','otherwise'].some(p=>step[p]!=null))
+          fail('Dentro de una secuencia usa solo acciones consecutivas, sin esperas ni conexiones.');
+        checkFields(step);
+      } catch (e) {
+        const usage = nodes.find(n=>n?.type === 'call' && n.key === f.id);
+        fail(e.message+' Revisa el paso '+(i+1)+' de «'+f.name+'».',usage);
+      }
     }
     groups.set(f.id,f.steps);
   }
   let root;
   for (const n of nodes) {
     if (!validId(n?.id) || map.has(n.id)) fail('Cada nodo necesita un identificador único.',n);
-    if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) fail('Vuelve a colocar el nodo en el lienzo.',n);
+    // Very large finite coordinates in an imported graph can swallow a whole
+    // node-width offset, preventing automatic placement from ever advancing.
+    if (![n.x,n.y].every(v=>Number.isFinite(v) && Math.abs(v) <= 1e9))
+      fail('Pulsa Ordenar en Nodos para volver a colocar los pasos en el lienzo.',n);
     map.set(n.id,n);
     checkFields(n);
     if (n.type === 'event') {
@@ -134,6 +143,7 @@ function validate(flow) {
   // Each component tracks the worst possible cost of one path. Memoize
   // joins so a graph with many diamonds does not require exponential work.
   const active = new Set(), owners = new Map(), memo = new Map();
+  const limits = [400,256,600], over = [];
   function visit(id,owner) {
     if (id == null) return [0,0,0];
     const n = map.get(id);
@@ -158,6 +168,8 @@ function validate(flow) {
     }
     const yes = visit(n.next,owner), no = visit(n.otherwise,owner);
     yes.forEach((value,i)=>{ cost[i] += Math.max(value,no[i]) });
+    // Highlight the first repeat or action making a path too expensive.
+    cost.forEach((value,i)=>{ if (value > limits[i] && !over[i]) over[i] = n });
     active.delete(id);
     memo.set(id,cost);
     return cost;
@@ -165,10 +177,10 @@ function validate(flow) {
   const [steps,items,seconds] = visit(root.id,null);
   for (const n of nodes) if (!memo.has(n.id)) fail('Hay un nodo suelto. Conéctalo al inicio o elimínalo.',n);
   if (!nodes.some(n=>n.type === 'call' || (actions.has(n.type) && n.type !== 'wait')))
-    fail('Añade una acción para que el evento tenga un resultado.');
-  if (steps > 400) fail('Reduce las repeticiones o las llamadas. Un evento admite hasta 400 pasos por activación.');
-  if (items > 256) fail('Reduce las entregas a un máximo de 256 objetos por activación.');
-  if (seconds > 600) fail('Reduce las esperas a un máximo de 10 minutos por activación.');
+    fail('Añade una acción para que el evento tenga un resultado.',map.get(root.next));
+  if (over[0]) fail('Un recorrido puede llegar a '+steps+' pasos. Reduce las repeticiones o secuencias hasta '+limits[0]+' pasos por activación.',over[0]);
+  if (over[1]) fail('Un recorrido puede entregar '+items+' objetos. Reduce las entregas a '+limits[1]+' objetos o menos por activación.',over[1]);
+  if (over[2]) fail('Un recorrido puede acumular '+seconds+' s. Reduce las esperas a un máximo de 10 minutos por activación.',over[2]);
   return true;
 }
 
