@@ -22,13 +22,19 @@ public class Main extends Activity {
  WebView web;
  LinearLayout root;
  Bar bar;
- Button shortcuts;
+ Button shortcuts,syncIndicator;
+ void indicateSync(String label){
+  syncIndicator.setText("↻  "+label);
+  syncIndicator.setContentDescription("Minecraft Live Sync · "+label);
+  syncIndicator.setVisibility(label.isEmpty()?View.GONE:View.VISIBLE);
+ }
  boolean dark;
  // Only the UI thread uses this hint. A fresh process starts in system mode.
  static Boolean bridgeDark;
  ValueCallback<Uri[]> chooser;
  final Export export=new Export();
  final ScriptDocuments scripts=new ScriptDocuments(this);
+ final MinecraftTarget sync=new MinecraftTarget(this);
  void occupied(){note(tr("Espera a que termine la operación anterior."));}
  static final String HOST="appassets.androidplatform.net";
  void note(String s){runOnUiThread(()->Toast.makeText(this,s,Toast.LENGTH_LONG).show());}
@@ -148,10 +154,14 @@ public class Main extends Activity {
   language=new Language(this);
   root=layout(this);
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 13"))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 14"))
    .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null)).setActivated(true);
+  syncIndicator=action(bar,"",()->web.evaluateJavascript("window.LiveSyncUI?.open()",null));
+  syncIndicator.setMaxWidth(dp(this,168));
+  syncIndicator.setEllipsize(android.text.TextUtils.TruncateAt.END);
+  indicateSync("");
   action(bar,tr("Idioma"),()->web.evaluateJavascript("window.BridgeLocale?.open()",null));
   action(bar,tr("Archivo"),()->startActivity(new Intent(this,TextEditor.class)));
   Bar keys=new Bar(root);keys.setVisibility(View.GONE);
@@ -179,8 +189,8 @@ public class Main extends Activity {
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.addJavascriptInterface(export,"AndroidExport");
   web.setWebViewClient(new WebViewClient(){
-   public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){scripts.detach();}
-   public void onPageFinished(WebView v,String url){scripts.attach(url);}
+   public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){scripts.detach();sync.detach();indicateSync("");}
+   public void onPageFinished(WebView v,String url){scripts.attach(url);sync.attach(url);}
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
     if(!r.isForMainFrame())return false;
     Uri u=r.getUrl();
@@ -211,7 +221,7 @@ public class Main extends Activity {
   });
   web.setWebChromeClient(new WebChromeClient(){
    public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
-    if(chooser!=null||scripts.busy()||export.active()){cb.onReceiveValue(null);occupied();return true;}
+    if(chooser!=null||scripts.busy()||sync.busy()||export.active()){cb.onReceiveValue(null);occupied();return true;}
     chooser=cb;
     try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(java.util.Arrays.asList(params.getAcceptTypes()).contains("image/png")?"image/png":"*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE),1);}
     catch(Exception e){cb.onReceiveValue(null);chooser=null;}
@@ -233,9 +243,10 @@ public class Main extends Activity {
   if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
   else web.evaluateJavascript("window.closeWorkshop?.() === true",handled->{if(!"true".equals(handled) && !isFinishing()) moveTaskToBack(true);});
  }
- protected void onDestroy(){scripts.destroy();web.destroy();super.onDestroy();}
+ protected void onDestroy(){scripts.destroy();sync.detach();web.destroy();super.onDestroy();}
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
+  if(code==MinecraftTarget.PICK){sync.result(result,data);return;}
   if(code==ScriptDocuments.PICK){scripts.result(result,data);return;}
   if(code==1 && chooser!=null){
    ArrayList<Uri> files=new ArrayList<>();
@@ -266,7 +277,7 @@ public class Main extends Activity {
   @JavascriptInterface public String preferredLanguage(){return language.preferred;}
   @JavascriptInterface public String systemLanguage(){return language.system;}
   @JavascriptInterface public synchronized boolean saveLanguage(String value){
-   if(file!=null||scripts.busy()||!language.save(value))return false;
+   if(file!=null||scripts.busy()||sync.busy()||!language.save(value))return false;
    runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())recreate();});
    return true;
   }

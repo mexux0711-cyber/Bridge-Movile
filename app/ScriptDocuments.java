@@ -94,7 +94,7 @@ final class ScriptDocuments {
  private void command(String data){
   if("ready".equals(data)){ready=true;pump();}
   else if("pick".equals(data)){
-   if(!ready||active||main.chooser!=null||main.export.active()||!main.web.hasWindowFocus()){
+   if(!ready||active||main.chooser!=null||main.export.active()||main.sync.busy()||!main.web.hasWindowFocus()){
     main.occupied();send("denied");return;
    }
    active=picking=true;
