@@ -1,0 +1,13 @@
+{
+  "en": {"id":"english", "name":"English", "ui":"en"},
+  "es": {"id":"spanish", "name":"Español", "ui":"es"},
+  "pt": {"id":"portuguese", "name":"Português (Brasil)", "ui":"pt", "tag":"pt-BR"},
+  "fr": {"id":"french", "name":"Français", "ui":"fr"},
+  "de": {"id":"german", "name":"Deutsch", "ui":"de"},
+  "ru": {"id":"russian", "name":"Русский", "ui":"ru"},
+  "zh": {"id":"chineseCN", "name":"简体中文", "ui":"zh", "tag":"zh-Hans"},
+  "zh-TW": {"id":"chineseTW", "name":"繁體中文", "ui":"en", "tag":"zh-Hant"},
+  "ja": {"id":"japanese", "name":"日本語", "ui":"en"},
+  "ko": {"id":"korean", "name":"한국어", "ui":"en"},
+  "nl": {"id":"netherlands", "name":"Nederlands", "ui":"en"}
+}

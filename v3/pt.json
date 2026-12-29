@@ -1,0 +1,1341 @@
+{
+	"general": {
+		"yes": "Sim",
+		"no": "Não",
+		"okay": "OK",
+		"setup": "Configuração",
+		"confirm": "Confirmar",
+		"cancel": "Cancelar",
+		"close": "Fechar",
+		"reload": "Recarregar",
+		"refresh": "Atualizar",
+		"information": "Informações",
+		"continue": "Continuar",
+		"delete": "Excluir",
+		"select": "Selecionar",
+		"skip": "Pular",
+		"save": "Salvar",
+		"shareFile": "Compartilhar arquivo",
+		"more": "Mais...",
+		"selectFolder": "Selecionar pasta",
+		"fileName": "Nome do arquivo",
+		"folderName": "Nome da pasta",
+		"inactive": "Inativo",
+		"active": "Ativo",
+		"later": "Mais tarde",
+		"clear": "Limpar",
+		"reset": "Redefinir",
+		"readMore": "Saiba mais",
+		"search": "Pesquisar...",
+		"downloadNativeApp": "Baixar o aplicativo nativo",
+		"confirmOverwriteFile": "Esta ação vai substituir um arquivo com o mesmo nome. Quer continuar?",
+		"confirmOverwriteFolder": "Esta ação vai substituir uma pasta com o mesmo nome. Quer continuar?",
+		"fileSystemPolyfill": {
+			"name": "Salve seus projetos!",
+			"description": "Neste navegador, você precisa baixar os projetos para salvar seu progresso. Recomendamos usar um navegador que dispense essa etapa, como o Chrome ou o Edge para computador."
+		},
+		"successfulExport": {
+			"title": "Exportação concluída",
+			"description": "Encontre o pacote exportado aqui"
+		},
+		"experimentalGameplay": "Jogabilidade experimental",
+		"textureLocation": "Local da textura",
+		"reloadBridge": {
+			"name": "Recarregar o bridge.",
+			"description": "Reinicie o bridge. As alterações não salvas serão perdidas."
+		},
+		"warnBeforeClosing": {
+			"title": "Alterações não salvas",
+			"description": "Tem certeza de que quer fechar esta janela? As alterações não salvas serão perdidas."
+		},
+		"error": "Erro",
+		"reportBug": "Relatar um problema",
+		"installNow": "Instalar agora"
+	},
+	"openWith": {
+		"snowstorm": "Snowstorm",
+		"textEditor": "Editor de texto",
+		"treeEditor": "Editor em árvore",
+		"htmlPreviewer": "Visualizador de HTML",
+		"blockbench": "Blockbench"
+	},
+	"packType": {
+		"behaviorPack": {
+			"name": "Pacote de comportamento",
+			"description": "Crie novas mecânicas de jogo e altere o funcionamento do Minecraft"
+		},
+		"resourcePack": {
+			"name": "Pacote de recursos",
+			"description": "Altere a aparência e os sons do Minecraft"
+		},
+		"skinPack": {
+			"name": "Pacote de skins",
+			"description": "Ofereça novas opções de aparência para o personagem do jogador"
+		},
+		"worldTemplate": {
+			"name": "Modelo de mundo",
+			"description": "Crie um modelo que os jogadores possam usar para gerar um mundo e explorar seu projeto"
+		}
+	},
+	"fileType": {
+		"aimAssistCategories": "Categorias de assistência de mira",
+		"aimAssistPreset": "Predefinição de assistência de mira",
+		"animation": "Animação",
+		"animationController": "Controlador de animação",
+		"atmosphereSettings": "Configurações da atmosfera",
+		"attachable": "Objeto acoplável",
+		"biome": "Bioma",
+		"block": "Bloco",
+		"blockCulling": "Remoção de faces ocultas de blocos",
+		"bridgeConfig": "Configurações do projeto",
+		"cameraPreset": "Predefinição de câmera",
+		"colorGradingSettings": "Configurações de gradação de cores",
+		"craftingItemCatalog": "Catálogo de itens de fabricação",
+		"dialogue": "Diálogo",
+		"dimension": "Dimensão",
+		"entity": "Entidade",
+		"feature": "Elemento de geração",
+		"featureRule": "Regra de geração de elementos",
+		"functionTick": "Funções por tick",
+		"function": "Função",
+		"generatorScript": "Script gerador",
+		"item": "Item",
+		"lootTable": "Tabela de saque",
+		"recipe": "Receita",
+		"clientScript": "Script do cliente",
+		"serverScript": "Script do servidor",
+		"script": "Script",
+		"spawnRule": "Regra de surgimento",
+		"splashes": "Frases da tela inicial",
+		"shadowSettings": "Configurações de sombras",
+		"structureSet": "Conjunto de estruturas",
+		"templatePool": "Grupo de modelos",
+		"manifest": "Manifesto",
+		"mcstructure": "Estrutura",
+		"tradeTable": "Tabela de trocas",
+		"clientManifest": "Manifesto do cliente",
+		"skinManifest": "Manifesto de skins",
+		"geometry": "Geometria",
+		"customCommand": "Comando",
+		"customComponent": "Componente",
+		"clientAnimation": "Animação do cliente",
+		"clientAnimationController": "Controlador de animação do cliente",
+		"clientEntity": "Entidade do cliente",
+		"clientItem": "Item do cliente",
+		"clientLang": "Idioma",
+		"fog": "Névoa",
+		"particle": "Partícula",
+		"pbrFallbackSettings": "Configurações alternativas de PBR",
+		"pointLightSettings": "Configurações de luz pontual",
+		"processorList": "Lista de processadores",
+		"renderController": "Controlador de renderização",
+		"texture": "Textura",
+		"textureSet": "Conjunto de texturas",
+		"itemTexture": "Textura de item",
+		"jigsawStructure": "Estrutura modular (jigsaw)",
+		"clientBlock": "Bloco do cliente",
+		"terrainTexture": "Textura de terreno",
+		"flipbookTexture": "Textura animada (flipbook)",
+		"clientBiome": "Bioma do cliente",
+		"biomesClient": "Biomas do cliente",
+		"soundDefinition": "Definição de som",
+		"musicDefinition": "Definição de música",
+		"clientSound": "Som do cliente",
+		"skins": "Skins",
+		"langDef": "Definições de idioma",
+		"lang": "Idioma",
+		"lightingSettings": "Configurações de iluminação",
+		"molang": "Molang",
+		"gameTest": "Script",
+		"unknown": "Outro",
+		"simpleFile": "Arquivos simples",
+		"ui": "Interface",
+		"volume": "Volume",
+		"waterSettings": "Configurações da água",
+		"worldManifest": "Manifesto do mundo"
+	},
+	"actions": {
+		"name": "Ações",
+		"viewBridgeFolder": {
+			"name": "Ver pasta do bridge.",
+			"description": "Veja a pasta em que o bridge. armazena seus projetos"
+		},
+		"about": {
+			"name": "Sobre",
+			"description": "Sobre o bridge."
+		},
+		"launchMinecraft": {
+			"name": "Iniciar Minecraft",
+			"description": "Inicie o Minecraft para testar seus projetos"
+		},
+		"download": {
+			"name": "Baixar",
+			"description": "Baixe este arquivo ou pasta"
+		},
+		"fullscreen": {
+			"name": "Tela cheia",
+			"description": "Entre ou saia do modo de tela cheia"
+		},
+		"viewConnectedFiles": {
+			"name": "Ver arquivos vinculados",
+			"description": "Veja todos os arquivos vinculados a este arquivo"
+		},
+		"viewExtensionsFolder": {
+			"name": "Ver pasta de extensões",
+			"description": "Veja a pasta em que o bridge. armazena as extensões globais"
+		},
+		"open": {
+			"name": "Abrir",
+			"description": "Abra o arquivo no editor"
+		},
+		"openWith": {
+			"name": "Abrir com",
+			"description": "Abra o arquivo no editor"
+		},
+		"openInSplitScreen": {
+			"name": "Abrir em tela dividida",
+			"description": "Abra o arquivo no modo de tela dividida"
+		},
+		"edit": {
+			"name": "Editar",
+			"description": "Edite o arquivo ou a pasta"
+		},
+		"delete": {
+			"name": "Excluir",
+			"description": "Exclua um arquivo ou pasta",
+			"confirmText": "Tem certeza de que quer excluir ",
+			"noRestoring": "Não será possível restaurar este item depois!"
+		},
+		"rename": {
+			"name": "Renomear",
+			"description": "Renomeie um arquivo",
+			"sameName": "O novo nome do arquivo só muda o uso de maiúsculas e minúsculas. O Windows não permite essa alteração."
+		},
+		"duplicate": {
+			"name": "Duplicar",
+			"description": "Duplique um arquivo"
+		},
+		"viewCompilerOutput": {
+			"name": "Saída do compilador",
+			"view": "Ver saída do compilador",
+			"description": "Veja a saída atual do compilador para este arquivo",
+			"fileMissing": "Parece que este arquivo ainda não foi compilado."
+		},
+		"revealPath": {
+			"name": "Mostrar caminho",
+			"description": "Veja a localização de um arquivo ou pasta"
+		},
+		"revealInFileExplorer": {
+			"name": "Mostrar no explorador de arquivos",
+			"description": "Veja a localização de um arquivo ou pasta no explorador de arquivos"
+		},
+		"createFile": {
+			"name": "Criar arquivo",
+			"description": "Crie um arquivo"
+		},
+		"importFile": {
+			"name": "Importar arquivo"
+		},
+		"createFolder": {
+			"name": "Criar pasta",
+			"description": "Crie uma pasta"
+		},
+		"findInFolder": {
+			"name": "Pesquisar na pasta",
+			"description": "Pesquise no conteúdo de uma pasta"
+		},
+		"goHome": {
+			"name": "Início",
+			"description": "Volte à tela inicial"
+		},
+		"newProject": {
+			"name": "Novo projeto",
+			"description": "Crie um projeto do bridge."
+		},
+		"newFile": {
+			"name": "Novo arquivo",
+			"description": "Crie um recurso para seu complemento"
+		},
+		"openFile": {
+			"name": "Abrir arquivo",
+			"description": "Abra um arquivo para editá-lo no bridge."
+		},
+		"openFolder": {
+			"name": "Abrir pasta",
+			"description": "Abra uma pasta para editá-la, defini-la como pasta de saída ou realizar outras ações"
+		},
+		"searchFile": {
+			"name": "Procurar arquivo",
+			"description": "Encontre e abra um arquivo do projeto atual"
+		},
+		"saveFile": {
+			"name": "Salvar arquivo",
+			"description": "Salve o arquivo atual"
+		},
+		"saveAs": {
+			"name": "Salvar como",
+			"description": "Salve o arquivo atual com outro nome"
+		},
+		"saveAll": {
+			"name": "Salvar tudo",
+			"description": "Salve todos os arquivos abertos"
+		},
+		"closeFile": {
+			"name": "Fechar arquivo",
+			"description": "Feche o arquivo atual"
+		},
+		"settings": {
+			"name": "Configurações",
+			"description": "Abra as configurações do bridge."
+		},
+		"extensions": {
+			"name": "Extensões",
+			"description": "Instale e gerencie suas extensões"
+		},
+		"copy": {
+			"name": "Copiar",
+			"description": "Copie o texto selecionado para a área de transferência"
+		},
+		"cut": {
+			"name": "Recortar",
+			"description": "Copie o texto selecionado para a área de transferência e remova-o do local de origem"
+		},
+		"paste": {
+			"name": "Colar",
+			"description": "Cole o conteúdo da área de transferência"
+		},
+		"docs": {
+			"name": "Abrir bedrock.dev",
+			"description": "Abra a documentação de complementos do Minecraft"
+		},
+		"minecraftDocs": {
+			"name": "Abrir documentação do Minecraft",
+			"description": "Abra a documentação de complementos do Minecraft Bedrock"
+		},
+		"releases": {
+			"name": "Versões",
+			"description": "Veja as versões mais recentes do bridge."
+		},
+		"bugReports": {
+			"name": "Relatórios de erros",
+			"description": "Relate um problema no bridge."
+		},
+		"twitter": {
+			"name": "Twitter",
+			"description": "Siga o bridge. no Twitter"
+		},
+		"extensionAPI": {
+			"name": "API de extensões",
+			"description": "Saiba mais sobre a API de extensões do bridge."
+		},
+		"gettingStarted": {
+			"name": "Primeiros passos",
+			"description": "Leia nosso guia para começar a usar o bridge."
+		},
+		"faq": {
+			"name": "Perguntas frequentes",
+			"description": "Confira as perguntas frequentes sobre a criação de complementos com o bridge."
+		},
+		"reloadAutoCompletions": {
+			"name": "Recarregar sugestões automáticas",
+			"description": "Recarregue todos os dados de preenchimento automático"
+		},
+		"reloadExtensions": {
+			"name": "Recarregar extensões",
+			"description": "Recarregue todas as extensões"
+		},
+		"moveToSplitScreen": {
+			"name": "Mover para tela dividida",
+			"description": "Divida a tela e mova esta aba para a nova área"
+		},
+		"closeTab": {
+			"name": "Fechar aba",
+			"description": "Feche esta aba"
+		},
+		"closeAll": {
+			"name": "Fechar todas",
+			"description": "Feche todas as abas"
+		},
+		"closeTabsToRight": {
+			"name": "Fechar abas à direita",
+			"description": "Feche todas as abas à direita desta"
+		},
+		"closeAllSaved": {
+			"name": "Fechar todas as salvas",
+			"description": "Feche todas as abas salvas"
+		},
+		"closeOtherTabs": {
+			"name": "Fechar outras abas",
+			"description": "Feche todas as abas, exceto esta"
+		},
+		"clearAllNotifications": {
+			"name": "Limpar todas as notificações",
+			"description": "Limpe todas as notificações atuais"
+		},
+		"pluginInstallLocation": {
+			"global": {
+				"name": "Instalar globalmente",
+				"description": "As extensões globais ficam disponíveis em todos os seus projetos"
+			},
+			"local": {
+				"name": "Instalar localmente",
+				"description": "As extensões locais só ficam disponíveis nos projetos aos quais você as adiciona"
+			}
+		},
+		"toObject": {
+			"name": "Converter em objeto"
+		},
+		"toArray": {
+			"name": "Converter em array"
+		},
+		"documentationLookup": {
+			"name": "Ver documentação",
+			"noDocumentation": "Não há documentação disponível para"
+		},
+		"toggleReadOnly": {
+			"name": "Alternar modo somente leitura",
+			"description": "Ative ou desative o modo somente leitura no arquivo atual"
+		},
+		"keepInTabSystem": {
+			"name": "Manter aba aberta",
+			"description": "Torne esta aba permanente"
+		},
+		"importBrproject": {
+			"name": "Importar projeto",
+			"description": "Importe um projeto de um arquivo .brproject"
+		},
+		"downloadFile": {
+			"name": "Baixar arquivo",
+			"description": "Baixe o arquivo atual"
+		},
+		"undo": {
+			"name": "Desfazer",
+			"description": "Desfaça a última ação"
+		},
+		"redo": {
+			"name": "Refazer",
+			"description": "Refaça a última ação"
+		},
+		"goToDefinition": {
+			"name": "Ir para a definição",
+			"description": "Vá para a definição do símbolo selecionado"
+		},
+		"goToSymbol": {
+			"name": "Ir para o símbolo",
+			"description": "Abra uma janela para escolher o símbolo que quer localizar"
+		},
+		"formatDocument": {
+			"name": "Formatar documento",
+			"description": "Formate o documento atual"
+		},
+		"changeAllOccurrences": {
+			"name": "Alterar todas as ocorrências",
+			"description": "Altere todas as ocorrências do texto selecionado"
+		},
+		"tgaMaskToggle": {
+			"name": "Mostrar ou ocultar máscara alfa"
+		},
+		"recompileChanges": {
+			"name": "Compilar alterações",
+			"description": "Compile todos os arquivos editados fora do bridge. As alterações feitas no próprio editor depois de desativar o modo de monitoramento não serão compiladas"
+		},
+		"more": {
+			"name": "Mais"
+		}
+	},
+	"toolbar": {
+		"project": {
+			"name": "Projeto"
+		},
+		"download": {
+			"name": "Baixar"
+		},
+		"file": {
+			"name": "Arquivo",
+			"preferences": {
+				"name": "Preferências"
+			}
+		},
+		"edit": {
+			"name": "Editar"
+		},
+		"view": {
+			"name": "Exibir",
+			"togglePackExplorer": {
+				"name": "Mostrar ou ocultar explorador de pacotes",
+				"description": "Mostre ou oculte o explorador de pacotes na barra lateral do bridge."
+			},
+			"openFileSearch": {
+				"name": "Abrir Localizar e substituir",
+				"description": "Abra a ferramenta Localizar e substituir em uma nova aba"
+			},
+			"cursorUndo": {
+				"name": "Desfazer movimento do cursor",
+				"description": "Desfaça a última mudança de posição do cursor"
+			},
+			"cursorRedo": {
+				"name": "Refazer movimento do cursor",
+				"description": "Refaça a última mudança de posição do cursor"
+			},
+			"nextTab": {
+				"name": "Próxima aba",
+				"description": "Vá para a próxima aba"
+			},
+			"previousTab": {
+				"name": "Aba anterior",
+				"description": "Volte à aba anterior"
+			}
+		},
+		"tools": {
+			"name": "Ferramentas"
+		},
+		"help": {
+			"name": "Ajuda"
+		}
+	},
+	"packExplorer": {
+		"name": "Explorador de pacotes",
+		"searchFiles": "Pesquisar arquivos...",
+		"categories": "Categorias",
+		"move": {
+			"toLocal": "Mover para pasta local",
+			"toBridgeFolder": "Mover para a pasta do bridge."
+		},
+		"refresh": {
+			"name": "Atualizar projeto",
+			"description": "Procure novos arquivos no projeto atual"
+		},
+		"noProjectView": {
+			"noProjectsFound": "Parece que você ainda não tem projetos. Crie um para começar!",
+			"createLocalProject": "Criar projeto local",
+			"chooseBridgeFolder": "Escolher pasta do bridge.",
+			"accessBridgeFolder": "Acessar pasta do bridge.",
+			"importOldProjects": {
+				"name": "Importar projetos",
+				"confirmOverwrite": "A pasta do bridge. já contém projetos. A importação pode substituir projetos existentes com o mesmo nome. Quer continuar?",
+				"notABridgeProject": "A pasta não contém o arquivo config.json de um projeto do bridge. Verifique se você selecionou a pasta correta."
+			},
+			"projectNoLongerExists": "Parece que este projeto não existe mais!"
+		},
+		"restartWatchMode": {
+			"name": "Reiniciar modo de monitoramento",
+			"description": "Reinicie o modo de monitoramento do compilador para excluir a saída atual da compilação, recompilar todo o projeto e voltar a monitorar as alterações.",
+			"confirmDescription": "Quer mesmo reiniciar o modo de monitoramento do compilador? Isso pode levar algum tempo, dependendo do tamanho do projeto. Ao reiniciar, o compilador exclui seu complemento da pasta com.mojang e o recompila a partir da pasta do bridge."
+		},
+		"createPreset": "Novo arquivo",
+		"projectConfig": {
+			"name": "Abrir configurações do projeto",
+			"missing": "Parece que este projeto não tem um arquivo config.json. Todo projeto precisa desse arquivo de configuração para funcionar corretamente."
+		},
+		"openProjectFolder": {
+			"name": "Abrir pasta do projeto"
+		},
+		"exportAs": {
+			"name": "Exportar como",
+			"mcaddon": ".mcaddon",
+			"brproject": ".brproject",
+			"mcworld": ".mcworld",
+			"mctemplate": ".mctemplate"
+		},
+		"fileDiagnostics": {
+			"fileUnused": "Este arquivo não é usado no projeto"
+		}
+	},
+	"sidebar": {
+		"quickExport": {
+			"name": "Exportação rápida"
+		},
+		"openedFolders": {
+			"name": "Pastas abertas",
+			"removeFolder": "Remover da visualização"
+		},
+		"compiler": {
+			"name": "Compilador",
+			"categories": {
+				"watchMode": {
+					"name": "Modo de monitoramento",
+					"settings": {
+						"watchModeActive": {
+							"name": "Modo de monitoramento",
+							"description": "Ative ou desative a recompilação automática de arquivos ao fazer alterações no bridge."
+						},
+						"autoFetchChangedFiles": {
+							"name": "Verificação automática",
+							"description": "Procure automaticamente por arquivos alterados no projeto ao iniciar o bridge."
+						}
+					}
+				},
+				"profiles": "Perfis de compilação",
+				"outputFolders": "Pastas de saída",
+				"logs": {
+					"name": "Registros",
+					"noLogs": "O Dash ainda não gerou registros para exibir."
+				}
+			},
+			"default": {
+				"name": "Configuração padrão",
+				"description": "Execute o compilador do bridge. com a configuração padrão do arquivo \"config.json\" do projeto."
+			},
+			"actions": {
+				"runLastProfile": "Executar último perfil"
+			}
+		},
+		"extensions": {
+			"name": "Extensões"
+		},
+		"notifications": {
+			"socials": {
+				"message": "Redes sociais"
+			},
+			"gettingStarted": {
+				"message": "Primeiros passos"
+			},
+			"installApp": {
+				"message": "Instalar aplicativo"
+			},
+			"updateAvailable": {
+				"message": "Atualização disponível"
+			},
+			"installingUpdate": {
+				"name": "Instalando atualização",
+				"description": "O bridge. está instalando uma atualização em segundo plano."
+			},
+			"restartToApplyUpdate": {
+				"message": "Reiniciar para atualizar"
+			},
+			"updateExtensions": "Atualizar todas as extensões"
+		}
+	},
+	"experimentalGameplay": {
+		"experimentDeprecation": {
+			"title": "Experimento prestes a ser descontinuado",
+			"hcfDescription": "O experimento Recursos de Criadores de Férias será removido na versão 1.21.20. Componentes personalizados substituirão os eventos de blocos e itens."
+		},
+		"cavesAndCliffs": {
+			"name": "Cavernas e penhascos",
+			"description": "Ativa sugestões automáticas para a nova geração de montanhas nos biomas."
+		},
+		"holidayCreatorFeatures": {
+			"name": "Recursos de Criadores de Férias",
+			"description": "Ativa sugestões automáticas para recursos de itens e blocos definidos por dados."
+		},
+		"creationOfCustomBiomes": {
+			"name": "Criação de biomas personalizados",
+			"description": "Permite criar biomas personalizados."
+		},
+		"additionalModdingCapabilities": {
+			"name": "Recursos adicionais de modificação",
+			"description": "Ativa a API de scripts no manifesto e permite criar scripts com sugestões automáticas."
+		},
+		"upcomingCreatorFeatures": {
+			"name": "Novos recursos para criadores",
+			"description": "Ativa sugestões automáticas para recursos experimentais de criação."
+		},
+		"enableGameTestFramework": {
+			"name": "APIs beta",
+			"description": "Ativa os módulos beta da API de scripts no manifesto e permite criar scripts com sugestões automáticas."
+		},
+		"experimentalCreatorCameraFeatures": {
+			"name": "Recursos experimentais de câmera para criadores",
+			"description": "Ativa sugestões automáticas para recursos experimentais de predefinições de câmera."
+		},
+		"experimentalMolangFeatures": {
+			"name": "Recursos experimentais de Molang",
+			"description": "Ativa sugestões automáticas para consultas experimentais de Molang."
+		},
+		"focusTargetCamera": {
+			"name": "Câmeras para criadores com foco no alvo",
+			"description": "Ativa sugestões automáticas para focar a câmera em entidades."
+		},
+		"dataDrivenJigsawStructures": {
+			"name": "Estruturas modulares (jigsaw) definidas por dados",
+			"description": "Permite criar estruturas modulares, grupos de modelos, listas de processadores e conjuntos de estruturas."
+		},
+		"aimAssist": {
+			"name": "Assistência de mira",
+			"description": "Permite criar predefinições e categorias de assistência de mira."
+		},
+		"customComponentsV2": {
+			"name": "Componentes personalizados V2",
+			"description": "Ativa componentes personalizados com parâmetros."
+		},
+		"renderDragonFeatures": {
+			"name": "Recursos do Render Dragon para criadores",
+			"description": "Permite criar arquivos de configuração de renderização diferida."
+		},
+		"theWildUpdate": {
+			"name": "Atualização Selvagem",
+			"description": "Ativa sugestões automáticas para os recursos da Atualização Selvagem, como componentes de entidades."
+		},
+		"educationEdition": {
+			"name": "Ativar Education Edition",
+			"description": "Ativa sugestões automáticas para recursos educacionais, como receitas do redutor de materiais."
+		}
+	},
+	"windows": {
+		"sidebar": {
+			"disabledItem": "Este item está desativado"
+		},
+		"error": {
+			"explanation": "O bridge. encontrou o seguinte erro"
+		},
+		"changelogWindow": {
+			"title": "Novidades"
+		},
+		"openFile": {
+			"title": "Abrir",
+			"search": "Procurar arquivo...",
+			"noData": "Nenhum resultado..."
+		},
+		"assetPreview": {
+			"title": "Prévia do recurso",
+			"previewScale": "Escala da prévia",
+			"assetName": "Nome do recurso",
+			"boneVisibility": "Visibilidade dos ossos",
+			"backgroundColor": "Cor de fundo",
+			"outputResolution": "Resolução de saída"
+		},
+		"createProject": {
+			"omitPack": "Omitir",
+			"selectedPack": "Selecionado",
+			"title": "Criar projeto",
+			"packIcon": "Ícone do projeto (opcional)",
+			"projectName": {
+				"name": "Nome do projeto",
+				"invalidLetters": "O nome do projeto não pode conter nenhum destes caracteres \"  \\ / : | < >  * ? ~",
+				"mustNotBeEmpty": "Digite um nome para o projeto",
+				"endsInPeriod": "O nome do projeto não pode terminar em ponto"
+			},
+			"projectDescription": "Descrição do projeto (opcional)",
+			"projectPrefix": "Prefixo do projeto",
+			"projectAuthor": "Autor do projeto",
+			"projectTargetVersion": "Versão de destino do projeto",
+			"rpAsBpDependency": "Registrar o pacote de recursos como dependência do pacote de comportamento",
+			"bpAsRpDependency": "Registrar o pacote de comportamento como dependência do pacote de recursos",
+			"useLangForManifest": "Incluir o nome e a descrição do pacote diretamente no manifesto",
+			"bdsProject": "Configurar o projeto para servidores dedicados do Bedrock",
+			"create": "Criar",
+			"saveCurrentProject": "Quer salvar o projeto atual antes de criar outro? As alterações não salvas serão perdidas!",
+			"replaceCurrentProject": "Se você criar um projeto, o anterior será SUBSTITUÍDO! Se confirmar, ainda poderá baixar uma cópia do projeto anterior enquanto o novo estiver aberto.",
+			"individualFiles": {
+				"name": "Arquivos individuais",
+				"file": {
+					"player": {
+						"name": "player.json",
+						"description": "Altere o comportamento padrão do jogador"
+					},
+					"tick": {
+						"name": "tick.json",
+						"description": "Defina quais funções executar a cada tick"
+					},
+					"skins": {
+						"name": "skins.json",
+						"description": "Registre as skins que você criou"
+					},
+					"blocks": {
+						"name": "blocks.json",
+						"description": "Defina como combinar várias faces em um único bloco"
+					},
+					"terrainTexture": {
+						"name": "terrain_texture.json",
+						"description": "Atribua texturas às faces dos blocos"
+					},
+					"itemTexture": {
+						"name": "item_texture.json",
+						"description": "Atribua texturas aos itens"
+					},
+					"flipbookTextures": {
+						"name": "flipbook_textures.json",
+						"description": "Anime as texturas dos blocos"
+					},
+					"biomesClient": {
+						"name": "biomes_client.json",
+						"description": "Defina como exibir os efeitos específicos de cada bioma"
+					},
+					"sounds": {
+						"name": "sounds.json",
+						"description": "Defina sons para recursos específicos do jogo"
+					},
+					"soundDefinitions": {
+						"name": "sound_definitions.json",
+						"description": "Registre identificadores de arquivos de som para usá-los em outras partes do projeto"
+					},
+					"splashes": {
+						"name": "splashes.json",
+						"description": "Defina as frases exibidas na tela inicial"
+					}
+				}
+			}
+		},
+		"createPreset": {
+			"title": "Criar predefinição",
+			"searchPresets": "Pesquisar predefinições...",
+			"overwriteFiles": "Esta predefinição vai substituir um ou mais arquivos existentes. Quer continuar?",
+			"overwriteFilesConfirm": "Continuar",
+			"overwriteUnsavedChanges": "Esta predefinição vai substituir um ou mais arquivos com alterações não salvas. Quer continuar?",
+			"overwriteUnsavedChangesConfirm": "Continuar",
+			"validationRule": {
+				"alphanumeric": "Use apenas letras, números e sublinhados (_)",
+				"lowercase": "Use apenas letras minúsculas",
+				"required": "Este campo é obrigatório",
+				"noEmptyFolderNames": "Digite um nome para a pasta"
+			},
+			"showAllPresets": "Mostrar todas as predefinições",
+			"disabledPreset": {
+				"experimentalGameplay": "Ative as opções necessárias de jogabilidade experimental",
+				"packTypes": "O projeto não atende aos requisitos de pacotes",
+				"targetVersion": "A versão de destino não atende aos requisitos",
+				"manifestDependency": "Faltam dependências no manifesto do pacote de comportamento"
+			}
+		},
+		"deleteProject": {
+			"confirm": "Excluir",
+			"description": "Tem certeza de que quer excluir este projeto?"
+		},
+		"socials": {
+			"title": "Redes sociais",
+			"content": "Acompanhe o bridge. no Twitter e no GitHub e entre no servidor oficial do Discord!",
+			"discord": "Discord",
+			"twitter": "Twitter",
+			"github": "GitHub"
+		},
+		"projectChooser": {
+			"title": "Escolher projeto",
+			"description": "Selecione o projeto que ficará ativo",
+			"searchProjects": "Pesquisar projetos...",
+			"loadAllProjects": "Carregar todos",
+			"openPacks": "Abrir pacotes",
+			"localProject": {
+				"name": "Projeto local",
+				"description": "Só é possível acessar projetos locais pelo bridge."
+			},
+			"comMojangProject": {
+				"name": "Projeto com.mojang",
+				"description": "Este projeto foi carregado diretamente da pasta com.mojang",
+				"uninstallWarning": "Se você desinstalar o Minecraft, este projeto será excluído."
+			},
+			"newProject": {
+				"name": "Novo projeto",
+				"description": "Crie um projeto do bridge."
+			},
+			"saveCurrentProject": {
+				"name": "Salvar projeto",
+				"description": "Baixe o projeto atual como arquivo .brproject para salvar suas alterações."
+			},
+			"openNewProject": {
+				"name": "Abrir projeto",
+				"description": "Selecione o arquivo .brproject correspondente para abrir outro projeto.",
+				"saveCurrentProject": "Quer salvar o projeto atual antes de carregar outro?"
+			},
+			"wrongFileType": "O projeto deve ser um arquivo .brproject ou .mcaddon",
+			"addPack": "Adicionar pacote"
+		},
+		"filePath": {
+			"title": "Escolher caminho do arquivo"
+		},
+		"lootSimulatorSettings": {
+			"title": "Configurações do simulador",
+			"repeat": {
+				"name": "Opções de repetição",
+				"amount": {
+					"name": "Repetir",
+					"description": "Execute a tabela de saque um número definido de vezes"
+				},
+				"itemFound": {
+					"name": "Identificador do item",
+					"description": "Execute a tabela de saque até encontrar uma pilha de itens com o identificador indicado"
+				},
+				"quantityFound": {
+					"name": "Quantidade",
+					"description": "Execute a tabela de saque até encontrar uma pilha com a quantidade de itens indicada"
+				}
+			},
+			"killConditions": {
+				"looting": {
+					"name": "Encantamento de saque",
+					"description": "Escolha o nível de saque usado na simulação. Use 0 para simular sem o encantamento"
+				}
+			}
+		},
+		"settings": {
+			"title": "Configurações",
+			"searchSettings": "Pesquisar configurações...",
+			"reloadRequired": "Recarregue o bridge. para aplicar as alterações nas configurações.",
+			"sidebar": {
+				"name": "Barra lateral",
+				"sidebarRight": {
+					"name": "Barra lateral à direita",
+					"description": "Move a barra lateral para o lado direito da tela"
+				},
+				"sidebarSize": {
+					"name": "Tamanho da barra lateral",
+					"description": "Altera a largura da barra lateral expandida."
+				},
+				"packExplorerFolderIndentation": {
+					"name": "Recuo das pastas",
+					"description": "Altera o recuo das pastas no explorador de pacotes."
+				},
+				"shrinkSidebarElements": {
+					"name": "Reduzir elementos da barra lateral",
+					"description": "Diminui os elementos da barra lateral do bridge."
+				}
+			},
+			"appearance": {
+				"name": "Aparência",
+				"colorScheme": {
+					"name": "Esquema de cores",
+					"description": "Escolha o esquema de cores da interface do bridge."
+				},
+				"highContrast": {
+					"name": "Alto contraste",
+					"description": "Ativa o modo de alto contraste"
+				},
+				"darkTheme": {
+					"name": "Tema escuro",
+					"description": "Selecione o tema escuro padrão do bridge."
+				},
+				"lightTheme": {
+					"name": "Tema claro",
+					"description": "Selecione o tema claro padrão do bridge."
+				},
+				"localDarkTheme": {
+					"name": "Tema escuro local",
+					"description": "Escolha um tema escuro para o projeto ativo"
+				},
+				"localLightTheme": {
+					"name": "Tema claro local",
+					"description": "Escolha um tema claro para o projeto ativo"
+				},
+				"fontSize": {
+					"name": "Tamanho da fonte",
+					"description": "Altere o tamanho do texto do bridge."
+				},
+				"editorFontSize": {
+					"name": "Tamanho da fonte do código",
+					"description": "Altere o tamanho da fonte do editor de código do bridge."
+				},
+				"editorFont": {
+					"name": "Fonte do código",
+					"description": "Altere a fonte do editor de código do bridge."
+				},
+				"font": {
+					"name": "Fonte",
+					"description": "Altere a fonte da interface do bridge."
+				},
+				"hideToolbarItems": {
+					"name": "Ocultar itens da barra de ferramentas",
+					"description": "Agrupa todos os itens da barra de ferramentas em um botão de menu para deixar o bridge. com a aparência do macOS"
+				}
+			},
+			"general": {
+				"name": "Geral",
+				"language": {
+					"name": "Idioma",
+					"description": "Escolha o idioma do bridge."
+				},
+				"collaborativeMode": {
+					"name": "Modo colaborativo",
+					"description": "Atualiza todo o cache ao trocar de projeto. Desative esta opção se você trabalha sozinho e só usa o bridge. para editar o projeto"
+				},
+				"packSpider": {
+					"name": "Pack Spider",
+					"description": "O Pack Spider vincula arquivos nos seus projetos e mostra as conexões em um sistema de arquivos virtual"
+				},
+				"formatOnSave": {
+					"name": "Formatar ao salvar",
+					"description": "Formata seus arquivos de texto ao salvá-los"
+				},
+				"openLinksInBrowser": {
+					"name": "Abrir links no navegador padrão",
+					"description": "Abre links no navegador padrão em vez de abrir uma janela do aplicativo"
+				},
+				"restoreTabs": {
+					"name": "Restaurar abas",
+					"description": "Ao abrir o bridge., restaura as abas da última sessão"
+				},
+				"selectBridgeFolder": {
+					"name": "Selecionar pasta raiz",
+					"description": "Escolha a pasta principal usada pelo bridge."
+				},
+				"resetBridgeFolder": {
+					"name": "Restaurar pasta raiz",
+					"description": "Volta a usar a pasta raiz padrão do bridge. v2"
+				}
+			},
+			"developer": {
+				"name": "Desenvolvedor",
+				"simulateOS": {
+					"name": "Simular sistema operacional",
+					"description": "Simule outro sistema operacional para testar o comportamento específico de cada plataforma"
+				},
+				"devMode": {
+					"name": "Modo de desenvolvedor",
+					"description": "Ativa o modo de desenvolvedor neste aplicativo"
+				},
+				"forceDataDownload": {
+					"name": "Forçar download de dados",
+					"description": "Ignora os dados do aplicativo em cache e baixa os mais recentes"
+				}
+			},
+			"actions": {
+				"name": "Ações"
+			},
+			"projects": {
+				"name": "Projetos",
+				"defaultAuthor": {
+					"name": "Autor padrão",
+					"description": "Autor usado por padrão em novos projetos"
+				},
+				"loadComMojangProjects": {
+					"name": "Carregar projetos de com.mojang",
+					"description": "Carrega projetos da pasta com.mojang automaticamente"
+				},
+				"incrementVersionOnExport": {
+					"name": "Incrementar versão",
+					"description": "Aumenta automaticamente o número da versão nos manifestos dos pacotes ao exportar um projeto"
+				},
+				"addGeneratedWith": {
+					"name": "Adicionar \"generated_with\"",
+					"description": "Inclui o metadado \"generated_with\" nos manifestos dos projetos"
+				}
+			},
+			"editor": {
+				"jsonEditor": {
+					"name": "Editor de JSON",
+					"description": "Escolha como editar arquivos JSON"
+				},
+				"bracketPairColorization": {
+					"name": "Cores para pares de delimitadores",
+					"description": "Usa uma cor para cada par de delimitadores correspondente"
+				},
+				"wordWrap": {
+					"name": "Quebra automática de linha",
+					"description": "Quebra as linhas entre palavras para evitar a rolagem horizontal"
+				},
+				"wordWrapColumns": {
+					"name": "Limite de colunas por linha",
+					"description": "Define após quantas colunas o editor deve quebrar a linha"
+				},
+				"compactTabDesign": {
+					"name": "Abas compactas",
+					"description": "Exibe as abas de forma mais compacta"
+				},
+				"keepTabsOpen": {
+					"name": "Manter abas abertas",
+					"description": "Por padrão, ao abrir uma aba, o editor fecha a anterior se você ainda não interagiu com ela"
+				},
+				"autoSaveChanges": {
+					"name": "Salvar alterações automaticamente",
+					"description": "Salva automaticamente as alterações nos arquivos após um breve intervalo"
+				},
+				"showTreeEditorLocationBar": {
+					"name": "Mostrar barra de localização do editor em árvore",
+					"description": "Exibe sua posição atual acima do editor em árvore para você navegar rapidamente pelo arquivo JSON."
+				},
+				"inlineTreeEditorDiagnostics": {
+					"name": "Diagnósticos no editor",
+					"description": "Exibe mensagens de diagnóstico acima do nó afetado no editor em árvore"
+				},
+				"bridgePredictions": {
+					"name": "Previsões do bridge.",
+					"description": "Permite que o bridge. decida automaticamente se deve adicionar um valor ou um objeto no editor em árvore. Isso facilita a edição de JSON"
+				},
+				"automaticallyOpenTreeNodes": {
+					"name": "Expandir nós automaticamente",
+					"description": "Expande os nós do editor em árvore ao selecioná-los"
+				},
+				"dragAndDropTreeNodes": {
+					"name": "Arrastar e soltar nós",
+					"description": "Ativa ou desativa a opção de arrastar e soltar nós no editor em árvore"
+				},
+				"showArrayIndices": {
+					"name": "Mostrar índices de arrays",
+					"description": "Exibe os índices dos elementos dos arrays no editor em árvore"
+				},
+				"hideBracketsWithinTreeEditor": {
+					"name": "Ocultar delimitadores",
+					"description": "Oculta os delimitadores no editor em árvore"
+				}
+			}
+		},
+		"projectFolder": {
+			"title": "Pasta do projeto",
+			"content": "O bridge. precisa acessar a pasta do projeto para funcionar corretamente."
+		},
+		"extensionStore": {
+			"title": "Loja de extensões",
+			"searchExtensions": "Pesquisar extensão...",
+			"deleteExtension": "Excluir extensão",
+			"activateExtension": "Ativar extensão",
+			"deactivateExtension": "Desativar extensão",
+			"installLocal": "Instalar localmente",
+			"installGlobal": "Instalar globalmente",
+			"offlineError": "Não foi possível carregar as extensões. Verifique a conexão do dispositivo com a internet.",
+			"incompatibleVersion": "Versão incompatível do bridge.",
+			"compilerPluginDownload": {
+				"compilerPlugins": "Plugins do compilador",
+				"title": "Plugin do compilador baixado",
+				"description": "Você baixou um plugin do compilador. Adicione-o ao arquivo de configuração do compilador para que ele funcione.",
+				"openConfig": "Abrir configurações"
+			},
+			"failedExtensionLoad": {
+				"title": "não pôde ser carregada",
+				"description1": "O manifesto da extensão",
+				"description2": "é inválido. Entre em contato com o autor da extensão para corrigir o problema."
+			}
+		},
+		"pluginInstallLocation": {
+			"title": "Escolher local de instalação"
+		},
+		"unsavedFile": {
+			"description": "Quer salvar suas alterações neste arquivo antes de fechá-lo?",
+			"save": "Salvar e fechar"
+		},
+		"browserUnsupported": {
+			"title": "Aviso sobre o navegador",
+			"description": "Para aproveitar todos os recursos do bridge., use o Chrome (exceto as versões 93 e 94) ou o Edge (Chromium) no computador. Se continuar, não será possível salvar os arquivos diretamente. Você precisará baixar o projeto para salvá-lo ou testar as alterações no Minecraft.",
+			"continue": "Continuar mesmo assim"
+		},
+		"invalidJson": {
+			"title": "JSON inválido",
+			"description": "O editor em árvore do bridge. não abre arquivos com JSON inválido. Nas configurações, mude o tipo de editor para \"Texto puro\" e corrija o problema manualmente."
+		},
+		"loadingWindow": {
+			"titles": {
+				"loading": "Carregando..."
+			}
+		},
+		"upgradeFs": {
+			"title": "Atualizar sistema de arquivos?",
+			"description": "Seu navegador agora permite salvar arquivos diretamente no computador. Quer atualizar agora?"
+		}
+	},
+	"taskManager": {
+		"tasks": {
+			"packIndexing": {
+				"title": "Indexando pacotes",
+				"description": "O bridge. está reunindo os dados do pacote necessários para os recursos inteligentes"
+			},
+			"compiler": {
+				"title": "Compilando projeto",
+				"description": "O bridge. está compilando o projeto para que você possa importá-lo no Minecraft"
+			},
+			"unzipper": {
+				"name": "Extraindo ZIP",
+				"description": "O bridge. está extraindo um arquivo ZIP."
+			},
+			"loadingSchemas": {
+				"name": "Carregando sugestões automáticas",
+				"description": "O bridge. está carregando os dados de preenchimento automático."
+			}
+		}
+	},
+	"fileDropper": {
+		"importFiles": "Solte os arquivos aqui para importá-los!",
+		"importFailed": "O bridge. não conseguiu importar os arquivos a seguir",
+		"andMore": "...e muito mais!",
+		"importMethod": {
+			"name": "Método de importação",
+			"folder": {
+				"output": {
+					"name": "Pasta de saída",
+					"description": "Define esta pasta como uma nova pasta de saída"
+				},
+				"open": {
+					"name": "Abrir pasta",
+					"description": "Abre esta pasta no explorador de arquivos do bridge."
+				}
+			}
+		},
+		"mcaddon": {
+			"missingManifests": "O bridge. não conseguiu carregar os dados do arquivo .mcaddon ou .mpack porque não encontrou um manifesto de pacote dentro dele."
+		},
+		"saveToProject": {
+			"title": "Salvar no projeto",
+			"description1": "Salvar o arquivo ",
+			"description2": " no seu projeto."
+		},
+		"openFile": {
+			"title": "Abrir arquivo",
+			"description1": "Abrir o arquivo ",
+			"description2": " e salvar as alterações no arquivo original."
+		}
+	},
+	"comMojang": {
+		"title": "Acesso à pasta \"com.mojang\"",
+		"permissionRequest": "O bridge. precisa acessar a pasta \"com.mojang\" para compilar projetos nela.",
+		"linkFolder": "Vincular pasta",
+		"linkedFolder": "Pasta vinculada",
+		"status": {
+			"sucess": "A sincronização dos projetos com a pasta \"com.mojang\" está configurada corretamente.",
+			"deniedPermission": "Você configurou a sincronização com \"com.mojang\", mas ainda não deu ao bridge. permissão para acessar a pasta.",
+			"notSetup": "Você ainda não configurou a sincronização com \"com.mojang\". Para configurar, arraste a pasta \"com.mojang\" para o bridge.",
+			"notSetupTauri": "Você ainda não configurou a sincronização com \"com.mojang\". Para configurar, selecione \"Vincular pasta\".",
+			"notAvailable": "A sincronização de projetos com a pasta \"com.mojang\" só está disponível no Chrome e no Edge."
+		}
+	},
+	"findAndReplace": {
+		"name": "Localizar e substituir",
+		"findOnly": "Localizar",
+		"search": "Pesquisar",
+		"replace": "Substituir",
+		"replaceAll": "Substituir tudo",
+		"includeFiles": "Arquivos a incluir",
+		"excludeFiles": "Arquivos a ignorar",
+		"noResults": "Nenhum resultado encontrado.",
+		"noSearch": "Comece a digitar para ver os resultados da pesquisa aqui."
+	},
+	"preview": {
+		"name": "Prévia",
+		"viewAnimation": "Ver animação",
+		"viewModel": "Ver modelo",
+		"viewParticle": "Ver partícula",
+		"viewEntity": "Ver entidade",
+		"viewBlock": "Ver bloco",
+		"simulateLoot": "Simular saque",
+		"failedClientEntityLoad": "Não foi possível carregar a entidade vinculada do cliente",
+		"invalidEntity": "Não é possível visualizar uma entidade com JSON inválido. Corrija os erros de JSON no arquivo e tente novamente.",
+		"chooseGeometry": "Escolher geometria",
+		"chooseTexture": "Escolher textura",
+		"noGeometry": "Nenhuma geometria válida encontrada neste arquivo. Verifique se o JSON é válido, se a estrutura do arquivo está correta e se existe uma geometria com o identificador informado.",
+		"noTextures": "Nenhuma textura válida encontrada para este arquivo. Verifique se o JSON é válido, se a estrutura do arquivo está correta e se há uma textura vinculada a esta geometria.",
+		"lootTableSimulator": {
+			"emptyLootOutput": "Ainda não há resultados. Execute a tabela de saque para gerá-los.",
+			"data": {
+				"value": "Valor de dados",
+				"enchantments": "Encantamentos",
+				"blockStates": "Estados do bloco",
+				"itemAuxValue": "Valor auxiliar",
+				"eggIdentifier": "Entidade gerada",
+				"bannerType": "Tipo de estandarte",
+				"bookData": {
+					"view": "Ver livro",
+					"title": "Título",
+					"author": "Autor"
+				},
+				"durability": "Durabilidade",
+				"lore": "Descrição do item",
+				"displayName": "Nome de exibição",
+				"mapDestination": "Destino do mapa"
+			}
+		}
+	},
+	"initialSetup": {
+		"welcome": "Boas-vindas ao bridge. v2!",
+		"welcomeCaption": "Um ambiente completo para criar complementos do Minecraft",
+		"step": {
+			"installApp": {
+				"name": "Instalar o bridge.",
+				"description": "Toque aqui para instalar o bridge. v2 como aplicativo no dispositivo."
+			},
+			"bridge": {
+				"name": "Pasta do bridge.",
+				"description": "Crie uma pasta para o bridge. salvar os dados do aplicativo e seus projetos de complementos."
+			},
+			"bridgeProject": {
+				"name": "Projeto do bridge.",
+				"description": "Quer criar um projeto ou importar um projeto existente de um arquivo .brproject?",
+				"createNew": {
+					"name": "Novo projeto",
+					"description": "Crie um projeto."
+				},
+				"importExisting": {
+					"name": "Importar projeto",
+					"description": "Importe um projeto existente."
+				}
+			},
+			"comMojang": {
+				"name": "Pasta com.mojang",
+				"description": "Instale nosso aplicativo nativo para sincronizar automaticamente os projetos com o Minecraft."
+			},
+			"editorType": {
+				"name": "Escolher tipo de editor",
+				"description": "Escolha como editar os arquivos JSON. Você pode mudar esta opção depois nas configurações.",
+				"rawText": {
+					"name": "Texto puro",
+					"description": "Edite o JSON diretamente como texto. Ideal para desenvolvedores de nível intermediário ou avançado. Inclui sugestões automáticas avançadas e validação de JSON."
+				},
+				"treeEditor": {
+					"name": "Editor em árvore",
+					"description": "Edite os dados em uma árvore, mesmo sem conhecer JSON. Ideal para iniciantes e criadores de nível intermediário."
+				}
+			}
+		}
+	},
+	"editors": {
+		"treeEditor": {
+			"add": "Adicionar",
+			"addObject": "Adicionar objeto",
+			"addArray": "Adicionar array",
+			"addValue": "Adicionar valor",
+			"forceValue": "Forçar valor",
+			"edit": "Editar",
+			"childHasError": "Há mensagens de diagnóstico em um ou mais nós filhos"
+		},
+		"langValidation": {
+			"noValue": {
+				"errorMessage": "Cada chave de idioma precisa de um valor",
+				"quickFix": "Adicione um valor a esta chave"
+			}
+		}
+	},
+	"validation": {
+		"mcfunction": {
+			"invalidArgument": {
+				"name": "O argumento {{$1}} não é válido aqui"
+			},
+			"unknownCommand": {
+				"name": "O comando {{$1}} não existe"
+			},
+			"missingArguments": {
+				"name": "O comando {{$1}} exige mais argumentos"
+			},
+			"unknownSchema": {
+				"name": "O valor {{$1}} não está definido no esquema"
+			},
+			"unknownSchemaInArgument": {
+				"name": "O valor {{$1}} não está definido no esquema para o argumento {{$2}}"
+			},
+			"invalidSelectorBase": {
+				"name": "A base {{$1}} do seletor de alvo é inválida"
+			},
+			"unexpectedSymbol": {
+				"name": "Símbolo inesperado {{$1}}. Era esperado {{$2}}"
+			},
+			"invalidSelectorArgument": {
+				"name": "O argumento {{$1}} do seletor é inválido"
+			},
+			"argumentNoSupport": {
+				"name": "O argumento {{$1}} não aceita {{$2}}",
+				"bothConditions": "Para usar o argumento {{$1}} mais de uma vez, negue todas as ocorrências"
+			},
+			"invalidSelectorArgumentValue": {
+				"name": "O valor {{$1}} é inválido para o argumento {{$2}} do seletor"
+			},
+			"conditions": {
+				"negation": "negação",
+				"multipleInstances": "várias ocorrências"
+			},
+			"tokens": {
+				"selectorArgument": "argumento do seletor"
+			}
+		}
+	},
+	"bottomPanel": {
+		"terminal": {
+			"name": "Terminal",
+			"inputPlaceholder": "Digite um comando..."
+		},
+		"problems": {
+			"name": "Problemas"
+		},
+		"compiler": {
+			"name": "Compilador",
+			"noLogs": "Nenhum registro para exibir..."
+		}
+	},
+	"greet": {
+		"pin": "Fixar",
+		"unpin": "Desafixar"
+	}
+}
