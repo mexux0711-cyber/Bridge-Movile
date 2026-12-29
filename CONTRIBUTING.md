@@ -1,6 +1,6 @@
 # Contributing to Superior Bridge
 
-You can help by testing the app on your phone, sharing a template, or reviewing code. Aim to make add-on creation easier for people who have never written JSON or JavaScript.
+You can help by testing [Superior Bridge Beta 12 for Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) on your phone, sharing a template, or reviewing code. Aim to make add-on creation easier for people who have never written JSON or JavaScript.
 
 ## Share a template
 

@@ -1,6 +1,6 @@
 # Superior Bridge for Android · Creator guide
 
-[Project home](README.md) · [Español](LEEME.md) · [Previous public release · Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11)
+[Project home](README.md) · [Español](LEEME.md) · [Beta 12 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.
 
@@ -23,15 +23,15 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 ## Install or update
 
-**Superior Bridge 2.7.54 Beta 12** (`versionCode` 13) is an unpublished candidate under review. It has a new launcher icon and red highlights. The installation instructions below refer to the previous public version, Bridge Mobile Beta 11.
+**Superior Bridge 2.7.54 Beta 12** (`versionCode` 13) updates Bridge Mobile with a new name, launcher icon and red highlights. Your projects and backups keep their existing formats.
 
-You need Android 8 or later and an up-to-date Android System WebView. Download [`BridgeMobile-2.7.54-beta11.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk) from the [Beta 11 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11). Beta 11 (`versionCode` 12) includes the same [script import fix](#import-and-repair-scripts) as Beta 10 build 11.
+You need Android 8 or later and an up-to-date Android System WebView. Download [`SuperiorBridge-2.7.54-beta12.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk) from the [Beta 12 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12).
 
-**Already using Beta 9, the original Beta 10 or Beta 10 build 11?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
+**Already using Bridge Mobile Beta 9, either build of Beta 10 or Beta 11?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
 
-**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Beta 11 use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
+**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Superior Bridge Beta 12, use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
 
-Open **Bridge Mobile** on Beta 11 or **Superior Bridge** on the Beta 12 candidate. Tap **Create** in the top bar. The workshop follows the editor’s light or dark theme. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
+Open **Superior Bridge**. Tap **Create** in the top bar. The workshop follows the editor’s light or dark theme. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
 
 <a id="editor-language"></a>
 

@@ -8,9 +8,11 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**La beta 12 está en revisión y aún no se ha publicado.** La candidata para Android (`2.7.54-beta12`, `versionCode` 13) presenta el nombre Superior Bridge, un icono nuevo y detalles en rojo. Conserva el identificador de Android `app.ime.bridgemobile` y los formatos de los proyectos y las copias de seguridad.
+**Bridge Mobile ahora se llama Superior Bridge.** La beta 12 para Android (`2.7.54-beta12`, `versionCode` 13) estrena un icono y detalles en rojo en los temas claro y oscuro. Conserva el identificador `app.ime.bridgemobile`, la ubicación de los proyectos y los formatos de las copias de seguridad.
 
-**[Descargar la versión pública anterior · Bridge Mobile beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar Superior Bridge beta 12 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+
+**¿Actualizas desde Bridge Mobile beta 9, 10 u 11?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
 
 [Guía para creadores](LEEME.md)
 
@@ -23,7 +25,7 @@ En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [C�
 
 ## Beta 11 · Importar y reparar scripts
 
-La beta 11 (`versionCode` 12) incluye la misma corrección de importación de scripts que la compilación 11 de la beta 10. Haz una copia de tus proyectos e instala la APK sobre la beta 10 original o sobre su compilación 11, sin desinstalar la app.
+[Bridge Mobile beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) (`versionCode` 12) incorporó la corrección de importación de scripts de la compilación 11 de la beta 10. Superior Bridge conserva estas herramientas.
 
 Abre **Crear → Proyectos → Importar scripts** o **Importar carpeta**. El editor recomienda `BP/scripts/` para JavaScript y TypeScript de Minecraft y reserva `BP/commands/` para comandos de Dash. Comprueba las subcarpetas y los conflictos antes de confirmar.
 
@@ -39,7 +41,7 @@ Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre *
 
 ## Beta 9 · Sugerencias de componentes
 
-**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Bridge Mobile beta 11. Las betas 9, 10 y 11 comparten firma e identificador (`app.ime.bridgemobile`).
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 12. Las betas 9 a 12 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -110,7 +112,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Bridge Mobile beta 11**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Superior Bridge beta 12**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

@@ -1,17 +1,18 @@
 # Superior Bridge changelog
 
-## 2.7.54-beta12 · Candidate under review
+## 2.7.54-beta12 · Superior Bridge for Android
 
-This Android build (`versionCode` 13) has not been published. [Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) is the previous public release.
+[Download the Beta 12 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk) · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) · Android `versionCode` 13
 
 - Bridge Mobile becomes **Superior Bridge**. The launcher and editor use the new artwork and red highlights in light and dark themes. See [Visual identity](brand/README.md).
+- Back up your projects, then install the signed APK over Bridge Mobile Beta 9, either Beta 10 build or Beta 11. See [Install or update](GUIDE.md#install-or-update).
 - The package ID remains `app.ime.bridgemobile`. Project storage and the `.brproject`, `.brtemplate.json` and `.mcaddon` formats are unchanged.
 
 ## 2.7.54-beta11 · Script import and repair
 
 - Import JavaScript and TypeScript into the appropriate pack folders. Review batches, repair misplaced scripts and undo the last operation after reopening the editor. [Import and repair guide](GUIDE.md#import-and-repair-scripts).
 - This is the same script correction as Beta 10 build 11. The launcher and Info panel now identify Beta 11. The package ID and release certificate are unchanged. Version code 12 supersedes both Beta 10 packages.
-- Save a backup before updating. Install the [Beta 11 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk) over your current installation.
+- [Bridge Mobile Beta 11 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · [Beta 11 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)
 
 ## 2.7.54-beta10 · Add-on settings and Manifest V3
 

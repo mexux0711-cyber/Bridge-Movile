@@ -6,9 +6,11 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-**Beta 12 is under review and has not been published.** The Android candidate (`2.7.54-beta12`, `versionCode` 13) introduces the Superior Bridge name, a new icon and red highlights. It keeps the Android package ID `app.ime.bridgemobile` and the existing project and backup formats.
+**Bridge Mobile is now Superior Bridge.** Android Beta 12 (`2.7.54-beta12`, `versionCode` 13) brings a new icon and red highlights to the light and dark themes. The app keeps its package ID `app.ime.bridgemobile`, project storage and backup formats.
 
-**[Download the previous public release · Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 or later with an up-to-date Android System WebView
+**[Download Superior Bridge Beta 12 for Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta12/SuperiorBridge-2.7.54-beta12.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta12) · Android 8 or later with an up-to-date Android System WebView
+
+**Updating from Bridge Mobile Beta 9, 10 or 11?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
 
 [Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [Visual identity](brand/README.md) · [GPL v3](LICENSE)
 
@@ -23,7 +25,7 @@ Superior Bridge is an independent Android adaptation of [bridge. v2.7.54](https:
 
 ## Beta 11 · Import and repair scripts
 
-Beta 11 (`versionCode` 12) includes the same script import fix as Beta 10 build 11. Back up your projects, then install the APK over either the original Beta 10 or Beta 10 build 11. Keep the current app installed.
+[Bridge Mobile Beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) (`versionCode` 12) included the script import fix from Beta 10 build 11. Superior Bridge keeps these tools.
 
 Choose **Create → Projects → Import scripts** or **Import folder**. The editor recommends `BP/scripts/` for Minecraft JavaScript and TypeScript and reserves `BP/commands/` for Dash commands. Review subfolders and conflicts before you confirm.
 
@@ -39,7 +41,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Bridge Mobile Beta 11. Betas 9, 10 and 11 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 12. Betas 9 through 12 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -104,7 +106,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Bridge Mobile Beta 11**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 12**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |
