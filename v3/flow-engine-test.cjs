@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 require('../app/assets/flow-engine.js');
 require('../app/assets/flow-model.js');
+require('../app/assets/flow-preview.js');
 const {build,validate,checkFields,ports} = MobileFlowEngine;
 const root = event => ({type:'event',event});
 const xp = {type:'xp',amount:2};
@@ -230,6 +231,40 @@ for (const [event,signal,field] of [['hit','entityHitEntity','damagingEntity'],[
 }
 for(const k of ['welcome','gift','gem','power','rescue','sparks'])harness(FlowModel.template(k).flow);
 
+// The optional virtual player should take the same paths as the exported
+// script. Run them independently, including a cooldown inside a repeat,
+// a reused action group, a joined branch and delayed work.
+{
+  const flow=graph(root('sneak'),
+    {type:'repeat',amount:3,body:'n3',next:'n7'},
+    {type:'cooldown',seconds:3,otherwise:'n5'},
+    {type:'call',key:'n1',next:'n6'},
+    {type:'removeTag',value:'cargado'},
+    {...wait,next:null},
+    {type:'tag',value:'cargado',otherwise:'n10'},
+    {type:'compare',key:'puntos',op:'gte',amount:5,otherwise:'n10'},
+    {...xp,next:null},msg);
+  flow.functions=[{id:'n1',name:'Premio',steps:[
+    {type:'change',key:'puntos',op:'add',amount:1},
+    {type:'addTag',value:'cargado'}
+  ]}];
+  const {player,queue,warnings,tick,sneak}=harness(flow);
+  let previous={};
+  for (let i=0;i<4;i++) {
+    const preview=MobileFlowPreview.trace(flow,[],previous);
+    assert.equal(preview.pending,null);
+    assert.equal(preview.seconds,6);
+    sneak();
+    tick(preview.seconds*20);
+    assert.equal(player.numbers.get('hotel:flow.puntos'),preview.player.values.get('puntos'));
+    assert.deepEqual(player.tags,preview.player.tags);
+    assert.equal(player.calls.at(-1)[0],preview.steps.at(-1).node.type);
+    assert.equal(queue.size,0);
+    previous=preview.player;
+  }
+  assert.deepEqual(warnings,[]);
+}
+
 // Reject disconnected, ambiguous, expensive or malformed graphs at edit time.
 assert.deepEqual(ports(root('spawn')),['next']);
 assert.deepEqual(ports({type:'health'}),['next','otherwise']);
@@ -247,7 +282,8 @@ const bad=[
   null,{}, {...simple,v:2}, {v:1,nodes:[]}, graph(msg),
   graph(root('spawn')), graph(root('spawn'),root('use'),msg), graph(root('constructor'),xp),
   graph(root('spawn'),...Array(40).fill(xp)),graph(root('spawn'),{...msg,id:'n1'}),
-  graph(root('spawn'),{...xp,x:Infinity}),graph(root('spawn'),{...msg,id:'n2); //'}),
+  graph(root('spawn'),{...xp,x:Infinity}),graph(root('spawn'),{...xp,y:Number.MAX_VALUE}),
+  graph(root('spawn'),{...msg,id:'n2); //'}),
   graph(root('spawn'),{...msg,next:'n3'}),graph(root('spawn'),{...msg,otherwise:'n1'}),
   graph(root('spawn'),{...msg,next:null},xp),graph(root('spawn'),{...msg,next:'n1'}),
   graph(root('spawn'),{type:'night',otherwise:'n2'},xp),graph(root('spawn'),{type:'night'}),
@@ -265,7 +301,7 @@ const bad=[
 ];
 for (const f of bad)assert.throws(()=>build({flow:f}),Error);
 const invalid=[
-  {type:'__proto__'}, {type:'constructor'}, {...msg,message:null}, {...msg,message:'x'.repeat(131)},
+  null, {type:'__proto__'}, {type:'constructor'}, {...msg,message:null}, {...msg,message:'x'.repeat(131)},
   {type:'item',value:'bad id'}, {type:'give',value:'minecraft:stone',amount:0},
   {type:'effect',value:'night_vision',seconds:1,level:0},
   {type:'sound',value:'a);'}, {type:'particle',value:'minecraft:fake'},
@@ -275,4 +311,14 @@ const invalid=[
 ];
 for (const n of invalid)assert.throws(()=>checkFields(n),Error);
 assert.throws(()=>generate(graph(root('spawn'),{type:'change',key:'x',op:'set',amount:1}),'bad name'));
+// Diagnostics must point the editor at a fixable node instead of the canvas
+// origin. In a sequence the function ID and call node ID need not match.
+assert.throws(()=>validate(withFn({...msg,message:''})),{nodeId:'n2',message:/paso 1 de «Curar»/});
+assert.throws(()=>validate(repeated({type:'give',value:'minecraft:apple',amount:26})),{nodeId:'n2',message:/260.*256/});
+assert.throws(()=>validate(repeated({type:'wait',seconds:60},wait,xp)),{nodeId:'n2',message:/620 s/});
+assert.throws(()=>validate(graph(root('spawn'),wait)),{nodeId:'n2',message:/acción/});
+assert.throws(()=>validate({...repeated(...Array(5).fill(call)),functions:[{...single(xp),steps:Array(8).fill(xp)}]}),
+  {nodeId:'n2',message:/452.*400/});
+assert.ok(validate(repeated({type:'wait',seconds:60},xp)));
+assert.ok(validate(graph(root('spawn'),...Array(4).fill({type:'give',value:'minecraft:apple',amount:64}))));
 console.log('Visual events passed: 7 triggers, branches, waits, functions, variables, repeats and '+(bad.length+invalid.length+1)+' invalid cases');

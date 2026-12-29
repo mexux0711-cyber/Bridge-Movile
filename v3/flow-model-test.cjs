@@ -117,3 +117,19 @@ assert.equal(large.nodes.length,40);
 E.validate(large);
 checkLayout(large);
 console.log('Flow model passed. Templates, legacy events, links, cycle prevention, layout and limit.');
+
+{
+ const f=M.template('sparks').flow;
+ const repeat=f.nodes.find(n=>n.type==='repeat');
+ const end=M.insert(f,repeat.id,'next',M.newStep('message'));
+ assert.ok(M.inLoop(f,repeat.id,'body'));
+ assert.ok(!M.inLoop(f,repeat.id,'next'));
+ assert.ok(M.inLoop(f,'n4','next'));
+ const before=JSON.stringify(f);
+ assert.equal(M.canLink(f,'n4','next',end.id),false);
+ assert.throws(()=>M.link(f,'n4','next',end.id),/Luego/);
+ assert.throws(()=>M.insert(f,'n3','next',M.newStep('repeat')),/Luego/);
+ assert.throws(()=>M.update(f,'n3',{...M.get(f,'n3'),next:end.id}),/Luego/);
+ assert.equal(JSON.stringify(f),before);
+ E.validate(f);
+}
