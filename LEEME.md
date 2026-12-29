@@ -1,4 +1,4 @@
-# Bridge Mobile 2.7.54 beta 10
+# Bridge Mobile 2.7.54 beta 11
 
 [English guide](GUIDE.md) · **Español** · [Inicio del proyecto](README.es.md) · [Configuración del addon](#configuración-del-addon) · [Importar y reparar scripts](#importar-y-reparar-scripts)
 
@@ -6,11 +6,11 @@ Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta ada
 
 ## Instalar o actualizar
 
-Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga [`BridgeMobile-2.7.54-beta10-build11.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10-build11.apk) desde la [beta 10 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10). La compilación 11 incluye la [corrección de la importación de scripts](#importar-y-reparar-scripts).
+Necesitas Android 8 o posterior y Android System WebView actualizado. Descarga [`BridgeMobile-2.7.54-beta11.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk) desde la [beta 11 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11). La beta 11 (`versionCode` 12) incluye la misma [corrección de la importación de scripts](#importar-y-reparar-scripts) que la compilación 11 de la beta 10.
 
-**Si ya tienes la beta 9 o una compilación anterior de la beta 10, mantenla instalada.** Guarda los archivos y eventos. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. [Exporta las plantillas privadas](#compartir-e-importar) por separado. Abre la APK oficial y elige **Actualizar**. Android exige el mismo identificador (`app.ime.bridgemobile`) y certificado. Si rechaza la actualización, conserva la instalación actual y sus datos. Al terminar, abre un proyecto y comprueba los eventos, las plantillas y el idioma.
+**Si tienes la beta 9, la beta 10 original o la compilación 11 de la beta 10, mantenla instalada.** Guarda los archivos y eventos. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. [Exporta las plantillas privadas](#compartir-e-importar) por separado. Abre la APK oficial y elige **Actualizar**. Android exige el mismo identificador (`app.ime.bridgemobile`) y certificado. Si rechaza la actualización, conserva la instalación actual y sus datos. Al terminar, abre un proyecto y comprueba los eventos, las plantillas y el idioma.
 
-**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En la beta 10 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
+**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En la beta 11 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
 
 Abre Bridge Mobile y toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro de bridge. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 
@@ -260,7 +260,7 @@ La app guarda los proyectos en almacenamiento privado, separado del navegador. G
 
 ## Importar y reparar scripts
 
-La compilación 11 de la beta 10 analiza la ruta, el contenido y las referencias del proyecto sin ejecutar el código importado. Los archivos JavaScript y TypeScript de Minecraft van en `BP/scripts/`, incluidos los módulos auxiliares, las llamadas a `runCommand()` y los comandos registrados mediante la Script API de Minecraft. Reserva `BP/commands/` para los comandos de Dash. Al instalar la actualización, los archivos existentes se quedan donde están.
+La beta 11 analiza la ruta, el contenido y las referencias del proyecto sin ejecutar el código importado. Los archivos JavaScript y TypeScript de Minecraft van en `BP/scripts/`, incluidos los módulos auxiliares, las llamadas a `runCommand()` y los comandos registrados mediante la Script API de Minecraft. Reserva `BP/commands/` para los comandos de Dash. Al instalar la actualización, los archivos existentes se quedan donde están.
 
 ### Importar archivos o una carpeta
 

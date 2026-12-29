@@ -6,7 +6,7 @@
 
 Bridge Mobile es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-**[Descargar la beta 10 · compilación 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10-build11.apk)** · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
+**[Descargar la APK de la beta 11](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11) · Android 8 o superior con WebView actualizado · [GPL v3](LICENSE)
 
 [Guía para creadores](LEEME.md)
 
@@ -17,9 +17,11 @@ En inglés · [Hoja de ruta](ROADMAP.md) · [Compilar y probar](BUILD.md) · [C�
 - [**IMe**](https://github.com/mexux0711-cyber) · Creador y desarrollador de Bridge Mobile.
 - [**Hirxs**](https://github.com/Hirxs) · Desarrollador de Bridge Mobile.
 
-## Beta 10 · Compilación 11 · Importar y reparar scripts
+## Beta 11 · Importar y reparar scripts
 
-Para actualizar desde la beta 10 original, haz una copia de tus proyectos e instala esta APK sobre la anterior. Abre **Crear → Proyectos → Importar scripts** o **Importar carpeta**. El editor recomienda `BP/scripts/` para JavaScript y TypeScript de Minecraft y reserva `BP/commands/` para comandos de Dash. Comprueba las subcarpetas y los conflictos antes de confirmar.
+La beta 11 (`versionCode` 12) incluye la misma corrección de importación de scripts que la compilación 11 de la beta 10. Haz una copia de tus proyectos e instala la APK sobre la beta 10 original o sobre su compilación 11, sin desinstalar la app.
+
+Abre **Crear → Proyectos → Importar scripts** o **Importar carpeta**. El editor recomienda `BP/scripts/` para JavaScript y TypeScript de Minecraft y reserva `BP/commands/` para comandos de Dash. Comprueba las subcarpetas y los conflictos antes de confirmar.
 
 Para corregir una importación anterior, abre **Crear → Revisar → Revisar scripts**. Comprueba las referencias y el manifiesto, selecciona los movimientos y pulsa **Crear copia y aplicar**. En **Revisar** puedes deshacer la última operación del proyecto si los archivos afectados siguen intactos. [Pruebas y límites](changes/SCRIPT-VERIFICATION.md).
 
@@ -33,7 +35,7 @@ Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre *
 
 ## Beta 9 · Sugerencias de componentes
 
-**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Bridge Mobile 10. Las betas 9 y 10 comparten firma e identificador (`app.ime.bridgemobile`).
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Bridge Mobile beta 11. Las betas 9, 10 y 11 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -104,7 +106,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Bridge Mobile 10**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Bridge Mobile beta 11**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

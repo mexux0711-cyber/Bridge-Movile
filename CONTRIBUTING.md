@@ -47,6 +47,10 @@ The main bridge editor has a separate catalog. Use [v3/en.json](v3/en.json) for 
 
 [Open an issue](https://github.com/mexux0711-cyber/Bridge-Movile/issues/new) with the versions of Bridge Mobile, Android, Android System WebView, and Minecraft you used. Describe the steps to reproduce the problem, what you expected, and what happened. If possible, attach a small example created for testing. Remove credentials, personal information, and private material from files and screenshots before sharing them.
 
+## Publish an update
+
+Follow the [release policy](BUILD.md#release-policy). Each Android delivery gets a new beta. Windows updates stay on the current Bridge PC release.
+
 ## Propose a code change
 
 1. Create a branch in your fork and focus on one change.

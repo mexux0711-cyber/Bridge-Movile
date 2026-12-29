@@ -1,6 +1,6 @@
 # Bridge Mobile roadmap
 
-## Script import · Beta 10 build 11
+## Script import · Beta 11
 
 - [x] Detect scripts offline, review a batch and preserve relative imports.
 - [x] Preview repairs to commands, references and manifest entries, then back up the affected files and support undo after reload.

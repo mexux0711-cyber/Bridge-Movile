@@ -1,6 +1,6 @@
-# Bridge Mobile 2.7.54 Beta 10 · Creator guide
+# Bridge Mobile 2.7.54 Beta 11 · Creator guide
 
-[Project home](README.md) · [Español](LEEME.md) · [Beta 10 release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10)
+[Project home](README.md) · [Español](LEEME.md) · [Beta 11 release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.
 
@@ -23,11 +23,11 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 ## Install or update
 
-You need Android 8 or later and an up-to-date Android System WebView. Download [`BridgeMobile-2.7.54-beta10-build11.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta10/BridgeMobile-2.7.54-beta10-build11.apk) from the [Beta 10 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta10). Build 11 includes the [script import fix](#import-and-repair-scripts).
+You need Android 8 or later and an up-to-date Android System WebView. Download [`BridgeMobile-2.7.54-beta11.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk) from the [Beta 11 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta11). Beta 11 (`versionCode` 12) includes the same [script import fix](#import-and-repair-scripts) as Beta 10 build 11.
 
-**Already using Beta 9 or an earlier build of Beta 10?** Keep it installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
+**Already using Beta 9, the original Beta 10 or Beta 10 build 11?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
 
-**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Beta 10 use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
+**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Beta 11 use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
 
 Open Bridge Mobile and tap **Create** in the top bar. The workshop uses the same light or dark theme as bridge. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
 
@@ -310,7 +310,7 @@ Bridge Mobile saves projects in private app storage, separate from your browser.
 
 ## Import and repair scripts
 
-Beta 10 build 11 checks the path, source and project references without running the imported code. Ordinary JavaScript and TypeScript files belong in `BP/scripts/`, including helpers, calls to `runCommand()` and commands registered through the Minecraft Script API. Reserve `BP/commands/` for Dash commands. Installing the update leaves existing files in place.
+Beta 11 checks the path, source and project references without running the imported code. Ordinary JavaScript and TypeScript files belong in `BP/scripts/`, including helpers, calls to `runCommand()` and commands registered through the Minecraft Script API. Reserve `BP/commands/` for Dash commands. Installing the update leaves existing files in place.
 
 ### Import files or a folder
 

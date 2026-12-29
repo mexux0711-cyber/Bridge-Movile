@@ -2,6 +2,22 @@
 
 These results cover Bridge Mobile 2.7.54 Beta 10 build 11 and Bridge PC 0.1.0 Beta 1 r2. The [detection notes](SCRIPT-DETECTION.md) describe how to extend the classifier and what a static scan can miss. The corresponding source for each updated download is linked in its release notes. The existing tags still identify the initial builds.
 
+## Android Beta 11 follow-up
+
+Bridge Mobile 2.7.54 Beta 11 uses version code 12 and the original IMe signing identity. The signed APK passed v2 and v3 signature verification, alignment, package name and launcher label checks. The SHA-256 digest of `BridgeMobile-2.7.54-beta11.apk` is `cb667c4c41744eb71729c2526fe63d5de955df4f20e22576932aaf46aa7ee7dc`.
+
+The 27 Node tests, component and manifest worker checks, packaged editor import tests and simulated Android channel tests passed again. All 584 editor package entries matched Beta 10 build 11 byte for byte. The other editor assets matched after accounting for the cache key and translated version label.
+
+To repeat the upgrade check, run the following with CHROME set as described below.
+
+~~~sh
+python upgrade10.py BridgeMobile-2.7.54-beta10-build11.apk BridgeMobile-2.7.54-beta11.apk
+python script-import-test.py BridgeMobile-2.7.54-beta11.apk
+python script-android-test.py BridgeMobile-2.7.54-beta11.apk
+~~~
+
+The browser profile retained 17 pack files, four cards and a personal template. The V3 export, backup import and V2 reversal passed. The Android OS installation and physical document picker still need device testing. The original cross-platform test record follows.
+
 ## Reproduce the checks
 
 Use the prepared assets from [BUILD.md](../BUILD.md), Node.js and Python with Playwright. Set CHROME to a Chromium-based browser. Run shared checks from either repository root. For the browser tests, point the importer at an APK or a portable ZIP and the completion test at the corresponding extracted assets directory.

@@ -1,5 +1,11 @@
 # Bridge Mobile changelog
 
+## 2.7.54-beta11 · Script import and repair
+
+- Import JavaScript and TypeScript into the appropriate pack folders. Review batches, repair misplaced scripts and undo the last operation after reopening the editor. [Import and repair guide](GUIDE.md#import-and-repair-scripts).
+- This is the same script correction as Beta 10 build 11. The launcher and Info panel now identify Beta 11. The package ID and release certificate are unchanged. Version code 12 supersedes both Beta 10 packages.
+- Save a backup before updating. Install the [Beta 11 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta11/BridgeMobile-2.7.54-beta11.apk) over your current installation.
+
 ## 2.7.54-beta10 · Add-on settings and Manifest V3
 
 **IMe** · Creator and developer
