@@ -1,0 +1,34 @@
+name: Android UI Designer
+on:
+  push:
+    paths: ['installation/candidate.json', 'installation/designer_test.py', '.github/workflows/android-designer.yml']
+  workflow_dispatch:
+jobs:
+  designer:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/ui-designer-beta16' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    # Required by the GitHub draft asset download endpoint.
+    permissions:
+      contents: write
+    env:
+      IMAGE: 37.0;default;x86_64
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch historical release and signed candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - run: bash installation/boot.sh
+      - run: python3 -u installation/designer_test.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-designer
+          path: build/evidence/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 10

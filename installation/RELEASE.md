@@ -1,26 +1,22 @@
-# Superior Bridge for Android · 2.7.54-beta15
+# Superior Bridge for Android · 2.7.54-beta16
 
-**One universal APK** · Android 8.0 or later · versionCode 16
+**Universal APK** · Android 8 or later · versionCode 17 · IMe and Hirxs
 
-`SuperiorBridge-2.7.54-beta15.apk` · 16,511,777 bytes
+`SuperiorBridge-2.7.54-beta16.apk` · 16,664,327 bytes
 
-SHA-256 `02ae1a7344576238cdbb385ed5641cd4fa44b9a8bdba18934efcc13542dd5df7`
+SHA-256 `61ed0b2693c773e91d764471318e34bad2ccf56071db236da6ff040cc5d57e6f`
 
-## What's new
+## UI Designer
 
-- If the editor cannot start, a native screen can show the WebView version, export a short diagnostic and retry startup. Open **Recovery** at the end of the top bar to use safe mode or export a saved project. A working WebView is needed for project backups.
-- Reduced effects are optional and default on for low-RAM devices and phones reporting up to 3 GiB. The app can release the idle compiler cache in the background.
-- Local development builds now install separately. Public updates retain the app ID, signing certificate, data location and project formats.
-- New checks cover signed APK contents, fresh installs, historical updates, reinstalling and first launch. [Compatibility and limitations](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/README.md)
+Open **Create → UI Designer**. Choose a HUD for the Resource Pack or start from a shop or settings form for the Behavior Pack. Select a control to change its properties. Switch to Preview to try the design before saving. Use the comparison to check which files and Script API dependencies will change.
 
-## Updating safely
+- Drag, align, resize and anchor HUD elements. Work with pixel textures, UV crops, nine-slice guides, animations and supported Minecraft HUD bindings.
+- Reorder form controls, connect values and configure guarded actions through the existing node editor. The shop checks the player's balance on the server.
+- Open JSON UI, JavaScript or TypeScript locally. Imported callbacks are never executed in Preview. Advanced code can remain read-only in the visual editor.
+- Transfer the complete project in a `.brproject` file to Windows Beta 1 r6. Keep an independent backup before testing this beta.
 
-Save your work, back up your projects and export private templates first. Open the APK to update the existing installation. Keep Android security protections enabled. If installation fails, note the exact message and use [phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md) or the [optional Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics).
+## Compatibility
 
-An updated, compatible WebView is essential for editing. In 16 KB emulator stress tests we observed intermittent startup failures including low-memory kills. See the [stress test record](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/MEMORY.md). The Galaxy A17 5G report is still under investigation. No result on a generic emulator establishes the cause on that phone.
+Install over a compatible official build. The Android identifier and certificate are unchanged. A current WebView is required for editing. A visual preview cannot verify the native Minecraft client, the order of installed packs or a world's permissions. Test in a separate world. Existing recovery tools, Project Diagnostics and Live Sync remain available.
 
-## Español
-
-Guarda tus proyectos y exporta tus plantillas privadas. Abre la APK para actualizar sobre la versión instalada. Si el editor no inicia, **Recuperación** permite consultar WebView, exportar un diagnóstico y abrir en modo seguro. Los teléfonos con poca memoria pueden reducir los efectos. [Guía si Android rechaza la instalación](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.es.md). La causa del fallo reportado en el Galaxy A17 5G sigue abierta.
-
-Superior Bridge by IMe and hirxs, based on bridge. v2.7.54. GPL-3.0.
+[Beginner guide and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/ui-designer-beta16/quality/UI-DESIGNER.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
