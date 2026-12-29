@@ -8,5 +8,5 @@
     "35;google_apis_ps16k;x86_64",
     "37.0;default;x86_64"
   ],
-  "smoke": true, "trial": 2
+  "smoke": true, "trial": 3
 }

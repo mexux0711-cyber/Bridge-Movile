@@ -6,7 +6,7 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlparse
 from zipfile import ZipFile
-import mimetypes, sys
+import json, mimetypes, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -14,6 +14,21 @@ from transfer9 import SITE, ANDROID, CHROME, NEW, sync_playwright
 
 MODULE = 'assets/main-eeb31a7b.js'
 RAW = '// Recovery fixture é\r\nexport const n = 15\r\n'
+
+
+def packaged(apk):
+    labels = json.loads((ROOT/'v3/recovery-settings-i18n.json').read_text(encoding='utf8'))
+    toolbar = json.loads(apk.read('assets/assets/toolbar.json'))['strings']
+    dex = apk.read('classes.dex')
+    for key, row in labels.items():
+        assert key.encode('utf8') in dex, key
+        assert set(row) == set(toolbar)-{'es'}
+        for language, message in row.items():
+            assert toolbar[language][key] == message, (language, key)
+    for marker in ['RENDERER_CRASH', 'WEBVIEW_INIT', 'Lapp/ime/bridgemobile/Recovery;',
+                   'STARTUP_TIMEOUT', '__sbBoot', 'bridge.startup', 'Superior Bridge ✓']:
+        assert marker.encode('utf8') in dex, marker
+    print('Recovery labels and DEX markers passed')
 
 
 def check(tmp, asset):
@@ -108,6 +123,7 @@ if __name__ == '__main__':
     with TemporaryDirectory() as name:
         if NEW.is_file():
             with ZipFile(NEW) as apk:
+                packaged(apk)
                 check(Path(name), lambda path: apk.read('assets/'+path))
         else:
             check(Path(name), lambda path: (NEW/path).read_bytes())

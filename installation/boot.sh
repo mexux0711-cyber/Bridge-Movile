@@ -6,7 +6,8 @@ test -c /dev/kvm
 sudo chown "$USER" /dev/kvm
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 pkg="system-images;android-$IMAGE"
-yes | "$tools/sdkmanager" --channel=0 --install "emulator" "platform-tools" "$pkg" >build/sdk.log || { tail -c 1200 build/sdk.log; exit 1; }
+yes 2>/dev/null | "$tools/sdkmanager" --channel=3 --install "$pkg" >build/sdk.log || { tail -c 1200 build/sdk.log; exit 1; }
+yes 2>/dev/null | "$tools/sdkmanager" --channel=0 --install "emulator" "platform-tools" >>build/sdk.log
 tail -c 480 build/sdk.log
 export ANDROID_AVD_HOME="$HOME/.android/avd"
 mkdir -p "$ANDROID_AVD_HOME"

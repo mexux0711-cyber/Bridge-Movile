@@ -41,6 +41,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u installation/fetch.py
+      - name: Trace WebView only on an isolated test application
+        if: matrix.image != '26;default;x86'
+        run: |
+          python3 -X utf8 bootstrap.py
+          python3 installation/dev_probe.py
+          bash build.sh --local
+          python3 installation/test_verify.py
       - name: Boot an isolated Android virtual device
         run: bash installation/boot.sh
       - name: Exercise Package Manager and start the app
