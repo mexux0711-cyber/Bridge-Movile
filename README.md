@@ -6,19 +6,19 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-## Android Beta 18.2 · Library and measurements · Review candidate
+## Android Beta 18.2 · Library and measurements
 
-Save a complete creation once, reuse it in another namespace and measure the copy in Entity Designer. Brisa is included offline. The public download links below still refer to the previous release until review is complete.
+**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.2) · [Windows x64 r11](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-Android 8 or later, **3 GB physical RAM minimum, 4 GB recommended**. Virtual memory and swap do not count. Beta 18.1 was the last release targeting 2 GB. On a low-memory device, choose project recovery before loading the editor and export your saved projects. Verify backups on a supported device before changing or removing the installation. [Memory and recovery](installation/RAM182.md)
+`2.7.54-beta18.2` · `versionCode` 22 · 16,965,133 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18.2/installation/RELEASE.md)
 
-[Library and Brisa](v3/LIBRARY.md) · [Measurements](v3/MEASURE.md) · [Candidate notes](installation/RELEASE.md)
+Open **Create → Library → Community → Brisa** offline. Save Brisa to **My library**, add an independent copy to another project and set a height of 15 blocks in **Entity Designer → Measure**. Compare the model and its hitbox against a doorway before exporting.
 
-## Android Beta 18.1 · File selection and reliable imports
+The editor requires Android 8 or later, a compatible Android System WebView and **at least 3 GB of physical RAM**. We recommend 4 GB. Memory expansion and swap do not count. Beta 18.1 was the last version targeting 2 GB. If the startup warning appears, choose **Back up without opening the editor**. Save each project outside the app and verify the files on a supported device before changing the installation.
 
-**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.1) · [Windows x64 r10](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+[Library and Brisa](v3/LIBRARY.md) · [Measurements](v3/MEASURE.md) · [Memory and recovery](installation/RAM182.md)
 
-`2.7.54-beta18.1` · `versionCode` 21 · 16,878,421 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18.1/installation/RELEASE.md)
+## File selection and reliable imports
 
 Choose Android documents, a compatible app or a gallery for images. Set a preferred method in **Import settings**. Pick a texture, animation or model first. Your assigned clips stay in place when you change geometry.
 
@@ -28,13 +28,13 @@ Choose Android documents, a compatible app or a gallery for images. Set a prefer
 
 Open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
 
-Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r10, transfer the complete `.brproject` backup.
+Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r11, transfer the complete `.brproject` backup.
 
 ## Stability and recovery
 
 Automatic exports and Quick Deploy share the last issued version for each pack on this device. Check individual faces, states and permutations before exporting. If a text save fails, keep the tab open and use **Save As** to keep a copy of the current edits.
 
-[Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA181-RELEASE-MATRIX.md) · [Device support](installation/README.md) · [Memory study](installation/MEMORY.md) · [Build and test](BUILD.md)
+[Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA182-RELEASE-MATRIX.md) · [Device support](installation/README.md) · [Memory study](installation/MEMORY.md) · [Build and test](BUILD.md)
 
 ## Custom blocks
 
@@ -44,19 +44,19 @@ Open **Create → Block** to draw a texture, choose a material for each face and
 
 ## UI Designer
 
-Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r10, transfer a complete `.brproject` backup.
+Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r11, transfer a complete `.brproject` backup.
 
 [Get started](quality/UI-DESIGNER.md) · [Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Open an example](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md)
 
 ## Installation and recovery
 
-Requires Android 8 or later and a compatible WebView to open the editor. If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
+If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
 
-**Updating from Beta 9 through Beta 17?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
+**Updating from Beta 9 through Beta 18.1?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
 
 **[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Download optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instructions](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA181-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
+The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA182-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory and backup checks](installation/RAM182.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -97,7 +97,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 18.1. Betas 9 through 18.1 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 18.2. Betas 9 through 18.2 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -164,7 +164,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Superior Bridge Beta 18.1**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 18.2**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |

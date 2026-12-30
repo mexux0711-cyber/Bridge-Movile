@@ -8,11 +8,19 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-## Android beta 18.1 · Selección de archivos e importación
+## Android beta 18.2 · Biblioteca y medidas
 
-**[Descargar la APK universal firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.1) · [Windows x64 r10](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
+**[Descargar la APK universal firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.2) · [Windows x64 r11](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
 
-`2.7.54-beta18.1` · `versionCode` 21 · 16.878.421 bytes · [SHA-256](installation/RELEASE.md)
+`2.7.54-beta18.2` · `versionCode` 22 · 16.965.133 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18.2/installation/RELEASE.md)
+
+Abre **Crear → Biblioteca → Comunidad → Brisa** sin conexión. Guarda a Brisa en **Mi biblioteca**, añade una copia independiente a otro proyecto y ajusta su altura a 15 bloques en **Entity Designer → Medir**. Compara el modelo y la caja de colisión con una puerta antes de exportar.
+
+El editor requiere Android 8 o posterior, Android System WebView compatible y **al menos 3 GB de RAM física**. Recomendamos 4 GB. La ampliación virtual y la memoria de intercambio no cuentan. La beta 18.1 fue la última con soporte para 2 GB. Si aparece el aviso al iniciar, pulsa **Guardar copia sin abrir el editor**. Guarda cada proyecto fuera de la aplicación y verifica los archivos en un dispositivo compatible antes de cambiar la instalación.
+
+En inglés · [Biblioteca y Brisa](v3/LIBRARY.md) · [Medidas](v3/MEASURE.md) · [Memoria y recuperación](installation/RAM182.md)
+
+## Selección de archivos e importación
 
 Explora los archivos del dispositivo, elige otra aplicación compatible o abre la galería para importar imágenes. En **Ajustes de importación** puedes recordar tu método preferido o volver a **Preguntar siempre**. Al cambiar el modelo, las animaciones asignadas se mantienen.
 
@@ -28,7 +36,7 @@ Abre un proyecto con los dos paquetes y pulsa **Crear → Entidad**. Elige una d
 
 La exportación automática y Quick Deploy comparten el historial de versiones de cada paquete en este dispositivo. Antes de exportar, revisa las texturas de cada cara, los estados y las permutaciones. Si falla el guardado de un archivo de texto, mantén abierta la pestaña y usa **Guardar como** para conservar tus cambios.
 
-En inglés · [Recuperación y exportación](quality/STABILITY.md) · [Pruebas de los paquetes](quality/STABILITY-RESULTS.md) · [Pruebas de instalación](installation/BETA181-RELEASE-MATRIX.md) · [Compatibilidad](installation/README.md) · [Memoria](installation/MEMORY.md) · [Compilación y pruebas](BUILD.md)
+En inglés · [Recuperación y exportación](quality/STABILITY.md) · [Pruebas de los paquetes](quality/STABILITY-RESULTS.md) · [Pruebas de instalación](installation/BETA182-RELEASE-MATRIX.md) · [Compatibilidad](installation/README.md) · [Memoria](installation/MEMORY.md) · [Compilación y pruebas](BUILD.md)
 
 ## Bloques personalizados
 
@@ -36,19 +44,19 @@ En **Crear → Bloque**, dibuja una textura, personaliza cada cara y gira la vis
 
 ## UI Designer
 
-Abre **Crear → UI Designer** para diseñar una barra de experiencia, una tienda o un menú de ajustes para cada jugador. Prueba los controles en **Vista previa** y compara los archivos antes de guardar. Para seguir editando en Windows beta 1 r10, transfiere una copia completa del proyecto en formato `.brproject`.
+Abre **Crear → UI Designer** para diseñar una barra de experiencia, una tienda o un menú de ajustes para cada jugador. Prueba los controles en **Vista previa** y compara los archivos antes de guardar. Para seguir editando en Windows beta 1 r11, transfiere una copia completa del proyecto en formato `.brproject`.
 
 [Primeros pasos](LEEME.md#ui-designer) · [Descargar cinco ejemplos (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Guía de ejemplos en inglés](quality/UI-EXCHANGE.md) · [Pruebas y límites en inglés](quality/UI-RESULTS.md)
 
 ## Instalación y recuperación
 
-Requiere Android 8 o posterior y un WebView compatible para abrir el editor. Si el editor no inicia, puedes consultar el error, reintentar o abrir en modo seguro. En teléfonos con poca memoria puedes reducir los efectos. La APK conserva el identificador `app.ime.bridgemobile`, la firma y la ubicación de los proyectos.
+Si el editor no inicia, puedes consultar el error, reintentar o abrir en modo seguro. En teléfonos con poca memoria puedes reducir los efectos. La APK conserva el identificador `app.ime.bridgemobile`, la firma y la ubicación de los proyectos.
 
-**¿Tienes instalada alguna de las betas 9 a 17?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
+**¿Tienes instalada alguna de las betas 9 a 18.1?** Guarda una copia de tus proyectos y exporta las plantillas privadas antes de instalar la APK firmada sobre la app actual. [Instrucciones de instalación y transferencia](LEEME.md#instalar-o-actualizar).
 
 **[Ayuda si Android rechaza la instalación](installation/PHONE.es.md)** · [English](installation/PHONE.md) · [Descargar diagnóstico opcional para Windows](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instrucciones](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-La causa del fallo de instalación en el Galaxy A17 5G sigue pendiente de confirmar. [Resultados en emuladores](installation/BETA181-RELEASE-MATRIX.md) · [Compatibilidad y capturas](installation/README.md) · [Pruebas de memoria](installation/MEMORY.md) · [Recuperación](android-recovery/README.md)
+La causa del fallo de instalación en el Galaxy A17 5G sigue pendiente de confirmar. [Resultados en emuladores](installation/BETA182-RELEASE-MATRIX.md) · [Compatibilidad y capturas](installation/README.md) · [Memoria y copias de seguridad](installation/RAM182.md) · [Recuperación](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -87,7 +95,7 @@ Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre *
 
 ## Beta 9 · Sugerencias de componentes
 
-**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 18.1. Las betas 9 a 18.1 comparten firma e identificador (`app.ime.bridgemobile`).
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 18.2. Las betas 9 a 18.2 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -160,7 +168,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Superior Bridge beta 18.1**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Superior Bridge beta 18.2**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

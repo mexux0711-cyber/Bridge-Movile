@@ -16,7 +16,9 @@ Before dismissing the message, tap **Details** or **More info** if offered. Writ
 2. Use the **APK** under **Assets** on the [official GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases). One file covers all supported processors. Skip the source ZIP, development builds and forwarded copies.
 3. Wait for the download to finish. Open the file's **Details** in Downloads or Files. Compare the exact byte count to the release when available. A rounded size in MB is inconclusive. If your phone already shows SHA-256, compare the entire value. If either value differs, stop and download a fresh copy from the official release. No extra app is required.
 
-The [Beta 18.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk) is **16,878,421 bytes**. Check its [exact SHA-256](RELEASE.md).
+Beta 18.2 requires at least 3 GB of physical RAM for editing. We recommend 4 GB. Beta 18.1 was the last version targeting 2 GB. If the startup warning appears, choose **Back up without opening the editor**. Save each project outside the app and verify the files on a supported device before changing the installation. [Recovery guide](RAM182.md).
+
+The [Beta 18.2 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk) is **16,965,133 bytes**. Check its [exact SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18.2/installation/RELEASE.md).
 
 For the [Beta 14 report](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) only, the file is `SuperiorBridge-2.7.54-beta14.apk`, **16,495,393 bytes**. Its [file SHA-256](public.json) is `d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81`. Each release has its own values.
 

@@ -1,6 +1,6 @@
 # Superior Bridge roadmap
 
-## Android Beta 18.2 · Library and measurements · Review candidate
+## Android Beta 18.2 · Library and measurements released
 
 - [x] Portable library, dependency review, rollback, version history and a reviewed offline Brisa example.
 - [x] Adaptive collision dimensions, a target height, common-scale comparisons and clearance checks.

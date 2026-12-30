@@ -1,14 +1,22 @@
 # Android installation and startup
 
-[Download the signed Beta 18.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.1) · [SHA-256](RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
+[Download the signed Beta 18.2 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.2) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18.2/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
 
+## Android Beta 18.2 · Library and measurements
+
+The [signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk) is 16,965,133 bytes, versionCode 22. [Back up your projects and private templates](../GUIDE.md#install-or-update) and install over the previous official version. Keep library backups separate from your project files.
+
+The editor requires Android 8 or later, a compatible Android System WebView and **at least 3 GB of physical RAM**. We recommend 4 GB. Memory expansion and swap do not count. Beta 18.1 was the last version targeting 2 GB. If the startup warning appears, choose **Back up without opening the editor**. Save each project outside the app and verify the files on a supported device before changing the installation. [Project rescue and memory policy](RAM182.md).
+
+The Android 15 emulator with simulated 16 KiB pages and WebView 124 recorded intermittent startup exits during review. The editor opened on retry. See the [review matrix](BETA182-MATRIX.md) and the [release matrix](BETA182-RELEASE-MATRIX.md) for the separate results. The cause remains unconfirmed.
+
 ## Android Beta 18.1 · File selection
 
-The [signed universal APK](RELEASE.md) is 16,878,421 bytes, versionCode 21. Keep your existing installation and [back up projects and templates](../GUIDE.md#install-or-update) before updating. The private import provider and the existing Quick Deploy provider use different authorities. The picker requires no additional storage permissions. See the [release matrix](BETA181-RELEASE-MATRIX.md), [review matrix](BETA181-MATRIX.md) and [native picker results](../quality/IMPORT-RESULTS.md).
+The [signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk) is 16,878,421 bytes, versionCode 21. Keep your existing installation and [back up projects and templates](../GUIDE.md#install-or-update) before updating. The private import provider and the existing Quick Deploy provider use different authorities. The picker requires no additional storage permissions. See the [release matrix](BETA181-RELEASE-MATRIX.md), [review matrix](BETA181-MATRIX.md) and [native picker results](../quality/IMPORT-RESULTS.md).
 
 ## Android Beta 18
 
