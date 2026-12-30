@@ -30,12 +30,13 @@ def check_block_creation():
     verify_language(shell, OUT)
     step('blocks-picker', r'^Bloque\b', click=True, scrollable=True)
     step('blocks-preview', r'^Cara$|^Todas las caras$|^Ajustes de vista')
-    step('blocks-name', '', role=r'EditText$', click=True, scrollable=True)
+    step('blocks-name', '', role=r'EditText$', click=True, scrollable=True, above='^Revisar cambios$')
     shell('input', 'text', 'LunaTest')
     time.sleep(1)
     if re.search(r'(?:mInputShown|mIsInputViewShown)=true\b',
                  shell('dumpsys', 'input_method', check=False)):
         shell('input', 'keyevent', 'KEYCODE_BACK')
+    step('blocks-named', 'LunaTest', role=r'EditText$')
     step('blocks-review', '^Revisar cambios$', click=True)
     step('blocks-changes', '^Añadir al proyecto$', click=True)
     step('blocks-saved', r'(/give @s .*lunatest|^Copiar comando$)')

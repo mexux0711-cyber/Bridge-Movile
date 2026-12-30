@@ -73,7 +73,7 @@ def scroll(root):
     shell('input', 'swipe', x, str(y0+(y1-y0)*3//4), x, str(y0+(y1-y0)//3), '430')
 
 
-def step(name, pattern, *, click=False, role=None, scrollable=False, attempts=7):
+def step(name, pattern, *, click=False, role=None, scrollable=False, attempts=7, above=None):
     last_error = ''
     for attempt in range(attempts):
         time.sleep(1.2)
@@ -83,6 +83,14 @@ def step(name, pattern, *, click=False, role=None, scrollable=False, attempts=7)
             last_error = str(exc)[:200]
             continue
         node = locate(doc, pattern, role)
+        # WebView may expose the unclipped bounds of an input behind the
+        # sticky action bar. Scroll before tapping and reacquire the node.
+        if node is not None and above:
+            footer = locate(doc, above)
+            if footer is not None and rect(node)[3] >= rect(footer)[1]:
+                if scrollable:
+                    scroll(doc)
+                continue
         if node is not None:
             snapshot(name)
             record('designer-screen', case=name, role=node.get('class'),

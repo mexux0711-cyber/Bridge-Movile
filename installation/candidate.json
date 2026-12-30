@@ -3,7 +3,7 @@
   "asset": 973581635,
   "sha256": "96783bdb2d233c2dfe34e9cdc17d7bd25f4a9e1f605e5b4dd7b0ed203cf47bc1",
   "size": 17056307,
-  "observation": "Test upgrades through Beta 19, offline startup, recovery, behavior loading and provider permissions. Keep Android 15 simulated 16 KiB with WebView 124 under observation.",
+  "observation": "Test upgrades through Beta 19, offline startup, recovery, block naming above the action bar and provider permissions. Check Android 15 simulated 16 KiB for startup and Package Manager failures.",
   "images": [
     "37.0;default;x86_64",
     "36;default;x86_64",
