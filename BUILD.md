@@ -1,6 +1,6 @@
 # Build and test Superior Bridge for Android
 
-**Android Beta 15 · pre-release** · `2.7.54-beta15` · Android `versionCode` 16. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 16 · review** · `2.7.54-beta16` · Android `versionCode` 17. See [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
@@ -208,3 +208,7 @@ python quality/live-browser.py ANDROID.apk WINDOWS.zip
 ```
 
 The browser checks use real packaged editor code with isolated fixture storage. Keep credentials, signing material, target paths and test worlds outside version control.
+
+## UI Designer verification
+
+Run the shared [test commands](quality/UI-RESULTS.md#reproduce-the-checks) after preparing editor assets. The review pair is Android Beta 16 and Windows Beta 1 r6. The two builds are independent. The peer checkout and both final packages are needed for the cross-platform checks only.

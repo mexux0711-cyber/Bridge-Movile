@@ -1,0 +1,12 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-29 23:47:19.183
+  package: app.ime.bridgemobile
+    Historical Process Exit for uid=10217
+        ApplicationExitInfo #0:
+          timestamp=2026-12-29 23:47:26.315 pid=7721 realUid=99002 packageUid=10217 definingUid=10146 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-29 23:47:26.298 pid=7690 realUid=10217 packageUid=10217 definingUid=10217 user=0
+          process=app.ime.bridgemobile reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=5
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null

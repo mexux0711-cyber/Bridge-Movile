@@ -50,6 +50,8 @@ When starting a new settings, shop or confirmation template for 1.21.90 through 
 
 Generated files use `BP/scripts/<id>.js` by default. A project with only a TypeScript source for its declared entry selects TypeScript. Ensure the pack build transpiles it before deploying. The entry import resolves to emitted JavaScript. If no script module exists, review the proposed module, entry and dependencies. Conflicting paths, ambiguous entry sources and incompatible dependencies block the proposal. The designer never writes from the adapter. The project journal handles review, backups and commit.
 
+A full-line comment or blank line added to a new generated form before its first save retains entry and manifest review when the executable source still matches a fresh generation in that session. Other manual or imported code can require a separate import from the script entry. Read the warning before saving.
+
 The bundled TypeScript parser runs in a dedicated worker. It reads declarations, constructor aliases, chained calls, simple literal options and supported observables. Unchanged generated scripts reopen as editable designs only when regenerated content matches. Other scripts keep the original source. Recognized literal spans can be edited without reprinting unrelated code. Ambiguous constructors, shared literal spans, structural edits and unsupported expressions may require Code view. Imported callbacks are never evaluated in the designer. An external script imported as a copy remains independent of the project's entry. Inspect its contents and dependencies before explicitly linking it. Designer positions, imported source and history do not enter the generated layout.
 
 ## Reproduce the checks
@@ -59,4 +61,3 @@ The bundled TypeScript parser runs in a dedicated worker. It reads declarations,
 * Run `python v3/ui-forms-browser.py` with Python Playwright and Chromium. Set `CHROME` to a local Chromium executable when needed. The test serves only the relevant modules over loopback, exercises a real worker and checks the action board at widths of 390 and 1280 pixels.
 
 These checks do not certify in-game behavior. On a Bedrock client, verify item-use triggers, score and inventory transactions, player-specific persistence, screen focus, button indexing, translated captions, image loading, cancellation, touch and keyboard input. Review the Content Log after each deployment.
-

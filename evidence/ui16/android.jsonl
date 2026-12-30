@@ -1,0 +1,21 @@
+{"abi": "x86_64", "api": "37", "event": "device", "image": "37.0;default;x86_64", "page": "4096", "webview": ["Current WebView Update Service state", "Current WebView package (name, version): (com.android.webview, 145.0.7632.218)"]}
+{"event": "network", "offline": true, "route": "RTNETLINK answers: Network is unreachable"}
+{"code": 17, "event": "installed", "first": "2026-12-30 00:06:43", "inode": "352503", "replace": false, "uid": "10156"}
+{"case": "designer-launch", "editor": true, "event": "launch", "issues": [], "recovery": false, "webview": true}
+{"bounds": "[126,63][273,189]", "case": "designer-create", "event": "designer-screen", "label": "Create", "role": "android.widget.Button"}
+{"bounds": "[55,1614][1023,1727]", "case": "designer-workshop", "event": "designer-screen", "label": "UI Designer", "role": "android.widget.Button"}
+{"bounds": "[55,834][1023,958]", "case": "designer-project", "event": "designer-screen", "label": "", "role": "android.widget.EditText"}
+{"bounds": "[55,834][1023,958]", "case": "designer-named", "event": "designer-screen", "label": "DesignerTrial", "role": "android.widget.EditText"}
+{"bounds": "[693,1160][1023,1273]", "case": "designer-ready", "event": "designer-screen", "label": "Create project", "role": "android.widget.Button"}
+{"bounds": "[52,595][527,740]", "case": "designer-gallery", "event": "designer-screen", "label": "Create new interface", "role": "android.widget.Button"}
+{"bounds": "[52,1666][1026,1794]", "case": "designer-settings", "event": "designer-screen", "label": "Settings menu", "role": "android.widget.Button"}
+{"bounds": "[624,199][729,301]", "case": "designer-editor", "event": "designer-screen", "label": "Preview", "role": "android.widget.Button"}
+{"bounds": "[732,199][837,301]", "case": "designer-preview", "event": "designer-screen", "label": "Stop", "role": "android.widget.Button"}
+{"bounds": "[727,858][790,895]", "case": "designer-toggle", "event": "designer-screen", "label": "Music", "role": "android.widget.CheckBox"}
+{"bounds": "[283,992][792,1034]", "case": "designer-disabled", "event": "designer-screen", "label": "Volume 50%", "role": "android.widget.TextView"}
+{"bounds": "[283,950][792,984]", "case": "designer-enabled", "event": "designer-screen", "label": "Volume", "role": "android.widget.SeekBar"}
+{"bounds": "[283,992][792,1034]", "case": "designer-volume", "event": "designer-screen", "label": "Volume 85%", "role": "android.widget.TextView"}
+{"disabledVolume": 50, "enabledVolume": "Volume 85%", "event": "designer-toggle", "verified": true}
+{"bounds": "[732,199][837,301]", "case": "designer-stop", "event": "designer-screen", "label": "Stop", "role": "android.widget.Button"}
+{"bounds": "[624,199][729,301]", "case": "designer-returned", "event": "designer-screen", "label": "Preview", "role": "android.widget.Button"}
+{"case": "ui-designer", "event": "complete", "sha256": "5b5752274c5081f96c6a7d7f4ac3675bcc3e7943e931b1672460d8d80622683f"}

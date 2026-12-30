@@ -1,5 +1,12 @@
 # Superior Bridge roadmap
 
+## UI Designer · Review · Android Beta 16
+
+- [x] Connect the responsive canvas and safe importers to the workshop, journal and existing event board.
+- [x] Build five reusable examples and check source and compiled content after both platform handoffs.
+- [ ] Verify stacked HUD changes, live bindings, animation timing, multiplayer purchases and per-player persistence in a separate Bedrock world.
+- [ ] Check physical touch, low-memory recovery and gamepad focus. Extend safe source mappings for complex dynamic code and native controls based on observed examples.
+
 ## Android Beta 15 · Installation and recovery · Released
 
 - [x] Separate development builds and add native startup recovery.

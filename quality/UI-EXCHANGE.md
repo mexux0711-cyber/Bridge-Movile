@@ -2,6 +2,8 @@
 
 The sample set includes five project backups for editing and the corresponding compiled add-ons for testing. Open a `.brproject` through Projects in Superior Bridge. Open the UI Designer in that project to inspect or edit the design. Use its matching `.mcaddon` for Minecraft. Each backup and its compiled add-on use the same pack UUIDs. For testing, use a separate copy of a world and activate the matching behavior and resource packs together.
 
+The review ZIP also contains five `.sbui.json` templates. In **UI Designer → Import interface**, choose a template to start a copy in a new project. Enable scripts for Market and Settings. The templates include referenced starter PNGs. Use the complete project to retain unrelated files, manifest settings, existing HUD integration and exact pack identities. A world should use only one of the example HUD overlays at a time.
+
 ## What to try
 
 | Project | Editor exercise | Check in Minecraft |
@@ -27,18 +29,18 @@ An apple costs five coins and bread costs eight. With 20 coins, buying an apple 
 Run from a repository root with Python Playwright and Chromium. Set `CHROME` to a local executable if needed. Supply an Android APK and Windows portable ZIP, or two prepared asset directories for development. Keep the output separate from user projects. Each run generates fresh sample UUIDs. Re-running into the same output directory replaces the sample files.
 
 ```sh
-python v3/ui-exchange.py SuperiorBridge-beta16.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r6-portable.zip
+python v3/ui-exchange.py SuperiorBridge-beta16.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r6-portable.zip --bundle
 ```
 
-The harness opens three independent browser contexts offline. It serves the Android editor at its WebView origin in a touch-enabled phone viewport, then the Windows editor at its desktop test origin in a different language, then Android in a clean profile. The host save dialog is represented by a test adapter. File generation, project creation, storage, journal writes, backups, opening copies and production Dash compilation use the actual editor code.
+The harness opens three independent browser contexts offline for each direction. It serves the Android editor at its WebView origin in a touch-enabled phone viewport, then the Windows editor at its desktop test origin in a different language, then Android in a clean profile. The reverse trip starts and ends on Windows. The host save dialog is represented by a test adapter. File generation, project creation, storage, journal writes, backups, opening copies and production Dash compilation use the actual editor code.
 
 The test calls the same scan, generate, plan and commit functions as the UI. It inspects the resulting archive members, checks the source hashes that link the designs to their pack files, and rejects a nonempty repeated save. Project D deliberately attempts a stale commit after an external edit and checks journal undo before the final save. In Project E the desktop editor changes the caption. Exactly the corresponding UI source and design record may change. The other projects must preserve every backup member byte-for-byte. Archive order and ZIP timestamps can differ.
 
-The output folder defaults to `build/ui16/demos`. The file `exchange.json` records the tested browser, input package hashes when applicable, and the SHA-256 and size of all ten outputs. The report keeps `deviceVerified` and `runtimeVerified` false. This test does not launch a native WebView, grant storage permissions, invoke a physical Android picker or run a Minecraft server. The in-game checks above remain necessary.
+The output folder defaults to `build/ui16/demos`. Use `--bundle` to build `SuperiorBridge-UI-Designer-examples.zip` in that folder. This option extracts the design documents and referenced starter PNGs from the five verified project fixtures. The file `exchange.json` records the tested browser, input package hashes when applicable, and the SHA-256 and size of all ten outputs. The report keeps `deviceVerified` and `runtimeVerified` false. This test does not launch a native WebView, grant storage permissions, invoke a physical Android picker or run a Minecraft server. The in-game checks above remain necessary.
 
 ## Verified editor results
 
-On December 29, 2026 the Android prepared assets and the first Windows r6 portable package completed the full exchange under Edge 159.0.4402.78. The test created, backed up, reopened and compiled all five projects in all three contexts. It verified a rejected stale write, a successful journal restore, the desktop edit, and identical compiled member bytes after the return to Android.
+On December 29, 2026 the signed Android Beta 16 APK and the Windows r6 portable ZIP completed both trips under Edge 159.0.4402.78. The test created, backed up, reopened and compiled all five projects in six isolated profiles across the two trips. It verified a rejected stale write, a successful journal restore, the intended edit on the middle platform, and identical compiled member bytes after the return. The distributed files come from the Android → Windows → Android trip. See the [input and output hashes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/ui-designer-beta16/evidence/ui16/exchange.json).
 
 | Project | Planned paths on first save | Backup members | Compiled members |
 | --- | ---: | ---: | ---: |

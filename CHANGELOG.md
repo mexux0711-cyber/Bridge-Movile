@@ -1,5 +1,12 @@
 # Superior Bridge changelog
 
+## UI Designer · Review · Android Beta 16
+
+- Add an offline designer for JSON UI, DDUI and traditional forms. Include template selection, responsive layouts, property editing, generated code and local simulations.
+- Add reviewed pack changes, per-design recovery drafts, project backups and a guided checkout graph. Preserve unsupported scripts and original JSONC when unchanged.
+- Keep temporary Chromium `.crswap` files out of Dash and Live Sync. Preserve the original file while its writer is active.
+- Test the paired build with Windows Beta 1 r6. [Release notes](installation/RELEASE.md) · [Compatibility](quality/UI-RESULTS.md)
+
 ## 2.7.54-beta15 · Android `versionCode` 16 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15)
 
 - Separate development app IDs, signing and deployment authorities. Keep production data and the release certificate.

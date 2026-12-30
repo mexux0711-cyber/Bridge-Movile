@@ -1,0 +1,21 @@
+12-29 23:57:56.460  9085  9117 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 9117 (MemoryInfra), pid 9085 (me.bridgemobile)
+12-29 23:57:56.661  9218  9218 F DEBUG   : pid: 9085, tid: 9117, name: MemoryInfra  >>> app.ime.bridgemobile <<<
+12-29 23:57:56.661  9218  9218 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0000000000000000
+12-29 23:57:56.661  9218  9218 F DEBUG   : backtrace:
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #00 pc 0000000003edc194  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #01 pc 000000000290912b  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #02 pc 0000000005439d6e  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #03 pc 00000000053e953b  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #04 pc 0000000002cc669d  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #05 pc 000000000284c8ea  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #06 pc 000000000295665f  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #07 pc 00000000028d9390  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #08 pc 000000000540ce3f  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #09 pc 0000000002984c5f  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #10 pc 00000000028ddd7e  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #11 pc 00000000028dd99d  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.661  9218  9218 F DEBUG   :       #12 pc 00000000028dd824  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.662  9218  9218 F DEBUG   :       #13 pc 00000000028c62af  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.662  9218  9218 F DEBUG   :       #14 pc 000000000291fab9  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-29 23:57:56.662  9218  9218 F DEBUG   :       #15 pc 000000000006d62a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+12-29 23:57:56.662  9218  9218 F DEBUG   :       #16 pc 0000000000060348  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: eb58b4d427279994f00c0e1818477e4f)

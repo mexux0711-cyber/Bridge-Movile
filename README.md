@@ -6,11 +6,17 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## UI Designer · Review · Android Beta 16
+
+Choose **Create → UI Designer** for an experience HUD, a shop or per-player settings. Edit the layout, try the controls in Preview and inspect the files before saving. Use a complete `.brproject` to move the design to Windows Beta 1 r6. These builds are awaiting review. The download links below still refer to the public builds.
+
+[Start here](quality/UI-DESIGNER.md) · [Five sample projects](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md) · [Candidate notes](installation/RELEASE.md)
+
 ## Android Beta 15 · Installation and recovery
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) · [Windows x64 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-`2.7.54-beta15` · `versionCode` 16 · 16,511,777 bytes · [SHA-256](installation/RELEASE.md)
+`2.7.54-beta15` · `versionCode` 16 · 16,511,777 bytes · [Beta 15 checksums](https://github.com/mexux0711-cyber/Bridge-Movile/blob/f502948/installation/RELEASE.md)
 
 Requires Android 8 or later and a compatible WebView to open the editor. If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
 

@@ -1,4 +1,6 @@
-# Android Beta 15 · Installation and startup review
+# Android installation and startup review
+
+[Beta 16 review](../quality/UI-RESULTS.md) · [Signed candidate matrix](BETA16-MATRIX.md) · [Beta 16 startup investigation](BETA16-STARTUP.md) · [Published Beta 15 evidence](FINAL-MATRIX.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
@@ -6,7 +8,7 @@
 
 ## Published Beta 15
 
-[Signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk) · [Release notes](RELEASE.md) · [Optional Windows diagnostic ZIP](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip)
+[Signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk) · [Beta 15 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) · [Optional Windows diagnostic ZIP](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip)
 
 The [release checks on main](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52628112854) exercised the same signed file as the review. See the [release matrix](RELEASE-MATRIX.md) for the individual results, including network status. For the four simulated 16 KB guests, the release check starts installation after an additional 120 seconds of system boot observation. The [first run](MAIN-BLOCKED.md), [full repeat](REPEAT-BLOCKED.md) and [Android 16 retry](ISOLATED-BLOCKED.md) failed at the earlier timing. The [first sampled run](SAMPLED-BLOCKED.md) also required retries for an Android 15 process exit and an interrupted Android 17 UI automation check. Those results remain relevant to low-memory devices. A [separate project test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52628112853) retained the project, Spanish language and target version across both the update and same-version installation. [Memory stress findings](MEMORY.md) remain separate from the installer results.
 

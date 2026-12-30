@@ -1,0 +1,42 @@
+{"abi": "x86_64", "api": "35", "event": "device", "image": "35;google_apis_ps16k;x86_64", "page": "16384", "webview": ["Current WebView Update Service state", "Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)"]}
+{"event": "network", "offline": true, "route": "RTNETLINK answers: Network is unreachable"}
+{"event": "guest-boot", "memory": ["MemTotal:        2532424 kB", "MemFree:           93864 kB", "MemAvailable:    1350472 kB"], "pressure": "cat: /proc/pressure/memory: Permission denied", "seconds": 0}
+{"event": "guest-boot", "memory": ["MemTotal:        2532424 kB", "MemFree:          151980 kB", "MemAvailable:    1355056 kB"], "pressure": "cat: /proc/pressure/memory: Permission denied", "seconds": 30}
+{"event": "guest-boot", "memory": ["MemTotal:        2532424 kB", "MemFree:          157948 kB", "MemAvailable:    1377680 kB"], "pressure": "cat: /proc/pressure/memory: Permission denied", "seconds": 60}
+{"event": "guest-boot", "memory": ["MemTotal:        2532424 kB", "MemFree:          161804 kB", "MemAvailable:    1392876 kB"], "pressure": "cat: /proc/pressure/memory: Permission denied", "seconds": 90}
+{"event": "guest-boot", "memory": ["MemTotal:        2532424 kB", "MemFree:          194068 kB", "MemAvailable:    1424576 kB"], "pressure": "cat: /proc/pressure/memory: Permission denied", "seconds": 120}
+{"event": "pre-install-route", "offline": true, "route": "RTNETLINK answers: Network is unreachable"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:53:49", "inode": "360502", "replace": false, "uid": "10207"}
+{"attempt": 1, "case": "clean", "event": "process-exit"}
+{"case": "clean", "editor": true, "event": "launch", "issues": [], "recovery": false, "webview": true}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:53:49", "inode": "360502", "replace": true, "uid": "10207"}
+{"code": 17, "event": "reinstalled"}
+{"code": 16, "event": "installed", "first": "2026-12-29 23:55:10", "inode": "360510", "replace": false, "uid": "10208"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:12", "inode": "360510", "replace": false, "uid": "10209"}
+{"event": "after-uninstall", "previous": 16}
+{"code": 9, "event": "installed", "first": "2026-12-29 23:55:14", "inode": "360513", "replace": false, "uid": "10210"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:14", "inode": "360513", "replace": true, "uid": "10210"}
+{"event": "upgrade", "previous": 9, "target": 17}
+{"code": 10, "event": "installed", "first": "2026-12-29 23:55:17", "inode": "360513", "replace": false, "uid": "10211"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:17", "inode": "360513", "replace": true, "uid": "10211"}
+{"event": "upgrade", "previous": 10, "target": 17}
+{"code": 11, "event": "installed", "first": "2026-12-29 23:55:19", "inode": "360513", "replace": false, "uid": "10212"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:19", "inode": "360513", "replace": true, "uid": "10212"}
+{"event": "upgrade", "previous": 11, "target": 17}
+{"code": 12, "event": "installed", "first": "2026-12-29 23:55:22", "inode": "360513", "replace": false, "uid": "10213"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:22", "inode": "360513", "replace": true, "uid": "10213"}
+{"event": "upgrade", "previous": 12, "target": 17}
+{"code": 13, "event": "installed", "first": "2026-12-29 23:55:24", "inode": "360513", "replace": false, "uid": "10214"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:24", "inode": "360513", "replace": true, "uid": "10214"}
+{"event": "upgrade", "previous": 13, "target": 17}
+{"code": 14, "event": "installed", "first": "2026-12-29 23:55:26", "inode": "360513", "replace": false, "uid": "10215"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:26", "inode": "360513", "replace": true, "uid": "10215"}
+{"event": "upgrade", "previous": 14, "target": 17}
+{"code": 15, "event": "installed", "first": "2026-12-29 23:55:29", "inode": "360526", "replace": false, "uid": "10216"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:29", "inode": "360526", "replace": true, "uid": "10216"}
+{"event": "upgrade", "previous": 15, "target": 17}
+{"code": 16, "event": "installed", "first": "2026-12-29 23:55:31", "inode": "360528", "replace": false, "uid": "10217"}
+{"code": 17, "event": "installed", "first": "2026-12-29 23:55:31", "inode": "360528", "replace": true, "uid": "10217"}
+{"event": "upgrade", "previous": 16, "target": 17}
+{"case": "from-16", "editor": true, "event": "launch", "issues": [], "recovery": false, "webview": true}
+{"code": 17, "event": "complete", "sha256": "90b451bf0bdd8550f64a5c58f5dfdc1314c8d801826ea9ddd8bb6936d9cdb1b5"}

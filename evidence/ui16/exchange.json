@@ -1,0 +1,63 @@
+{
+  "browser": "159.0.4402.78",
+  "deviceVerified": false,
+  "runtimeVerified": false,
+  "roundTrips": [
+    "Android - Windows - Android",
+    "Windows - Android - Windows"
+  ],
+  "inputs": {
+    "android": {
+      "file": "SuperiorBridge-2.7.54-beta16.apk",
+      "size": 16668423,
+      "sha256": "5b5752274c5081f96c6a7d7f4ac3675bcc3e7943e931b1672460d8d80622683f"
+    },
+    "windows": {
+      "file": "SuperiorBridge-0.1.0-beta.1-win-x64-r6-portable.zip",
+      "size": 16733129,
+      "sha256": "cf12a0f1f764bf605db792ec71b58961f2304ab3652bf08d67a494b96b3340c6"
+    }
+  },
+  "files": {
+    "Studio A - Experience.brproject": {
+      "size": 386815,
+      "sha256": "401e9dac081c866a810085828e8dc58f938e7f045ddf7ee6b74d20aa13a25fe9"
+    },
+    "Studio A - Experience.mcaddon": {
+      "size": 385693,
+      "sha256": "92e3c148edeefc3a0542ade0974c8c0771618f6586b8d65ecef8940680509a4f"
+    },
+    "Studio B - Market.brproject": {
+      "size": 386920,
+      "sha256": "bce4a9350316a7731640f7fd47d5740afbba52b923d7cd4ee9e21d13ca29fedc"
+    },
+    "Studio B - Market.mcaddon": {
+      "size": 385888,
+      "sha256": "5ac8d40e4e7bd55999eea58f0cdf2884e2dd14e5439440d437218d4b2e816201"
+    },
+    "Studio C - Settings.brproject": {
+      "size": 386843,
+      "sha256": "f59edb6a7aebee5e063ab3b3ee0b6e917be60b5b0e70612c9213b12edf069020"
+    },
+    "Studio C - Settings.mcaddon": {
+      "size": 385799,
+      "sha256": "45dec1baf1a66a44e3433d10592a450041e9f375dd6931ed591229ff8337362e"
+    },
+    "Studio D - Existing interface.brproject": {
+      "size": 387503,
+      "sha256": "d5c7bc0bfb8fa61fc1803e041238ebbe6b5eeea417a5f352d68e5abe79d1ef1c"
+    },
+    "Studio D - Existing interface.mcaddon": {
+      "size": 386123,
+      "sha256": "95f4d9098ab06b8e8126be83126205b4cccc2b820d1b53ba369b89ba54b5cedd"
+    },
+    "Studio E - Handoff.brproject": {
+      "size": 386818,
+      "sha256": "777823cab5c13bcf09c77bbe9cf49a5909241be2b52088fa43de466645e5bcb7"
+    },
+    "Studio E - Handoff.mcaddon": {
+      "size": 385612,
+      "sha256": "01f5fc8620a772c9297404c27247ea85fb6fc4722928500fbaf3e2fdf4c7a4d6"
+    }
+  }
+}

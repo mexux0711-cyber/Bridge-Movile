@@ -1,0 +1,11 @@
+{"abi": "x86_64", "api": "37", "event": "device", "image": "37.0;default;x86_64", "page": "4096", "webview": ["Current WebView Update Service state", "Current WebView package (name, version): (com.android.webview, 145.0.7632.218)"]}
+{"event": "network", "offline": true, "route": "RTNETLINK answers: Network is unreachable"}
+{"code": 16, "event": "installed", "first": "2026-12-30 00:06:36", "inode": "352502", "replace": false, "uid": "10156"}
+{"case": "before", "event": "project", "language": "es", "name": "Mi primer add-on", "target": "1.26.70"}
+{"code": 17, "event": "installed", "first": "2026-12-30 00:06:36", "inode": "352502", "replace": true, "uid": "10156"}
+{"case": "after-home", "editor": true, "event": "launch", "issues": [], "recovery": false, "webview": true}
+{"case": "after", "event": "project", "language": "es", "name": "Mi primer add-on", "target": "1.26.70"}
+{"code": 17, "event": "installed", "first": "2026-12-30 00:06:36", "inode": "352502", "replace": true, "uid": "10156"}
+{"case": "reinstall-home", "editor": true, "event": "launch", "issues": [], "recovery": false, "webview": true}
+{"case": "reinstall", "event": "project", "language": "es", "name": "Mi primer add-on", "target": "1.26.70"}
+{"event": "complete", "sha256": "5b5752274c5081f96c6a7d7f4ac3675bcc3e7943e931b1672460d8d80622683f"}
