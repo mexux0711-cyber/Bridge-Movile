@@ -1,6 +1,6 @@
 # Superior Bridge changelog
 
-## Android Beta 18.1 · versionCode 21 · Review candidate
+## Android Beta 18.1 · versionCode 21 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.1)
 
 - Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**.
 - Keep manually assigned animations and empty slots when switching geometry. Name missing bones and resolve competing matches before saving.

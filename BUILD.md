@@ -8,7 +8,7 @@ Run the [stability checks](quality/STABILITY.md) against the final APK, portable
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-Use the [published Beta 18 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk) as the latest upgrade baseline. Check its digest in [public.json](installation/public.json). Compare the new file with the [Beta 18.1 notes](installation/RELEASE.md) and the [review matrix](installation/BETA181-MATRIX.md).
+Use the [published Beta 18 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk) as the latest upgrade baseline. Check its digest in [public.json](installation/public.json). Compare the new file with the [Beta 18.1 notes](installation/RELEASE.md), the [review matrix](installation/BETA181-MATRIX.md) and the [release matrix](installation/BETA181-RELEASE-MATRIX.md).
 
 ## Custom block verification
 

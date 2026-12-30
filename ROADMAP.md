@@ -1,6 +1,6 @@
 # Superior Bridge roadmap
 
-## Android Beta 18.1 · File selection and import reliability
+## Android Beta 18.1 · File selection and import reliability released
 
 - [x] Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**.
 - [x] Keep animation choices across import orders, report bone mismatches and handle cancelled file inputs.
