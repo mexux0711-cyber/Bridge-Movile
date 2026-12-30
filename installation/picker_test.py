@@ -65,6 +65,16 @@ def pick(label, action):
     external_button(label+'-app', '^'+re.escape(action)+'$')
 
 
+def expect_return(name, control):
+    # A file-input cancel bubbles in WebView. It must not be interpreted as
+    # dismissing the enclosing editor, even when its draft is still dirty.
+    prompt = r'Keep a local draft and close Entity Designer|Conservar un borrador local y cerrar Entity Designer'
+    doc = step(name, control+'|'+prompt)
+    require(locate(doc, prompt) is None, 'Cancelling the picker tried to close Entity Designer at '+name)
+    require(locate(doc, control) is not None, 'Missing previous import control at '+name)
+    record('picker-return', case=name, editorOpen=True)
+
+
 def assert_review():
     # Both JSON names must survive the provider, WebView and project plan.
     # The PNG copy uses the smaller alphabet supported by texture references.
@@ -103,7 +113,7 @@ def exercise():
     step('picker-model', r'^(Model|Modelo)$', click=True)
 
     pick('picker-cancel', 'Cancel fixture')
-    step('picker-returned', MIXED)
+    expect_return('picker-returned', MIXED)
     pick('picker-slow', 'Start slow stream')
     progress = step('picker-progress', r'1 / 1')
     cancel = locate(progress, r'^Cancel$')
@@ -111,7 +121,7 @@ def exercise():
     require('open 3 Waiting.geo.json' in shell('logcat', '-d', '-s', 'BrisaLab:I'),
             'No evidence of a pending provider read')
     tap(cancel)
-    step('picker-resumed', MIXED)
+    expect_return('picker-resumed', MIXED)
     pick('picker-batch', 'Return Brisa files')
     step('picker-geometry', r'geometry\.brisa\.brisa\b', scrollable=True, attempts=12)
     log = shell('logcat', '-d', '-s', 'BrisaLab:I')
@@ -125,6 +135,7 @@ def exercise():
     step('picker-png', r'^(Import PNG|Importar PNG)$', click=True)
     step('picker-image-panel', r'^Choose from gallery$')
     step('picker-dismiss', r'^Cancel$', click=True)
+    expect_return('picker-after-panel', r'^(Import PNG|Importar PNG)$')
     step('picker-review', r'^(Review & save|Revisar y guardar)$', click=True)
     step('picker-proposed', r'^(Review changes|Revisar cambios)$')
     assert_review()
