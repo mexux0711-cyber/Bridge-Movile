@@ -1,6 +1,6 @@
 # First launch under memory pressure
 
-For the latest results, see [Beta 16 first launch under memory pressure](BETA16-RELEASE-STARTUP.md).
+See [Beta 17 early-start results](BETA17-RELEASE-STARTUP.md) and the [previous Beta 16 investigation](BETA16-RELEASE-STARTUP.md).
 
 ## Beta 15
 

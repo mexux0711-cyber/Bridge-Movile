@@ -4,11 +4,11 @@
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-[Download the signed Beta 16 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) and compare its SHA-256 with the [release checksum](installation/BETA16-NOTES.md). Use Beta 16 as the starting point for the upgrade to this candidate. For older baselines, check the [recorded checksums](installation/public.json). These packages share a package ID, signing certificate and project storage location.
+[Download the signed Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) and compare its SHA-256 with the [release checksum](installation/RELEASE.md). Use [Beta 16](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) as the latest upgrade baseline. For older baselines, check the [recorded checksums](installation/public.json). These packages share a package ID, signing certificate and project storage location.
 
 ## Custom block verification
 
-Use [the candidate checks](quality/BLOCK-RESULTS.md#reproduce-the-checks) for the packaged editor, portable ZIP, installer and both transfer directions. The [rule guide](changes/BEDROCK.md) explains the version gates. Follow [the update procedure](quality/UPDATES.md) to compare and lock the two checkouts. Keep both candidates in review until approved.
+Use [the release checks](quality/BLOCK-RESULTS.md#reproduce-the-checks) for the packaged editor, portable ZIP, installer and both transfer directions. The [rule guide](changes/BEDROCK.md) explains the version gates. Follow [the update procedure](quality/UPDATES.md) to compare and lock the two checkouts. Check both final archives before updating the public downloads.
 
 ## Requirements
 
@@ -55,7 +55,7 @@ With both local builds available, substitute their actual paths in the following
 python3 changes/test-packaged.py SuperiorBridge-beta17.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r7-portable.zip
 ```
 
-See [verification results](quality/UI-RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
+See [verification results](quality/BLOCK-RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
 
 ## Release policy
 

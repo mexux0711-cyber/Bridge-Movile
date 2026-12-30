@@ -1,13 +1,13 @@
 # Superior Bridge changelog
 
-## Android Beta 17 · Review candidate
+## 2.7.54-beta17 · Android `versionCode` 18 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17)
 
 - Route Blank, Basic, Custom Geometry, Ore and simple block files through version-aware presets. Pair geometry with materials and use the correct type for shadow intensity.
 - Draw or import a texture, preview static geometry, edit face materials and review generated files in the existing workshop.
 - Resolve terrain images, offer selective repairs, protect shared drawings and diagnose known Content Log entries. Check compiled content before deployment.
 - Keep automatic migration disabled. The opt-in native BP/RP version counter records a successful export in the local profile. The source manifests keep their original versions.
 
-[Candidate details](installation/RELEASE.md) · [Compatibility and results](quality/BLOCK-RESULTS.md)
+[Download the Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) · [Release notes](installation/RELEASE.md) · [Compatibility and results](quality/BLOCK-RESULTS.md)
 
 ## 2.7.54-beta16 · Android `versionCode` 17 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16)
 

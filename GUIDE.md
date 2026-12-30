@@ -8,7 +8,7 @@ Start with [the block workshop](quality/BLOCKS.md). The walkthrough covers the f
 
 1. Open **Create → UI Designer**. Choose **Custom HUD**, select the caption and edit it in **Inspector**.
 2. Tap **Preview → Simulation** and change the experience level. Tap **Stop** to edit again.
-3. Choose **Save** to compare the proposed files. Select **Back up and save** when you are ready. To edit on [Windows Beta 1 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1), transfer the entire `.brproject` backup.
+3. Choose **Save** to compare the proposed files. Select **Back up and save** when you are ready. To edit on [Windows Beta 1 r7](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1), transfer the entire `.brproject` backup.
 
 [Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) and extract the files. Open a `.brproject` with **Create → Projects → Open .brproject backup**. To reuse a single design, select its `.sbui.json` file in **UI Designer → Import interface**. Enable scripts for the shop and settings examples. Open the matching `.mcaddon` in Minecraft to test in a separate world. Preview simulates interactions locally.
 
@@ -20,7 +20,7 @@ Choose **Projects → Link to Minecraft**. Start with a spare world and a backup
 
 ## Checking a project before export
 
-Read the [release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) or [install the update](#install-or-update).
+Read the [release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17) or [install the update](#install-or-update).
 
 1. Save all open files and keep a separate `.brproject` backup. Export personal templates separately if you plan to move to another device.
 2. Choose **Create → Review → Project Diagnostics**. Open a result to review its file, location and suggested change. A compatibility warning means you should check the project against the target Minecraft version.
@@ -31,7 +31,7 @@ See the [step-by-step guide](quality/GUIDE.md), [component migration notes](chan
 
 ## Workshop guide
 
-[Project home](README.md) · [Español](LEEME.md) · [Beta 16 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16)
+[Project home](README.md) · [Español](LEEME.md) · [Beta 17 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.
 
@@ -57,13 +57,13 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 [Installation help on a phone](installation/PHONE.md) · [Help in Spanish](installation/PHONE.es.md). If the app installs and the editor fails to load, use [Recovery](android-recovery/README.md). Swipe the toolbar sideways to reach the button. Try safe mode without reopening the last project, then save a backup if the project is readable. Resetting startup attempts leaves the project intact.
 
-**Superior Bridge 2.7.54 Beta 16** (`versionCode` 17) adds [UI Designer](#ui-designer). Startup recovery and reduced effects remain available. [Android compatibility results](installation/BETA16-MATRIX.md).
+**Superior Bridge 2.7.54 Beta 17** (`versionCode` 18) adds a [custom block workshop](quality/BLOCKS.md) and keeps [UI Designer](#ui-designer). Startup recovery and reduced effects remain available. [Android compatibility results](installation/BETA17-RELEASE-MATRIX.md).
 
-You need Android 8 or later and an up-to-date Android System WebView. Download [`SuperiorBridge-2.7.54-beta16.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) from the [Beta 16 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16).
+You need Android 8 or later and an up-to-date Android System WebView. Download [`SuperiorBridge-2.7.54-beta17.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) from the [Beta 17 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17).
 
-**Already using Bridge Mobile Beta 9, either build of Beta 10, Beta 11, or Superior Bridge Beta 12 through 15?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
+**Already using Bridge Mobile Beta 9, either build of Beta 10, Beta 11, or Superior Bridge Beta 12 through 16?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
 
-**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Superior Bridge Beta 16, use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
+**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Superior Bridge Beta 17, use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
 
 Open **Superior Bridge**. Tap **Create** in the top bar. The workshop follows the editor’s light or dark theme. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
 
@@ -307,7 +307,7 @@ If you like your gem’s current texture, open **Create → Recipe**, name your 
 4. Tap **Change ingredient** and search for a material by name. Tap a square to place it. Tap the same square again with the same material selected to remove it. Choose **Shaped** to require that arrangement, or **Shapeless** if only the ingredients and quantities matter.
 5. Choose how many gems the recipe produces. Tap **Review changes → Add to project → Export .mcaddon**. Open the file in Minecraft, enable both packs in a new world and arrange the ingredients on a crafting table.
 
-The drawing editor needs a resource pack and uses a **16 × 16** grid. **Import PNG** accepts square images up to 1,024 × 1,024 pixels and 4 MiB (shown as 4 MB), then resizes them to 16 × 16. Items can have transparent pixels. Blocks use one opaque texture on all six sides. When importing a block texture, the editor fills transparent areas with the selected color.
+The drawing editor needs a resource pack and uses a **16 × 16** grid. **Import PNG** accepts square images up to 1,024 × 1,024 pixels and 4 MiB (shown as 4 MB), then resizes them to 16 × 16. Items can have transparent pixels. For blocks, start with a base texture, then select a face to override it. Opaque mode fills transparent pixels with the selected color. Choose alpha test for cutouts or blend for partial opacity. See [custom block materials](quality/BLOCKS.md).
 
 ## Create a block from scratch
 
@@ -319,13 +319,13 @@ The drawing editor needs a resource pack and uses a **16 × 16** grid. **Import 
 
 If you followed the [Spanish guide](LEEME.md#crea-un-bloque-desde-cero) and used `Valle lunar` and `Farol nocturno`, the command is `/give @s valle_lunar:farol_nocturno 1`.
 
-Workshop exports keep the current pack versions. If you already imported that version into Minecraft, increase the version numbers in the manifests and keep dependency versions in sync, or use the advanced export options in bridge. Keep an editable `.brproject` backup alongside the playable `.mcaddon`.
+Review the compiled files before exporting. For a previously installed pack, keep the UUIDs and advance pack and dependency versions together. The optional export counter applies to exported copies and stays on this device. Keep an editable `.brproject` backup alongside the playable `.mcaddon`.
 
 ## What you can create
 
 | Workshop choice | Options |
 | --- | --- |
-| **Block** | 12 materials, light level, break time and a custom texture. Uses format 1.21.90. |
+| **Block** | Version-aware materials, individual faces, mining, light, states, permutations and a 3D preview. |
 | **Item** | 12 appearances, enchantment glint, stack size and a custom texture. Uses format 1.21.90. |
 | **Recipe** | 42 Minecraft materials plus workshop items and blocks in **My creations**. The output quantity respects the item’s stack limit. |
 | **Golem** | A small creature with six material choices, adjustable health and speed, a spawn egg and a walking animation. It uses a custom model, vanilla textures and the `en_US` fallback language. Spawn it with the egg or a command. |

@@ -6,21 +6,19 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-## Android Beta 17 · Custom blocks under review
+## Android Beta 17 · Custom blocks
 
 Open **Create → Block** to draw a texture, choose a material for each face and rotate the preview. Project Diagnostics can help repair an older block. Review the changes before saving or exporting.
 
-[Create your first block](quality/BLOCKS.md) · [Candidate notes](installation/RELEASE.md) · [Test results and limits](quality/BLOCK-RESULTS.md) · [Screenshots](evidence/blocks17)
+[Create your first block](quality/BLOCKS.md) · [Test results and limits](quality/BLOCK-RESULTS.md) · [Screenshots](evidence/blocks17)
 
-The links below still point to the previous public build. This candidate is awaiting review.
+**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17) · [Windows x64 r7](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-## Android Beta 16 · UI Designer
+`2.7.54-beta17` · `versionCode` 18 · 16,734,232 bytes · [SHA-256](installation/RELEASE.md)
 
-**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) · [Windows x64 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+## UI Designer
 
-`2.7.54-beta16` · `versionCode` 17 · 16,668,423 bytes · [SHA-256](installation/BETA16-NOTES.md)
-
-Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r6, transfer a complete `.brproject` backup.
+Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r7, transfer a complete `.brproject` backup.
 
 [Get started](quality/UI-DESIGNER.md) · [Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Open an example](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md)
 
@@ -28,11 +26,11 @@ Choose **Create → UI Designer** to build an experience bar, a shop or a settin
 
 Requires Android 8 or later and a compatible WebView to open the editor. If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
 
-**Updating from Beta 9 through Beta 15?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
+**Updating from Beta 9 through Beta 16?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
 
 **[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Download optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instructions](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA16-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
+The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA17-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -73,7 +71,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 16. Betas 9 through 16 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 17. Betas 9 through 17 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -139,7 +137,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Superior Bridge Beta 16**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 17**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |

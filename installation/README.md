@@ -1,10 +1,20 @@
 # Android installation and startup
 
-[Download the signed Beta 16 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) · [SHA-256](RELEASE.md) · [UI Designer checks and screenshots](../quality/UI-RESULTS.md)
+[Download the signed Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17) · [SHA-256](RELEASE.md) · [Block checks and screenshots](../quality/BLOCK-RESULTS.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 17
+
+The signed universal APK is `SuperiorBridge-2.7.54-beta17.apk` (versionCode 18, 16,734,232 bytes). Keep the existing installation. [Back up your projects and templates](../GUIDE.md#install-or-update) before applying the update.
+
+The [release run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52659883859) passed on its first attempt on main. The [release matrix](BETA17-RELEASE-MATRIX.md) matches the [review results](BETA17-MATRIX.md). All 16 emulator images completed nine historical upgrade paths each. The 144 replacements kept the checked Package Manager identity. Ten images opened the editor. Six showed native recovery with an old or unavailable WebView. The simulated 16 KB images use a fixed 120-second observation window before installation. The earlier [review retries](../quality/BLOCK-RESULTS.md#android-installation-matrix) remain relevant.
+
+The [project test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52659883798) verified the active project, language and target through an update from Beta 16 and a same-version reinstall, then created a new block. The [UI Designer test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52659883877) also passed. [Block guide](../quality/BLOCKS.md) · [Windows game tests](../quality/BLOCK-RESULTS.md#real-minecraft-test)
+
+A [separate early-start investigation](BETA17-RELEASE-STARTUP.md) recorded a low-memory process exit on one freshly started Android 16 virtual device. A second guest showed native recovery after Android stopped WebView. The virtual-device results cannot establish a memory minimum, physical ARM compatibility or Samsung installer behavior.
 
 ## Android Beta 16
 

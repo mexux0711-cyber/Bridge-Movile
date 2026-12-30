@@ -16,7 +16,7 @@ Before dismissing the message, tap **Details** or **More info** if offered. Writ
 2. Use the **APK** under **Assets** on the [official GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases). One file covers all supported processors. Skip the source ZIP, development builds and forwarded copies.
 3. Wait for the download to finish. Open the file's **Details** in Downloads or Files. Compare the exact byte count to the release when available. A rounded size in MB is inconclusive. If your phone already shows SHA-256, compare the entire value. If either value differs, stop and download a fresh copy from the official release. No extra app is required.
 
-The [Beta 16 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) is **16,668,423 bytes**. Check its [exact SHA-256](RELEASE.md).
+The [Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) is **16,734,232 bytes**. Check its [exact SHA-256](RELEASE.md).
 
 For the [Beta 14 report](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14) only, the file is `SuperiorBridge-2.7.54-beta14.apk`, **16,495,393 bytes**. Its [file SHA-256](public.json) is `d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81`. Each release has its own values.
 
