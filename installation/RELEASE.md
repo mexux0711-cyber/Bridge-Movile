@@ -18,7 +18,9 @@ Open **Create → UI Designer**. Choose a HUD for the Resource Pack or start fro
 
 ## Compatibility
 
-The [review matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA16-MATRIX.md) covered 16 emulator images. Ten opened the editor. Six with missing or old WebView providers opened recovery. Earlier builds had intermittent startup failures on an Android 15 emulator with simulated 16 KB pages and WebView 124. [Test results and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/quality/UI-RESULTS.md) include the investigation and the remaining physical-device checks.
+The [installation matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA16-RELEASE-MATRIX.md) covered 16 x86 and x86_64 emulator images and 128 in-place upgrades. Two interrupted jobs needed fresh guests. See the [first attempt](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA16-MAIN-FIRST.md) and the [second attempt](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA16-MAIN-SECOND.md). Ten images opened the editor and six with missing or old WebView providers opened recovery.
+
+**Known startup limitations.** In a [separate test with simulated 16 KB pages](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA16-RELEASE-STARTUP.md), six of eight Beta 16 runs opened the editor on the first try. An Android 15 guest with WebView 124 had a native crash. On Android 16, the system stopped the renderer under memory pressure and the app showed recovery. Physical ARM phones, including the Galaxy A17 5G, remain unverified. [Test results and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/quality/UI-RESULTS.md).
 
 Install over a compatible official build. The Android identifier and certificate are unchanged. A current WebView is required for editing. A visual preview cannot verify the native Minecraft client, the order of installed packs or a world's permissions. Test in a separate world. Existing recovery tools, Project Diagnostics and Live Sync remain available.
 

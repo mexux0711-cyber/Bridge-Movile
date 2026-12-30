@@ -1,16 +1,22 @@
 # Superior Bridge for Android · Creator guide
 
-## UI Designer · Review · Android Beta 16
+## UI Designer
 
-In **Create → UI Designer** choose **Custom HUD** or **Settings menu**. Select a control, open **Inspector**, make one change and choose **Preview**. Use **Save** to compare the files. Keep a project backup for future edits. [Step-by-step guide](quality/UI-DESIGNER.md) · [Test a shop](quality/UI-FORMS.md#try-a-shop).
+1. Open **Create → UI Designer**. Choose **Custom HUD**, select the caption and edit it in **Inspector**.
+2. Tap **Preview → Simulation** and change the experience level. Tap **Stop** to edit again.
+3. Choose **Save** to compare the proposed files. Select **Back up and save** when you are ready. To edit on [Windows Beta 1 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1), transfer the entire `.brproject` backup.
 
-## Testing a saved change in Minecraft · Android Beta 15
+[Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) and extract the files. Open a `.brproject` with **Create → Projects → Open .brproject backup**. To reuse a single design, select its `.sbui.json` file in **UI Designer → Import interface**. Enable scripts for the shop and settings examples. Open the matching `.mcaddon` in Minecraft to test in a separate world. Preview simulates interactions locally.
+
+[Step-by-step guide](quality/UI-DESIGNER.md) · [Try a shop](quality/UI-FORMS.md#try-a-shop) · [Example walkthroughs](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md)
+
+## Testing a saved change in Minecraft
 
 Choose **Projects → Link to Minecraft**. Start with a spare world and a backup. Confirm each UUID, review the compiled files, then enable an automatic mode if desired. [Read the Live Sync guide](quality/LIVE-SYNC.md) before updating an existing pack.
 
-## Checking a project before export · Android Beta 15
+## Checking a project before export
 
-Read the [release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) or [install the update](#install-or-update).
+Read the [release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) or [install the update](#install-or-update).
 
 1. Save all open files and keep a separate `.brproject` backup. Export personal templates separately if you plan to move to another device.
 2. Choose **Create → Review → Project Diagnostics**. Open a result to review its file, location and suggested change. A compatibility warning means you should check the project against the target Minecraft version.
@@ -21,7 +27,7 @@ See the [step-by-step guide](quality/GUIDE.md), [component migration notes](chan
 
 ## Workshop guide
 
-[Project home](README.md) · [Español](LEEME.md) · [Beta 15 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15)
+[Project home](README.md) · [Español](LEEME.md) · [Beta 16 release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16)
 
 Build a Minecraft Bedrock add-on on Android. Start with a [gem that grants night vision](#your-first-ability), [draw its texture and craft it](#draw-a-gem-and-create-its-recipe), or [make a glowing block](#create-a-block-from-scratch). You can try all three without writing code.
 
@@ -35,6 +41,7 @@ These instructions use the English interface. Follow the arrows to tap controls 
 | --- | --- |
 | Follow Android’s language preferences or pick a language | [**Language** on the toolbar](#change-the-app-language) |
 | Create an item, block, recipe or event | **Create** |
+| Design a HUD, shop or settings menu | [**Create → UI Designer**](#ui-designer) |
 | Give players a choice, such as enabling an ability | [**Create → Add-on settings**](#add-on-settings) |
 | Start from an example or share a creation | [**Create → Templates**](#template-library) |
 | Connect steps or resume a draft | [**Create → Nodes**](#edit-events) |
@@ -44,15 +51,15 @@ These instructions use the English interface. Follow the arrows to tap controls 
 
 ## Install or update
 
-**Beta 15.** [Installation help on a phone](installation/PHONE.md) · [Help in Spanish](installation/PHONE.es.md). If the app installs and the editor fails to load, use [Recovery](android-recovery/README.md). Swipe the toolbar sideways to reach the button. Try safe mode without reopening the last project, then save a backup if the project is readable. Resetting startup attempts leaves the project intact.
+[Installation help on a phone](installation/PHONE.md) · [Help in Spanish](installation/PHONE.es.md). If the app installs and the editor fails to load, use [Recovery](android-recovery/README.md). Swipe the toolbar sideways to reach the button. Try safe mode without reopening the last project, then save a backup if the project is readable. Resetting startup attempts leaves the project intact.
 
-**Superior Bridge 2.7.54 Beta 15** (`versionCode` 16) adds startup recovery and optional reduced effects. Your projects and backups keep their existing formats.
+**Superior Bridge 2.7.54 Beta 16** (`versionCode` 17) adds [UI Designer](#ui-designer). Startup recovery and reduced effects remain available. [Android compatibility results](installation/BETA16-MATRIX.md).
 
-You need Android 8 or later and an up-to-date Android System WebView. Download [`SuperiorBridge-2.7.54-beta15.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk) from the [Beta 15 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15).
+You need Android 8 or later and an up-to-date Android System WebView. Download [`SuperiorBridge-2.7.54-beta16.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) from the [Beta 16 release page](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16).
 
-**Already using Bridge Mobile Beta 9, either build of Beta 10, Beta 11, or Superior Bridge Beta 12, 13 or 14?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
+**Already using Bridge Mobile Beta 9, either build of Beta 10, Beta 11, or Superior Bridge Beta 12 through 15?** Keep your current app installed. Save your files and events, then use **Create → Projects → Save .brproject backup** for each project. Choose a folder outside the app and [export private templates](#share-or-import-one-template) separately. Open the official APK and choose **Update**. Android requires the same app ID (`app.ime.bridgemobile`) and signing certificate. If Android refuses the update, keep the existing app and its data. After updating, reopen a project and check your events, templates and language preference.
 
-**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Superior Bridge Beta 15, use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
+**Coming from Beta 8?** That release has a different app ID and certificate. Keep both installations while you transfer your projects. Save each event in Beta 8, back up each project as above and export each private template as a separate `.brtemplate.json`. In Superior Bridge Beta 16, use **Create → Projects → Open .brproject backup**, then import templates under **My templates**. Unsaved drafts and app preferences stay in the older installation.
 
 Open **Superior Bridge**. Tap **Create** in the top bar. The workshop follows the editor’s light or dark theme. **Quick start** links a behavior pack and a resource pack, with events enabled by default. For advanced options, open **Projects → + New project**. New projects target Bedrock 1.26.70. Existing projects keep their target version.
 

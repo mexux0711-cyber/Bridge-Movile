@@ -1,5 +1,9 @@
 # First launch under memory pressure
 
+For the latest results, see [Beta 16 first launch under memory pressure](BETA16-RELEASE-STARTUP.md).
+
+## Beta 15
+
 These are individual emulator observations, not minimum device specifications. All used Google APIs x86_64 images reporting a **16,384-byte** page size. Android supplied the WebView implementation. The signed Beta 15 APK contains no native library.
 
 ## Cold-start probes

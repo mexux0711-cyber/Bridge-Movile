@@ -1,10 +1,29 @@
-# Android installation and startup review
+# Android installation and startup
 
-[Beta 16 review](../quality/UI-RESULTS.md) · [Signed candidate matrix](BETA16-MATRIX.md) · [Beta 16 startup investigation](BETA16-STARTUP.md) · [Published Beta 15 evidence](FINAL-MATRIX.md)
+[Download the signed Beta 16 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) · [SHA-256](RELEASE.md) · [UI Designer checks and screenshots](../quality/UI-RESULTS.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 16
+
+The universal APK is `SuperiorBridge-2.7.54-beta16.apk` (`versionCode` 17, 16,668,423 bytes). Android 8 or later is required to install it. The editor also needs a compatible WebView. [Back up your projects before updating](../GUIDE.md#install-or-update).
+
+The [signed APK matrix](BETA16-MATRIX.md) records eight successful upgrades on each of 16 disposable x86 or x86_64 emulator images. All 128 replacements from Beta 9 through Beta 15, including both builds of Beta 10, retained the checked installation metadata. A [separate project test](../evidence/ui16/upgrade.jsonl) checked the project name, Spanish preference and target version after upgrading from Beta 15 and reinstalling Beta 16.
+
+| After clean install and after updating from Beta 15 | Images | Emulator configuration |
+| --- | ---: | --- |
+| Editor opened | 10 | API 32 and later, including four images with simulated 16 KB pages |
+| Native recovery only | 6 | No provider on API 26, older providers on API 27–31 |
+
+The review matrix recorded zero startup process exits. The [publication workflow](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690789) used the same signed APK on main. The [first run](BETA16-MAIN-FIRST.md) was incomplete in two guests. On [API 35 with simulated 16 KB pages](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690789/job/162915095187), ADB reported a broken pipe calling the package service after three upgrades. On [API 37](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690789/job/162915095410), UI Automator exited with status 137 after seven upgrades. Both guests had already opened the editor on a clean installation. The [second report](BETA16-MAIN-SECOND.md) shows that API 37 passed. On [the new API 35 guest](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690789/job/162918985590) the fourth upgrade succeeded. ADB then lost the package service when installing Beta 12 as the next starting point. Both API 35 interruptions coincided with Android reporting DeadSystemException in other processes. See [log excerpts](../evidence/ui16/release-interruptions.txt) with runner paths shortened. The available logs do not identify the initial cause. These interruptions left update checks outstanding.
+
+The [third API 35 run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690789/job/162922161606) completed all eight upgrades and both editor starts without a recorded exit. The [release matrix](BETA16-RELEASE-MATRIX.md) combines the completed jobs across all three attempts. The final results match the review matrix. The checks for [project retention](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690454) and the [offline designer](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52644690596) also ran on main.
+
+A separate [cold-start test on the distributed APK](BETA16-RELEASE-STARTUP.md) reproduced a native process exit on Android 15 with WebView 124. Another guest showed native recovery when Android 16 killed the renderer under memory pressure. See the [earlier Beta 16 investigation](BETA16-STARTUP.md). Physical ARM devices, Samsung One UI and Minecraft still need testing.
+
+[Optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Device-specific notes](OEM.md) · [Beta 15 installation history](#published-beta-15)
 
 ## Published Beta 15
 
@@ -12,7 +31,7 @@
 
 The [release checks on main](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52628112854) exercised the same signed file as the review. See the [release matrix](RELEASE-MATRIX.md) for the individual results, including network status. For the four simulated 16 KB guests, the release check starts installation after an additional 120 seconds of system boot observation. The [first run](MAIN-BLOCKED.md), [full repeat](REPEAT-BLOCKED.md) and [Android 16 retry](ISOLATED-BLOCKED.md) failed at the earlier timing. The [first sampled run](SAMPLED-BLOCKED.md) also required retries for an Android 15 process exit and an interrupted Android 17 UI automation check. Those results remain relevant to low-memory devices. A [separate project test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52628112853) retained the project, Spanish language and target version across both the update and same-version installation. [Memory stress findings](MEMORY.md) remain separate from the installer results.
 
-## Final review repeat on the signed APK
+## Beta 15 review repeat on the signed APK
 
 The [final per-image report](FINAL-MATRIX.md) and [GitHub run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52622706188) passed on all 16 virtual devices. Each completed a clean install, same-version reinstall, install after removing a test copy and seven historical updates. **112 updates** retained the checked Package Manager metadata. The editor opened on 10 images. Six images reached native recovery only. Connectivity was confirmed off on 14 images and remained unconfirmed on API 26 and the 37.2 image. No process exits were recorded in this run.
 
@@ -20,23 +39,26 @@ The APK remained byte-identical to the [earlier blocked run](RESULTS.md). On the
 
 ## What changed in the package
 
-| Public or candidate build | Code | APK bytes | DEX bytes | Providers |
+| Release | Code | APK bytes | DEX bytes | Providers |
 |---|---:|---:|---:|---:|
 | Beta 12 | 13 | 13,885,374 | 61,496 | 0 |
 | Beta 13 | 14 | 16,450,014 | 61,496 | 0 |
 | Beta 14 | 15 | 16,495,393 | 89,900 | 1 |
-| Beta 15 candidate | 16 | 16,511,777 | 111,880 | 1 |
+| Beta 15 | 16 | 16,511,777 | 111,880 | 1 |
+| Beta 16 | 17 | 16,668,423 | 111,880 | 1 |
 
-The [static record](audit.json) covers all seven [historical public files](public.json) including both Beta 10 builds, plus this candidate. Beta 15 adds 16,384 APK bytes over Beta 14. It retains Android 8 as the minimum and API 35 as both compile and target SDK. The change from 12 to 13 primarily expanded editor data and scripts. The change to 14 added native Live Sync code, the game package query and Quick Deploy provider. Beta 15 changes the version fields, Android startup handling, translations and the authority lookup for development builds. No pack format or add-on generation rule changed.
+The [static record](audit.json) covers [eight earlier APKs](public.json), including both Beta 10 builds, plus Beta 16. Beta 16 adds 156,646 bytes over Beta 15. The DEX size, provider count and compiled resource table hash are unchanged. It retains Android 8 as the minimum and API 35 as both compile and target SDK.
 
-- All eight archives verified with the same certificate (`2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`), v2/v3 signatures, alignment and a single DEX 038. No native library, ABI-specific split or separate installation file was present. See [verification code](verify.py).
-- Betas 12–15 have byte-identical uncompressed resource tables, 22 stored ZIP entries and adaptive launcher resources. AAPT decoded the compiled manifest, resources and both icon XML files. Android 13+ has a monochrome layer. The manifest declares no required sensor or special hardware. AAPT infers basic touchscreen emulation.
+Beta 13 expanded editor data and scripts. Beta 14 added native Live Sync code, the game package query and the Quick Deploy provider. Beta 15 changed Android startup handling, translations and the authority lookup for development builds. Beta 16 adds [UI Designer](../quality/UI-DESIGNER.md) and [filters temporary Chromium files from compiled output](../quality/UI-RESULTS.md#compiler-regression).
+
+- All nine archives verified with the same certificate (`2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`), v2/v3 signatures, alignment and a single DEX 038. No native library, ABI-specific split or separate installation file was present. See [verification code](verify.py).
+- Betas 12–16 have byte-identical uncompressed resource tables. Betas 12–15 have 22 stored ZIP entries and Beta 16 has 24. AAPT decoded the compiled manifest, resources and both icon XML files. Android 13+ has a monochrome layer. The manifest declares no required sensor or special hardware. AAPT infers basic touchscreen emulation.
 - Production keeps `app.ime.bridgemobile`, its existing WebView origin and data, disabled system backup, no cleartext traffic, hardware acceleration and the Internet permission. Only Main is exported. Its launcher and content document filters remain in place. TextEditor stays private.
 - Beta 14 introduced one private provider at `app.ime.bridgemobile.deploy`. Quick Deploy hands out individual temporary read grants. The tested updates retained the provider, including when the Linux development build was installed alongside production. A different package claiming the same authority on a particular phone remains possible. Check ownership before drawing a conclusion.
 - The old Linux local build used the production ID with a separate key. This could block an official update on a device that had installed that build. Test installations now use `app.ime.bridgemobile.dev`, a private development key and `app.ime.bridgemobile.dev.deploy` on both hosts. No evidence shows that the Galaxy owner used a test key.
-- Windows signed the candidate. Linux independently rebuilt the unsigned production layout and a separate signed test app. The [Linux comparison](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52621245331/job/162836187600) found matching manifest, resource table, DEX bytes and entry layout. Differences in ZIP metadata or signatures can still change the entire file hash.
+- Windows signed the Beta 15 candidate. Linux independently rebuilt the unsigned production layout and a separate signed test app. The [Linux comparison](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52621245331/job/162836187600) found matching manifest, resource table, DEX bytes and entry layout. Differences in ZIP metadata or signatures can still change the entire file hash.
 
-## Real installations and limitations
+## Beta 15 emulator installations and limitations
 
 Read the [earlier per-image report](RESULTS.md) alongside the [workflow](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52621245331). Tests only modified disposable GitHub-hosted emulators. Before installation the runner checked byte count and SHA-256, disabled guest connectivity and recorded the network route. It exercised a fresh installation, same-code replacement, installation following removal of the previous test fixture and each public APK upgraded individually. It checked the Package Manager path, code, registered authority and continuity of available UID, first-install time and data-directory inode fields. This is separate from reading project contents.
 
@@ -44,7 +66,7 @@ A launcher result requires a running foreground app and UI evidence. The editor 
 
 The Android 16 default image had approximately 144 MiB free after reserving temporary test blocks. Package Manager returned an installation-volume exception. Installation succeeded after removing only the fixture. A [repeat of the storage check](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52622706188/job/162841328887) recorded “Requested internal only, but not enough space” without an INSTALL_FAILED code. This is a test condition, not a recommended storage threshold.
 
-In the [first full run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52620284965), Android 10's system process ran out of heap during fixture setup, and a Quickstep system dialog obscured Android 16. The retest set a realistic Android 10 VM heap and waited for first boot and Quickstep. It never dismissed an app crash or an Android security prompt. An earlier experimental build also mistook a relative dynamic import failure in WebView for a failed editor. The signed candidate resolves both module loads against the editor origin.
+In the [first full run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52620284965), Android 10's system process ran out of heap during fixture setup, and a Quickstep system dialog obscured Android 16. The retest set a realistic Android 10 VM heap and waited for first boot and Quickstep. It never dismissed an app crash or an Android security prompt. An earlier experimental build also mistook a relative dynamic import failure in WebView for a failed editor. The signed Beta 15 APK resolves both module loads against the editor origin.
 
 ### What worked and what remains open
 
@@ -60,15 +82,15 @@ In the [project retention test](https://github.com/mexux0711-cyber/Bridge-Movile
 |---|---|---|
 | ![Original project](screens/project-before.png) | ![Updated](screens/project-after.png) | ![Same version](screens/project-reinstall.png) |
 
-## Recovery and project checks
+## Beta 15 recovery and project checks
 
 - [Native recovery](../android-recovery/README.md) checks WebView and handles initialization errors, foreground timeouts, interrupted starts and lost renderers. Safe start suppresses project and tab restore for that session. The recovery panel only resets temporary startup attempts. Backups require an accessible project and working WebView. No code removes projects, templates, preferences or grants.
 - JVM checks cover the low-memory policy at 2, 3, 4, 6, 8 and 12 GiB. Browser tests on the final APK exercised normal, safe and missing-module paths, selected project restoration, reversible reduced effects, backup without activation and UTF-8/CRLF preservation. These tests do not measure physical memory, sustained heat or graphics-driver behavior.
 - A same-profile upgrade in desktop Chromium using Beta 14 and Beta 15 packaged assets retained pack hashes, four editable cards and a private template. Both transfer directions with Windows r5 retained scripts, editable nodes, settings and backup data. The packaged comparison matched 631 entries, eight code assets and three test suites. Android Live Sync, recovery and permission-loss checks passed on the host.
-- Earlier paired compiler tests twice surfaced a transient missing Chromium `.crswap` file on the unchanged Windows r5 build. An isolated trace and the final paired run passed, including 15 output files, incremental compilation and a rename. The race remains unconfirmed and needs follow-up if it recurs.
+- Earlier paired compiler tests twice surfaced a transient missing Chromium `.crswap` file on the unchanged Windows r5 build. An isolated trace and the final paired run passed, including 15 output files, incremental compilation and a rename. The [Beta 16 regression tests](../quality/UI-RESULTS.md#compiler-regression) later reproduced this issue and verified the fix.
 - No physical Android, ARMv7, ARM64, 64-bit-only ARM, ARM 16 KB kernel, Samsung Remote Test Lab, real OEM installer, Android Go hardware, archived package, managed profile or retail Minecraft result was obtained. Persisted file grants and large-project behavior under actual memory pressure remain device checks. Do not clear data or uninstall a user's app to reproduce an emulator procedure.
 
-## Captured emulator screens
+## Beta 15 emulator screenshots
 
 Unmodified screenshots from [the signed candidate run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52620284965). The Android 8 image had no WebView provider.
 

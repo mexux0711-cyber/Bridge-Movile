@@ -1,0 +1,14 @@
+Workflow job 162915095187
+12-30 00:25:06.002  6060  6060 E AndroidRuntime: FATAL EXCEPTION: main
+12-30 00:25:06.002  6060  6060 E AndroidRuntime: Process: com.google.android.gms, PID: 6060
+12-30 00:25:06.002  6060  6060 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+adb: failed to install build/incoming/17.apk: cmd: Failure calling service package: Broken pipe (32)
+
+Workflow job 162918985590
+12-30 00:33:10.342  6166  6166 E AndroidRuntime: FATAL EXCEPTION: main
+12-30 00:33:10.342  6166  6166 E AndroidRuntime: Process: com.google.android.inputmethod.latin, PID: 6166
+12-30 00:33:10.342  6166  6166 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+adb: failed to install build/incoming/13.apk: cmd: Failure calling service package: Broken pipe (32)
+
+Workflow job 162915095410
+RuntimeError: ('shell', 'uiautomator', 'dump') exit 137: UI hierchary dumped to: /sdcard/actions.xml

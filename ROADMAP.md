@@ -1,9 +1,11 @@
 # Superior Bridge roadmap
 
-## UI Designer · Review · Android Beta 16
+## Android Beta 16 · UI Designer · Released
 
 - [x] Connect the responsive canvas and safe importers to the workshop, journal and existing event board.
 - [x] Build five reusable examples and check source and compiled content after both platform handoffs.
+- [x] Verify the signed APK on [16 emulator images](installation/BETA16-MATRIX.md), distinguishing editor starts from launches into native recovery.
+- [x] Publish [Android Beta 16](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16), [Windows Beta 1 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) and the [five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip).
 - [ ] Verify stacked HUD changes, live bindings, animation timing, multiplayer purchases and per-player persistence in a separate Bedrock world.
 - [ ] Check physical touch, low-memory recovery and gamepad focus. Extend safe source mappings for complex dynamic code and native controls based on observed examples.
 
@@ -14,7 +16,7 @@
 - [ ] Reproduce the Galaxy A17 5G installation report or obtain its exact installer status with consent.
 - [ ] Verify ARM hardware, 16 KB kernels, retail installers, low-memory behavior and persisted folder grants on physical devices.
 - [ ] Evaluate AAPT2 and a target SDK change independently of this compatibility fix.
-- [x] Review the [test report](installation/README.md) and publish [Beta 15](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) with the [optional Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip).
+- [x] Review the [Beta 15 test report](installation/README.md#published-beta-15) and publish [Beta 15](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) with the [optional Windows checker](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip).
 
 ## Minecraft Live Sync · Android Beta 14 · Released
 

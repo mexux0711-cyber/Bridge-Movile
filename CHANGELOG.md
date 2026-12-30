@@ -1,17 +1,20 @@
 # Superior Bridge changelog
 
-## UI Designer · Review · Android Beta 16
+## 2.7.54-beta16 · Android `versionCode` 17 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16)
 
-- Add an offline designer for JSON UI, DDUI and traditional forms. Include template selection, responsive layouts, property editing, generated code and local simulations.
+[Download the Beta 16 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) · [Release notes](installation/RELEASE.md) · [UI Designer examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Checks and limits](quality/UI-RESULTS.md)
+
+- Add [UI Designer](quality/UI-DESIGNER.md), an offline editor for JSON UI, DDUI and traditional forms. Include template selection, responsive layouts, property editing, generated code and local simulations.
 - Add reviewed pack changes, per-design recovery drafts, project backups and a guided checkout graph. Preserve unsupported scripts and original JSONC when unchanged.
 - Keep temporary Chromium `.crswap` files out of Dash and Live Sync. Preserve the original file while its writer is active.
-- Test the paired build with Windows Beta 1 r6. [Release notes](installation/RELEASE.md) · [Compatibility](quality/UI-RESULTS.md)
+- Check five editable projects and their compiled packs in both directions with [Windows Beta 1 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). [How to open the examples](quality/UI-EXCHANGE.md).
+- Verify 128 in-place upgrades across [16 emulator images](installation/BETA16-MATRIX.md). Ten images opened the editor and six reached native recovery only. See [early startup limitations](installation/BETA16-RELEASE-STARTUP.md) for two separate failures on simulated 16 KB pages. Physical devices and Minecraft still need testing.
 
 ## 2.7.54-beta15 · Android `versionCode` 16 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15)
 
 - Separate development app IDs, signing and deployment authorities. Keep production data and the release certificate.
 - Add [native startup recovery](android-recovery/README.md), safe launch, backup export and optional reduced effects. Keep the standalone file editor available if WebView fails.
-- Check the final APK and run fresh installs and upgrades on isolated emulators. See the [installation review](installation/README.md).
+- Check the final APK and run fresh installs and upgrades on isolated emulators. See the [Beta 15 installation review](installation/README.md#published-beta-15).
 - Document the unresolved Samsung report in [phone support](installation/PHONE.md). The [optional Windows tool](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics) can interpret a specific installer code.
 
 ## 2.7.54-beta14 · Android `versionCode` 15 · 29 December 2026

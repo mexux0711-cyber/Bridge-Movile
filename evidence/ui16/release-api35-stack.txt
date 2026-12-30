@@ -1,0 +1,6 @@
+12-30 00:21:55.410  4869  4984 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 4984 (MemoryInfra), pid 4869 (me.bridgemobile)
+12-30 00:21:55.733  5201  5201 F DEBUG   : Cmdline: app.ime.bridgemobile
+12-30 00:21:55.733  5201  5201 F DEBUG   : pid: 4869, tid: 4984, name: MemoryInfra  >>> app.ime.bridgemobile <<<
+12-30 00:21:55.733  5201  5201 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0000000000000000
+12-30 00:21:55.733  5201  5201 F DEBUG   :       #00 pc 0000000003edc194  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)
+12-30 00:21:55.733  5201  5201 F DEBUG   :       #01 pc 000000000290912b  TrichromeLibrary.apk!libmonochrome_64.so (offset 0x8cc000) (BuildId: 2fdf3a989203643cc036b36c2d7975dfe53e8ca3)

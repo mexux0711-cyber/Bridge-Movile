@@ -6,23 +6,25 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-## UI Designer · Review · Android Beta 16
+## Android Beta 16 · UI Designer
 
-Choose **Create → UI Designer** for an experience HUD, a shop or per-player settings. Edit the layout, try the controls in Preview and inspect the files before saving. Use a complete `.brproject` to move the design to Windows Beta 1 r6. These builds are awaiting review. The download links below still refer to the public builds.
+**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) · [Windows x64 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-[Start here](quality/UI-DESIGNER.md) · [Five sample projects](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md) · [Candidate notes](installation/RELEASE.md)
+`2.7.54-beta16` · `versionCode` 17 · 16,668,423 bytes · [SHA-256](installation/RELEASE.md)
 
-## Android Beta 15 · Installation and recovery
+Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r6, transfer a complete `.brproject` backup.
 
-**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta15) · [Windows x64 r5](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+[Get started](quality/UI-DESIGNER.md) · [Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Open an example](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md)
 
-`2.7.54-beta15` · `versionCode` 16 · 16,511,777 bytes · [Beta 15 checksums](https://github.com/mexux0711-cyber/Bridge-Movile/blob/f502948/installation/RELEASE.md)
+## Installation and recovery
 
 Requires Android 8 or later and a compatible WebView to open the editor. If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
 
+**Updating from Beta 9 through Beta 15?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
+
 **[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Download optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instructions](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-The Galaxy A17 5G installation report remains open. [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
+The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA16-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -33,8 +35,6 @@ Open **Create → Review → Project Diagnostics**. Check the suggested edits be
 **Content Log Analyzer** can group repeated messages and help find the affected file. **Bedrock definitions** lets you review signed data updates without replacing the app.
 
 [Bedrock validation](quality/RELEASE.md) · [Using the new tools](quality/GUIDE.md) · [Beta 13 test archive](quality/RESULTS.md) · [Component changes](changes/BEDROCK.md)
-
-**Updating from Beta 9 through Beta 14?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
 
 [Creator guide](GUIDE.md) · [Roadmap](ROADMAP.md) · [Build and test](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Credits](NOTICE.md) · [Visual identity](brand/README.md) · [GPL v3](LICENSE)
 
@@ -65,7 +65,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 15. Betas 9 through 15 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 16. Betas 9 through 16 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -120,6 +120,7 @@ Open **Create → Templates**. The [template library](GUIDE.md#template-library)
 | Recipe | Shaped or shapeless crafting, ingredients on a 3 × 3 grid, and output quantity |
 | Golem | Six materials, health, movement speed, and walking animation |
 | Event | Seven triggers, conditions, effects, messages, rewards, variables, delays, and loops |
+| [UI Designer](quality/UI-DESIGNER.md) | HUD layouts, shops, per-player settings, forms and local previews |
 | Add-on settings | Behavior and resource controls, translations and a local preview |
 
 Switch between **Guided** and **Nodes** to edit the same event. Search by step name or number, connect distant nodes, duplicate actions, and undo edits. The [six event examples](GUIDE.md#choose-a-template) include a mining reward and a low-health rescue.
@@ -130,12 +131,13 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Superior Bridge Beta 15**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 16**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |
 | `.brproject` | Reopen an editable project with **Open .brproject backup**. Backups from Beta 4 onward include up to 100 workshop entries per project. Beta 5 added node layouts and sequences. |
 | `.mcaddon` | Import the saved packs into Minecraft to play. |
+| `.sbui.json` | Import one interface with **UI Designer → Import interface**. Use a project backup to keep the full set of project files. |
 | `.brtemplate.json` | Move one template between devices or share it with another creator. |
 
 Event drafts stay on the device, grouped by project. Tap **Done** to confirm panel edits, then review and save the event to include it in backups and exports. Export private templates separately before clearing app data or changing devices.

@@ -2,7 +2,7 @@
 
 [English](PHONE.md) · **Español** · [Notas por fabricante y versión de Android en inglés](OEM.md)
 
-Puedes hacer estas comprobaciones desde el teléfono. **Conserva la aplicación y sus datos.** Si se abre, guarda tu trabajo, elige **Crear → Proyectos → Guardar copia .brproject** en cada proyecto y [exporta por separado las plantillas privadas](../GUIDE.md#share-or-import-one-template). Guarda las copias fuera de la aplicación. Si ya la desinstalaste, conserva las copias que tengas y pasa al siguiente paso.
+Puedes hacer estas comprobaciones desde el teléfono. **Conserva la aplicación y sus datos.** Si se abre, guarda tu trabajo, elige **Crear → Proyectos → Guardar copia .brproject** en cada proyecto y [exporta por separado las plantillas privadas](../LEEME.md#compartir-e-importar). Guarda las copias fuera de la aplicación. Si ya la desinstalaste, conserva las copias que tengas y pasa al siguiente paso.
 
 ## 1. Anota lo que apareció
 
@@ -16,9 +16,9 @@ Antes de cerrar el aviso, toca **Detalles** o **Más información** si aparece e
 2. Descarga la **APK** de la sección **Assets** de la [publicación oficial en GitHub](https://github.com/mexux0711-cyber/Bridge-Movile/releases). El mismo archivo sirve para todos los procesadores compatibles. Evita el ZIP del código fuente, las compilaciones de desarrollo y las copias reenviadas.
 3. Espera a que termine la descarga. Abre **Detalles** del archivo en Descargas o Mis archivos. Compara el tamaño exacto en bytes con el de la publicación si está disponible. El tamaño redondeado en MB no basta. Si el teléfono muestra el SHA-256, compara todos los caracteres. Si algún valor difiere, detente y vuelve a descargar la APK oficial. No necesitas instalar otra aplicación.
 
-Solo para el caso de la [beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14), el archivo es `SuperiorBridge-2.7.54-beta14.apk` y ocupa **16.495.393 bytes**. Su [SHA-256](public.json) es `d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81`. Cada versión tiene sus propios valores.
+La [APK de la beta 16](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk) pesa **16.668.423 bytes**. Consulta su [SHA-256 exacto](RELEASE.md). No utilices el tamaño redondeado para identificar la versión.
 
-La [APK de la beta 15](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta15/SuperiorBridge-2.7.54-beta15.apk) pesa **16.511.777 bytes**. Consulta su [SHA-256 exacto](RELEASE.md). No utilices el tamaño redondeado para identificar la versión.
+Solo para el caso de la [beta 14](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta14), el archivo es `SuperiorBridge-2.7.54-beta14.apk` y ocupa **16.495.393 bytes**. Su [SHA-256](public.json) es `d4f6cbce7ec0165041a396d55509b82ecbc2aa108a00df336e8deec6e60abc81`. Cada versión tiene sus propios valores.
 
 ## 3. Busca el mensaje que recibiste
 
@@ -26,13 +26,13 @@ La [APK de la beta 15](https://github.com/mexux0711-cyber/Bridge-Movile/releases
 - **Bloqueador automático, Play Protect, administrador, análisis de seguridad o desarrollador sin verificar.** Si el teléfono bloquea la instalación, detente y copia el aviso exacto. Si es un dispositivo administrado, consulta al responsable. Si el aviso menciona al desarrollador, informa al equipo de Superior Bridge. Mantén activos [Play Protect](https://support.google.com/android/answer/2812853?hl=es) y las protecciones del fabricante. Evita otros instaladores para eludir un bloqueo.
 - **Conflicto, firma distinta o versión anterior.** Busca Superior Bridge y Bridge Mobile en **Ajustes → Aplicaciones**. Si existen, revisa tus otros usuarios, perfil de trabajo, Carpeta segura, Espacio privado, aplicaciones duplicadas y archivadas. Puede quedar otra copia aunque ya no veas el icono. Conserva los perfiles y las copias. Indica al equipo qué beta usabas y de dónde la descargaste. No fuerces una versión anterior.
 - **Paquete inválido o error de análisis.** Comprueba la versión de Android y la descarga. Si la APK oficial sigue fallando, informa del mensaje exacto. No la descomprimas, renombres ni vuelvas a firmar.
-- **Solo aparece «No se instaló la aplicación».** Si ninguna protección bloqueó la instalación, guarda el trabajo y reinicia el teléfono una vez. Abre la APK comprobada en el perfil adecuado. Si vienes de una beta oficial desde la 9, elige **Actualizar** cuando aparezca. Si esperabas actualizar y Android propone otra instalación, detente y comprueba el perfil y el archivo. [La beta 8 tiene otro procedimiento de transferencia](../GUIDE.md#install-or-update).
+- **Solo aparece «No se instaló la aplicación».** Si ninguna protección bloqueó la instalación, guarda el trabajo y reinicia el teléfono una vez. Abre la APK comprobada en el perfil adecuado. Si vienes de una beta oficial desde la 9, elige **Actualizar** cuando aparezca. Si esperabas actualizar y Android propone otra instalación, detente y comprueba el perfil y el archivo. [La beta 8 tiene otro procedimiento de transferencia](../LEEME.md#instalar-o-actualizar).
 
 ### Si la aplicación se instaló pero no se abre
 
 Si al abrirla ves una pantalla blanca o negra, o si se cierra, informa de un fallo de inicio. Comprueba las actualizaciones oficiales del sistema y de WebView. [En teléfonos antiguos, Chrome puede proporcionar WebView](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/faq.md).
 
-Si aparece la pantalla de recuperación de la beta 15, anota el error y pulsa **Comprobar WebView**. **Iniciar en modo seguro** evita que se vuelva a abrir el último proyecto y sus pestañas. La recuperación de proyectos necesita que WebView funcione para copiar los archivos guardados. Conserva los datos de la aplicación.
+Si aparece la pantalla de recuperación, anota el error y pulsa **Comprobar WebView**. **Iniciar en modo seguro** evita que se vuelva a abrir el último proyecto y sus pestañas. La recuperación de proyectos necesita que WebView funcione para copiar los archivos guardados. Conserva los datos de la aplicación.
 
 ## 4. Pide ayuda sin exponer información personal
 
