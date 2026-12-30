@@ -1,0 +1,46 @@
+name: Android 16 memory comparison
+on:
+  push:
+    paths: ['installation/candidate.json']
+  workflow_dispatch:
+
+jobs:
+  memory:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/stability-beta17.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [prior, candidate]
+        boot: [settled, early]
+        ram: [2048, 4096]
+        exclude:
+          - {ram: 4096, boot: early}
+    # GitHub's draft release download endpoint requires write permission.
+    permissions:
+      contents: write
+    env:
+      IMAGE: 36;google_apis_ps16k;x86_64
+      AVD_RAM_MIB: ${{ matrix.ram }}
+      VARIANT: ${{ matrix.variant }}
+      BOOT: ${{ matrix.boot }}
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify release inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - run: bash installation/boot.sh
+      - run: python3 -u installation/memory171.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: memory-${{ matrix.variant }}-${{ matrix.ram }}-${{ matrix.boot }}
+          path: build/evidence/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 10
