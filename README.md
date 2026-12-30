@@ -10,13 +10,15 @@ Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting rec
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17.1) · [Windows x64 r8](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-`2.7.54-beta17.1` · `versionCode` 19 · 16,746,587 bytes · [SHA-256](installation/RELEASE.md)
+`2.7.54-beta17.1` · `versionCode` 19 · 16,746,587 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/installation/RELEASE.md)
 
 Automatic exports and Quick Deploy share the last issued version for each pack on this device. Check individual faces, states and permutations before exporting. If a text save fails, keep the tab open and use **Save As** to keep a copy of the current edits.
 
 [Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA171-RELEASE-MATRIX.md) · [Device support](installation/BETA171-SUPPORT.md) · [Memory study](installation/BETA171-MEMORY.md) · [Build and test](BUILD.md)
 
 ## Entity Designer · Android Beta 18 in review
+
+[Review notes](installation/RELEASE.md) · [Verification and limitations](quality/ENTITY-RESULTS.md) · [Editable example](examples/Brisa.brproject)
 
 The public APK above is still Beta 17.1. In the Beta 18 review build, open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
 
