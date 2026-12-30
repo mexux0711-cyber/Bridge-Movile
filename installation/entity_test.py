@@ -46,11 +46,18 @@ def exercise():
     # The input placeholder already says Brisa. Only entering a real name
     # produces the complete namespace and slug in the live identifier.
     step('entity-identifier', '^'+re.escape(IDENTIFIER)+'$')
-    # Verify the lazy behavior panel loads on the signed host without
-    # assigning a new template to the existing peaceful regression case.
+    # Guided, Nodes and Test are disabled until a graph is selected.
+    # Run one real simulation step, then undo before saving peaceful Brisa.
     step('entity-behavior', r'^(?:Behavior|Comportamiento)\s*›$', click=True, scrollable=True)
+    guardian = r'^Vigía\s*·\s*Guardi(?:an|án)\b'
+    step('entity-behavior-template', guardian, click=True)
     step('entity-behavior-guided', r'^(?:Guided|Guiado)$')
-    record('entity-behavior', mode='guided', opened=True)
+    step('entity-behavior-test', r'^(?:Test|Probar)$', click=True)
+    step('entity-behavior-step', r'^(?:Step|Paso)$', click=True)
+    step('entity-behavior-watch', r'A\s*·\s*(?:Watch|Vigilar)\s*·\s*0[.,]1\s*s')
+    step('entity-behavior-undo', r'^↶$', click=True)
+    step('entity-behavior-restored', guardian)
+    record('entity-behavior', mode='native', state='watch', elapsed=0.1, undo=True)
     step('entity-review', r'^(?:Review & save|Revisar y guardar)$', click=True)
     step('entity-changes', r'^(?:Review changes|Revisar cambios)$')
     step('entity-apply', r'^(?:Save files|Guardar archivos)$', click=True)

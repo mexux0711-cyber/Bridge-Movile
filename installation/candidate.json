@@ -1,8 +1,8 @@
 {
   "code": 23,
-  "asset": 972949868,
-  "sha256": "b4d987f678944bfd16d84cb24cf0442147476f105da9a41fd3676b1181279bfd",
-  "size": 17023266,
+  "asset": 973001300,
+  "sha256": "b7aaa78ca0006ba175bc7a24a14339eac8f556cf3440a5f512edcb6de29dd016",
+  "size": 17027362,
   "observation": "Test upgrades through 18.2, offline startup, project recovery, entity behavior loading and provider permissions. Keep Android 15 simulated 16 KiB with WebView 124 under observation.",
   "images": [
     "37.0;default;x86_64",

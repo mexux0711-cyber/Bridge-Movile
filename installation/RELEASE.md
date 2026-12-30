@@ -10,6 +10,7 @@ Install over your official copy. Keep a backup of your projects. The package nam
 - Switch between Guided, Nodes and Test. Change sight, step through a decision and follow the winning rule. Simulation estimates movement. Test navigation, collisions and client effects in a disposable world.
 - Try a protector, fleeing creature, interactive NPC, merchant, phased boss or mount. Read the version and script requirements before saving. Native templates target Bedrock 1.21.130 or later. Custom rules require Bedrock 1.26.0 or later and a stable compatible @minecraft/server 2.x dependency starting at 2.4.0.
 - Take the editable project to Windows Beta 1 r12. Use the Library for portable copies, review dependencies and confirm any script changes. Use the game add-on for play.
+- If another file still references a generated script or trade table, the editor stops and identifies the conflict. It checks for new references again before writing.
 
 [First guardian](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/v3/VIGIA.md) · [Model and tests](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/v3/AI-MODEL.md) · [Installation help](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
 
@@ -17,8 +18,8 @@ The Android 15 emulator with simulated 16 KiB pages and WebView 124 has shown in
 
 ## Verify your download
 
-`SuperiorBridge-2.7.54-beta19.apk` · 17,023,266 bytes
+`SuperiorBridge-2.7.54-beta19.apk` · 17,027,362 bytes
 
-SHA-256 `b4d987f678944bfd16d84cb24cf0442147476f105da9a41fd3676b1181279bfd`
+SHA-256 `b7aaa78ca0006ba175bc7a24a14339eac8f556cf3440a5f512edcb6de29dd016`
 
 Certificate SHA-256 `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`
