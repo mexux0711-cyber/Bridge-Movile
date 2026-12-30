@@ -240,5 +240,27 @@
       "v2",
       "v3"
     ]
+  },
+  {
+    "package": "app.ime.bridgemobile",
+    "name": "2.7.54-beta18",
+    "code": 20,
+    "size": 16845653,
+    "sha256": "52383a46dd68e81cbe4fc863775763d39f0dd25968e710a8b905556bb7492360",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "providers": 1,
+    "entries": 258,
+    "dexBytes": 116044,
+    "dexVersion": "038",
+    "nativeLibraries": 0,
+    "stored": 24,
+    "resourcesSHA256": "948a6fe4561fc58f5120517c6ddf3c30c7708d303aab8510b379d29d14275c8e",
+    "certificate": "2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b",
+    "schemes": [
+      "v2",
+      "v3"
+    ]
   }
 ]

@@ -1,9 +1,9 @@
 {
-  "code": 19,
-  "asset": 969124840,
-  "sha256": "e68ce7d8dc4c75ca55f1478f6d9b36d14c82c3c8442f5173ea89378def9a89d0",
-  "size": 16746587,
-  "observation": "Compare Beta 17 and 17.1 startup in separate API 36 16 KB guests. Verify clean install and all public upgrade inputs through Beta 17.",
+  "code": 20,
+  "asset": 969425697,
+  "sha256": "52383a46dd68e81cbe4fc863775763d39f0dd25968e710a8b905556bb7492360",
+  "size": 16845653,
+  "observation": "Exercise Entity Designer in a fresh guest, compare low-memory startup and verify all public upgrade inputs through Beta 17.1.",
   "images": [
     "37.0;default;x86_64",
     "36;default;x86_64",
