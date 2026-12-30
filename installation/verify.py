@@ -27,6 +27,8 @@ DESIGNER = tuple('assets/ui-'+name+'.js' for name in (
 )) + ('assets/ui-canvas.css', 'assets/ui-studio.css', 'assets/img/sb_pixel.png', 'assets/img/sb_gem.png')
 
 
+ENTITY = tuple('assets/'+m+'.js' for m in ['entity-designer','entity-strings','entity-rules','entity-resources','entity-view','entity-project','entity-paint','entity-editor','entity-panels']) + ('assets/entity-editor.css','assets/entity-view.css')
+
 def run(*cmd):
     return subprocess.check_output(list(map(str, cmd))).decode('utf8').replace('\r\n', '\n')
 
@@ -73,19 +75,21 @@ def inspect_archive(z, current):
         links = re.findall(r'(?:src|href)="/?([^"/:][^"]+\.(?:js|css))"', z.read('assets/index.html').decode())
         check('ui-designer.js' in links, 'UI Designer launcher is not linked')
         expected.update('assets/'+dep for dep in links)
-        expected.update(DESIGNER)
+        check('entity-designer.js' in links, 'Entity Designer launcher is not linked')
+        check(b'SBEntities?.menu' in z.read('assets/assets/main-eeb31a7b.js'), 'Missing Entity Designer menu')
+        expected.update(DESIGNER + ENTITY)
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
         blocks = tuple('assets/'+name+'.js' for name in (
             'block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules',
             'code-rescue','live-compile','live-state','live-sync','live-ui','workshop','creator-ui','android'))
-        for path in DESIGNER + blocks:
+        for path in DESIGNER + ENTITY + blocks:
             source = (ROOT/'app'/path).read_bytes()
             payload = z.read(path)
             if path.endswith(('.js', '.css')):
                 source = source.replace(b'\r\n', b'\n')
                 payload = payload.replace(b'\r\n', b'\n')
-            check(source == payload, ('Stale UI Designer asset ' if path in DESIGNER else 'Stale block asset ')+path)
+            check(source == payload, ('Stale UI Designer asset ' if path in DESIGNER else 'Stale editor asset ')+path)
         lang = json.loads(z.read('assets/assets/toolbar.json'))
         check(lang['languages'] and lang['strings']['en'], 'Missing localization')
         label = 'Superior Bridge · beta '+metadata()[1].split('-beta')[1]

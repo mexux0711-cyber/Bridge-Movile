@@ -16,6 +16,12 @@ Automatic exports and Quick Deploy share the last issued version for each pack o
 
 [Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA171-RELEASE-MATRIX.md) · [Device support](installation/BETA171-SUPPORT.md) · [Memory study](installation/BETA171-MEMORY.md) · [Build and test](BUILD.md)
 
+## Entity Designer · Android Beta 18 in review
+
+The public APK above is still Beta 17.1. In the Beta 18 review build, open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
+
+Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r9, transfer the complete `.brproject` backup.
+
 ## Custom blocks
 
 Open **Create → Block** to draw a texture, choose a material for each face and rotate the preview. Project Diagnostics can help repair an older block. Review the changes before saving or exporting.
@@ -130,7 +136,8 @@ Open **Create → Templates**. The [template library](GUIDE.md#template-library)
 | Item | Appearance, 16 × 16 pixel art, stack size, and enchantment glint |
 | Block | Material, texture, light level, and breaking time |
 | Recipe | Shaped or shapeless crafting, ingredients on a 3 × 3 grid, and output quantity |
-| Golem | Six materials, health, movement speed, and walking animation |
+| Golem (Beta 17.1) | Six materials, health, movement speed, and walking animation |
+| [Entity Designer](quality/ENTITY-DESIGNER.md) (Beta 18 review) | Models, textures, animations, hitboxes, behavior and spawn eggs |
 | Event | Seven triggers, conditions, effects, messages, rewards, variables, delays, and loops |
 | [UI Designer](quality/UI-DESIGNER.md) | HUD layouts, shops, per-player settings, forms and local previews |
 | Add-on settings | Behavior and resource controls, translations and a local preview |
@@ -158,7 +165,7 @@ Event drafts stay on the device, grouped by project. Tap **Done** to confirm pan
 
 - The workshop and bundled templates work offline. Gallery updates, online services, and some extensions need an internet connection.
 - New projects target Bedrock 1.26.70. Test new features in a separate world, especially those that require experiments.
-- Visual templates require a target of 1.21.130 or later. The entity editor currently creates golems. Material icons are approximate previews.
+- The Beta 17.1 visual templates require a target of 1.21.130 or later. Material icons are approximate previews. The Beta 18 Entity Designer supports new behavior files for targets from 1.20.80 and preserves the format of existing files.
 - Events use stable `@minecraft/server` 2.12.0 and support up to 40 nodes. The editor includes [offline Script API types](script-update/SCRIPT-API.md) for supported stable 2.x versions of Server and Server UI.
 - Automated tests cover generators, event simulation, workshop controls, migration, and exports in Chromium. Gallery tests use simulated network responses. Testing on a physical Android device and in Minecraft is still pending.
 

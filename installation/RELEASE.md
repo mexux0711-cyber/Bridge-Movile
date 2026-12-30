@@ -1,22 +1,18 @@
-# Superior Bridge for Android · 2.7.54-beta17.1
+# Superior Bridge for Android · 2.7.54-beta18
 
-**Pre-release** · Universal APK · Android 8 or later · versionCode 19 · IMe and Hirxs
+**Pre-release** · Universal APK · Android 8 or later · versionCode 20 · IMe and Hirxs
 
-`SuperiorBridge-2.7.54-beta17.1.apk` · 16,746,587 bytes
+`SuperiorBridge-2.7.54-beta18.apk` · 16,845,653 bytes
 
-SHA-256 `e68ce7d8dc4c75ca55f1478f6d9b36d14c82c3c8442f5173ea89378def9a89d0`
+SHA-256 `52383a46dd68e81cbe4fc863775763d39f0dd25968e710a8b905556bb7492360`
 
-## Reliability update
+## Entity Designer
 
-- Automatic pack exports and Quick Deploy now share a version history for each UUID on this device. Existing histories are read automatically. An explicit cancellation releases the proposed version. Project manifests stay unchanged.
-- The export review compares individual materials, face textures, states, permutations, geometry, dependencies and required resources. Inspect a difference and check the build again before continuing.
-- Failed storage writes release the save queue. Reopen a project text file to inspect a recoverable local draft. If another application changed the file, save your work separately and review both versions.
-- Android loads the active mobile dictionary and pauses background work. If Android stops the renderer before the editor is ready, one cancellable safe-start retry is available during normal foreground startup.
+- Choose **Create → Entity**, then start with one of nine templates, including the original golem. Switch between basic and advanced controls without resetting your work.
+- Import Bedrock cube geometry, PNGs and animations. Inspect bones, collision size and UVs, paint a texture copy and play existing clips on the model.
+- Set up native behaviors, a spawn egg, sound and particle references. Review proposed file changes before saving. Use Project Diagnostics to find missing resources.
+- Reopen supported entities from the workshop or file explorer. Keep project assets and authoring metadata together in a .brproject backup when moving between phone and desktop.
 
-Install over an official build with the same signing certificate. Keep a separate .brproject backup. Use a current Android System WebView. After a Quick Deploy handoff, check the import result in Minecraft. A device that stops during handoff may skip a number on retry to avoid a duplicate.
+[Create Brisa step by step](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/entity-beta18/quality/ENTITY-DESIGNER.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
 
-The [review installation matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/installation/BETA171-MATRIX.md) passed after two rechecks on the API 35 simulated 16 KB image. Ten images opened the editor. Six images with old or missing WebView opened recovery. The [memory comparison](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/installation/BETA171-MEMORY.md) includes failures in Beta 17. The final build completed all three sessions without needing the new retry.
-
-[Checks and recovery guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/quality/STABILITY.md) · [Package tests](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/quality/STABILITY-RESULTS.md)
-
-The cause of the reported Samsung Galaxy A17 5G installation failure is still unknown. [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md) · [Compatibility and limitations](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/installation/BETA171-SUPPORT.md)
+Install over a compatible official build with the same signing certificate. Back up your project first and use a current Android System WebView. New visual behavior authoring starts at target 1.20.80. Some controls require newer formats. Use the code editor for custom logic and unsupported controllers. Complex expressions, lighting and animations can look different in Minecraft. Check pack import, gameplay and behavior in a test world.

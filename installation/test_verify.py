@@ -63,6 +63,7 @@ class ReleaseChecks(TestCase):
             for mutation in (names+['lib/x86/lib.so'], names+['classes2.dex'],
                              [n for n in names if n != 'assets/quality-ui.js'],
                              [n for n in names if n != 'assets/ui-forms-worker.js'],
+                             [n for n in names if n != 'assets/entity-view.js'],
                              [n for n in names if n != 'assets/ui-studio.css']):
                 with patch.object(z, 'namelist', return_value=mutation), self.assertRaises(ValueError):
                     v.inspect_archive(z, True)

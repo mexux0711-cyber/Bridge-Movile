@@ -1,0 +1,42 @@
+name: Android Entity Designer
+on:
+  push:
+    branches: ['review/entity-beta18', 'main']
+    paths: ['installation/candidate.json']
+
+jobs:
+  entity:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/entity-beta18' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    # The draft asset endpoint requires push access. Only the pinned input
+    # fetch step receives the token. Checkout stores no local credentials.
+    permissions:
+      contents: write
+    env:
+      IMAGE: 37.0;default;x86_64
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch and verify pinned APK inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - name: Boot a fresh hosted Android emulator
+        run: bash installation/boot.sh
+      - name: Create BrisaTrial and save Brisa in Entity Designer
+        run: python3 -u installation/entity_test.py
+      - name: Collect Entity Designer test evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-entity
+          path: |
+            build/evidence/results.jsonl
+            build/evidence/entity-*.png
+            build/evidence/entity-*.xml
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 10

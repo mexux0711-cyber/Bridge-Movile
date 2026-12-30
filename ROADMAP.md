@@ -1,5 +1,13 @@
 # Superior Bridge roadmap
 
+## Android Beta 18 · Entity Designer in review
+
+- [x] Connect nine presets and existing project entities to the model preview, texture editor and behavior controls.
+- [x] Check selective JSONC edits, malformed files, conflicting controllers and missing resources in compiled packs.
+- [x] Create, transfer, edit and reopen [Brisa](quality/ENTITY-DESIGNER.md) in both directions using isolated browser sessions with phone and desktop layouts.
+- [ ] Check touch gestures, large models and recovery from interrupted saves on physical Android devices.
+- [ ] Import the add-on in Minecraft Bedrock and check the spawn egg, apple lure, hitbox and animation transitions in a separate world.
+
 ## Android Beta 17.1 · Stability update released
 
 - [x] Cover both directions of automatic exports and Quick Deploy, cancellation and history migration.
