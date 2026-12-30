@@ -239,6 +239,10 @@ public class Main extends Activity {
  @Override protected void onPause(){
   foreground=false;
   timer.removeCallbacksAndMessages(null);
+  if(waitingForSafeStart){
+   waitingForSafeStart=false;
+   if(!isDestroyed()&&!isFinishing())showRecovery(failure);
+  }
   generation++;
   if(started)clearStart();
   super.onPause();
@@ -312,6 +316,38 @@ public class Main extends Activity {
    root.removeView(old);
    old.destroy();
   }
+ }
+ private boolean waitingForSafeStart;
+ private void rendererLost(boolean crashed){
+  boolean busy=export.active()||sync.busy()||scripts.busy()||chooser!=null||panel!=null&&panel.isShowing();
+  if(isFinishing()||isDestroyed()||!Recovery.retryStartup(mode,ready,foreground,crashed,busy)){
+   lost(crashed?"RENDERER_CRASH":"RENDERER_KILLED");
+   return;
+  }
+  // Android can kill a new renderer while the rest of the device boots.
+  // Let it reclaim the process before one foreground-only, cancellable retry.
+  android.util.Log.i("SuperiorBridge","RENDERER_KILLED_BEFORE_READY");
+  disposeEditor();
+  finished=false;
+  failure="RENDERER_KILLED";
+  waitingForSafeStart=true;
+  root.removeAllViews();
+  LinearLayout box=new LinearLayout(this);
+  box.setOrientation(LinearLayout.VERTICAL);
+  root.addView(box);
+  line(box,"Superior Bridge · "+tr("Iniciar en modo seguro")+"…",20);
+  line(box,tr("El modo seguro omite la reapertura del proyecto y las pestañas. Recuperar crea una copia de los archivos guardados si WebView funciona."),15);
+  option(box,tr("Cerrar"),()->{
+   waitingForSafeStart=false;
+   showRecovery(failure);
+  });
+  paint(this,root,dark);
+  timer.postDelayed(()->{
+   if(!waitingForSafeStart||!foreground||isFinishing()||isDestroyed())return;
+   waitingForSafeStart=false;
+   android.util.Log.i("SuperiorBridge","STARTUP_SAFE_RETRY");
+   reboot(Recovery.SAFE);
+  },6000);
  }
  private void lost(String code){
   if(isDestroyed()||isFinishing())return;
@@ -501,7 +537,7 @@ public class Main extends Activity {
     catch(RuntimeException e){showRecovery("EDITOR_PORTS "+e.getClass().getSimpleName());}
    }
    @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){
-    if(v==web)lost(detail.didCrash()?"RENDERER_CRASH":"RENDERER_KILLED");
+    if(v==web)rendererLost(detail.didCrash());
     return true;
    }
    @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){

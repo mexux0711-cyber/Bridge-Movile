@@ -47,6 +47,10 @@ def exercise():
     started = time.monotonic()
     require(launch('memory-start'), 'Editor did not open')
     require_uninterrupted()
+    trace = shell('logcat', '-d', '-s', 'SuperiorBridge:I', '*:S', check=False)
+    record('renderer-startup', killedBeforeReady='RENDERER_KILLED_BEFORE_READY' in trace,
+           safeRetries=trace.count('STARTUP_SAFE_RETRY'))
+    require(trace.count('STARTUP_SAFE_RETRY') <= 1, 'Startup retry loop')
     # Includes the existing 40 s observation and UI Automator overhead.
     record('readiness-check', elapsedSeconds=round(time.monotonic()-started, 2))
     pid = shell('pidof', PACKAGE)

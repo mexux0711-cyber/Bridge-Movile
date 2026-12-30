@@ -10,6 +10,11 @@ import java.nio.charset.StandardCharsets;
 /** Policies and page scripts used only by the Android host. */
 final class Recovery {
  static final int NORMAL=0, SAFE=1, BACKUP=2;
+ // Only an interrupted first launch is eligible. No automatic restarts after
+ // the editor became usable, on a crash, or during Safe Mode/backup.
+ static boolean retryStartup(int mode,boolean ready,boolean foreground,boolean crash,boolean busy){
+  return mode==NORMAL&&!ready&&foreground&&!crash&&!busy;
+ }
  static final String MODULE="assets/main-eeb31a7b.js";
  static final int TIMEOUT=90000, SLOW_TIMEOUT=110000;
  static boolean modest(boolean lowRam,long bytes){

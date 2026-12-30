@@ -12,6 +12,12 @@ public final class RecoveryTest {
    check(Recovery.modest(true,(long)gb<<30));
   }
   check(!Recovery.modest(false,0));
+  for(int mode:new int[]{Recovery.NORMAL,Recovery.SAFE,Recovery.BACKUP}){
+   for(int flags=0;flags<16;flags++){
+    check(Recovery.retryStartup(mode,(flags&1)!=0,(flags&2)!=0,(flags&4)!=0,(flags&8)!=0)
+      ==(mode==Recovery.NORMAL&&flags==2));
+   }
+  }
   for(byte[] invalid:new byte[][]{new byte[0],new byte[1024*1024]}){
    try{Recovery.safeModule(new ByteArrayInputStream(invalid));throw new AssertionError();}
    catch(IOException expected){}

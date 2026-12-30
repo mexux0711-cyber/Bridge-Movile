@@ -4,7 +4,7 @@
 
 `SuperiorBridge-2.7.54-beta17.1.apk` · 16,746,587 bytes
 
-SHA-256 `5213ede2623bd342c47781d75d1c5d4d88f5625990b4107973feeb140574f9aa`
+SHA-256 `e68ce7d8dc4c75ca55f1478f6d9b36d14c82c3c8442f5173ea89378def9a89d0`
 
 ## Reliability update
 
