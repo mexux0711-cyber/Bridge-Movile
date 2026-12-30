@@ -46,6 +46,11 @@ def exercise():
     # The input placeholder already says Brisa. Only entering a real name
     # produces the complete namespace and slug in the live identifier.
     step('entity-identifier', '^'+re.escape(IDENTIFIER)+'$')
+    # Verify the lazy behavior panel loads on the signed host without
+    # assigning a new template to the existing peaceful regression case.
+    step('entity-behavior', r'^(?:Behavior|Comportamiento)\s*›$', click=True, scrollable=True)
+    step('entity-behavior-guided', r'^(?:Guided|Guiado)$')
+    record('entity-behavior', mode='guided', opened=True)
     step('entity-review', r'^(?:Review & save|Revisar y guardar)$', click=True)
     step('entity-changes', r'^(?:Review changes|Revisar cambios)$')
     step('entity-apply', r'^(?:Save files|Guardar archivos)$', click=True)

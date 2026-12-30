@@ -27,7 +27,7 @@ DESIGNER = tuple('assets/ui-'+name+'.js' for name in (
 )) + ('assets/ui-canvas.css', 'assets/ui-studio.css', 'assets/img/sb_pixel.png', 'assets/img/sb_gem.png')
 
 
-ENTITY = tuple('assets/'+m+'.js' for m in ['entity-designer','entity-strings','entity-rules','entity-resources','entity-view','entity-project','entity-paint','entity-editor','entity-panels','entity-measure', 'library-core', 'library-core-graph', 'library-core-plan', 'library-store', 'library-ui']) + ('assets/entity-editor.css','assets/entity-view.css') + ('assets/library.css', 'assets/library-index.json', 'assets/library-f3886c267fc46bc8f274b09fcbac7cd0ccbb5590e0f9079455aad696447f6d93.brresource.json')
+ENTITY = tuple('assets/'+m+'.js' for m in ['entity-designer','entity-strings','entity-rules','entity-resources','entity-view','entity-project','entity-paint','entity-editor','entity-panels','entity-measure', 'library-core', 'library-core-graph', 'library-core-plan', 'library-store', 'library-ui', 'entity-ai-machine', 'entity-ai-model', 'entity-ai-output', 'entity-ai-runtime', 'entity-ai-ui', 'entity-ai-ui-canvas', 'entity-ai-ui-inspector', 'entity-ai-ui-test', 'entity-ai-ui-tools', 'library-ai']) + ('assets/entity-editor.css','assets/entity-view.css') + ('assets/entity-ai.css','assets/library.css', 'assets/library-index.json', 'assets/library-f3886c267fc46bc8f274b09fcbac7cd0ccbb5590e0f9079455aad696447f6d93.brresource.json')
 
 def run(*cmd):
     return subprocess.check_output(list(map(str, cmd))).decode('utf8').replace('\r\n', '\n')

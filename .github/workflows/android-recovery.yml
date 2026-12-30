@@ -1,13 +1,13 @@
 name: Android 2 GB project rescue
 on:
   push:
-    branches: ['review/library-beta18.2']
+    branches: ['review/entity-ai-beta19']
     paths: ['installation/candidate.json', 'installation/ram182.py', '.github/workflows/android-recovery.yml']
   workflow_dispatch:
 
 jobs:
   recovery:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/library-beta18.2'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/entity-ai-beta19'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
