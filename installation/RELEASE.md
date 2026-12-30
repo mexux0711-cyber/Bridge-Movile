@@ -4,7 +4,7 @@
 
 `SuperiorBridge-2.7.54-beta18.apk` · 16,845,653 bytes
 
-SHA-256 `52383a46dd68e81cbe4fc863775763d39f0dd25968e710a8b905556bb7492360`
+SHA-256 `4e0e4271e0f33bf950dfaec3eae2f857c6254a849624d0e948ac43fa535c29dd`
 
 ## Entity Designer
 
