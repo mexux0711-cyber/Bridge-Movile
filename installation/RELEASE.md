@@ -4,7 +4,7 @@
 
 `SuperiorBridge-2.7.54-beta18.apk` · 16,845,653 bytes
 
-SHA-256 `4e0e4271e0f33bf950dfaec3eae2f857c6254a849624d0e948ac43fa535c29dd`
+SHA-256 `47776d602b4e126728d2557a76c1879ad86ff09f3000c4e437e5c802fb20d679`
 
 ## Entity Designer
 
@@ -14,5 +14,7 @@ SHA-256 `4e0e4271e0f33bf950dfaec3eae2f857c6254a849624d0e948ac43fa535c29dd`
 - Reopen supported entities from the workshop or file explorer. Keep project assets and authoring metadata together in a .brproject backup when moving between phone and desktop.
 
 [Create Brisa step by step](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/entity-beta18/quality/ENTITY-DESIGNER.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
+
+Dedicated Server 1.26.71.1 loaded the Brisa behavior pack and summoned the creature. A separate test summoned all nine templates and four additional behavior combinations at seven file formats each. The client appearance and live player interactions still require testing in the game.
 
 Install over a compatible official build with the same signing certificate. Back up your project first and use a current Android System WebView. New visual behavior authoring starts at target 1.20.80. Some controls require newer formats. Use the code editor for custom logic and unsupported controllers. Complex expressions, lighting and animations can look different in Minecraft. Check pack import, gameplay and behavior in a test world.

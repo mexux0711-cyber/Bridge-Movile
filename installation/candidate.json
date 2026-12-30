@@ -1,7 +1,7 @@
 {
   "code": 20,
-  "asset": 969471350,
-  "sha256": "4e0e4271e0f33bf950dfaec3eae2f857c6254a849624d0e948ac43fa535c29dd",
+  "asset": 969529022,
+  "sha256": "47776d602b4e126728d2557a76c1879ad86ff09f3000c4e437e5c802fb20d679",
   "size": 16845653,
   "observation": "Exercise Entity Designer in a fresh guest, compare low-memory startup and verify all public upgrade inputs through Beta 17.1.",
   "images": [
