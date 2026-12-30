@@ -12,7 +12,7 @@ Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://gith
 
 **[Descargar la APK universal firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) · [Windows x64 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
 
-`2.7.54-beta16` · `versionCode` 17 · 16.668.423 bytes · [SHA-256](installation/RELEASE.md)
+`2.7.54-beta16` · `versionCode` 17 · 16.668.423 bytes · [SHA-256](installation/BETA16-NOTES.md)
 
 Abre **Crear → UI Designer** para diseñar una barra de experiencia, una tienda o un menú de ajustes para cada jugador. Prueba los controles en **Vista previa** y compara los archivos antes de guardar. Para seguir editando en Windows beta 1 r6, transfiere una copia completa del proyecto en formato `.brproject`.
 

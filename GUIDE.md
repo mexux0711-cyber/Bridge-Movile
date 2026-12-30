@@ -1,5 +1,9 @@
 # Superior Bridge for Android · Creator guide
 
+## Create a custom block
+
+Start with [the block workshop](quality/BLOCKS.md). The walkthrough covers the first texture, a 3D preview, migration, shadow intensity, missing materials and the export review.
+
 ## UI Designer
 
 1. Open **Create → UI Designer**. Choose **Custom HUD**, select the caption and edit it in **Inspector**.

@@ -1,5 +1,13 @@
 # Superior Bridge roadmap
 
+## Android Beta 17 · Custom blocks in review
+
+- [x] Reproduce both reported 1.26.50 blocks, pin the format boundaries and test shipped workers, presets and previews.
+- [x] Check both repairs in Minecraft for Windows 26.71 using local test assets.
+- [ ] Repeat on physical Android devices, including low-memory WebView and a two-finger preview test.
+- [ ] Extend coverage for complex model UVs, scripted states, external packs, translations and very large cold scans.
+- [ ] Review [evidence and release limits](quality/BLOCK-RESULTS.md) before distribution.
+
 ## Android Beta 16 · UI Designer · Released
 
 - [x] Connect the responsive canvas and safe importers to the workshop, journal and existing event board.

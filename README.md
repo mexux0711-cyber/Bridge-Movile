@@ -6,11 +6,19 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 17 · Custom blocks under review
+
+Open **Create → Block** to draw a texture, choose a material for each face and rotate the preview. Project Diagnostics can help repair an older block. Review the changes before saving or exporting.
+
+[Create your first block](quality/BLOCKS.md) · [Candidate notes](installation/RELEASE.md) · [Test results and limits](quality/BLOCK-RESULTS.md) · [Screenshots](evidence/blocks17)
+
+The links below still point to the previous public build. This candidate is awaiting review.
+
 ## Android Beta 16 · UI Designer
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta16/SuperiorBridge-2.7.54-beta16.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta16) · [Windows x64 r6](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-`2.7.54-beta16` · `versionCode` 17 · 16,668,423 bytes · [SHA-256](installation/RELEASE.md)
+`2.7.54-beta16` · `versionCode` 17 · 16,668,423 bytes · [SHA-256](installation/BETA16-NOTES.md)
 
 Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r6, transfer a complete `.brproject` backup.
 
