@@ -17,6 +17,22 @@ public final class RecoveryTest {
    catch(IOException expected){}
   }
   Path tmp=Paths.get(args[0]);
+  for(int i=1;i<args.length;i++){
+   try(InputStream in=Recovery.dictionary(Files.newInputStream(tmp.resolve("mobile.js")),args[i])){
+    Files.copy(in,tmp.resolve("mobile-"+args[i]+".js"));
+   }
+  }
+  try{
+   Recovery.dictionary(Files.newInputStream(tmp.resolve("mobile.js")),"missing");
+   throw new AssertionError();
+  }catch(IOException expected){}
+  for(String broken:new String[]{"{}","{\"languages\":{},\"strings\":{\"en\":{\"a\":\"x\"",
+    "{\"languages\":{},\"strings\":{\"en\":{\"key\":{}}}}"}){
+   try{
+    Recovery.dictionary(new ByteArrayInputStream(broken.getBytes(StandardCharsets.UTF_8)),"en");
+    throw new AssertionError();
+   }catch(IOException expected){}
+  }
   try(InputStream in=Recovery.safeModule(Files.newInputStream(tmp.resolve("main.js")))){
    Files.copy(in,tmp.resolve("safe.js"));
   }

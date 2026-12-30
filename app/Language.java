@@ -15,7 +15,7 @@ import org.json.JSONObject;
 final class Language {
  private final SharedPreferences preferences;
  private final JSONObject translations, languages;
- final String system, preferred;
+ final String system, preferred, ui;
  Language(Context context) {
   preferences=context.getSharedPreferences("bridge.ui",Context.MODE_PRIVATE);
   try(InputStream in=context.getAssets().open("assets/toolbar.json")){
@@ -28,7 +28,7 @@ final class Language {
    String saved=preferences.getString("language","");
    preferred=languages.has(saved)?saved:"";
    String current=preferred.isEmpty()?system:preferred;
-   String ui=languages.getJSONObject(current).getString("ui");
+   ui=languages.getJSONObject(current).getString("ui");
    translations=data.getJSONObject("strings").getJSONObject(ui);
   }catch(IOException|JSONException e){throw new IllegalStateException("Invalid bundled language data",e);}
  }

@@ -1,20 +1,38 @@
 // IMe - Android integration, GPL-3.0
 Object.defineProperty(navigator,'userAgentData',{value:undefined});
 const originalClick = HTMLAnchorElement.prototype.click;
+let pendingDelivery;
+window.bridgeExportResult=(token,result)=>{
+ if(pendingDelivery?.token!==token)return;
+ const {resolve,reject}=pendingDelivery;
+ pendingDelivery=null;
+ if(result<0)reject(Error(BridgeLocale.text('Error de guardado. Vuelve a exportar.')));
+ else resolve(result===1);
+};
+if(window.AndroidExport?.beginTracked)window.AndroidSaveDownload=async(blob,name)=>{
+ if(pendingDelivery)throw Error('busy');
+ const token=crypto.getRandomValues(new Uint32Array(1))[0]+1;
+ if(!AndroidExport.beginTracked(name,blob.size,token))throw Error('busy');
+ return writeAndroid(blob,token);
+};
+async function writeAndroid(blob,token){
+ try{
+  for(let i=0;i<blob.size;i+=49152){
+   const data=new Uint8Array(await blob.slice(i,i+49152).arrayBuffer());
+   if(!AndroidExport.write(btoa(String.fromCharCode(...data))))throw Error(BridgeLocale.text('Error al preparar el archivo'));
+  }
+  const receipt=token?new Promise((resolve,reject)=>{pendingDelivery={token,resolve,reject}}):true;
+  AndroidExport.finish();
+  return receipt;
+ }catch(e){if(token)pendingDelivery=null;AndroidExport.cancel();throw e}
+}
 HTMLAnchorElement.prototype.click = function(){
- if(!this.download || !this.href.startsWith('blob:') || !window.AndroidExport) return originalClick.call(this);
- const name=this.download, pending=fetch(this.href);
- (async()=>{
-   const blob=await (await pending).blob();
-   if(!AndroidExport.begin(name,blob.size)) throw Error(BridgeLocale.text('Exportación ocupada o archivo demasiado grande'));
-   try {
-    for(let i=0;i<blob.size;i+=49152){
-     const data=new Uint8Array(await blob.slice(i,i+49152).arrayBuffer());
-     if(!AndroidExport.write(btoa(String.fromCharCode(...data)))) throw Error(BridgeLocale.text('Error al preparar el archivo'));
-    }
-    AndroidExport.finish();
-   }catch(e){AndroidExport.cancel();throw e}
- })().catch(e=>alert(e.message));
+ if(!this.download || !this.href.startsWith('blob:') || !window.AndroidExport)return originalClick.call(this);
+ const name=this.download;
+ fetch(this.href).then(response=>response.blob()).then(blob=>{
+  if(!AndroidExport.begin(name,blob.size))throw Error(BridgeLocale.text('Exportación ocupada o archivo demasiado grande'));
+  return writeAndroid(blob,0);
+ }).catch(e=>alert(e.message));
 };
 
 // A JavascriptInterface would expose private tree permissions to every iframe.

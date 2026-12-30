@@ -1,0 +1,22 @@
+# Android support review · Beta 17.1
+
+Reviewed 30 December 2026. [Phone checklist](PHONE.md) · [En español](PHONE.es.md) · [Manufacturer guide](OEM.md)
+
+## Galaxy A17 5G
+
+**The reported installation failure remains unresolved.** The owner removed a previous version and received a generic installation message. We have no installer status, confirmed security prompt or reproduction on this handset. The [Beta 17 memory failures](BETA17-RELEASE-STARTUP.md) occurred **after successful installation** on a disposable x86_64 Android 16 emulator. They provide no evidence for the Galaxy installation failure.
+
+1. Record the exact message, Android and One UI versions, previous beta, source app, free internal storage and any applicable profile. [Samsung lists multiple A17 5G configurations](https://news.samsung.com/in/samsung-launches-stylish-galaxy-a17-5g-with-ai-innovations-enhanced-durability-and-ois-enabled-no-shake-camera). The model name cannot identify installed firmware or available memory.
+2. Distinguish a [Samsung Auto Blocker alert](https://www.samsung.com/us/support/answer/ANS10003636/) from [source-specific installation permission](https://www.samsung.com/us/support/troubleshoot/TSG10001913/), [Play Protect](https://support.google.com/android/answer/2812853?hl=en) or [administrator restrictions](https://developer.android.com/reference/android/os/UserManager#DISALLOW_INSTALL_UNKNOWN_SOURCES_GLOBALLY). Keep security protections enabled. [Xiaomi](https://www.mi.com/global/support/faq/details/KA-06974/) also documents per-source authorization. Menu names vary.
+3. If relevant, check for a retained copy in another user profile or [Secure Folder](https://www.samsung.com/ca/support/mobile-devices/use-secure-folder-on-your-samsung-galaxy/). Preserve all copies and data. For an update, verify the [application ID, signing certificate and version code](https://developer.android.com/google/play/app-updates). Compare the downloaded file with the release size and SHA-256 before retrying.
+4. If permitted, use the optional read-only diagnostic linked in the phone checklist. Redact personal data. A past failure may leave no readable installer code. A successful ADB install cannot validate the interactive phone installer.
+
+[Android developer verification](https://developer.android.com/developer-verification/guides) initially covers specified partner stores in Brazil, Indonesia, Singapore and Thailand, with wider rollout planned in 2027. A GitHub APK opened in Files falls outside that initial store list. Verify the exact source and warning before attributing a block. This review establishes no developer account or package registration status.
+
+## Installation and launch boundaries
+
+The [manifest](../app/AndroidManifest.xml) retains `app.ime.bridgemobile`, minimum API 26 and target API 35. Beta 17.1 uses version code 19 after Beta 17's 18. The [release verifier](verify.py) checks the signing certificate and rejects bundled native libraries. The WebAssembly asset executes inside WebView. It requires no APK-specific ARM or x86 build. Android's [16 KB guidance](https://developer.android.com/guide/practices/page-sizes) distinguishes native library alignment from runtime testing. Simulated 16 KB x86_64 results cannot certify an ARM64 phone.
+
+The [Beta 17 matrix](BETA17-RELEASE-MATRIX.md) recorded recovery on API 26–31 images with missing or old WebView providers. Check official provider updates when the editor fails **after** installation. Beta 17.1 distinguishes recorded low-memory startup exits on API 30+, keeps [renderer recovery](https://developer.android.com/develop/ui/views/layout/webapps/managing-webview) native and uses [WebView pause and resume](https://developer.android.com/reference/android/webkit/WebView#onPause()) when fully hidden and shown. Safe mode skips project and tab restoration. Unsaved edits may be lost if Android kills the process.
+
+The [comparison workflow](../.github/workflows/android-memory.yml) separates early and settled launches, requested and observed RAM, and app PSS from possible renderer PSS. Readiness checks include observation time. Neither a smaller translation payload nor a successful installation establishes a reduction in peak memory. Physical ARM64, manufacturer-specific installers and the reported A17 remain unverified.

@@ -44,7 +44,7 @@ def validate(config, binary, draft, runs, jobs, releases, notes):
     for release in releases:
         if release['draft']:
             continue
-        match = re.search(r'beta(\d+)$', release['tag_name'])
+        match = re.search(r'beta(\d+)(?:\.\d+)?$', release['tag_name'])
         if match and int(match[1]) < 9:
             continue
         for previous in release['assets']:

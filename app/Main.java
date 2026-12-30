@@ -160,7 +160,7 @@ public class Main extends Activity {
  private Button create;
  private AlertDialog panel;
  private int mode,nextMode,generation;
- private boolean foreground,ready,finished,low,suggestLow,started,accelerated;
+ private boolean foreground,ready,finished,low,started,accelerated,hidden,pressure;
  private String failure="";
  private long totalRam;
  private void start(Bundle state){
@@ -169,16 +169,19 @@ public class Main extends Activity {
   ActivityManager.MemoryInfo memory=new ActivityManager.MemoryInfo();
   am.getMemoryInfo(memory);
   totalRam=memory.totalMem;
-  suggestLow=Recovery.modest(am.isLowRamDevice(),totalRam);
-  low=startup.getBoolean("reduced",suggestLow);
+  pressure=memory.lowMemory;
+  low=startup.getBoolean("reduced",pressure||Recovery.modest(am.isLowRamDevice(),totalRam));
   mode=state==null?Recovery.NORMAL:state.getInt("nextBoot",Recovery.NORMAL);
   nextMode=mode;
   int attempts=startup.getInt("attempts",0);
   // A fatal native provider failure cannot be caught by a Java exception
   // handler. On the next user launch keep WebView out of the recovery UI.
-  if(attempts>0&&Build.VERSION.SDK_INT>=30&&lastNativeCrash(am)){
-   showRecovery("PREVIOUS_NATIVE_CRASH");
-   return;
+  if(attempts>0&&Build.VERSION.SDK_INT>=30){
+   String cause=lastStartupFailure(am);
+   if(cause!=null){
+    showRecovery(cause);
+    return;
+   }
   }
   if(attempts>=2){
    showRecovery("INTERRUPTED_STARTS");
@@ -188,12 +191,16 @@ public class Main extends Activity {
   try{startEditor(state);}
   catch(RuntimeException|LinkageError error){lost("WEBVIEW_INIT "+error.getClass().getSimpleName());}
  }
- private boolean lastNativeCrash(ActivityManager am){
+ private String lastStartupFailure(ActivityManager am){
   try{
-   List<ApplicationExitInfo> exits=am.getHistoricalProcessExitReasons(getPackageName(),0,1);
-   return !exits.isEmpty()&&getPackageName().equals(exits.get(0).getProcessName())
-    &&exits.get(0).getReason()==ApplicationExitInfo.REASON_CRASH_NATIVE;
-  }catch(RuntimeException unavailable){return false;}
+   for(ApplicationExitInfo exit:am.getHistoricalProcessExitReasons(getPackageName(),0,5)){
+    if(!getPackageName().equals(exit.getProcessName()))continue;
+    if(exit.getReason()==ApplicationExitInfo.REASON_CRASH_NATIVE)return "PREVIOUS_NATIVE_CRASH";
+    if(exit.getReason()==ApplicationExitInfo.REASON_LOW_MEMORY)return "PREVIOUS_LOW_MEMORY";
+    break;
+   }
+  }catch(RuntimeException unavailable){}
+  return null;
  }
  private void markStart(){
   if(!started){
@@ -213,6 +220,21 @@ public class Main extends Activity {
   super.onResume();
   foreground=true;
   if(web!=null&&!ready){markStart();watch();}
+ }
+ @Override protected void onStart(){
+  super.onStart();
+  if(hidden&&web!=null)web.onResume();
+  hidden=false;
+ }
+ @Override protected void onStop(){
+  // Wait until the editor is fully hidden. Multi-window and transient
+  // dialogs should not suspend the page. Never pause process-wide timers.
+  if(web!=null){
+   if(low||mode!=Recovery.NORMAL)releaseIdle();
+   web.onPause();
+   hidden=true;
+  }
+  super.onStop();
  }
  @Override protected void onPause(){
   foreground=false;
@@ -263,10 +285,23 @@ public class Main extends Activity {
   if(web!=null&&ready&&!export.active()&&!scripts.busy()&&!sync.busy())
    web.evaluateJavascript(Recovery.TRIM,null);
  }
+ private void memoryPressure(){
+  pressure=true;
+  // Automatic reduction is session-only. Respect a manual opt-out.
+  if(startup!=null&&!low&&!startup.contains("reduced")){
+   low=true;
+   effects();
+  }
+  releaseIdle();
+ }
+ @Override public void onLowMemory(){
+  super.onLowMemory();
+  memoryPressure();
+ }
  @Override public void onTrimMemory(int level){
   super.onTrimMemory(level);
-  if(level>=TRIM_MEMORY_BACKGROUND||level==TRIM_MEMORY_RUNNING_LOW||level==TRIM_MEMORY_RUNNING_CRITICAL||
-    (level==TRIM_MEMORY_UI_HIDDEN&&(low||mode!=Recovery.NORMAL)))releaseIdle();
+  if(level==TRIM_MEMORY_RUNNING_LOW||level==TRIM_MEMORY_RUNNING_CRITICAL)memoryPressure();
+  else if(level>=TRIM_MEMORY_BACKGROUND)releaseIdle();
  }
  private void disposeEditor(){
   generation++;timer.removeCallbacksAndMessages(null);
@@ -324,7 +359,7 @@ public class Main extends Activity {
   catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
   return "Superior Bridge "+version+"\nAndroid API "+Build.VERSION.SDK_INT+"\nWebView "+provider+
    "\nRAM "+(totalRam>>20)+" MiB · heap "+(Runtime.getRuntime().maxMemory()>>20)+" MiB"+
-   "\nHW "+accelerated+" · reduced "+low+" · safe "+(mode!=Recovery.NORMAL)+
+   "\nHW "+accelerated+" · reduced "+low+" · safe "+(mode!=Recovery.NORMAL)+" · pressure "+pressure+
    "\n"+(failure.isEmpty()?(ready?"READY":"STARTING"):failure);
  }
  private void saveReport(){
@@ -374,7 +409,7 @@ public class Main extends Activity {
   title.setTextColor(active(dark));title.setTypeface(Typeface.DEFAULT_BOLD);
   title.setContentDescription("Superior Bridge · Recovery");
   if(!failure.isEmpty())line(box,
-   failure.startsWith("RENDERER")?tr("Android cerró el editor o el proceso falló. Los cambios sin guardar pueden haberse perdido."):
+   failure.startsWith("RENDERER")||failure.equals("PREVIOUS_LOW_MEMORY")?tr("Android cerró el editor o el proceso falló. Los cambios sin guardar pueden haberse perdido."):
    failure.equals("STARTUP_TIMEOUT")?tr("El inicio tarda más de lo normal. Puedes cerrar este panel y seguir esperando."):
    tr("No se pudo iniciar el editor. Comprueba si hay actualizaciones de WebView en tu dispositivo."),16);
   TextView status=line(box,diagnostics(),14);
@@ -416,7 +451,7 @@ public class Main extends Activity {
  }
  private void startEditor(Bundle state){
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 17"))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 17.1"))
    .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   create=action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
@@ -452,6 +487,7 @@ public class Main extends Activity {
   s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.addJavascriptInterface(export,"AndroidExport");
+  final String dictionary=language.ui;
   web.setWebViewClient(new WebViewClient(){
    @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
     if(v!=web)return;
@@ -502,6 +538,12 @@ public class Main extends Activity {
     try{
      if(p.contains(".."))throw new IOException();
      InputStream data=getAssets().open(p);
+     if("assets/mobile.js".equals(p)){
+      try{
+       return new WebResourceResponse(mime,"UTF-8",200,"OK",
+        java.util.Collections.singletonMap("Cache-Control","no-store"),Recovery.dictionary(data,dictionary));
+      }catch(IOException changed){data=getAssets().open(p);}
+     }
      if(mode!=Recovery.NORMAL&&Recovery.MODULE.equals(p))data=Recovery.safeModule(data);
      return new WebResourceResponse(mime==null?"application/octet-stream":mime,null,data);
     }catch(IOException e){return new WebResourceResponse("text/plain","UTF-8",404,"Missing",null,null);}
@@ -558,11 +600,11 @@ public class Main extends Activity {
      try(InputStream in=new FileInputStream(export.file);OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
       byte[] buf=new byte[65536];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);
       out.flush();
-     }catch(Exception e){note(tr("Error de guardado. Vuelve a exportar."));return;}
-     finally{export.reset();}
+     }catch(Exception e){export.complete(-1);note(tr("Error de guardado. Vuelve a exportar."));return;}
+     export.complete(1);
      note(tr("Archivo exportado"));
     }).start();
-   }else export.reset();
+   }else export.complete(0);
   }
  }
  public class Export {
@@ -585,6 +627,18 @@ public class Main extends Activity {
     }
    });
   }
+  long receipt;
+  @JavascriptInterface public synchronized boolean beginTracked(String title,long size,long token){
+   if(token<=0||!begin(title,size))return false;
+   receipt=token;return true;
+  }
+  synchronized void complete(int status){
+   final long token=receipt;
+   reset();
+   if(token!=0)runOnUiThread(()->{
+    if(web!=null&&!isDestroyed())web.evaluateJavascript("window.bridgeExportResult?.("+token+","+status+")",null);
+   });
+  }
   @JavascriptInterface public synchronized boolean begin(String title,long size){
    if(file!=null||scripts.busy()||size<0||size>536870912L)return false;
    try{
@@ -603,11 +657,11 @@ public class Main extends Activity {
    try{stream.close();stream=null;if(remaining!=0)throw new IOException();
     runOnUiThread(()->{
      try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE,name),2);}
-     catch(Exception e){reset();note(tr("No se pudo abrir el selector"));}
+     catch(Exception e){complete(-1);note(tr("No se pudo abrir el selector"));}
     });
-   }catch(IOException e){reset();note(tr("Exportación incompleta"));}
+   }catch(IOException e){complete(-1);note(tr("Exportación incompleta"));}
   }
   @JavascriptInterface public synchronized void cancel(){if(stream!=null)reset();}
-  synchronized void reset(){if(stream!=null)try{stream.close();}catch(IOException ignored){}stream=null;if(file!=null)file.delete();file=null;}
+  synchronized void reset(){receipt=0;if(stream!=null)try{stream.close();}catch(IOException ignored){}stream=null;if(file!=null)file.delete();file=null;}
  }
 }

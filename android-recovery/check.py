@@ -33,9 +33,25 @@ def packaged(apk):
 
 def check(tmp, asset):
     (tmp/'main.js').write_bytes(asset(MODULE))
+    original = asset('assets/mobile.js')
+    (tmp/'mobile.js').write_bytes(original)
+
+    def unpack(raw):
+        assert raw.startswith(b'globalThis.MobileLanguages=') and raw.strip().endswith(b';')
+        return json.loads(raw.strip()[:-1].split(b'=', 1)[1])
+
+    bundle = unpack(original)
+    options = bundle['languages']
+    ui_codes = {entry['ui'] for entry in options.values()}
+    assert set(bundle['strings']) == ui_codes
     run(['javac', '-encoding', 'UTF-8', '-d', tmp, ROOT/'app/Recovery.java',
          ROOT/'android-recovery/RecoveryTest.java'], check=True)
-    run(['java', '-cp', tmp, 'app.ime.bridgemobile.RecoveryTest', tmp], check=True)
+    run(['java', '-cp', tmp, 'app.ime.bridgemobile.RecoveryTest', tmp, *sorted(ui_codes)], check=True)
+    for code in sorted(ui_codes):
+        selected = (tmp/f'mobile-{code}.js').read_bytes()
+        assert unpack(selected) == dict(languages=options, strings={code: bundle['strings'][code]})
+        assert len(selected) < len(original)
+        print(f'Android {code} dictionary {len(original)} -> {len(selected)} bytes')
 
     def js(name):
         return (tmp/(name+'.js')).read_text(encoding='utf8')
@@ -49,6 +65,8 @@ def check(tmp, asset):
             if path == MODULE and mode == 'broken':
                 return request.fulfill(status=404)
             data = (tmp/'safe.js').read_bytes() if path == MODULE and mode == 'safe' else asset(path)
+            if path == 'assets/mobile.js':
+                data = (tmp/'mobile-es.js').read_bytes()
         except (KeyError, FileNotFoundError, IsADirectoryError):
             return request.fulfill(status=404)
         mime = {'js': 'application/javascript', 'wasm': 'application/wasm'}.get(

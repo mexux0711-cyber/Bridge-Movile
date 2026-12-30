@@ -42,7 +42,11 @@ def metadata():
     name = src.get(NS+'versionName')
     check(src.get('package') == PACKAGE, 'Changed release ID')
     check(code > max(i['code'] for i in HISTORY), 'Reused or downgraded versionCode')
-    check(int(name.split('-beta')[1]) > max(i['beta'] for i in HISTORY), 'Increment the beta')
+    def beta(value):
+        parts = str(value).split('.')
+        check(len(parts) in (1, 2) and all(p.isdecimal() for p in parts), 'Invalid beta')
+        return int(parts[0]), int(parts[1]) if len(parts) > 1 else 0
+    check(beta(name.split('-beta')[1]) > max(beta(i['beta']) for i in HISTORY), 'Increment the beta')
     return code, name
 
 
@@ -70,7 +74,8 @@ def inspect_archive(z, current):
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
         blocks = tuple('assets/'+name+'.js' for name in (
-            'block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules'))
+            'block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules',
+            'code-rescue','live-compile','live-state','live-sync','live-ui','workshop','creator-ui','android'))
         for path in DESIGNER + blocks:
             source = (ROOT/'app'/path).read_bytes()
             payload = z.read(path)
