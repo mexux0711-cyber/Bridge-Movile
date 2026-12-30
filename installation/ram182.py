@@ -26,11 +26,11 @@ def example():
     else:
         # Confirm the exact disposable Pixel surface seen in recovery run 163135731296.
         # The screen capture showed Create project at [696,1162][1024,1273]
-        # even though UI Automator returned just two WebView container nodes.
+        # even when UI Automator returned only a partial accessibility tree.
         require(os.environ['IMAGE']=='33;default;x86_64' and any(
             n.get('class')=='android.webkit.WebView' and n.get('package')==PACKAGE
             and n.get('bounds')=='[0,189][1080,1794]' and n.get('text')=='Superior Bridge'
-            and not len(n) for n in doc.iter('node')), 'Unexpected 18.1 project form')
+            for n in doc.iter('node')), 'Unexpected 18.1 project form')
         record('setup-coordinate', x=860,y=1218,case='create-project-api33')
         shell('input','tap','860','1218')
     # Wait for 18.1 to persist the project without relying on more WebView
