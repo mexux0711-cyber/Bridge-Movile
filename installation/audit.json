@@ -180,7 +180,7 @@
     "name": "2.7.54-beta16",
     "code": 17,
     "size": 16668423,
-    "sha256": "90b451bf0bdd8550f64a5c58f5dfdc1314c8d801826ea9ddd8bb6936d9cdb1b5",
+    "sha256": "5b5752274c5081f96c6a7d7f4ac3675bcc3e7943e931b1672460d8d80622683f",
     "minSdk": 26,
     "targetSdk": 35,
     "compileSdk": 35,
