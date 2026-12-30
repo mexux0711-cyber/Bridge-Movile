@@ -1,6 +1,6 @@
 # Superior Bridge for Android · 2.7.54-beta17
 
-**Review build** · Universal APK · Android 8 or later · versionCode 18 · IMe and Hirxs
+**Pre-release** · Universal APK · Android 8 or later · versionCode 18 · IMe and Hirxs
 
 `SuperiorBridge-2.7.54-beta17.apk` · 16,734,232 bytes
 
@@ -16,8 +16,8 @@ Use the block workshop to draw or import a texture, rotate a preview and inspect
 - Review source and compiled blocks before deployment. Automatic synchronization pauses on blocking findings. Check the Content Log after testing in a separate world.
 - Transfer a complete project to Windows Beta 1 r7 with a `.brproject` backup. Keep a separate copy before migration.
 
-Install over a compatible official build. The Android identifier and signing certificate are unchanged. A current WebView is required to edit. The preview approximates geometry, textures and light. In a separate Minecraft for Windows 26.71 world, both repaired test blocks appeared in the creative inventory and passed command and placement checks using test textures. The original add-on, physical ARM devices and Android gameplay still require hands-on testing.
+Install over a compatible official build. The Android identifier and signing certificate are unchanged. A current WebView is required to edit. The preview approximates geometry, textures and light. In a separate Minecraft for Windows 26.71 world, both repaired test blocks appeared in the creative inventory and passed command and placement checks using test textures. A third block drawn in the workshop, Luna Prism, retained its texture and displayed its name in the game. The original add-on, physical ARM devices and Android gameplay still require hands-on testing.
 
-The [installation matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/blocks-beta17/installation/BETA17-MATRIX.md) completed 144 historical updates across 16 emulator images. Ten opened the editor and six showed recovery with an outdated or missing WebView. The simulated Android 15 16 KB image required three retries. A separate API 37 test preserved the example project and Spanish through the update and reinstall, then saved a new block.
+The [installation matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17/installation/BETA17-MATRIX.md) completed 144 historical updates across 16 emulator images. Ten opened the editor and six showed recovery with an outdated or missing WebView. The simulated Android 15 16 KB image required three retries. A separate API 37 test preserved the example project and Spanish through the update and reinstall, then saved a new block.
 
-[Block guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/blocks-beta17/quality/BLOCKS.md) · [Results and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/blocks-beta17/quality/BLOCK-RESULTS.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
+[Block guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17/quality/BLOCKS.md) · [Results and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17/quality/BLOCK-RESULTS.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
