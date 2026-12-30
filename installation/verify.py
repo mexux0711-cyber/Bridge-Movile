@@ -69,13 +69,15 @@ def inspect_archive(z, current):
         expected.update(DESIGNER)
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
-        for path in DESIGNER:
+        blocks = tuple('assets/'+name+'.js' for name in (
+            'block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules'))
+        for path in DESIGNER + blocks:
             source = (ROOT/'app'/path).read_bytes()
             payload = z.read(path)
             if path.endswith(('.js', '.css')):
                 source = source.replace(b'\r\n', b'\n')
                 payload = payload.replace(b'\r\n', b'\n')
-            check(source == payload, 'Stale UI Designer asset '+path)
+            check(source == payload, ('Stale UI Designer asset ' if path in DESIGNER else 'Stale block asset ')+path)
         lang = json.loads(z.read('assets/assets/toolbar.json'))
         check(lang['languages'] and lang['strings']['en'], 'Missing localization')
         label = 'Superior Bridge · beta '+metadata()[1].split('-beta')[1]
