@@ -1,5 +1,6 @@
 """Retain a real synthetic project across an update and a second installation."""
 import json
+import re
 import time
 from emulator import (OUT, HERE, CODE, PACKAGE, install, launch, record, require, shell, adb, guard, cfg)
 from retention import select_span, set_language, verify_language
@@ -21,6 +22,26 @@ def check_project(label):
     shell('am', 'force-stop', PACKAGE)
 
 
+def check_block_creation():
+    # The production WebView must open the block preview in the retained
+    # project. Reuse the guarded UI Automator driver on this disposable AVD.
+    from designer_test import step
+    require(launch('blocks-home'), 'Editor failed to restart')
+    verify_language(shell, OUT)
+    step('blocks-picker', r'^Bloque\b', click=True, scrollable=True)
+    step('blocks-preview', r'^Cara$|^Todas las caras$|^Ajustes de vista')
+    step('blocks-name', '', role=r'EditText$', click=True, scrollable=True)
+    shell('input', 'text', 'LunaTest')
+    time.sleep(1)
+    if re.search(r'(?:mInputShown|mIsInputViewShown)=true\b',
+                 shell('dumpsys', 'input_method', check=False)):
+        shell('input', 'keyevent', 'KEYCODE_BACK')
+    step('blocks-review', '^Revisar cambios$', click=True)
+    step('blocks-changes', '^Añadir al proyecto$', click=True)
+    step('blocks-saved', r'(/give @s .*lunatest|^Copiar comando$)')
+    record('block-created', case='reinstall', name='LunaTest')
+
+
 def run():
     guard()
     previous = max(row['code'] for row in json.loads((HERE/'public.json').read_text()))
@@ -38,6 +59,7 @@ def run():
         require(launch(label+'-home'), 'Editor failed to start')
         verify_language(shell, OUT)
         check_project(label)
+    check_block_creation()
     record('complete', sha256=cfg['sha256'])
 
 
