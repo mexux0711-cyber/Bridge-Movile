@@ -6,6 +6,14 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 19 · versionCode 23 · Behavior review
+
+Build **Vigía** with **Create → Entity → Behavior**. A native guardian uses built-in Bedrock goals. The optional Script API variant alerts once, pursues a visible zombie and returns to its post. Follow a decision in **Test**, edit the winning rule in **Nodes** and save the complete project to keep editing on the other device.
+
+[First guardian](v3/VIGIA.md) · [Editable examples](examples/VIGIA.md) · [Behavior reference](v3/AI-MODEL.md) · [Review notes](installation/RELEASE.md)
+
+This is a review branch. Public downloads below refer to the previously published builds.
+
 ## Android Beta 18.2 · Library and measurements
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.2) · [Windows x64 r11](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)

@@ -16,7 +16,7 @@ These are conservative editor targets. They do not establish when each component
 | Guardian | A [nearest attackable target](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitygoals/minecraftbehavior_nearest_attackable_target?view=minecraft-bedrock-stable) goal with a family filter and vision requirement, melee combat, [home](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitycomponents/minecraftcomponent_home?view=minecraft-bedrock-stable) and a [return goal](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitygoals/minecraftbehavior_move_towards_home_restriction?view=minecraft-bedrock-stable). For explicit alarms, a post-relative pursuit boundary and lost-target decisions, select Script. |
 | Companion | Use a bone to tame it. The tamed group enables following and defending the owner. |
 | Flee | Avoid the selected family within the configured radius. |
-| NPC | Interact to hear a greeting. |
+| NPC | Interact to hear a greeting. The native interaction has a two-second cooldown. |
 | Merchant | Open the trading screen. Offer one emerald to receive one bread. |
 | Boss | Target players. The low-health phase boosts melee approach speed at half health. |
 | Vehicle | Mount to activate ground control and dismount to remove it. |
@@ -63,7 +63,7 @@ The first command builds seven native entities and a scripted guardian using [th
 
 The server test places a wall between the guard and a slowed zombie eight blocks away, removes the wall, observes combat, removes the target and measures return to the post. A separate zombie tests native combat. The observer reads movement and damage and logs tick numbers. It cannot certify client textures, sound playback, the trading screen, rider controls or a player's interactions. The optional profile compares total process CPU time and wall time over 160 ticks with 0, 10 and 50 scripted guards scanning on a flat platform. Other native fixtures and server tasks stay active. The numbers include server overhead and should not be extrapolated to a phone.
 
-### Beta 19 observations on Windows
+### Development trials on Windows before the final adapter revision
 
 On 2026-12-30, BDS 1.26.71.1 exposed two invalid native interaction definitions. The vehicle needed event identifiers as strings. The NPC now uses the existing synchronized interaction generator. After these fixes, all seven native fixtures and the scripted guard appeared in the observer log with no server content error. The native guardian damaged a zombie on ticks 603, 623, 643 and 677. The scripted guardian hit on ticks 392, 412 and 448, traveled up to 9.932 blocks from its post and returned within 1.845 blocks.
 
@@ -76,3 +76,17 @@ The unmodified UI export of Vigía (SHA-256 `06ef0652cc9484abcba0031c1ad550e5ac7
 | 50 | 160 | 7.987 | 2.156 | 20.03 |
 
 Each row is one short observation in the same world. CPU time increased with actor count. Tick rate includes scheduling and console delivery jitter, so repeat the measurements before drawing capacity conclusions. For a new run, preserve console output alongside the generated world's `evidence.log`.
+
+### Planner trial after the owner-damage and native cooldown changes
+
+On the first retry, BDS rejected the platform fill because some chunks were still loading after a fixed delay. That test failed at setup. The observer now checks readiness across all 16 chunks before requesting the platform. The following results are from a fresh world after that change.
+
+The eight generated fixtures spawned without server errors. The scripted guard stayed at its post behind the wall, hit on ticks 408, 428 and 448 after the wall was removed, and returned from a maximum of 12.058 blocks to 1.505 blocks from the post. The native guardian hit on ticks 613, 633 and 653. At tick 277 the native boss dropped from 60 to 28 health. The observer saw exactly one [data-driven entity event](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/datadrivenentitytriggerafterevent?view=minecraft-bedrock-stable) for `sb_ai:phase` with `sb_ai:enraged` in the added groups. The actual change in pursuit speed and the owner-damage response still need players.
+
+| Idle scripted guards | Ticks observed | Elapsed seconds | BDS CPU seconds | Ticks per second |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 160 | 8.000 | 0.297 | 20.00 |
+| 10 | 160 | 8.006 | 0.531 | 19.99 |
+| 50 | 160 | 7.990 | 0.922 | 20.03 |
+
+The development and revised trials used separate worlds under different host loads. Their timing differences do not establish a speedup.

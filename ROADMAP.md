@@ -1,5 +1,12 @@
 # Superior Bridge roadmap
 
+## Android Beta 19 · versionCode 23 · Behavior review
+
+- [x] Share one behavior graph between guided controls, nodes, preview and reviewed Bedrock output.
+- [x] Provide [Vigía](v3/VIGIA.md), Library transfer, graph validation, simulation scenarios and an isolated dedicated-server test.
+- [ ] Expand field tests on physical devices, multiplayer sessions, pathfinding obstacles and client effects.
+- [ ] Check the release candidate and wait for maintainer approval before distribution. Animation authoring remains outside this release.
+
 ## Android Beta 18.2 · Library and measurements released
 
 - [x] Portable library, dependency review, rollback, version history and a reviewed offline Brisa example.

@@ -121,7 +121,7 @@ def stage(path, assets, demo=None, digest=None):
     folder.mkdir()
     (folder / 'main.js').write_text("""
 import {world,system} from '@minecraft/server';
-let profiling=false;
+let profiling=false,prepared=false;
 system.afterEvents.scriptEventReceive.subscribe(event=>{
  if(event.id==='sb19:profile')profiling=true;
 });
@@ -133,7 +133,17 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(e=>{
   console.warn('SBPHASE '+JSON.stringify([system.currentTick,e.entity.typeId,e.getModifiers().flatMap(m=>m.addedComponentGroups)]));
 });
 system.runInterval(()=>{
- const list=world.getDimension('overworld').getEntities({location:{x:0,y:141,z:0},maxDistance:28});
+ const dim=world.getDimension('overworld');
+ if(!prepared){
+  // Observe each chunk intersecting the platform before asking BDS to fill it.
+  try{
+   for(let x=-24;x<=24;x+=16)for(let z=-24;z<=24;z+=16)
+    if(!dim.getBlock({x,y:140,z}))return;
+  }catch{return}
+  prepared=true;
+  console.warn('SBREADY');
+ }
+ const list=dim.getEntities({location:{x:0,y:141,z:0},maxDistance:28});
  if(profiling){
   console.warn('SBTICK '+JSON.stringify([system.currentTick,list.filter(e=>e.typeId==='SENTRY_ID').length]));
   return;
@@ -238,8 +248,18 @@ def run(qa, ids, profile=False):
         send('gamerule domobspawning false')
         send('time set midnight')
         send('gamerule dodaylightcycle false')
-        send('tickingarea add circle 0 140 0 2 sb19 true', 7)
+        send('tickingarea add -32 140 -32 31 140 31 sb19 true')
+        for _ in range(120):
+            if any('SBREADY' in line for line in lines):
+                break
+            if proc.poll() is not None or any(' ERROR]' in line for line in lines):
+                raise RuntimeError('Could not load test platform')
+            time.sleep(.5)
+        else:
+            raise TimeoutError('Chunk preload')
         send('fill -24 140 -24 24 140 24 stone', 2)
+        if any(' ERROR]' in line for line in lines):
+            raise RuntimeError('Failed to build test platform')
         for i, (key, entity) in enumerate(ids.items()):
             if key != 'script':
                 send(f'summon {entity} {-18+i*5} 141 -17')
