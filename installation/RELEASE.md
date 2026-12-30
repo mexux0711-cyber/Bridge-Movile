@@ -18,8 +18,8 @@ Open **Create → UI Designer**. Choose a HUD for the Resource Pack or start fro
 
 ## Compatibility
 
-This build is under review. Startup on the Android 15 simulated 16 KB emulator with WebView 124 needs particular attention. See the [review evidence](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/ui-designer-beta16/quality/UI-RESULTS.md) before using this build.
+The [review matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA16-MATRIX.md) covered 16 emulator images. Ten opened the editor. Six with missing or old WebView providers opened recovery. Earlier builds had intermittent startup failures on an Android 15 emulator with simulated 16 KB pages and WebView 124. [Test results and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/quality/UI-RESULTS.md) include the investigation and the remaining physical-device checks.
 
 Install over a compatible official build. The Android identifier and certificate are unchanged. A current WebView is required for editing. A visual preview cannot verify the native Minecraft client, the order of installed packs or a world's permissions. Test in a separate world. Existing recovery tools, Project Diagnostics and Live Sync remain available.
 
-[Beginner guide and limits](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/ui-designer-beta16/quality/UI-DESIGNER.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
+[Beginner guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/quality/UI-DESIGNER.md) · [Five editable projects, add-ons and templates](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Screenshots](https://github.com/mexux0711-cyber/Bridge-Movile/tree/main/evidence/ui16) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
