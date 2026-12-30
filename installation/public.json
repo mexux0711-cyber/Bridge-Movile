@@ -82,5 +82,12 @@
     "url": "https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk",
     "sha256": "47776d602b4e126728d2557a76c1879ad86ff09f3000c4e437e5c802fb20d679",
     "size": 16845653
+  },
+  {
+    "beta": "18.1",
+    "code": 21,
+    "url": "https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk",
+    "sha256": "ca3b9257f3e2f6d8bb22f00338e137ecdee824c4ac89cf920da8ffea9065bace",
+    "size": 16878421
   }
 ]

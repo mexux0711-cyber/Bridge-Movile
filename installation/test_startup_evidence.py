@@ -16,6 +16,21 @@ class StartupEvidence(TestCase):
             with self.assertRaisesRegex(RuntimeError, 'from-16'):
                 em.require_uninterrupted()
 
+    def test_native_memory_warning_requires_an_actual_recovery_panel(self):
+        xml = ('<hierarchy><node package="'+em.PACKAGE+'" text="Recovery" '
+               'clickable="true" enabled="true" bounds="[0,100][240,200]"/></hierarchy>')
+        screen = 'Superior Bridge · Recovery'
+        with tempfile.TemporaryDirectory() as temp, patch.object(em, 'OUT', Path(temp)), \
+                patch.object(em.time, 'sleep'), patch.object(em, 'adb', return_value=b'image'):
+            with patch.object(em, 'shell', side_effect=['MemTotal: 1900000 kB', '', '', screen]) as shell:
+                self.assertEqual(em.memory_recovery('low', xml), screen)
+                shell.assert_any_call('input','tap','120','150')
+            with patch.object(em, 'shell', side_effect=['MemTotal: 1900000 kB', '', '', xml]):
+                with self.assertRaisesRegex(RuntimeError, 'Native recovery'):
+                    em.memory_recovery('no-panel', xml)
+            with self.assertRaisesRegex(RuntimeError, 'Editor appeared'):
+                em.memory_recovery('loaded', xml+'android.webkit.WebView')
+
     def test_exit_reports_survive_retries(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(em, 'OUT', Path(temp)), \
                 patch.object(em, 'shell', side_effect=['native failure', 'second failure']), \

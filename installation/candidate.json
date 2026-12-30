@@ -1,9 +1,9 @@
 {
-  "code": 21,
-  "asset": 970082717,
-  "sha256": "ca3b9257f3e2f6d8bb22f00338e137ecdee824c4ac89cf920da8ffea9065bace",
-  "size": 16878421,
-  "observation": "Check provider grants, cancellation, mixed imports and updates from all official APKs through Beta 18.",
+  "code": 22,
+  "asset": 970417797,
+  "sha256": "ad790e68512ab7a58e6cb0fa5a58c630b7785a86033ae394e4357755e5274383",
+  "size": 16948749,
+  "observation": "Check upgrades through 18.1, saved projects, import grants, and the physical memory policy. See the separate 2 GB recovery job.",
   "images": [
     "37.0;default;x86_64",
     "36;default;x86_64",

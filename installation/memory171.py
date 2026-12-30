@@ -81,6 +81,7 @@ def exercise():
 
 
 def run():
+    require(int(os.environ['AVD_RAM_MIB']) >= 3072, 'Use ram182.py for the 2 GB recovery test')
     variant = os.environ['VARIANT']
     previous = max(json.loads((HERE/'public.json').read_text()), key=lambda row: row['code'])
     require(variant in ('prior', 'candidate') and previous['code'] < cfg['code'], 'Bad comparison')

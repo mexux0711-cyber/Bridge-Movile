@@ -1,4 +1,4 @@
-name: Android 16 memory comparison
+name: Android memory and project recovery
 on:
   push:
     paths: ['installation/candidate.json']
@@ -6,7 +6,7 @@ on:
 
 jobs:
   memory:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/import-beta18.1'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/library-beta18.2'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
@@ -14,9 +14,10 @@ jobs:
       matrix:
         variant: [prior, candidate]
         boot: [settled, early]
-        ram: [2048, 4096]
+        ram: [3072, 4096, 6144]
         exclude:
           - {ram: 4096, boot: early}
+          - {ram: 6144, boot: early}
     # GitHub's draft release download endpoint requires write permission.
     permissions:
       contents: write
@@ -40,6 +41,37 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: memory-${{ matrix.variant }}-${{ matrix.ram }}-${{ matrix.boot }}
+          path: build/evidence/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 10
+
+  recovery:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/library-beta18.2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      IMAGE: 33;default;x86_64
+      AVD_RAM_MIB: 2048
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify prior and candidate APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - run: python3 installation/test_ram182.py --candidate "build/incoming/$(jq -r .code installation/candidate.json).apk"
+      - run: python3 installation/test_startup_evidence.py
+      - run: bash installation/boot.sh
+      - run: python3 -u installation/ram182.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: recovery-2048
           path: build/evidence/
           if-no-files-found: error
           overwrite: true

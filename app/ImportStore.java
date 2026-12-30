@@ -173,7 +173,8 @@ final class ImportStore {
    }
    if(name==null||name.isEmpty())name=uri.getLastPathSegment();
    validateName(names,name,types);
-   require(expected<=LIMIT-total,"large");
+   long available=Math.min(LIMIT-total,fileLimit(name));
+   require(expected<=available,"large");
    File copy=new File(dir,UUID.randomUUID().toString());
    copies.add(copy);
    try(AssetFileDescriptor fd=resolver.openAssetFileDescriptor(uri,"r",stop)){
@@ -181,7 +182,7 @@ final class ImportStore {
     current=fd;
     long length=fd.getLength();
     if(expected<=0)expected=length>0?length:-1;
-    require(expected<=LIMIT-total&&length<=LIMIT-total,"large");
+    require(expected<=available&&length<=available,"large");
     require(expected<=0||length<=0||length==expected,"interrupted");
     require(dir.getUsableSpace()>=RESERVE+Math.max(0,expected),"space");
     require(!cancelled,"cancelled");
@@ -189,7 +190,7 @@ final class ImportStore {
     final int position=index;
     final long declared=expected;
     try(InputStream in=fd.createInputStream();FileOutputStream out=new FileOutputStream(copy)){
-     total+=transfer(in,out,dir,LIMIT-total,declared,()->cancelled,
+     total+=transfer(in,out,dir,available,declared,()->cancelled,
       bytes->progress(position,sources.size(),bytes,declared));
      if(fd.getParcelFileDescriptor().canDetectErrors())fd.getParcelFileDescriptor().checkError();
     }
@@ -253,11 +254,25 @@ final class ImportStore {
   throw new PackFiles.Failure("incompatible");
  }
 
+ static long fileLimit(String name){
+  String lower=name.toLowerCase(Locale.ROOT);
+  // The library holds up to 480 MiB of records plus the index and frame.
+  if(lower.endsWith(".brlibrary"))return 483L<<20;
+  if(lower.endsWith(".brresource.json"))return 34L<<20;
+  return LIMIT;
+ }
  static void validateContent(File file,String name,boolean filtered)throws IOException{
   String ext=name.substring(name.lastIndexOf('.')+1).toLowerCase(Locale.ROOT);
   long length=file.length();
+  require(length<=fileLimit(name),"large");
   try(DataInputStream in=new DataInputStream(new BufferedInputStream(new FileInputStream(file)))){
    switch(ext){
+    case "brlibrary":
+     // Check the binary frame here. The library reader verifies its records.
+     byte[] magic="superior-library-backup/1\n".getBytes(StandardCharsets.US_ASCII);
+     require(length>magic.length,"damaged");
+     for(byte b:magic)require(in.readByte()==b,"damaged");
+     break;
     case "png":
      verifyPng(in,length);
      break;

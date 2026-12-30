@@ -6,6 +6,14 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 18.2 · Library and measurements · Review candidate
+
+Save a complete creation once, reuse it in another namespace and measure the copy in Entity Designer. Brisa is included offline. The public download links below still refer to the previous release until review is complete.
+
+Android 8 or later, **3 GB physical RAM minimum, 4 GB recommended**. Virtual memory and swap do not count. Beta 18.1 was the last release targeting 2 GB. On a low-memory device, choose project recovery before loading the editor and export your saved projects. Verify backups on a supported device before changing or removing the installation. [Memory and recovery](installation/RAM182.md)
+
+[Library and Brisa](v3/LIBRARY.md) · [Measurements](v3/MEASURE.md) · [Candidate notes](installation/RELEASE.md)
+
 ## Android Beta 18.1 · File selection and reliable imports
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.1/SuperiorBridge-2.7.54-beta18.1.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.1) · [Windows x64 r10](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)

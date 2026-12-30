@@ -7,6 +7,7 @@ import subprocess
 import shutil
 import time
 import retention
+from xml.etree import ElementTree as ET
 
 PACKAGE = 'app.ime.bridgemobile'
 HERE = Path(__file__).resolve().parent
@@ -81,6 +82,39 @@ def require_uninterrupted():
     require(not failures, 'Startup exited before readiness in '+', '.join(failures))
 
 
+def memory_recovery(name, ui):
+    """Check the real native panel on a guest that unexpectedly reports <=2 GB."""
+    require('Superior Bridge ✓' not in ui and 'android.webkit.WebView' not in ui,
+            'Editor appeared before the memory warning')
+    (OUT/(name+'-memory.xml')).write_text(ui)
+    (OUT/(name+'-memory.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+    record('memory-warning', case=name, kernel=shell('cat','/proc/meminfo').splitlines()[0])
+    for attempt in range(4):
+        doc = ET.fromstring(ui)
+        button = next((n for n in doc.iter('node')
+                       if n.get('package') == PACKAGE and n.get('text') in ('Recovery','Recuperación')
+                       and n.get('clickable') == 'true' and n.get('enabled') == 'true'), None)
+        if button is not None:
+            x0,y0,x1,y1 = map(int,re.findall(r'-?\d+',button.get('bounds','')))
+            require(x1>x0 and y1>y0,'Recovery action has no bounds')
+            shell('input','tap',str((x0+x1)//2),str((y0+y1)//2))
+            time.sleep(1)
+            shell('uiautomator','dump','/sdcard/qa.xml')
+            result = shell('cat','/sdcard/qa.xml')
+            require('Superior Bridge · Recovery' in result and 'Superior Bridge ✓' not in result
+                    and 'android.webkit.WebView' not in result, 'Native recovery did not open')
+            return result
+        scroll = next((n for n in doc.iter('node')
+                       if n.get('package')==PACKAGE and n.get('scrollable')=='true'),None)
+        require(scroll is not None, 'No recovery action in memory warning')
+        x0,y0,x1,y1 = map(int,re.findall(r'-?\d+',scroll.get('bounds','')))
+        x = str((x0+x1)//2)
+        shell('input','swipe',x,str(y0+3*(y1-y0)//4),x,str(y0+(y1-y0)//4),'450')
+        shell('uiautomator','dump','/sdcard/qa.xml')
+        ui = shell('cat','/sdcard/qa.xml')
+    raise RuntimeError('Recovery control unavailable')
+
+
 def launch(name, restart=0):
     shell('rm', '-f', '/sdcard/qa.xml', check=False)
     result = shell('am', 'start', '-W', '-n', PACKAGE+'/.Main')
@@ -121,9 +155,12 @@ def launch(name, restart=0):
             if restart < 2:
                 return launch(name, restart+1)
             break
-        if 'Superior Bridge ✓' in ui or 'Superior Bridge · Recovery' in ui:
+        if 'Superior Bridge ✓' in ui or 'Superior Bridge · Recovery' in ui or 'Superior Bridge · Memory' in ui:
             break
         time.sleep(3)
+    warned = 'Superior Bridge · Memory' in ui
+    if warned:
+        ui = memory_recovery(name,ui)
     (OUT/(name+'.xml')).write_text(ui)
     (OUT/(name+'.png')).write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
     resumed = [s.strip() for s in shell('dumpsys', 'activity', 'activities').splitlines()
@@ -133,6 +170,8 @@ def launch(name, restart=0):
     ready = 'Superior Bridge ✓' in ui
     recovery = 'Superior Bridge · Recovery' in ui
     failures = re.findall(r'(?:INTERRUPTED_STARTS|PREVIOUS_NATIVE_CRASH|STARTUP_TIMEOUT|WEBVIEW_[A-Z_]+|EDITOR_[A-Z_]+|RENDERER_[A-Z_]+)', ui)
+    if warned:
+        failures.append('MEMORY_WARNING')
     record('launch', case=name, editor=ready, recovery=recovery, webview='android.webkit.WebView' in ui,
            issues=sorted(set(failures)))
     require(ready or recovery, 'Neither editor nor recovery available')

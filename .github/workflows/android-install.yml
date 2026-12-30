@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   prepare:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/import-beta18.1' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/library-beta18.2' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     outputs:
       images: ${{ steps.grid.outputs.images }}

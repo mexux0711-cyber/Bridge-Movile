@@ -1,5 +1,12 @@
 # Superior Bridge roadmap
 
+## Android Beta 18.2 · Library and measurements · Review candidate
+
+- [x] Portable library, dependency review, rollback, version history and a reviewed offline Brisa example.
+- [x] Adaptive collision dimensions, a target height, common-scale comparisons and clearance checks.
+- [x] Physical memory policy and project extraction without the full editor.
+- [ ] Validate collision behavior in Bedrock and complete hardware checks before claiming device-specific results.
+
 ## Android Beta 18.1 · File selection and import reliability released
 
 - [x] Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**.

@@ -99,6 +99,17 @@ public final class ImportPolicyTest {
   for(String bad:new String[]{"brisa.png","brisa.jpg","brisa.tga","a.brproject","a.mcpack","a.ogg","a.wav","a.geo.json"})
    expect("damaged",()->ImportStore.validateContent(data,bad,true));
   ImportStore.validateContent(data,"edit.json",false);
+  expect("damaged",()->ImportStore.validateContent(data,"test.brlibrary",true));
+  expect("damaged",()->ImportStore.validateContent(data,"test.brresource.json",true));
+  Files.write(data.toPath(),"superior-library-backup/1\n{}".getBytes(StandardCharsets.UTF_8));
+  ImportStore.validateContent(data,"test.BRLIBRARY",true);
+  Files.write(data.toPath(),"{}".getBytes(StandardCharsets.UTF_8));
+  ImportStore.validateContent(data,"test.brresource.json",true);
+  require(ImportStore.fileLimit("hello.brresource.json")==34L<<20);
+  require(ImportStore.fileLimit("hello.brlibrary")==483L<<20);
+  require(ImportStore.fileLimit("hello.json")==512L<<20);
+  require(!new ImportTypes(new String[]{".brlibrary"}).filtered());
+  require(new ImportTypes(new String[]{".brresource.json"}).filtered());
   Files.write(data.toPath(),"\ufeff  // resource\n {\"x\":1,}".getBytes(StandardCharsets.UTF_8));
   ImportStore.validateContent(data,"brisa.jsonc",true);
   Files.write(data.toPath(),new byte[]{(byte)0xc3,0x28});

@@ -166,7 +166,10 @@ public class Main extends Activity {
  private int mode,nextMode,generation;
  private boolean foreground,ready,finished,low,started,accelerated,hidden,pressure;
  private String failure="";
- private long totalRam;
+ private long totalRam,advertised;
+ private MemoryPolicy capacity;
+ private boolean acknowledged;
+ private ProjectRescue rescue;
  private void start(Bundle state){
   startup=getSharedPreferences("bridge.startup",MODE_PRIVATE);
   ActivityManager am=getSystemService(ActivityManager.class);
@@ -174,9 +177,14 @@ public class Main extends Activity {
   am.getMemoryInfo(memory);
   totalRam=memory.totalMem;
   pressure=memory.lowMemory;
-  low=startup.getBoolean("reduced",pressure||Recovery.modest(am.isLowRamDevice(),totalRam));
+  if(Build.VERSION.SDK_INT>=34)advertised=memory.advertisedMem;
+  capacity=MemoryPolicy.classify(advertised,totalRam);
+  low=capacity!=MemoryPolicy.SUPPORTED||startup.getBoolean("reduced",pressure||Recovery.modest(am.isLowRamDevice(),totalRam));
   mode=state==null?Recovery.NORMAL:state.getInt("nextBoot",Recovery.NORMAL);
   nextMode=mode;
+  acknowledged=state!=null&&state.getBoolean("memoryAcknowledged");
+  if(capacity==MemoryPolicy.WARNING&&!acknowledged){memoryNotice();return;}
+  if(capacity==MemoryPolicy.UNCERTAIN)note(uncertainRam());
   int attempts=startup.getInt("attempts",0);
   // A fatal native provider failure cannot be caught by a Java exception
   // handler. On the next user launch keep WebView out of the recovery UI.
@@ -194,6 +202,71 @@ public class Main extends Activity {
   markStart();
   try{startEditor(state);}
   catch(RuntimeException|LinkageError error){lost("WEBVIEW_INIT "+error.getClass().getSimpleName());}
+ }
+ private String ramRequirements(){
+  return tr("El editor requiere 3 GB de RAM física. Se recomiendan 4 GB.");
+ }
+ private String uncertainRam(){
+  return tr("No pudimos confirmar la RAM física. Usaremos ajustes de bajo consumo.");
+ }
+ private void memoryNotice(){
+  root.removeAllViews();
+  ScrollView scroll=new ScrollView(this);
+  scroll.setBackgroundColor(background(dark));
+  LinearLayout box=new LinearLayout(this);
+  box.setOrientation(LinearLayout.VERTICAL);
+  int pad=dp(this,12);box.setPadding(pad,pad,pad,pad);
+  scroll.addView(box,new FrameLayout.LayoutParams(-1,-2));
+  root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
+  paint(this,root,dark);
+  TextView title=line(box,"Superior Bridge",21);
+  title.setContentDescription("Superior Bridge · Memory");
+  title.setTextColor(active(dark));title.setTypeface(Typeface.DEFAULT_BOLD);
+  line(box,ramRequirements(),17);
+  line(box,tr("La beta 18.1 fue la última compatible con 2 GB. El editor podría cerrarse por falta de memoria. Guarda una copia de tus proyectos antes de continuar."),16);
+  if(advertised==0||MemoryPolicy.conflicting(advertised,totalRam))line(box,uncertainRam(),15);
+  option(box,tr("Guardar copia sin abrir el editor"),this::lightBackup);
+  option(box,tr("Iniciar en modo seguro"),()->{acknowledged=true;reboot(Recovery.SAFE);});
+  option(box,tr("Recuperación"),()->showRecovery(""));
+  option(box,tr("Cerrar"),this::finish);
+ }
+ private void closeBackup(){
+  if(rescue==null)return;
+  ProjectRescue old=rescue;
+  rescue=null;
+  old.close();
+ }
+ private void backFromBackup(){
+  closeBackup();
+  if(capacity==MemoryPolicy.WARNING)memoryNotice();else showRecovery("");
+ }
+ private void lightBackup(){
+  if(rescue!=null||web!=null||export.active()){occupied();return;}
+  try{
+   root.removeAllViews();
+   ScrollView scroll=new ScrollView(this);
+   scroll.setBackgroundColor(background(dark));
+   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
+   scroll.addView(box,new FrameLayout.LayoutParams(-1,-2));
+   root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+   line(box,tr("Guardar copia .brproject"),20).setContentDescription("Superior Bridge · Backup");
+   option(box,tr("Cerrar"),this::backFromBackup);
+   TextView status=line(box,tr("Preparando una copia de los archivos guardados…"),16);
+   rescue=new ProjectRescue(this,(names)->{
+    status.setText(names.length==0?tr("No se encontraron proyectos accesibles."):tr("Guardar copia .brproject"));
+    for(int i=0;i<names.length;i++){
+     final int index=i;
+     option(box,names[i],()->{
+      if(rescue==null||!rescue.backup(index)){occupied();return;}
+      status.setText(tr("Preparando una copia de los archivos guardados…"));
+     });
+    }
+   },()->status.setText(tr("No se pudo leer la copia. Los originales siguen intactos. Prueba el modo seguro.")),
+   ()->status.setText(tr("Guardar copia .brproject")));
+   rescue.start();
+  }catch(RuntimeException|LinkageError error){
+   closeBackup();showRecovery("BACKUP_INIT");
+  }
  }
  private String lastStartupFailure(ActivityManager am){
   try{
@@ -218,6 +291,7 @@ public class Main extends Activity {
  }
  @Override protected void onSaveInstanceState(Bundle state){
   state.putInt("nextBoot",nextMode);
+  if(acknowledged)state.putBoolean("memoryAcknowledged",true);
   super.onSaveInstanceState(state);
  }
  @Override protected void onResume(){
@@ -398,7 +472,7 @@ public class Main extends Activity {
   try{version=getPackageManager().getPackageInfo(getPackageName(),0).versionName;}
   catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
   return "Superior Bridge "+version+"\nAndroid API "+Build.VERSION.SDK_INT+"\nWebView "+provider+
-   "\nRAM "+(totalRam>>20)+" MiB · heap "+(Runtime.getRuntime().maxMemory()>>20)+" MiB"+
+   "\nRAM "+(totalRam>>20)+" MiB · advertised "+(advertised>>20)+" MiB · "+capacity+" · heap "+(Runtime.getRuntime().maxMemory()>>20)+" MiB"+
    "\nHW "+accelerated+" · reduced "+low+" · safe "+(mode!=Recovery.NORMAL)+" · pressure "+pressure+
    "\n"+(failure.isEmpty()?(ready?"READY":"STARTING"):failure);
  }
@@ -452,11 +526,13 @@ public class Main extends Activity {
    failure.startsWith("RENDERER")||failure.equals("PREVIOUS_LOW_MEMORY")?tr("Android cerró el editor o el proceso falló. Los cambios sin guardar pueden haberse perdido."):
    failure.equals("STARTUP_TIMEOUT")?tr("El inicio tarda más de lo normal. Puedes cerrar este panel y seguir esperando."):
    tr("No se pudo iniciar el editor. Comprueba si hay actualizaciones de WebView en tu dispositivo."),16);
+  line(box,ramRequirements(),15);
   TextView status=line(box,diagnostics(),14);
   status.setTextIsSelectable(true);
   option(box,tr("Comprobar WebView"),()->status.setText(diagnostics()));
   option(box,tr("Exportar diagnóstico"),this::saveReport);
   CheckBox reduced=new CheckBox(this);reduced.setText(tr("Reducir efectos y liberar la caché inactiva al salir"));
+  reduced.setEnabled(capacity==MemoryPolicy.SUPPORTED);
   reduced.setTextColor(label(dark));reduced.setChecked(low);reduced.setMinHeight(dp(this,48));
   reduced.setOnCheckedChangeListener((b,value)->{
    low=value;startup.edit().putBoolean("reduced",low).apply();effects();status.setText(diagnostics());
@@ -464,9 +540,11 @@ public class Main extends Activity {
   box.addView(reduced);
   option(box,tr("Reintentar inicio"),()->reboot(Recovery.NORMAL));
   line(box,tr("El modo seguro omite la reapertura del proyecto y las pestañas. Recuperar crea una copia de los archivos guardados si WebView funciona."),15);
-  option(box,tr("Iniciar en modo seguro"),()->reboot(Recovery.SAFE));
+  option(box,tr("Iniciar en modo seguro"),()->{acknowledged=true;reboot(Recovery.SAFE);});
+  if(web==null)option(box,tr("Guardar copia sin abrir el editor"),this::lightBackup);
   option(box,tr("Recuperar proyectos"),()->{
    if(ready){if(panel!=null)panel.dismiss();chooseProject();}
+   else if(capacity==MemoryPolicy.WARNING)lightBackup();
    else reboot(Recovery.BACKUP);
   });
   option(box,tr("Restablecer solo los intentos de inicio"),()->{
@@ -492,8 +570,8 @@ public class Main extends Activity {
  }
  private void startEditor(Bundle state){
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 18.1"))
-   .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 18.2"))
+   .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")+"\n\n"+ramRequirements())
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   create=action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
   create.setActivated(true);
@@ -620,11 +698,13 @@ public class Main extends Activity {
  }
  void external(Uri u){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){note(tr("No se pudo abrir el enlace"));}}
  public void onBackPressed(){
+  if(rescue!=null){backFromBackup();return;}
   if(web==null){finish();return;}
   if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
   else web.evaluateJavascript("window.closeWorkshop?.() === true",handled->{if(!"true".equals(handled) && !isFinishing()) moveTaskToBack(true);});
  }
  protected void onDestroy(){
+  closeBackup();
   if(panel!=null)panel.dismiss();
   disposeEditor();
   super.onDestroy();
@@ -677,7 +757,8 @@ public class Main extends Activity {
    final long token=receipt;
    reset();
    if(token!=0)runOnUiThread(()->{
-    if(web!=null&&!isDestroyed())web.evaluateJavascript("window.bridgeExportResult?.("+token+","+status+")",null);
+    if(rescue!=null)rescue.complete(status);
+    else if(web!=null&&!isDestroyed())web.evaluateJavascript("window.bridgeExportResult?.("+token+","+status+")",null);
    });
   }
   @JavascriptInterface public synchronized boolean begin(String title,long size){

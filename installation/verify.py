@@ -27,7 +27,7 @@ DESIGNER = tuple('assets/ui-'+name+'.js' for name in (
 )) + ('assets/ui-canvas.css', 'assets/ui-studio.css', 'assets/img/sb_pixel.png', 'assets/img/sb_gem.png')
 
 
-ENTITY = tuple('assets/'+m+'.js' for m in ['entity-designer','entity-strings','entity-rules','entity-resources','entity-view','entity-project','entity-paint','entity-editor','entity-panels']) + ('assets/entity-editor.css','assets/entity-view.css')
+ENTITY = tuple('assets/'+m+'.js' for m in ['entity-designer','entity-strings','entity-rules','entity-resources','entity-view','entity-project','entity-paint','entity-editor','entity-panels','entity-measure', 'library-core', 'library-core-graph', 'library-core-plan', 'library-store', 'library-ui']) + ('assets/entity-editor.css','assets/entity-view.css') + ('assets/library.css', 'assets/library-index.json', 'assets/library-f3886c267fc46bc8f274b09fcbac7cd0ccbb5590e0f9079455aad696447f6d93.brresource.json')
 
 def run(*cmd):
     return subprocess.check_output(list(map(str, cmd))).decode('utf8').replace('\r\n', '\n')
@@ -67,7 +67,7 @@ def inspect_archive(z, current):
           and struct.unpack_from('<I', dex, 8)[0] == zlib.adler32(dex[12:])
           and dex[12:32] == hashlib.sha1(dex[32:]).digest(), 'Invalid DEX')
     if current:
-        for cls in ('Main', 'TextEditor', 'Language', 'DeployProvider', 'MinecraftTarget', 'ScriptDocuments', 'ImportPicker', 'ImportProvider', 'ImportStore'):
+        for cls in ('Main', 'TextEditor', 'Language', 'DeployProvider', 'MinecraftTarget', 'ScriptDocuments', 'ImportPicker', 'ImportProvider', 'ImportStore', 'MemoryPolicy', 'ProjectRescue', 'RescueArchive', 'RescuePage'):
             check(('Lapp/ime/bridgemobile/'+cls+';').encode() in dex, 'Missing '+cls)
         expected = {n[4:] for n in json.loads((ROOT/'dependencies.json').read_text()) if n.startswith('app/')}
         expected.update('assets/'+n for n in ['index.html', 'android.js', 'assets/toolbar.json', 'packages.zip',
@@ -77,6 +77,7 @@ def inspect_archive(z, current):
         expected.update('assets/'+dep for dep in links)
         check('entity-designer.js' in links, 'Entity Designer launcher is not linked')
         check(b'SBEntities?.menu' in z.read('assets/assets/main-eeb31a7b.js'), 'Missing Entity Designer menu')
+        check(b'SBLibrary?.menu' in z.read('assets/assets/main-eeb31a7b.js'), 'Missing Library menu')
         expected.update(DESIGNER + ENTITY)
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
