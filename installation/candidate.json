@@ -3,7 +3,7 @@
   "asset": 970417797,
   "sha256": "ad790e68512ab7a58e6cb0fa5a58c630b7785a86033ae394e4357755e5274383",
   "size": 16948749,
-  "observation": "Check upgrades through 18.1, saved projects, import grants, and the physical memory policy. See the separate 2 GB recovery job.",
+  "observation": "Check upgrades through 18.1, saved projects, import grants, and the physical memory policy. Require a verified backup after cancelling and retrying the system file picker on the 2 GB guest.",
   "images": [
     "37.0;default;x86_64",
     "36;default;x86_64",
