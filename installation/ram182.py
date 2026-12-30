@@ -5,7 +5,8 @@ import hashlib
 import json
 import os
 import re
-import shlex
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import time
 from designer_test import step, tree, tap, snapshot, locate
 from emulator import (guard, install, launch, record, require, adb, shell, PACKAGE,
@@ -95,16 +96,23 @@ def run():
     tap(picker())
     step('returned','Superior Bridge · Backup')
     measure('backup',pid,baseline)
-    for _ in range(15):
-        time.sleep(1)
-        files = shell('find','/sdcard/Download','/sdcard/Documents','-type','f',check=False)
-        paths = [path for path in files.splitlines() if path.endswith('.brproject')]
-        if len(paths)==1 and project in paths[0]:
-            data = adb('exec-out','cat',shlex.quote(paths[0]),binary=True)
-            if data.endswith(bytes(2)) and b'PK\x05\x06' in data[-22:]:
-                break
-    else:
-        raise AssertionError('No complete archive in Downloads or Documents')
+    # ADB sync accepts the full literal name, even when it contains spaces.
+    # Never send a pre-quoted path through exec-out or interpret an error as ZIP data.
+    with TemporaryDirectory() as temp:
+        output = Path(temp)/'sample.brproject'
+        for attempt in range(15):
+            time.sleep(1)
+            files = shell('find','/sdcard/Download','/sdcard/Documents','-type','f',check=False)
+            paths = [p for p in files.splitlines() if p.endswith('.brproject')]
+            if attempt in (0, 14):
+                record('picker-result', paths=paths)
+            if len(paths)==1 and paths[0] in ['/sdcard/'+d+'/'+project+'.brproject' for d in ('Download','Documents')]:
+                adb('pull',paths[0],str(output))
+                data = output.read_bytes()
+                if data.startswith(b'PK\x03\x04') and b'PK\x05\x06' in data[-22:]:
+                    break
+        else:
+            raise AssertionError('No complete archive in Downloads or Documents')
     with ZipFile(BytesIO(data)) as archive:
         require(archive.testzip() is None, 'ZIP CRC failure')
         for key in ['config.json','BP/manifest.json','RP/manifest.json']:

@@ -17,8 +17,8 @@ Install over the previous official APK. The package name, signing certificate an
 
 Transfer an editable .brproject to Windows Beta 1 r11. Transfer a .brresource.json for an individual creation. A library backup contains independent copies and can use significant space.
 
-**SuperiorBridge-2.7.54-beta18.2.apk** · 16,948,749 bytes
+**SuperiorBridge-2.7.54-beta18.2.apk** · 16,961,037 bytes
 
-SHA-256 `ad790e68512ab7a58e6cb0fa5a58c630b7785a86033ae394e4357755e5274383`
+SHA-256 `ec02cf98f65f43319caca58bcc219bb2b2379fd6c6e1df5102f23371d0dfc323`
 
 Based on bridge. v2. Original licenses and attributions apply.

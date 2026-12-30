@@ -111,6 +111,7 @@ Set CHROME to the browser executable and install Python Playwright in the test e
 
 ```sh
 python v3/library-browser.py mobile.apk pc.zip
+python v3/library-versions.py mobile.apk pc.zip
 python check_entity_dimensions.py mobile.apk pc.zip
 python check_entity_import_order.py mobile.apk pc.zip
 python v3/entity-measure-test.py mobile.apk pc.zip --matrix
