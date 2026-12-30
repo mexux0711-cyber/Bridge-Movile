@@ -1,11 +1,12 @@
 # Superior Bridge roadmap
 
-## Android Beta 19 · versionCode 23 · Behavior review
+## Android Beta 19 · Entity behavior released
 
 - [x] Share one behavior graph between guided controls, nodes, preview and reviewed Bedrock output.
 - [x] Provide [Vigía](v3/VIGIA.md), Library transfer, graph validation, simulation scenarios and an isolated dedicated-server test.
 - [ ] Expand field tests on physical devices, multiplayer sessions, pathfinding obstacles and client effects.
-- [ ] Check the release candidate and wait for maintainer approval before distribution. Animation authoring remains outside this release.
+- [x] Publish the approved [Beta 19 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19) alongside Windows Beta 1 r12. See the [installation results](installation/BETA19-MATRIX.md).
+- [ ] Keep tracking intermittent startup on Android 15 with simulated 16 KiB pages and WebView 124. Keyframe authoring remains outside this release.
 
 ## Android Beta 18.2 · Library and measurements released
 

@@ -1,10 +1,20 @@
 # Android installation and startup
 
-[Download the signed Beta 18.2 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18.2/SuperiorBridge-2.7.54-beta18.2.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.2) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18.2/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
+[Download the signed Beta 19 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19/SuperiorBridge-2.7.54-beta19.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 19 · Entity behavior
+
+The [signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19/SuperiorBridge-2.7.54-beta19.apk) is 17,027,362 bytes, versionCode 23. [Back up your projects](../GUIDE.md#install-or-update) and Library separately, then install over your official copy. Keep the original installation. The editor requires Android 8 or newer, a compatible WebView and **3 GB of physical RAM**. We recommend 4 GB. On a 2 GB device, use [project recovery](RAM182.md) to export saved projects without starting the editor.
+
+Open **Create → Entity → Vigía → Behavior**. Follow the [illustrated guide](../v3/VIGIA.md) or move a project to [Windows Beta 1 r12](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). Keep the editable project when exporting a game pack.
+
+[Review tests](BETA19-MATRIX.md) · [Release tests](BETA19-RELEASE-MATRIX.md) · [Checksums and update notes](RELEASE.md)
+
+The Android 15 emulator with simulated 16 KiB pages and WebView 124 showed intermittent startup failures. The earlier reports are linked from the test records. Emulator checks do not confirm physical ARM or vendor-specific compatibility.
 
 ## Android Beta 18.2 · Library and measurements
 

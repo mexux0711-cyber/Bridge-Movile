@@ -1,12 +1,12 @@
 # Superior Bridge changelog
 
-## Android Beta 19 · versionCode 23 · Behavior review
+## Android Beta 19 · versionCode 23 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19)
 
 - Open the on-demand Behavior workspace in Entity Designer. Use Guided, Nodes and Test together with shared undo, per-actor drafts, motion preview and a decision trace.
 - Create a guardian, protector, fleeing creature, NPC, merchant, two-phase boss or mount. Confirm optional stable Script API changes separately. Native AI remains available without a script module.
 - Store editable behavior as versioned actor metadata. Preview selective JSONC edits and keep display coordinates out of compiled packs. Transfer referenced files through the Library and regenerate reviewed script modules under the new namespace.
 - Keep author and license fields editable while saving tags. Test the pending write, exported attribution and restored copy.
-- Preserve v1 event rules, existing actors, the 18.2 measurement tools and offline operation. See [review notes](installation/RELEASE.md) and [testing limits](v3/AI-MODEL.md).
+- Preserve v1 event rules, existing actors, the 18.2 measurement tools and offline operation. See [release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19/installation/RELEASE.md), [installation results](installation/BETA19-MATRIX.md) and [testing limits](v3/AI-MODEL.md).
 
 ## Android Beta 18.2 · versionCode 22 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18.2)
 
