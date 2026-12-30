@@ -22,6 +22,6 @@ Based on bridge. v2. Original licenses and attributions apply.
 
 `SuperiorBridge-2.7.54-beta20.apk` · 17,109,912 bytes
 
-SHA-256 `1059ee571a241cbf09b022ae2e40d6cfddff16cf809d34fb4a6bb3115d71cbac`
+SHA-256 `4401f7116d5eb0c90d932287944225b539de4d48b9009b9458c5b879d40d5de6`
 
 Certificate SHA-256 `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`
