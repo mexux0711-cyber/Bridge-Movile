@@ -1,12 +1,14 @@
 # Superior Bridge changelog
 
-## Android Beta 20 · Animation editor · versionCode 25 · In review
+## Android Beta 20 · Animation editor · versionCode 25 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20)
 
 - Create a [one-second head turn](v3/ANIMATION.md) in Entity Designer or edit a clip from the project. Tap a visible part to select its bone. Use the tree for pivots without cubes.
 - Rotate, move or scale a bone at the cursor. Turn off **Auto key** to try a pose before saving it. The timeline supports frame stepping, multi-selection, zoom, undo and redo.
 - Save clips in the resource pack's `animations` folder and assign them separately. Check the real file differences, review shared references and keep unsupported channels in place. Preset edits create project copies.
 - Keep the [Brisa project](examples/Brisa-Look.brproject) editable across Android and Windows Beta 1 r14. The isolated preview cannot reproduce all Molang, controller and game conditions.
 - Follow early exits and nested `await` expressions in block registration checks. An uncertain path now requests review and stays out of the verified list without blocking export.
+
+[First animation](v3/ANIMATION.md) · [Release notes](installation/RELEASE.md) · [Review matrix](installation/BETA20-MATRIX.md) · [Release matrix](installation/BETA20-RELEASE-MATRIX.md) · [Windows Beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/commit/cd0836936411c65d183491c920a4198ccf884e70)
 
 ## Android Beta 19.1 · Custom block components · versionCode 24 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1)
 
@@ -15,7 +17,7 @@
 - Inspect the compiled behavior pack entry and script bytes during export and deployment. Stop delivery on confirmed loss and preserve the last delivered version.
 - Diagnose a missing block by stage. Use its identifier for commands and copy a limited support summary. [Guide and reproducible checks](quality/CUSTOM-BLOCKS.md).
 
-[Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19.1/installation/RELEASE.md) · [Review matrix](installation/BETA191-MATRIX.md) · [Release matrix](installation/BETA191-RELEASE-MATRIX.md) · [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+[Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19.1/installation/RELEASE.md) · [Review matrix](installation/BETA191-MATRIX.md) · [Release matrix](installation/BETA191-RELEASE-MATRIX.md) · [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/commit/7bbb64a1e395532d22c8696e6a6d5ce18932c371)
 
 ## Android Beta 19 · versionCode 23 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19)
 

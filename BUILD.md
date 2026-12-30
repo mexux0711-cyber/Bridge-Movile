@@ -2,7 +2,7 @@
 
 Run the [import and cancellation checks](quality/IMPORT-RESULTS.md#repeat-the-checks) with the final APK, ZIP and installer. Playwright verifies the packaged editor. The separate Android emulator job checks actual URI grants and the external chooser.
 
-**Android Beta 20 · Animation editor in review** · `2.7.54-beta20` · Android `versionCode` 25. See [Entity Designer verification](quality/ENTITY-RESULTS.md#repeat-the-checks), [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 20 · Animation editor** · `2.7.54-beta20` · Android `versionCode` 25. See [Entity Designer verification](quality/ENTITY-RESULTS.md#repeat-the-checks), [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 Run the [stability checks](quality/STABILITY.md) against the final APK, portable ZIP and setup executable after packaging.
 
@@ -12,7 +12,9 @@ Use the [published Beta 19.1 APK](https://github.com/mexux0711-cyber/Bridge-Movi
 
 ## Animation editor verification
 
-Use Python 3.10+, Playwright for Python and Node.js 22 or newer. Run from this repository root after preparing the assets. Set `CHROME` to a local Chromium executable. Place the published Beta 19.1 and r13 files alongside the review builds for the baseline check. Adapt the paths to your copies. Run with Python assertions enabled.
+[Visual guide](v3/ANIMATION.md) · [Review results](installation/BETA20-MATRIX.md) · [Release results](installation/BETA20-RELEASE-MATRIX.md)
+
+Use Python 3.10+, Playwright for Python and Node.js 22 or newer. Run from this repository root after preparing the assets. Set `CHROME` to a local Chromium executable. Use the retained Beta 19.1 and r13 files for the historical baseline. The single Windows release now serves r14. To check the older reference, use the archived hashes in the [r13 notes](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/desktop/BLOCK-COMPONENTS-RELEASE.md). Adapt the paths to your copies. Run with Python assertions enabled.
 
 ```sh
 export CHROME=/path/to/chromium
@@ -43,7 +45,7 @@ The browser harness serves archived editor files offline. It simulates Android f
 
 ## Block registration and entity behavior checks
 
-The [Android Beta 19.1 source](https://github.com/mexux0711-cyber/Bridge-Movile/commit/6776efd2597bed0cce1bb642b0726adc6e6ee40c) pairs with [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/commit/7bbb64a1e395532d22c8696e6a6d5ce18932c371). Set `CHROME` to a Chromium executable and install Python Playwright. Use the signed APK and portable ZIP, adjusting the paths below to match your copies. Use [the block component checks](quality/CUSTOM-BLOCKS.md#reproduce-the-checks) for both versions, including the compiled behavior pack and both deployment paths. The entity walkthrough generates both variants of Vigía. The Library test needs the resulting Windows project.
+The [Android Beta 20 source](https://github.com/mexux0711-cyber/Bridge-Movile/commit/0765322639ab6bc87f60ca7d2236d49ee7b5b6cb) pairs with [Windows Beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/commit/cd0836936411c65d183491c920a4198ccf884e70). Set `CHROME` to a Chromium executable and install Python Playwright. Use the signed APK and portable ZIP, adjusting the paths below to match your copies. Use [the block component checks](quality/CUSTOM-BLOCKS.md#reproduce-the-checks) for both versions, including the compiled behavior pack and both deployment paths. The entity walkthrough generates both variants of Vigía. The Library test needs the resulting Windows project.
 
 ```sh
 APK=build/SuperiorBridge-2.7.54-beta20.apk
@@ -97,7 +99,7 @@ Run `bash build.sh --local` for a development installation. It uses `app.ime.bri
 
 Beta 9 and later use `app.ime.bridgemobile`. The public certificate SHA-256 is `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Keep the original key, app ID and storage origin for every release update. Never remove an installed release as an installation test. See [phone support](installation/PHONE.md).
 
-The signed build writes **`SuperiorBridge-beta19.1.apk`** with version name `2.7.54-beta19.1` and code 24. Windows and Linux run [the same final signing and verification step](installation/package.py). Public signing always requires an existing external keystore. Run `python3 installation/verify.py SuperiorBridge-beta20.apk` to repeat verification. [SDK decision](installation/SDK.md).
+The signed build writes **`SuperiorBridge-beta20.apk`** with version name `2.7.54-beta20` and code 25. Windows and Linux run [the same final signing and verification step](installation/package.py). Public signing always requires an existing external keystore. Run `python3 installation/verify.py SuperiorBridge-beta20.apk` to repeat verification. [SDK decision](installation/SDK.md).
 
 For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
 

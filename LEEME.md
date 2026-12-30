@@ -1,5 +1,14 @@
 # Superior Bridge para Android · Guía para creadores
 
+## Anima a Brisa
+
+1. Abre [Brisa](examples/Brisa.brproject) desde **Crear → Proyectos → Abrir copia .brproject**. Entra en **Crear → Entidad → Brisa → Animaciones**.
+2. En **Empezar con** elige **Haz que mire a los lados** y pulsa **Crear animación**. Toca la cabeza o selecciona `head` en **Huesos**. Pulsa **Siguiente**.
+3. Pulsa **Fijar primera clave** en 0 s. A los 0,50 s, gira el aro verde o escribe 20 en el eje Y. Pulsa **Fijar 20°**. En 1 s pulsa **Bucle** para recuperar la pose inicial.
+4. Elige **Usar en reposo → Revisar y guardar**. Comprueba los archivos y pulsa **Guardar archivos**. Para practicar con la animación terminada, abre la [copia editable](examples/Brisa-Look.brproject).
+
+Al exportar el .mcaddon, activa ambos paquetes en un mundo de prueba. Invoca a Brisa con `/summon brisa:brisa`, aléjate sosteniendo una manzana y observa el giro cuando se detenga. [Guía ilustrada en inglés](v3/ANIMATION.md) · [Resultados de publicación](installation/BETA20-RELEASE-MATRIX.md)
+
 ## Vincula un componente de bloque
 
 1. Guarda una copia `.brproject`. En **Crear → Bloque**, abre **Componentes personalizados** y busca el ID exacto del componente, por ejemplo `demo:ring`. El ID del bloque puede ser distinto, como `demo:bell`.
@@ -7,7 +16,7 @@
 3. Si falta el registro, elige colocar el bloque o interactuar con él y escribe un mensaje de prueba. Comprueba el manifiesto, los scripts y las importaciones antes de confirmar. Puedes cancelar o deshacer los cambios.
 4. Revisa el paquete compilado y pruébalo en un mundo aparte. Si algo falla, abre **Mi bloque no aparece** y elige la etapa. Para comprobar el bloque de este ejemplo, prueba `/give @s demo:bell` y `/setblock ~ ~1 ~ demo:bell` por separado.
 
-[Guía técnica en inglés](quality/CUSTOM-BLOCKS.md) · [Pruebas previas (EN)](installation/BETA191-MATRIX.md)
+[Guía técnica en inglés](quality/CUSTOM-BLOCKS.md) · [Pruebas previas (EN)](installation/BETA20-MATRIX.md)
 
 ## Crea a Vigía
 
@@ -27,7 +36,7 @@
 4. Abre la copia en Entity Designer. En **Medir**, escribe `15` como altura en reposo. Revisa la propuesta y pulsa **Aplicar altura**. Pulsa **Revisar colisión** y comprueba las medidas antes de elegir **Ajustar al modelo**.
 5. En **Medir → Espacio libre**, compara huecos de 32 × 12 × 32 y 32 × 18 × 32 bloques. Con la caja ajustada, al primero le faltan tres bloques de altura y en el segundo sobran tres. Prueba el movimiento real en un mundo aparte de Minecraft.
 
-Guarda una copia `.brproject` para continuar en Windows beta 1 r13. Puedes compartir una creación como `.brresource.json`. Usa **Mi biblioteca → Respaldar biblioteca** para guardar la biblioteca por separado en un archivo `.brlibrary`. [Guía de biblioteca (EN)](v3/LIBRARY.md) · [Guía de medidas (EN)](v3/MEASURE.md)
+Guarda una copia `.brproject` para continuar en Windows beta 1 r14. Puedes compartir una creación como `.brresource.json`. Usa **Mi biblioteca → Respaldar biblioteca** para guardar la biblioteca por separado en un archivo `.brlibrary`. [Guía de biblioteca (EN)](v3/LIBRARY.md) · [Guía de medidas (EN)](v3/MEASURE.md)
 
 ## Importa archivos desde otras aplicaciones
 
@@ -39,9 +48,9 @@ En Entity Designer puedes empezar por el modelo, la textura o las animaciones. S
 
 Abre **Crear → Entidad** en un proyecto con ambos paquetes. Sigue la [guía visual de Brisa (EN)](quality/ENTITY-DESIGNER.md) para pintar su textura, probar su animación y configurar el seguimiento con una manzana. Guarda el proyecto completo para seguir editando en Windows.
 
-**Beta 19.1.** [Ayuda si Android rechaza la instalación](installation/PHONE.es.md). Si la aplicación ya está instalada, desliza la barra superior hasta **Recuperación** para consultar WebView, exportar un diagnóstico o iniciar en modo seguro.
+**Beta 20.** [Ayuda si Android rechaza la instalación](installation/PHONE.es.md). Si la aplicación ya está instalada, desliza la barra superior hasta **Recuperación** para consultar WebView, exportar un diagnóstico o iniciar en modo seguro.
 
-[**Android beta 19.1 · 2.7.54-beta19.1**](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) · [Project Diagnostics & Content Log Analyzer (EN)](quality/GUIDE.md)
+[**Android beta 20 · 2.7.54-beta20**](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20) · [Project Diagnostics & Content Log Analyzer (EN)](quality/GUIDE.md)
 
 ## Guardar y exportar con seguridad
 
@@ -57,7 +66,7 @@ Guía para crear add-ons de Minecraft Bedrock en Android. **IMe** creó esta ada
 
 1. Abre **Crear → UI Designer**. Elige **HUD personalizado**, selecciona el texto y cámbialo en **Inspector**.
 2. Pulsa **Vista previa → Simulación** y cambia el nivel de experiencia. Pulsa **Detener** para volver a editar.
-3. Toca **Guardar** para comparar los archivos propuestos. Confirma con **Crear copia y guardar**. Si quieres continuar en [Windows beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1), transfiere la copia completa `.brproject`.
+3. Toca **Guardar** para comparar los archivos propuestos. Confirma con **Crear copia y guardar**. Si quieres continuar en [Windows beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1), transfiere la copia completa `.brproject`.
 
 [Descarga los cinco ejemplos (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) y extrae los archivos. Para editar un proyecto, elige **Crear → Proyectos → Abrir copia .brproject**. Para reutilizar solo el diseño, abre su archivo `.sbui.json` en **UI Designer → Importar interfaz**. Activa los scripts para los ejemplos de tienda y ajustes. La vista previa simula las interacciones en el editor. Para probarlas en Minecraft, importa el `.mcaddon` correspondiente y activa los paquetes en un mundo de prueba.
 
@@ -71,15 +80,15 @@ Si el selector de Android impide el acceso a la carpeta del juego, elige **Quick
 
 ## Instalar o actualizar
 
-**Superior Bridge 2.7.54 beta 19.1** (`versionCode` 24) comprueba los [componentes personalizados de bloques](#vincula-un-componente-de-bloque) en el proyecto y en el paquete compilado. Puedes seguir [editando comportamientos](#crea-a-vigía) en Entity Designer. Siguen disponibles el [taller de bloques](quality/BLOCKS.md), [UI Designer](#ui-designer), la recuperación al iniciar y la opción de reducir efectos. [Pruebas de instalación de la versión publicada](installation/BETA191-RELEASE-MATRIX.md).
+**Superior Bridge 2.7.54 beta 20** (`versionCode` 25) incorpora el [editor de animaciones](#anima-a-brisa) y comprueba los [componentes personalizados de bloques](#vincula-un-componente-de-bloque) en el proyecto y en el paquete compilado. Puedes seguir [editando comportamientos](#crea-a-vigía) en Entity Designer. Siguen disponibles el [taller de bloques](quality/BLOCKS.md), [UI Designer](#ui-designer), la recuperación al iniciar y la opción de reducir efectos. [Pruebas de instalación de la versión publicada](installation/BETA20-RELEASE-MATRIX.md).
 
 El editor requiere Android 8 o posterior, Android System WebView compatible y **al menos 3 GB de RAM física**. Recomendamos 4 GB. La ampliación virtual y la memoria de intercambio no cuentan. La beta 18.1 fue la última con soporte para 2 GB. Si aparece el aviso al iniciar, pulsa **Guardar copia sin abrir el editor**. Guarda cada proyecto fuera de la aplicación y verifica los archivos en un dispositivo compatible antes de cambiar la instalación. [Alcance de la recuperación (EN)](installation/RAM182.md).
 
-Descarga [`SuperiorBridge-2.7.54-beta19.1.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19.1/SuperiorBridge-2.7.54-beta19.1.apk) desde la [página de la beta 19.1 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1). Comprueba el tamaño de 17.056.307 bytes y la [huella SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19.1/installation/RELEASE.md).
+Descarga [`SuperiorBridge-2.7.54-beta20.apk`](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20/SuperiorBridge-2.7.54-beta20.apk) desde la [página de la beta 20 para Android](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20). Comprueba el tamaño de 17.109.912 bytes y la [huella SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20/installation/RELEASE.md).
 
 **Si tienes Bridge Mobile beta 9, cualquiera de las dos compilaciones de la beta 10, la beta 11 o Superior Bridge de la beta 12 a la 19, mantén la app instalada.** Guarda los archivos y eventos. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la app. [Exporta las plantillas privadas](#compartir-e-importar) por separado. Abre la APK oficial y elige **Actualizar**. Android exige el mismo identificador (`app.ime.bridgemobile`) y certificado. Si rechaza la actualización, conserva la instalación actual y sus datos. Al terminar, abre un proyecto y comprueba los eventos, las plantillas y el idioma.
 
-**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En Superior Bridge beta 19.1 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
+**Si vienes de la beta 8**, su identificador y su certificado son distintos. Mantén las dos instalaciones durante la transferencia. Guarda los eventos en la beta 8, crea las copias como se indica arriba y exporta cada plantilla privada en un archivo `.brtemplate.json`. En Superior Bridge beta 20 pulsa **Crear → Proyectos → Abrir copia .brproject** e importa las plantillas desde **Mis plantillas**. Los borradores sin guardar y las preferencias quedan en la instalación anterior.
 
 Abre **Superior Bridge**. Toca **Crear** en la barra superior. El taller sigue el tema claro u oscuro del editor. **Inicio rápido** prepara los dos paquetes vinculados y permite crear eventos de forma predeterminada. Para elegir opciones avanzadas usa **Proyectos → Nuevo proyecto**. Los proyectos nuevos usan el objetivo 1.26.70 y los existentes conservan su versión.
 

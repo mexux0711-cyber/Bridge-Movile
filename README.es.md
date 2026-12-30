@@ -8,15 +8,21 @@
 
 Superior Bridge es una adaptación comunitaria de [bridge. v2.7.54](https://github.com/bridge-core/editor/tree/v2.7.54) para Android. Es un proyecto independiente de bridge-core, Mojang y Microsoft.
 
-## Android beta 19.1 · Componentes personalizados de bloques
+## Android beta 20 · Editor de animaciones
 
-**[Descargar la APK universal firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19.1/SuperiorBridge-2.7.54-beta19.1.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) · [Windows x64 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
+**[Descargar la APK universal firmada](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20/SuperiorBridge-2.7.54-beta20.apk)** · [Notas de la versión](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20) · [Windows x64 r14](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [GPL v3](LICENSE)
 
-`2.7.54-beta19.1` · `versionCode` 24 · 17.056.307 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19.1/installation/RELEASE.md)
+`2.7.54-beta20` · `versionCode` 25 · 17.109.912 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20/installation/RELEASE.md)
+
+Abre el [ejemplo editable de Brisa](examples/Brisa-Look.brproject) en **Crear → Entidad → Brisa → Animaciones**. Elige **Editar** junto a **Reposo**, toca la cabeza, selecciona el rombo central y gira el aro verde. Pulsa **Revisar y guardar** para comparar los archivos.
+
+Para crear una animación desde cero, sigue la [guía de un segundo](LEEME.md#anima-a-brisa). También puedes guardar una animación sin asignarla a una acción. Comprueba las transiciones en un mundo de prueba de Minecraft.
+
+### Componentes personalizados de bloques
 
 Abre **Crear → Bloque → Componentes personalizados**. Busca el registro del bloque y revisa los cambios antes de vincular un script o añadir un mensaje de prueba. Si el bloque falta, elige **Mi bloque no aparece** en el diagnóstico y señala dónde dejó de aparecer.
 
-[Guía en español](LEEME.md#vincula-un-componente-de-bloque) · [Pruebas de componentes (EN)](quality/CUSTOM-BLOCKS.md) · [Pruebas previas (EN)](installation/BETA191-MATRIX.md) · [Resultados de publicación (EN)](installation/BETA191-RELEASE-MATRIX.md)
+[Guía en español](LEEME.md#vincula-un-componente-de-bloque) · [Pruebas de componentes (EN)](quality/CUSTOM-BLOCKS.md) · [Pruebas previas (EN)](installation/BETA20-MATRIX.md) · [Resultados de publicación (EN)](installation/BETA20-RELEASE-MATRIX.md)
 
 ## Comportamiento de entidades
 
@@ -48,7 +54,7 @@ Abre un proyecto con los dos paquetes y pulsa **Crear → Entidad**. Elige una d
 
 La exportación automática y Quick Deploy comparten el historial de versiones de cada paquete en este dispositivo. Antes de exportar, revisa las texturas de cada cara, los estados y las permutaciones. Si falla el guardado de un archivo de texto, mantén abierta la pestaña y usa **Guardar como** para conservar tus cambios.
 
-En inglés · [Recuperación y exportación](quality/STABILITY.md) · [Pruebas de los paquetes](quality/STABILITY-RESULTS.md) · [Pruebas de instalación](installation/BETA191-RELEASE-MATRIX.md) · [Compatibilidad](installation/README.md) · [Memoria](installation/MEMORY.md) · [Compilación y pruebas](BUILD.md)
+En inglés · [Recuperación y exportación](quality/STABILITY.md) · [Pruebas de los paquetes](quality/STABILITY-RESULTS.md) · [Pruebas de instalación](installation/BETA20-RELEASE-MATRIX.md) · [Compatibilidad](installation/README.md) · [Memoria](installation/MEMORY.md) · [Compilación y pruebas](BUILD.md)
 
 ## Bloques personalizados
 
@@ -56,7 +62,7 @@ En **Crear → Bloque**, dibuja una textura, personaliza cada cara y gira la vis
 
 ## UI Designer
 
-Abre **Crear → UI Designer** para diseñar una barra de experiencia, una tienda o un menú de ajustes para cada jugador. Prueba los controles en **Vista previa** y compara los archivos antes de guardar. Para seguir editando en Windows beta 1 r13, transfiere una copia completa del proyecto en formato `.brproject`.
+Abre **Crear → UI Designer** para diseñar una barra de experiencia, una tienda o un menú de ajustes para cada jugador. Prueba los controles en **Vista previa** y compara los archivos antes de guardar. Para seguir editando en Windows beta 1 r14, transfiere una copia completa del proyecto en formato `.brproject`.
 
 [Primeros pasos](LEEME.md#ui-designer) · [Descargar cinco ejemplos (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Guía de ejemplos en inglés](quality/UI-EXCHANGE.md) · [Pruebas y límites en inglés](quality/UI-RESULTS.md)
 
@@ -68,7 +74,7 @@ Si el editor no inicia, puedes consultar el error, reintentar o abrir en modo se
 
 **[Ayuda si Android rechaza la instalación](installation/PHONE.es.md)** · [English](installation/PHONE.md) · [Descargar diagnóstico opcional para Windows](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instrucciones](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-La causa del fallo de instalación en el Galaxy A17 5G sigue pendiente de confirmar. [Resultados en emuladores](installation/BETA191-RELEASE-MATRIX.md) · [Compatibilidad y capturas](installation/README.md) · [Memoria y copias de seguridad](installation/RAM182.md) · [Recuperación](android-recovery/README.md)
+La causa del fallo de instalación en el Galaxy A17 5G sigue pendiente de confirmar. [Resultados en emuladores](installation/BETA20-RELEASE-MATRIX.md) · [Compatibilidad y capturas](installation/README.md) · [Memoria y copias de seguridad](installation/RAM182.md) · [Recuperación](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -107,7 +113,7 @@ Prueba **Activar habilidades**. Guarda ese interruptor en Comportamiento, abre *
 
 ## Beta 9 · Sugerencias de componentes
 
-**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 19.1. Las betas 9 a 19.1 comparten firma e identificador (`app.ime.bridgemobile`).
+**¿Vienes de la beta 8 o anterior?** Conserva la instalación antigua hasta transferir tus copias a Superior Bridge beta 20. Las betas 9 a 20 comparten firma e identificador (`app.ime.bridgemobile`).
 
 Abre un archivo del paquete de comportamiento y selecciona `components` en el árbol o escribe una propiedad en el editor JSON. Ambos vuelven a sugerir componentes entre 1.26.30 y 1.26.70. Los objetos también recuperan las sugerencias en 1.26.20.
 
@@ -180,7 +186,7 @@ El taller permite editar y duplicar las creaciones guardadas en el dispositivo. 
 
 1. En la beta 8, guarda las pestañas y los eventos pendientes. Para cada proyecto, pulsa **Crear → Proyectos → Guardar copia .brproject** y elige una carpeta fuera de la aplicación.
 2. Exporta cada plantilla privada en un archivo `.brtemplate.json` aparte. Los borradores sin guardar y los ajustes quedan en la instalación anterior.
-3. En **Superior Bridge beta 19.1**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
+3. En **Superior Bridge beta 20**, pulsa **Crear → Proyectos → Abrir copia .brproject**. Importa las plantillas desde **Mis plantillas**. Vuelve a abrir el proyecto y comprueba tus archivos y eventos antes de eliminar una instalación anterior.
 
 ## Estado de la beta
 

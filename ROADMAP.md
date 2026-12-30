@@ -1,20 +1,21 @@
 # Superior Bridge roadmap
 
-## Android Beta 20 · Animation editor in review
+## Android Beta 20 · Animation editor released
 
 - [x] Create a [guided head turn](v3/ANIMATION.md), select bones in the viewport and edit numeric rotation, position and scale keys.
 - [x] Separate clip saving from action assignment. Review file changes and default to independent copies for shared or uncertain references.
 - [x] Exercise [Brisa](examples/Brisa-Look.brproject) in fresh Android and Windows browser profiles, including an edited import, cancellation and resource pack export.
 - [x] Check early returns and suspension before custom block registrations in source and deployment diagnostics.
-- [ ] Confirm touch, interruption and resume on a physical Android device. Check the transition from idle to walking and back in a Bedrock client.
-- [ ] Complete the [release checks](BUILD.md#animation-editor-verification) and obtain approval before publishing a new Android pre-release with Windows Beta 1 r14.
+- [x] Summon Brisa and check idle, walking and the return to idle in Minecraft for Windows 26.71.
+- [x] Publish the approved [Android Beta 20](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20) and [Windows Beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). See the [review](installation/BETA20-MATRIX.md) and [release](installation/BETA20-RELEASE-MATRIX.md) results.
+- [ ] Check physical Android touch input, the keyboard, interruptions, resume and the in-game transition on a phone.
 
 ## Android Beta 19.1 · Custom block components released
 
 - [x] Distinguish source registration issues from compiled losses and preserve editable backups.
 - [x] Share the [block registration checks](quality/CUSTOM-BLOCKS.md), guided edits and diagnostic stages between platforms.
 - [x] Check Creative inventory, commands, textures and the placement message with lab packs from both editors in Minecraft for Windows 26.71.
-- [x] Publish the approved [Beta 19.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) with [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). See the [review](installation/BETA191-MATRIX.md) and [release](installation/BETA191-RELEASE-MATRIX.md) results.
+- [x] Publish the approved [Beta 19.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) with [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/commit/7bbb64a1e395532d22c8696e6a6d5ce18932c371). See the [review](installation/BETA191-MATRIX.md) and [release](installation/BETA191-RELEASE-MATRIX.md) results.
 - [ ] Confirm the original report with the creator's first relevant log or a minimal project. Repeat the client tests on a physical Android device.
 
 ## Android Beta 19 · Entity behavior released
