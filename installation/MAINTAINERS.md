@@ -9,6 +9,10 @@
 3. Verify that exact file, prepare [RELEASE.md](RELEASE.md) with the digest and exact length, then create a **draft** GitHub pre-release with a single APK. Use the private asset ID, code, size and digest to update [candidate.json](candidate.json). Keep full coverage and review the SDK image list with `sdkmanager --list --channel=3`. The `requiredEditor` list contains images with a usable WebView. Keep the legacy images to check the native fallback as well.
 4. Refresh [audit.json](audit.json) from the JSON records emitted by the verifier. Review any differences against the prior artifact. With both candidate and development builds available run `python installation/test_verify.py`, `python installation/test_release.py`, `python android-sync/check.py SuperiorBridge-beta15.apk` and [the recovery tests](../android-recovery/README.md). Repeat editor upgrades, project transfer and portable Windows checks as described in [BUILD.md](../BUILD.md). Use the actual filenames for a later release.
 
+## Verify the file picker
+
+Run `python installation/import-unit/run.py`. Run the [external picker workflow](../.github/workflows/android-picker.yml) on the same signed candidate and commit as the matrix. The independent Brisa Lab provider runs only on the disposable emulator. Keep its test-only certificate separate and never package the fixture with the editor. Check the three cancellations, resource paths and saved entity. A browser FileList test cannot replace this workflow.
+
 ## Run the matrix
 
 The [Android Package Manager workflow](../.github/workflows/android-install.yml) runs on changes to the candidate pin or manual dispatch. It only accepts the named repository on main or a trusted review branch. Update the branch allowlist when opening a new review cycle. Do not run the draft reader on a pull request or with unreviewed code. The job needs push-level access to **read** draft files. Checkout credentials are not persisted. The token is passed only to the pinned download step and no release keystore enters Actions.
@@ -25,7 +29,7 @@ The [early startup probes](../.github/workflows/android-startup.yml) still insta
 
 ## Approval and publication
 
-No workflow publishes a release. After maintainer approval, integrate the reviewed sources into both main branches. Run the complete matrix, the [Android project update](../.github/workflows/android-project.yml) and shared quality checks at that exact main commit. Keep a clean checkout. With an ephemeral `GH_TOKEN` provided by the maintainer's credential manager, the default command is read-only.
+No workflow publishes a release. After maintainer approval, integrate the reviewed sources into both main branches. Run the complete matrix, the [Android project update](../.github/workflows/android-project.yml), [external file selection](../.github/workflows/android-picker.yml), [Entity Designer](../.github/workflows/android-entity.yml) and shared quality checks at that exact main commit. Keep a clean checkout. With an ephemeral `GH_TOKEN` provided by the maintainer's credential manager, the default command is read-only.
 
 ```sh
 python installation/release.py path/to/verified.apk DRAFT_ID MATRIX_RUN_ID

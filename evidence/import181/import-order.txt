@@ -1,0 +1,7 @@
+Android together walk = 'animation.brisa.brisa.walk' clip available = yes PASS
+Android animation-first walk = 'animation.brisa.brisa.walk' clip available = yes PASS
+Android model-first walk = 'animation.brisa.brisa.walk' clip available = yes PASS
+Windows together walk = 'animation.brisa.brisa.walk' clip available = yes PASS
+Windows animation-first walk = 'animation.brisa.brisa.walk' clip available = yes PASS
+Windows model-first walk = 'animation.brisa.brisa.walk' clip available = yes PASS
+6 / 6 checks passed

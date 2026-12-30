@@ -6,13 +6,19 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 18.1 · Import improvements under review
+
+Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**. Load a texture, animation or model first and keep your chosen clips when you change geometry. The public downloads below still point to the previous release.
+
+[File selection guide](quality/IMPORTS.md) · [Review notes and SHA-256](installation/RELEASE.md) · [Packaged tests](quality/IMPORT-RESULTS.md)
+
 ## Android Beta 18 · Entity Designer
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18) · [Windows x64 r9](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
 `2.7.54-beta18` · `versionCode` 20 · 16,845,653 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/installation/RELEASE.md)
 
-[Release notes](installation/RELEASE.md) · [Verification and limitations](quality/ENTITY-RESULTS.md) · [Editable example](examples/Brisa.brproject)
+[Beta 18 notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18) · [Verification and limitations](quality/ENTITY-RESULTS.md) · [Editable example](examples/Brisa.brproject)
 
 Open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
 

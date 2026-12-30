@@ -1,5 +1,13 @@
 # Superior Bridge changelog
 
+## Android Beta 18.1 · versionCode 21 · Review candidate
+
+- Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**.
+- Keep manually assigned animations and empty slots when switching geometry. Name missing bones and resolve competing matches before saving.
+- Stage imports before changing the pending resources. Preserve compound filenames and keep portable texture paths. Reuse identical resources and check for conflicting identifiers.
+- Keep the editor open when a child file picker is cancelled. On devices reporting enough memory, accept larger PNGs without raising the JSON editing ceiling.
+- [Guide](quality/IMPORTS.md) · [Checksums](installation/RELEASE.md) · [Verification](quality/IMPORT-RESULTS.md)
+
 ## Android Beta 18 · Entity Designer · Android `versionCode` 20 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18)
 
 - Start with one of nine presets, including the original small golem, or reopen an entity from the project. Configure its health, movement, combat, interactions and spawn egg.

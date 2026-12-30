@@ -1,5 +1,12 @@
 # Superior Bridge roadmap
 
+## Android Beta 18.1 · File selection and import reliability
+
+- [x] Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**.
+- [x] Keep animation choices across import orders, report bone mismatches and handle cancelled file inputs.
+- [x] Exercise the packaged Brisa scenarios and compare both editor builds with [repeatable tests](quality/IMPORT-RESULTS.md).
+- [ ] Expand field coverage to more file providers, cloud-only files and removable media.
+
 ## Android Beta 18 · Entity Designer released
 
 - [x] Connect nine presets and existing project entities to the model preview, texture editor and behavior controls.

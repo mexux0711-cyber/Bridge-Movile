@@ -1,10 +1,14 @@
 # Android installation and startup
 
-[Download the signed Beta 18 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18) · [SHA-256](RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
+[Download the signed Beta 18 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18) · [Beta 18 SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 18.1 · Review candidate
+
+Use the [candidate checksums](RELEASE.md) for versionCode 21. The private import provider and the existing Quick Deploy provider use different authorities. The picker requires no additional storage permissions. See the [device matrix](BETA181-MATRIX.md) and [native picker results](../quality/IMPORT-RESULTS.md).
 
 ## Android Beta 18
 

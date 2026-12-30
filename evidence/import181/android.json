@@ -1,0 +1,96 @@
+{
+  "run": 52701256930,
+  "source": "ec430d46a724c46d7f6aac6d28b6460ed4a85456",
+  "events": [
+    {
+      "abi": "x86_64",
+      "api": "37",
+      "event": "device",
+      "image": "37.0;default;x86_64",
+      "page": "4096",
+      "webview": [
+        "Current WebView Update Service state",
+        "Current WebView package (name, version): (com.android.webview, 145.0.7632.218)"
+      ]
+    },
+    {
+      "case": "picker-cancel-chooser",
+      "event": "external-control",
+      "label": "Brisa Lab",
+      "owner": "com.android.documentsui"
+    },
+    {
+      "case": "picker-cancel-app",
+      "event": "external-control",
+      "label": "CANCEL FIXTURE",
+      "owner": "test.superiorbridge.picker"
+    },
+    {
+      "case": "picker-returned",
+      "editorOpen": true,
+      "event": "picker-return"
+    },
+    {
+      "case": "picker-slow-chooser",
+      "event": "external-control",
+      "label": "Brisa Lab",
+      "owner": "com.android.documentsui"
+    },
+    {
+      "case": "picker-slow-app",
+      "event": "external-control",
+      "label": "START SLOW STREAM",
+      "owner": "test.superiorbridge.picker"
+    },
+    {
+      "case": "picker-resumed",
+      "editorOpen": true,
+      "event": "picker-return"
+    },
+    {
+      "case": "picker-batch-chooser",
+      "event": "external-control",
+      "label": "Brisa Lab",
+      "owner": "com.android.documentsui"
+    },
+    {
+      "case": "picker-batch-app",
+      "event": "external-control",
+      "label": "RETURN BRISA FILES",
+      "owner": "test.superiorbridge.picker"
+    },
+    {
+      "dataAndClipOverlap": true,
+      "event": "picker-read",
+      "sizes": "unknown",
+      "streams": 3,
+      "temporaryReadOnly": true,
+      "wrongMime": true
+    },
+    {
+      "case": "picker-after-panel",
+      "editorOpen": true,
+      "event": "picker-return"
+    },
+    {
+      "event": "proposed-copies",
+      "resources": [
+        "animations/Brísa azul.animation.json",
+        "models/entity/Brísa azul.geo.json",
+        "textures/entity/brisa_azul.png"
+      ]
+    },
+    {
+      "case": "external-picker",
+      "code": 21,
+      "event": "complete",
+      "sha256": "ca3b9257f3e2f6d8bb22f00338e137ecdee824c4ac89cf920da8ffea9065bace"
+    }
+  ],
+  "files": {
+    "picker-batch-chooser.png": "e1ebcac0735acd9524e9eb340ff4bcacd37c673f561fed6e67c78197272dd0c4",
+    "picker-batch-panel.png": "e12ca8d8ca8c67cd306703d4be016b3d603fae54ee77e253a20fbb53ed88f97f",
+    "picker-changes-0.png": "a894b22f1590a61246be4403b328bd671b1e8e152d8d7fe7a5ce0bbfc710de4d",
+    "picker-progress.png": "3c2eea9bdccb709d8a4dc16a7f596c5c3e35d183cfc3d50335f5cf88e7db6372"
+  }
+}

@@ -1,5 +1,9 @@
 # Superior Bridge for Android · Creator guide
 
+## Import models, textures and animations
+
+Choose Android documents, a compatible app or a gallery for images. Remember your preferred method in **Import settings**. Try [importing a walking animation before its model](quality/IMPORTS.md#import-an-entity-in-any-order). You can switch sources, correct a selection and keep pending changes. Review the files before saving.
+
 ## Create your first entity
 
 Open **Create → Entity** in a project with both packs. Follow [the visual Brisa guide](quality/ENTITY-DESIGNER.md) to paint a texture, play an animation and set an apple lure. Back up the complete project to keep editing on Windows.
