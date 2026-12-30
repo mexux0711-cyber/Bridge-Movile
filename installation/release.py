@@ -55,7 +55,9 @@ def validate(config, binary, draft, runs, jobs, releases, notes):
                   and previous['size'] == known[url]['size'], 'Review new or changed historical APK')
             seen.add(url)
     check(set(known) == seen, 'Historical APK list differs from GitHub')
-    for path in ('.github/workflows/android-install.yml', '.github/workflows/android-project.yml', '.github/workflows/quality.yml'):
+    for path in ('.github/workflows/android-install.yml', '.github/workflows/android-project.yml',
+                 '.github/workflows/android-picker.yml', '.github/workflows/android-entity.yml',
+                 '.github/workflows/quality.yml'):
         check(any(row['path'] == path and row['conclusion'] == 'success' for row in runs), 'Missing green '+path)
     names = {j['name'] for j in jobs if j['conclusion'] == 'success'}
     check('compatibility' in names and all('device ('+img+')' in names for img in config['images']),

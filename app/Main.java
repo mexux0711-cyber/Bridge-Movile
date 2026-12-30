@@ -31,7 +31,11 @@ public class Main extends Activity {
  boolean dark;
  // Only the UI thread uses this hint. A fresh process starts in system mode.
  static Boolean bridgeDark;
- ValueCallback<Uri[]> chooser;
+ volatile ImportPicker chooser;
+ private void cancelImport(){
+  ImportPicker pending=chooser;
+  if(pending!=null)pending.close();
+ }
  final Export export=new Export();
  final ScriptDocuments scripts=new ScriptDocuments(this);
  final MinecraftTarget sync=new MinecraftTarget(this);
@@ -309,7 +313,7 @@ public class Main extends Activity {
  }
  private void disposeEditor(){
   generation++;timer.removeCallbacksAndMessages(null);
-  scripts.destroy();sync.detach();export.cancel();chooser=null;
+  cancelImport();scripts.destroy();sync.detach();export.cancel();
   WebView old=web;
   web=null;
   if(old!=null){
@@ -483,11 +487,12 @@ public class Main extends Activity {
   super.onCreate(state);
   language=new Language(this);
   root=layout(this);
+  ImportStore.cleanup(this);
   start(state);
  }
  private void startEditor(Bundle state){
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 18"))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 18.1"))
    .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono."))
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   create=action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
@@ -516,6 +521,9 @@ public class Main extends Activity {
    note(tr("Pulsa Atrás para recuperar la barra"));
   });
   action(bar,tr("Recuperación"),()->showRecovery(""));
+  action(bar,tr("Ajustes de importación"),()->{
+   if(chooser==null)ImportPicker.settings(this,language,dark);else occupied();
+  });
   web=new WebView(this);
   root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
   paint(this,root,dark);
@@ -527,7 +535,7 @@ public class Main extends Activity {
   web.setWebViewClient(new WebViewClient(){
    @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
     if(v!=web)return;
-    scripts.detach();sync.detach();indicateSync("");
+    cancelImport();scripts.detach();sync.detach();indicateSync("");
     ready=false;finished=false;create.setContentDescription(null);watch();
    }
    @Override public void onPageFinished(WebView v,String url){
@@ -588,9 +596,15 @@ public class Main extends Activity {
   web.setWebChromeClient(new WebChromeClient(){
    public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
     if(chooser!=null||scripts.busy()||sync.busy()||export.active()){cb.onReceiveValue(null);occupied();return true;}
-    chooser=cb;
-    try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(java.util.Arrays.asList(params.getAcceptTypes()).contains("image/png")?"image/png":"*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE),1);}
-    catch(Exception e){cb.onReceiveValue(null);chooser=null;}
+    if(v!=web||!PAGE.equals(v.getUrl())||params.getMode()==FileChooserParams.MODE_SAVE){
+     cb.onReceiveValue(null);return true;
+    }
+    chooser=new ImportPicker(Main.this,language,dark,params.getAcceptTypes(),
+      params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE,false,(files,unused)->{
+       chooser=null;
+       if(v==web)cb.onReceiveValue(files);
+      });
+    chooser.open();
     return true;
    }
   });
@@ -620,16 +634,7 @@ public class Main extends Activity {
   if(code==REPORT){if(result==RESULT_OK&&data!=null)writeReport(data.getData());return;}
   if(code==MinecraftTarget.PICK){sync.result(result,data);return;}
   if(code==ScriptDocuments.PICK){scripts.result(result,data);return;}
-  if(code==1 && chooser!=null){
-   ArrayList<Uri> files=new ArrayList<>();
-   if(result==RESULT_OK && data!=null){
-    ClipData c=data.getClipData();
-    if(c!=null){for(int j=0;j<c.getItemCount();j++)files.add(c.getItemAt(j).getUri());}
-    else files.add(data.getData());
-   }
-   files.removeIf(u->u==null||!"content".equals(u.getScheme()));
-   chooser.onReceiveValue(files.isEmpty()?null:files.toArray(new Uri[0]));chooser=null;
-  }
+  if(chooser!=null&&chooser.result(code,result,data))return;
   if(code==2){
    if(result==RESULT_OK && data!=null && data.getData()!=null && export.file!=null){
     new Thread(()->{
@@ -649,7 +654,7 @@ public class Main extends Activity {
   @JavascriptInterface public String preferredLanguage(){return language.preferred;}
   @JavascriptInterface public String systemLanguage(){return language.system;}
   @JavascriptInterface public synchronized boolean saveLanguage(String value){
-   if(file!=null||scripts.busy()||sync.busy()||!language.save(value))return false;
+   if(file!=null||chooser!=null||scripts.busy()||sync.busy()||!language.save(value))return false;
    runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())recreate();});
    return true;
   }
@@ -676,7 +681,7 @@ public class Main extends Activity {
    });
   }
   @JavascriptInterface public synchronized boolean begin(String title,long size){
-   if(file!=null||scripts.busy()||size<0||size>536870912L)return false;
+   if(file!=null||chooser!=null||scripts.busy()||size<0||size>536870912L)return false;
    try{
     name=new File(title).getName();remaining=size;
     file=File.createTempFile("bridge",".tmp",getCacheDir());stream=new FileOutputStream(file);return true;

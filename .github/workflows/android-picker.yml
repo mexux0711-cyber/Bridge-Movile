@@ -1,0 +1,52 @@
+name: Android external file selection
+on:
+  push:
+    branches: ['review/import-beta18.1', 'main']
+    paths:
+      - 'installation/candidate.json'
+      - 'installation/picker_test.py'
+      - 'installation/picker-fixture/**'
+      - '.github/workflows/android-picker.yml'
+  workflow_dispatch:
+jobs:
+  provider:
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/import-beta18.1' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    # Only the candidate reader gets the draft token. Neither APK is signed
+    # with repo credentials. Brisa Lab gets a throwaway, unrelated test key.
+    permissions:
+      contents: write
+    env:
+      IMAGE: 37.0;default;x86_64
+      ANDROID_SERIAL: emulator-5554
+      AVD_RAM_MIB: 4096
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the signed release candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u installation/fetch.py
+      - name: Build the independent, read-only test provider
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-35' 'build-tools;35.0.0'
+          "$JAVA_HOME/bin/javac" -version
+          python3 -u installation/picker-fixture/build.py
+      - name: Boot a fresh hosted Android emulator
+        run: bash installation/boot.sh
+      - name: Select external Brisa resources and save the entity
+        run: python3 -u installation/picker_test.py
+      - name: Keep chooser screenshots and accessibility checks
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-picker
+          path: |
+            build/evidence/results.jsonl
+            build/evidence/picker-*.png
+            build/evidence/picker-*.xml
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 10

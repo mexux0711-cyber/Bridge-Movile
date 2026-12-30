@@ -23,7 +23,9 @@ def manifest(mode):
         name = child.get(NS+'name', '')
         if name.startswith('.'):
             child.set(NS+'name', PACKAGE+name)
-    app.find('provider').set(NS+'authorities', PACKAGE+'.dev.deploy')
+    for provider in app.findall('provider'):
+        authority = provider.get(NS+'authorities')
+        provider.set(NS+'authorities', authority.replace(PACKAGE+'.', PACKAGE+'.dev.', 1))
     output = ROOT/'build/dev/AndroidManifest.xml'
     output.parent.mkdir(exist_ok=True, parents=True)
     src.write(output, encoding='utf-8')

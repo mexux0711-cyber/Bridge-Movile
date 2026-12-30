@@ -52,7 +52,7 @@ class ReleaseChecks(TestCase):
         xml = v.run(v.TOOLS/('aapt.exe' if v.os.name == 'nt' else 'aapt'), 'dump', 'xmltree', self.apk,
                     'AndroidManifest.xml')
         v.inspect_manifest(xml, v.PACKAGE)
-        for mutation in (xml.replace(v.PACKAGE+'.deploy', 'wrong'), xml+xml, xml+' E: uses-library ',
+        for mutation in (xml.replace(v.PACKAGE+'.deploy', 'wrong'), xml.replace(v.PACKAGE+'.imports', v.PACKAGE+'.deploy'), xml+xml, xml+' E: uses-library ',
                          xml.replace('android:grantUriPermissions', 'broken')):
             with self.assertRaises(ValueError):
                 v.inspect_manifest(mutation, v.PACKAGE)

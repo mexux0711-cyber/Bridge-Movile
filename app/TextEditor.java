@@ -101,6 +101,7 @@ public class TextEditor extends Activity {
    });
    button.setTextSize(18);button.setContentDescription(symbol[1]);
   }
+  Main.action(bar,tr("Ajustes de importación"),()->ImportPicker.settings(this,language,dark));
   paint();
   edit.addTextChangedListener(new TextWatcher(){
    public void beforeTextChanged(CharSequence s,int a,int b,int c){}
@@ -113,11 +114,23 @@ public class TextEditor extends Activity {
     try{edit.setText(new String(draft.readFully(),StandardCharsets.UTF_8));}catch(IOException e){note(tr("No se pudo leer el borrador"));}
    }).setNegativeButton(tr("Descartar"),(d,w)->draft.delete()),dark);
  }
+ ImportPicker picker;
  void pick(int code){
-  if(busy)return;
-  Intent i=new Intent(code==1?Intent.ACTION_OPEN_DOCUMENT:Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
-  if(code==2)i.setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE,name);
+  if(busy||picker!=null)return;
+  if(code==1){
+   picker=new ImportPicker(this,language,dark,new String[0],false,true,(files,writer)->{
+    picker=null;
+    if(files!=null&&!isFinishing()&&!isDestroyed())openCopy(files[0],writer);
+   });
+   picker.open();return;
+  }
+  Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+   .setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE,name);
   try{startActivityForResult(i,code);}catch(Exception e){note(tr("Selector no disponible"));}
+ }
+ protected void onDestroy(){
+  if(picker!=null)picker.close();
+  io.shutdown();super.onDestroy();
  }
  String title(Uri u){
   try(Cursor c=getContentResolver().query(u,new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){
@@ -128,9 +141,13 @@ public class TextEditor extends Activity {
  void clean(){dirty=false;edit.removeCallbacks(backup);io.execute(()->draft.delete());update();}
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
-  if(result!=RESULT_OK||data==null||data.getData()==null)return;
-  Uri u=data.getData();
-  if(code==2){save(u,title(u));return;}
+  if(picker!=null&&picker.result(code,result,data))return;
+  if(code==2&&result==RESULT_OK&&data!=null&&data.getData()!=null){
+   Uri u=data.getData();
+   if("content".equals(u.getScheme()))save(u,title(u));
+  }
+ }
+ void openCopy(Uri u,Uri writer){
   busy=true;edit.setEnabled(false);
   io.execute(()->{
    try(InputStream in=getContentResolver().openInputStream(u)){
@@ -141,7 +158,7 @@ public class TextEditor extends Activity {
     String text=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
     if(text.indexOf(0)>=0)throw new IOException();
     String label=title(u);
-    runOnUiThread(()->{current=u;name=label;saved=text;edit.setText(text);edit.setSelection(0);clean();});
+    runOnUiThread(()->{if(isFinishing()||isDestroyed())return;current=writer;name=label;saved=text;edit.setText(text);edit.setSelection(0);clean();});
    }catch(Exception e){note(tr("Solo archivos de texto UTF-8 de hasta 2 MiB"));}
    finally{runOnUiThread(()->{busy=false;edit.setEnabled(true);});}
   });
@@ -154,7 +171,7 @@ public class TextEditor extends Activity {
   io.execute(()->{
    try(OutputStream out=getContentResolver().openOutputStream(u,"wt")){out.write(text.getBytes(StandardCharsets.UTF_8));}
    catch(Exception e){runOnUiThread(()->busy=false);note(tr("Error de escritura. Usa Guardar como."));return;}
-   runOnUiThread(()->{busy=false;current=u;name=label;saved=text;if(text.contentEquals(edit.getText()))clean();note(tr("Guardado"));});
+   runOnUiThread(()->{if(isFinishing()||isDestroyed())return;busy=false;current=u;name=label;saved=text;if(text.contentEquals(edit.getText()))clean();note(tr("Guardado"));});
   });
  }
  void find(){

@@ -50,6 +50,8 @@ def install(code, replace=False):
     require(re.search(r'\bversionCode='+str(code)+r'\b', dump), 'Unexpected installed version')
     if code >= 15:
         require(PACKAGE+'.deploy' in dump, 'No registered provider')
+    if code >= 21:
+        require(PACKAGE+'.imports' in dump, 'No registered private import provider')
     uid = re.search(r'\b(?:appId|userId)=(\d+)', dump)
     inode = re.search(r'User 0:.*?ceDataInode=(\d+)', dump)
     first = re.search(r'firstInstallTime=([^\r\n]+)', dump)
@@ -207,6 +209,7 @@ def run():
     dev = Path('build/SuperiorBridge-dev.apk')
     if dev.is_file():
         require('Success' in adb('install', str(dev)), 'Dev package installation failed')
+        require(PACKAGE+'.dev.imports' in shell('dumpsys', 'package', PACKAGE+'.dev'), 'Dev import provider absent')
         require(PACKAGE+'.dev.deploy' in shell('dumpsys', 'package', PACKAGE+'.dev'), 'Dev provider absent')
     fresh = install(CODE)
     if dev.is_file():

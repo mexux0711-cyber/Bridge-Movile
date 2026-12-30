@@ -19,7 +19,7 @@ class Gate(TestCase):
                      name='SuperiorBridge-'+binary['name']+'.apk', state='uploaded')
         draft = dict(draft=True, prerelease=True, tag_name='v'+binary['name'], assets=[asset])
         runs = [dict(path='.github/workflows/'+k+'.yml', conclusion='success')
-                for k in ('android-install', 'android-project', 'quality')]
+                for k in ('android-install', 'android-project', 'android-picker', 'android-entity', 'quality')]
         jobs = [dict(name=n, conclusion='success')
                 for n in ['compatibility']+['device ('+k+')' for k in self.config['images']]]
         assets = [dict(name=row['url'].split('/')[-1], browser_download_url=row['url'],
@@ -47,6 +47,13 @@ class Gate(TestCase):
             args = deepcopy(self.args)
             args[i] = [] if i != 6 else ''
             with self.assertRaises(ValueError):
+                validate(*args)
+
+    def test_picker_must_run_on_release_input(self):
+        for name in ('android-picker', 'android-entity'):
+            args = deepcopy(self.args)
+            args[3][:] = [r for r in args[3] if name not in r['path']]
+            with self.assertRaisesRegex(ValueError, name):
                 validate(*args)
 
     def test_promotion_preserves_the_verified_tag(self):

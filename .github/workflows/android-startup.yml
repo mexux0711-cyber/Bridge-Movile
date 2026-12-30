@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   upgrade-probe:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/entity-beta18'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/import-beta18.1'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:

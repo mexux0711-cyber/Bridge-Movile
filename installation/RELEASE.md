@@ -1,28 +1,22 @@
-# Superior Bridge for Android · 2.7.54-beta18
+# Superior Bridge for Android · 2.7.54-beta18.1
 
-**Pre-release** · Universal APK · Android 8 or later · versionCode 20 · IMe and Hirxs
+**Pre-release** · Universal APK · Android 8 or later · versionCode 21 · IMe and Hirxs
 
-`SuperiorBridge-2.7.54-beta18.apk` · 16,845,653 bytes
+`SuperiorBridge-2.7.54-beta18.1.apk` · 16,878,421 bytes
 
-SHA-256 `47776d602b4e126728d2557a76c1879ad86ff09f3000c4e437e5c802fb20d679`
+SHA-256 `33ac5021d570ae3cc2f22b9d23ecd2d332f5fe6c4dbe1a0609d6ab2ee4e78646`
 
-## Entity Designer
+## File selection and reliable imports
 
-- Choose **Create → Entity**, then start with one of nine templates, including the original golem. Switch between basic and advanced controls without resetting your work.
-- Import Bedrock cube geometry, PNGs and animations. Inspect bones, collision size and UVs, paint a texture copy and play existing clips on the model.
-- Set up native behaviors, a spawn egg, sound and particle references. Review proposed file changes before saving. Use Project Diagnostics to find missing resources.
-- Reopen supported entities from the workshop or file explorer. Keep project assets and authoring metadata together in a .brproject backup when moving between phone and desktop.
+- Browse documents or select a compatible app through the Android chooser. Choose a gallery for compatible images. Select related resources together when the tool accepts multiple files.
+- Save your preferred method or use **Import settings → Always ask** in the top toolbar to reset it. Use **Show all files** when a provider mislabels a file. The editor still checks the selected format.
+- Read temporary documents into private copies with progress and cancellation. The separate text editor uses Save As for external copies. Folder grants, Live Sync and export destinations keep their original workflows.
+- In Entity Designer, import geometry, PNGs and animations together or in separate steps. Changing the model keeps assigned clips. Check the names of missing bones and choose whether to keep, replace or remove the clip. Resolve ambiguous matches before saving.
 
-[Create Brisa step by step](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/quality/ENTITY-DESIGNER.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
+## Compatibility
 
-Dedicated Server 1.26.71.1 loaded the Brisa behavior pack and summoned the creature. A separate test summoned all nine templates and four additional behavior combinations at seven file formats each. The client appearance and live player interactions still require testing in the game.
+This build updates the official Beta 18 installation with the same package and certificate. Back up projects first and keep your app data. The companion desktop update is Windows Beta 1 r10. Transfer a complete .brproject to continue editing.
 
-Install over a compatible official build with the same signing certificate. Back up your project first and use a current Android System WebView. New visual behavior authoring starts at target 1.20.80. Some controls require newer formats. Use the code editor for custom logic and unsupported controllers. Complex expressions, lighting and animations can look different in Minecraft. Check pack import, gameplay and behavior in a test world.
+The available apps, temporary read grants, offline access and multi-selection depend on the Android version and the selected provider. Use a local copy if a remote file is unavailable. The gallery may offer formats that a PNG-only tool cannot use. The picker requests no broad storage permissions. Keep Android System WebView current. Intermittent WebView startup failures on the Android 15 emulator with simulated 16 KB pages and Android 16 low-memory startup remain under investigation.
 
-[Editable Brisa project](https://github.com/mexux0711-cyber/Bridge-Movile/raw/v2.7.54-beta18/examples/Brisa.brproject) · [Brisa add-on](https://github.com/mexux0711-cyber/Bridge-Movile/raw/v2.7.54-beta18/examples/Brisa.mcaddon) · [Windows](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
-
-## Compatibility notes
-
-The [review tests](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/quality/ENTITY-RESULTS.md) cover 16 Android images. Ten opened the editor. Six entered recovery with old or missing WebView versions. Two of three early starts on a freshly booted 2 GB Android 16 emulator stopped at recovery. The third opened with the automatic retry. Allow startup to settle, then retry or use safe mode. Keep your app data.
-
-The [release matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA18-RELEASE-MATRIX.md) records intermittent startup crashes on an Android 15 x86_64 emulator with simulated 16 KB pages and WebView 124. The editor opened on retry. A later clean run does not establish a fix. If the editor closes during startup, check for an official Android System WebView update, let the device finish starting and reopen the app. Keep your projects and app data. Physical device behavior remains unverified.
+[File selection guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/review/import-beta18.1/quality/IMPORTS.md) · [Create Brisa](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/quality/ENTITY-DESIGNER.md) · [Phone troubleshooting](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)

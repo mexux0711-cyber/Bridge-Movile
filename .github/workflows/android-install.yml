@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   prepare:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/entity-beta18' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/import-beta18.1' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     outputs:
       images: ${{ steps.grid.outputs.images }}
@@ -48,6 +48,7 @@ jobs:
           bash build.sh --unsigned
           python3 installation/compare.py
           bash build.sh --local
+          python3 installation/import-unit/run.py
           python3 installation/test_verify.py
           python3 installation/test_release.py
       - name: Check out the optional PC tool at its tested revision

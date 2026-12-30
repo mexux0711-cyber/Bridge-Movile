@@ -1,9 +1,9 @@
 {
-  "code": 20,
-  "asset": 969529022,
-  "sha256": "47776d602b4e126728d2557a76c1879ad86ff09f3000c4e437e5c802fb20d679",
-  "size": 16845653,
-  "observation": "Exercise Entity Designer in a fresh guest, compare low-memory startup and verify all public upgrade inputs through Beta 17.1.",
+  "code": 21,
+  "asset": 970044968,
+  "sha256": "33ac5021d570ae3cc2f22b9d23ecd2d332f5fe6c4dbe1a0609d6ab2ee4e78646",
+  "size": 16878421,
+  "observation": "Check provider grants, cancellation, mixed imports and updates from all official APKs through Beta 18.",
   "images": [
     "37.0;default;x86_64",
     "36;default;x86_64",

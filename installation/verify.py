@@ -67,7 +67,7 @@ def inspect_archive(z, current):
           and struct.unpack_from('<I', dex, 8)[0] == zlib.adler32(dex[12:])
           and dex[12:32] == hashlib.sha1(dex[32:]).digest(), 'Invalid DEX')
     if current:
-        for cls in ('Main', 'TextEditor', 'Language', 'DeployProvider', 'MinecraftTarget', 'ScriptDocuments'):
+        for cls in ('Main', 'TextEditor', 'Language', 'DeployProvider', 'MinecraftTarget', 'ScriptDocuments', 'ImportPicker', 'ImportProvider', 'ImportStore'):
             check(('Lapp/ime/bridgemobile/'+cls+';').encode() in dex, 'Missing '+cls)
         expected = {n[4:] for n in json.loads((ROOT/'dependencies.json').read_text()) if n.startswith('app/')}
         expected.update('assets/'+n for n in ['index.html', 'android.js', 'assets/toolbar.json', 'packages.zip',
@@ -101,15 +101,19 @@ def inspect_archive(z, current):
                 resourcesSHA256=hashlib.sha256(z.read('resources.arsc')).hexdigest())
 
 
-def inspect_manifest(xml, package):
-    check(len(re.findall('E: provider ', xml)) == 1 and xml.count('android:authorities(') == 1,
-          'Unexpected provider or authority count')
-    provider = xml.split('E: provider ')[1].split('E: ')[0]
-    check('.DeployProvider"' in provider and '="'+package+'.deploy"' in provider
-          and re.search(r'android:exported.*0x0$', provider, re.M)
-          and re.search(r'android:grantUriPermissions.*0xffffffff$', provider, re.M), 'Invalid provider')
+def inspect_manifest(xml, package, imports=True):
+    expected = [('.DeployProvider', 'deploy', '0xffffffff')]
+    if imports:
+        expected.append(('.ImportProvider', 'imports', '0x0'))
+    nodes = xml.split('E: provider ')[1:]
+    check(len(nodes) == len(expected) == xml.count('android:authorities('), 'Unexpected provider or authority count')
+    for node, (name, suffix, grant) in zip(nodes, expected):
+        provider = node.split('E: ')[0]
+        check(name+'"' in provider and '="'+package+'.'+suffix+'"' in provider
+              and re.search(r'android:exported.*0x0$', provider, re.M)
+              and re.search(r'android:grantUriPermissions.*\)'+grant+'$', provider, re.M), 'Invalid provider '+name)
     check(xml.count('E: activity ') == 2 and re.findall(r'android:exported.*\)(0x\w+)', xml)
-          == ['0xffffffff', '0x0', '0x0'], 'Invalid component visibility')
+          == ['0xffffffff', '0x0'] + ['0x0']*len(expected), 'Invalid component visibility')
     check('android.intent.action.VIEW' in xml and 'android.intent.category.LAUNCHER' in xml
           and 'com.mojang.minecraftpe' in xml and '="content"' in xml, 'Missing intent handling')
     check(not re.search(r'E: (service|receiver|uses-library|uses-feature|uses-split|activity-alias) |'
@@ -140,7 +144,7 @@ def inspect(apk, mode='release', previous=None):
     xml = run(aapt, 'dump', 'xmltree', apk, 'AndroidManifest.xml')
     resources = run(aapt, 'dump', 'resources', apk)
     if not previous or beta_number(previous['beta']) >= (14, 0):
-        inspect_manifest(xml, pkg)
+        inspect_manifest(xml, pkg, code >= 21)
         check(re.findall(r"uses-permission: name='([^']+)'", info) == ['android.permission.INTERNET'],
               'Unexpected permissions')
         check('mipmap/ic_launcher' in resources and 'drawable/splash_mark' in resources, 'Missing launcher')
