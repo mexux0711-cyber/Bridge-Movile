@@ -82,7 +82,7 @@ def inspect_archive(z, current):
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
         blocks = tuple('assets/'+name+'.js' for name in (
-            'block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules',
+            'custom-block','custom-block-ui','custom-guide','custom-ast','script-diagnostics','script-worker','block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules',
             'code-rescue','live-compile','live-state','live-sync','live-ui','workshop','creator-ui','android'))
         for path in DESIGNER + ENTITY + blocks:
             source = (ROOT/'app'/path).read_bytes()

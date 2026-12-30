@@ -1,5 +1,12 @@
 # Superior Bridge changelog
 
+## Android Beta 19.1 · Custom block components · 30 December 2026
+
+- Resolve block and item registrations separately, starting at the behavior pack manifest. Trace JavaScript and TypeScript imports in the offline worker. Keep uncertain results available for manual review.
+- Preserve nested parameters and manually added permutations when reopening a supported block in the workshop. Review a link or test action before writing. Recover or undo the transaction.
+- Inspect the compiled behavior pack entry and script bytes during export and deployment. Stop delivery on confirmed loss and preserve the last delivered version.
+- Diagnose a missing block by stage. Use its identifier for commands and copy a limited support summary. [Guide and reproducible checks](quality/CUSTOM-BLOCKS.md).
+
 ## Android Beta 19 · versionCode 23 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19)
 
 - Open the on-demand Behavior workspace in Entity Designer. Use Guided, Nodes and Test together with shared undo, per-actor drafts, motion preview and a decision trace.

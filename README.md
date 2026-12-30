@@ -6,6 +6,12 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 19.1 · Custom block components
+
+Find the block script that a component needs. Open **Custom components** in the block editor, check its status and review the proposed files before linking or adding a test message. For a missing block, start with **Project Diagnostics → My block is missing**.
+
+[Guide and checks](quality/CUSTOM-BLOCKS.md) · [Candidate notes and checksums](installation/RELEASE.md)
+
 ## Android Beta 19 · Entity behavior
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19/SuperiorBridge-2.7.54-beta19.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19) · [Windows x64 r12](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)

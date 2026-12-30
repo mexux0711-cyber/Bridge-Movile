@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   prepare:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/entity-ai-beta19' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/block-components-beta191' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     outputs:
       images: ${{ steps.grid.outputs.images }}

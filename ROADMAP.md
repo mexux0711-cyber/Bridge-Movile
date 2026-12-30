@@ -1,5 +1,11 @@
 # Superior Bridge roadmap
 
+## Android Beta 19.1 · Custom block components
+
+- [x] Distinguish source registration issues from compiled losses and preserve editable backups.
+- [x] Share the [block registration checks](quality/CUSTOM-BLOCKS.md), guided edits and diagnostic stages between platforms.
+- [ ] Confirm the reported symptom with the creator's first relevant log or a minimal project. Check Creative, manual placement, rendering and visible chat independently in a Bedrock client.
+
 ## Android Beta 19 · Entity behavior released
 
 - [x] Share one behavior graph between guided controls, nodes, preview and reviewed Bedrock output.
