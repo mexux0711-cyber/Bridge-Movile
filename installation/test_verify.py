@@ -29,6 +29,16 @@ class ReleaseChecks(TestCase):
         with self.assertRaisesRegex(ValueError, 'identity'):
             v.inspect(self.dev)
 
+    def test_patch_release_history(self):
+        self.assertLess(v.beta_number(17), v.beta_number('17.1'))
+        self.assertLess(v.beta_number('17.2'), v.beta_number('17.10'))
+        self.assertLess(v.beta_number('17.10'), v.beta_number(18))
+        with self.assertRaises(ValueError):
+            v.beta_number('17.1.extra')
+        label = v.metadata()[1].split('-beta')[1]
+        historical = dict(self.candidate, beta=label)
+        self.assertEqual(v.inspect(self.apk, previous=historical)['name'], v.metadata()[1])
+
     def test_signing_key(self):
         with patch.object(v, 'CERT', '1'*64), self.assertRaisesRegex(ValueError, 'certificate'):
             v.inspect(self.apk)

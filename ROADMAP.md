@@ -1,5 +1,15 @@
 # Superior Bridge roadmap
 
+## Android Beta 17.1 · Stabilization
+
+- [x] Cover both directions of automatic exports and Quick Deploy, cancellation and history migration.
+- [x] Check material faces and variants against real compiled output and controlled losses.
+- [x] Guard text saves, retry interrupted writes and measure resource use.
+- [ ] Verify import into a running Minecraft client with the signed-off packages.
+- [ ] Repeat long editing sessions and abrupt interruption tests on physical target devices.
+
+The stability branch keeps the current creation tools and visual identity.
+
 ## Android Beta 17 · Custom blocks released
 
 - [x] Reproduce both reported 1.26.50 blocks, pin the format boundaries and test shipped workers, presets and previews.

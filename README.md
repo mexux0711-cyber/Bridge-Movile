@@ -6,6 +6,14 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 17.1 · Stability review
+
+Automatic exports and Quick Deploy share the last issued version for each pack on this device. Check individual faces, states and permutations before exporting. If a text save fails, keep the tab open and use **Save As** to keep a copy of the current edits.
+
+[Recovery and export guide](quality/STABILITY.md) · [Test results](quality/STABILITY-RESULTS.md) · [17.1 release notes](installation/RELEASE.md) · [Installation results](installation/BETA171-MATRIX.md) · [Device support](installation/BETA171-SUPPORT.md) · [Memory study](installation/BETA171-MEMORY.md) · [Build and test](BUILD.md)
+
+This review branch is paired with Windows Beta 1 r8. The public downloads below refer to the last published build.
+
 ## Android Beta 17 · Custom blocks
 
 Open **Create → Block** to draw a texture, choose a material for each face and rotate the preview. Project Diagnostics can help repair an older block. Review the changes before saving or exporting.
@@ -14,7 +22,7 @@ Open **Create → Block** to draw a texture, choose a material for each face and
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17) · [Windows x64 r7](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-`2.7.54-beta17` · `versionCode` 18 · 16,734,232 bytes · [SHA-256](installation/RELEASE.md)
+`2.7.54-beta17` · `versionCode` 18 · 16,734,232 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17/installation/RELEASE.md)
 
 ## UI Designer
 

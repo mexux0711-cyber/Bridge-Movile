@@ -1,5 +1,13 @@
 # Superior Bridge changelog
 
+## Android Beta 17.1 · Review candidate · 30 December 2026
+
+- Merge local automatic export and Quick Deploy history by pack UUID. Keep source versions intact, prevent overlapping handoffs and release cancelled reservations.
+- Compare partial block output, including face textures, states, conditions, permutations and resource links. Inspect differences, open the source and rebuild for a new review.
+- Preserve typed array ranges and positioned writes. Release queued writers on failure. Protect edits made during an outstanding save, guard against external changes and offer private recovery drafts in the text editor.
+- Wait for the Android document provider to close the file, limit background work and load only the selected mobile dictionary. Keep the existing signing identity and package ID.
+- [Scope, recovery steps and reproducible checks](quality/STABILITY.md).
+
 ## 2.7.54-beta17 · Android `versionCode` 18 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17)
 
 - Route Blank, Basic, Custom Geometry, Ore and simple block files through version-aware presets. Pair geometry with materials and use the correct type for shadow intensity.

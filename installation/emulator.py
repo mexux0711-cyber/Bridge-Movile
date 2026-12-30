@@ -19,7 +19,10 @@ CODE = cfg['code']
 def adb(*args, check=True, timeout=120, binary=False):
     p = subprocess.run(['adb', '-s', 'emulator-5554', *args], capture_output=True, timeout=timeout)
     if check and p.returncode:
-        raise RuntimeError(f'{args[:3]} exit {p.returncode}: '+(p.stdout+p.stderr).decode(errors='replace')[-700:])
+        detail = (p.stdout+p.stderr).decode(errors='replace')
+        if len(detail) > 8000:
+            detail = detail[:4000]+'\n...\n'+detail[-4000:]
+        raise RuntimeError(f'{args[:3]} exit {p.returncode}: '+detail)
     return p.stdout if binary else (p.stdout+p.stderr).decode(errors='replace').strip()
 
 
@@ -253,5 +256,8 @@ if __name__ == '__main__':
     try:
         run()
     except Exception:
-        print(adb('logcat', '-b', 'crash', '-d', check=False)[-1800:])
+        crash = adb('logcat', '-b', 'crash', '-d', check=False)
+        OUT.mkdir(exist_ok=True, parents=True)
+        (OUT/'installer-crash.txt').write_text(crash[-64000:])
+        print(crash[-64000:])
         raise

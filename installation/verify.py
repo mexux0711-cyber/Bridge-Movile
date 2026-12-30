@@ -36,17 +36,20 @@ def check(condition, reason):
         raise ValueError(reason)
 
 
+def beta_number(value):
+    """Keep patch numbers as strings in public.json so 17.10 remains distinct from 17.1."""
+    parts = str(value).split('.')
+    check(len(parts) in (1, 2) and all(p.isdecimal() for p in parts), 'Invalid beta')
+    return int(parts[0]), int(parts[1]) if len(parts) > 1 else 0
+
+
 def metadata():
     src = ET.parse(ROOT/'app/AndroidManifest.xml').getroot()
     code = int(src.get(NS+'versionCode'))
     name = src.get(NS+'versionName')
     check(src.get('package') == PACKAGE, 'Changed release ID')
     check(code > max(i['code'] for i in HISTORY), 'Reused or downgraded versionCode')
-    def beta(value):
-        parts = str(value).split('.')
-        check(len(parts) in (1, 2) and all(p.isdecimal() for p in parts), 'Invalid beta')
-        return int(parts[0]), int(parts[1]) if len(parts) > 1 else 0
-    check(beta(name.split('-beta')[1]) > max(beta(i['beta']) for i in HISTORY), 'Increment the beta')
+    check(beta_number(name.split('-beta')[1]) > max(beta_number(i['beta']) for i in HISTORY), 'Increment the beta')
     return code, name
 
 
@@ -132,7 +135,7 @@ def inspect(apk, mode='release', previous=None):
           and ' split=' not in info, 'Invalid launcher or universal package')
     xml = run(aapt, 'dump', 'xmltree', apk, 'AndroidManifest.xml')
     resources = run(aapt, 'dump', 'resources', apk)
-    if not previous or previous['beta'] >= 14:
+    if not previous or beta_number(previous['beta']) >= (14, 0):
         inspect_manifest(xml, pkg)
         check(re.findall(r"uses-permission: name='([^']+)'", info) == ['android.permission.INTERNET'],
               'Unexpected permissions')
