@@ -1,8 +1,8 @@
 {
   "code": 22,
-  "asset": 970479428,
-  "sha256": "ec02cf98f65f43319caca58bcc219bb2b2379fd6c6e1df5102f23371d0dfc323",
-  "size": 16961037,
+  "asset": 970582896,
+  "sha256": "6946442926e5a15564d3002d10ef6c8cdb3ed71398eb4d977ab808e4a56f5f05",
+  "size": 16965133,
   "observation": "Check upgrades through 18.1, saved projects, import grants, and the physical memory policy. Require a verified backup after cancelling and retrying the system file picker on the 2 GB guest.",
   "images": [
     "37.0;default;x86_64",

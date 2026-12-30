@@ -4,7 +4,7 @@
 
 - Select **Create → Library** to save resources with related files. Review dependencies, suggested names and changes before adding a copy. Keep scripts under review. Back up the library separately as a .brlibrary file.
 - Open **Community → Brisa** offline. Copy her to a new project, open the copy in Entity Designer and choose **Measure**. Set the resting height to 15 blocks, compare openings and review the hitbox separately.
-- Enter decimal dimensions or drag the collision handles. The fields and sliders now agree beyond four blocks, and a 65-block column no longer shrinks to 64.
+- Enter decimal dimensions or drag the collision handles. The fields and sliders now agree beyond four blocks, and a 65-block column no longer shrinks to 64. Fit uses base dimensions because Bedrock 26.71 applies entity scale to the physical box. Compare both sizes before saving.
 - Compare at a common scale, inspect bones and export transparent PNGs. Clearance is a geometric check. Confirm actual collisions, navigation and sampled animation bounds in your target Bedrock version.
 
 Android 8 or later, **3 GB physical RAM minimum, 4 GB recommended**. Virtual memory and swap do not count. Beta 18.1 was the last release targeting 2 GB. On a low-memory device, choose project recovery before loading the editor and export your saved projects. Verify backups on a supported device before changing or removing the installation. [Memory and recovery](installation/RAM182.md)
