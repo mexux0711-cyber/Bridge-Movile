@@ -72,7 +72,10 @@ def exercise():
     step('entity-again', r'^(?:Edit again|Seguir editando)$', click=True)
     step('entity-animations', r'^(?:Animations|Animaciones)\s*›$', click=True, scrollable=True)
     step('entity-motion-create', r'^(?:Create animation|Crear animación)$', click=True, scrollable=True)
-    step('entity-key', r'^(?:Add key|Añadir clave)$', scrollable=True, click=True)
+    # WebView exposes off-screen children below the Pose sheet. Their
+    # unscrolled coordinates would seek the timeline instead of adding a key.
+    step('entity-key', r'^(?:Add key|Añadir clave)$', scrollable=True, click=True,
+         above=r'^(?:Play|Reproducir)$')
     step('entity-key-added', r'^(?:Replace key|Reemplazar clave)$', scrollable=True)
     step('entity-clip-review', r'^(?:Review & save|Revisar y guardar)$', click=True)
     step('entity-clip-path', r'brisa_look_around\.animation\.json', scrollable=True)
