@@ -1,5 +1,9 @@
 # First launch under memory pressure
 
+## Beta 17.1
+
+The [Android 16 comparison](BETA171-MEMORY.md) covers early and settled starts with 2,048 MiB requested and a settled start with 4,096 MiB requested. The signed Beta 17.1 build completed all three sessions. No session triggered the new safe-start retry. Memory measurements varied by profile and missed the startup peak. The [release installation matrix](BETA171-RELEASE-MATRIX.md) covers a separate set of emulator checks.
+
 See [Beta 17 early-start results](BETA17-RELEASE-STARTUP.md) and the [previous Beta 16 investigation](BETA16-RELEASE-STARTUP.md).
 
 ## Beta 15

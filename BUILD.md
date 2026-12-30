@@ -6,7 +6,7 @@ Run the [stability checks](quality/STABILITY.md) against the final APK, portable
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-Use the [published Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) as the upgrade baseline. Check its digest in [public.json](installation/public.json) and the current candidate in [release notes](installation/RELEASE.md).
+Use the [published Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) as the upgrade baseline. Check its digest in [public.json](installation/public.json). Compare the [signed Beta 17.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk) with the size and SHA-256 in the [release notes](installation/RELEASE.md). The [review matrix](installation/BETA171-MATRIX.md) and the [release matrix](installation/BETA171-RELEASE-MATRIX.md) record separate runs.
 
 ## Custom block verification
 
@@ -39,7 +39,7 @@ For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.
 
 ## Shared editor verification
 
-Use Node.js 22 or newer for the full quality suite. Run these checks after preparing the assets and before distributing a candidate. Each application includes a local copy of the editor and [reviewed definitions](changes/BEDROCK.md). The second checkout is needed only for the peer comparison. For this release use the [paired revisions](quality/BLOCK-RESULTS.md).
+Use Node.js 22 or newer for the full quality suite. Run these checks after preparing the assets and before distributing a candidate. Each application includes a local copy of the editor and [reviewed definitions](changes/BEDROCK.md). The second checkout is needed only for the peer comparison. For this release see the [Android and Windows package checks](quality/STABILITY-RESULTS.md).
 
 ```sh
 python3 quality/shared.py

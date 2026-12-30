@@ -21,7 +21,7 @@ The [Beta 17 matrix](BETA17-RELEASE-MATRIX.md) recorded recovery on API 26–31 
 
 The [comparison workflow](../.github/workflows/android-memory.yml) separates early and settled launches, requested and observed RAM, and app PSS from possible renderer PSS. Readiness checks include observation time. Neither a smaller translation payload nor a successful installation establishes a reduction in peak memory. Physical ARM64, manufacturer-specific installers and the reported A17 remain unverified.
 
-## Installation evidence · 30 December
+## Review evidence · 30 December
 
 The signed candidate was exercised on disposable hosted emulators. The [project test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52670803883) retained the project and language across the update from Beta 17 and a same-version reinstall. It then created a block. The [UI Designer test](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52670803822) exercised the packaged editor. The separate [memory study](BETA171-MEMORY.md) retains results for the older control, including the failure that makes that comparison workflow red.
 
@@ -33,4 +33,6 @@ On a [second fresh guest](https://github.com/mexux0711-cyber/Bridge-Movile/actio
 
 The [third guest](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52670803858/job/163007451774) completed the full sequence with the same binary. The [combined matrix](BETA171-MATRIX.md) covers 16 images and 160 upgrade checks. The [verified run](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52670803858) ended successfully after two rechecks. Ten images reached the editor and six reached recovery. The API 26 image lacked a provider. The API 27–31 providers did not meet the feature checks. The 38.0-beta2 image reported API 37. Offline status was unconfirmed on two images. Physical 16 KB ARM64 and sustained low-memory operation remain unverified.
 
-Before publication, the Android release gate must run again on the approved main revision. The review gate verified the signed draft against the exact tested build commit. The later documentation, diagnostic output and historical patch-number checks do not change the APK.
+## Public release
+
+See the [release installation matrix](BETA171-RELEASE-MATRIX.md) for the separate checks on the approved main revision. The review results above refer to the signed draft and its tested build commit.

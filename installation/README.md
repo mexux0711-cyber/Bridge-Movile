@@ -1,10 +1,18 @@
 # Android installation and startup
 
-[Download the signed Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17) · [SHA-256](RELEASE.md) · [Block checks and screenshots](../quality/BLOCK-RESULTS.md)
+[Download the signed Beta 17.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17.1) · [SHA-256](RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 17.1
+
+The signed universal APK is `SuperiorBridge-2.7.54-beta17.1.apk` (versionCode 19, 16,746,587 bytes). [Back up your projects and private templates](../GUIDE.md#install-or-update), then install over your official Beta 9 or newer. Keep your existing installation if an update fails.
+
+See the [release installation matrix](BETA171-RELEASE-MATRIX.md) for the public build. The separate [review matrix](BETA171-MATRIX.md) covered 160 upgrade checks across 16 emulator images after two rechecks. Ten images opened the editor and six opened native recovery with an old or unavailable WebView.
+
+[Device support and review retries](BETA171-SUPPORT.md) · [Memory comparison](BETA171-MEMORY.md) · [Package tests](../quality/STABILITY-RESULTS.md)
 
 ## Android Beta 17
 
