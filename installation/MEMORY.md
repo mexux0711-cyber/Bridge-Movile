@@ -1,5 +1,9 @@
 # First launch under memory pressure
 
+## Beta 18
+
+The [Android 16 trials](../quality/ENTITY-RESULTS.md) used the signed APK on emulators. Two of three launches immediately after provisioning a 2 GB image reached recovery. The third opened after the safe-start retry. The settled 2 GB and 4 GB sessions completed. This experiment measures startup under pressure separately from the [release installation matrix](BETA18-RELEASE-MATRIX.md). It cannot establish a minimum RAM requirement for physical phones.
+
 ## Beta 17.1
 
 The [Android 16 comparison](BETA171-MEMORY.md) covers early and settled starts with 2,048 MiB requested and a settled start with 4,096 MiB requested. The signed Beta 17.1 build completed all three sessions. No session triggered the new safe-start retry. Memory measurements varied by profile and missed the startup peak. The [release installation matrix](BETA171-RELEASE-MATRIX.md) covers a separate set of emulator checks.

@@ -24,3 +24,5 @@ Install over a compatible official build with the same signing certificate. Back
 ## Compatibility notes
 
 The [review tests](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/quality/ENTITY-RESULTS.md) cover 16 Android images. Ten opened the editor. Six entered recovery with old or missing WebView versions. Two of three early starts on a freshly booted 2 GB Android 16 emulator stopped at recovery. The third opened with the automatic retry. Allow startup to settle, then retry or use safe mode. Keep your app data.
+
+The [release matrix](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA18-RELEASE-MATRIX.md) records intermittent startup crashes on an Android 15 x86_64 emulator with simulated 16 KB pages and WebView 124. The editor opened on retry. A later clean run does not establish a fix. If the editor closes during startup, check for an official Android System WebView update, let the device finish starting and reopen the app. Keep your projects and app data. Physical device behavior remains unverified.

@@ -1,12 +1,12 @@
 # Build and test Superior Bridge for Android
 
-**Android Beta 17.1 · Stability** · `2.7.54-beta17.1` · Android `versionCode` 19. See [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 18 · Entity Designer** · `2.7.54-beta18` · Android `versionCode` 20. See [Entity Designer verification](quality/ENTITY-RESULTS.md#repeat-the-checks), [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 Run the [stability checks](quality/STABILITY.md) against the final APK, portable ZIP and setup executable after packaging.
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-Use the [published Beta 17 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17/SuperiorBridge-2.7.54-beta17.apk) as the upgrade baseline. Check its digest in [public.json](installation/public.json). Compare the [signed Beta 17.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk) with the size and SHA-256 in the [release notes](installation/RELEASE.md). The [review matrix](installation/BETA171-MATRIX.md) and the [release matrix](installation/BETA171-RELEASE-MATRIX.md) record separate runs.
+Use the [published Beta 17.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk) as the upgrade baseline. Check its digest in [public.json](installation/public.json). Compare the [signed Beta 18 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk) with the size and SHA-256 in the [release notes](installation/RELEASE.md). The [review matrix](installation/BETA18-MATRIX.md) and the [release matrix](installation/BETA18-RELEASE-MATRIX.md) record separate runs.
 
 ## Custom block verification
 
@@ -33,7 +33,7 @@ Run `bash build.sh --local` for a development installation. It uses `app.ime.bri
 
 Beta 9 and later use `app.ime.bridgemobile`. The public certificate SHA-256 is `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Keep the original key, app ID and storage origin for every release update. Never remove an installed release as an installation test. See [phone support](installation/PHONE.md).
 
-The signed build writes **`SuperiorBridge-beta17.1.apk`** with version name `2.7.54-beta17.1` and code 19. Windows and Linux run [the same final signing and verification step](installation/package.py). Public signing always requires an existing external keystore. Run `python3 installation/verify.py SuperiorBridge-beta17.1.apk` to repeat verification. [SDK decision](installation/SDK.md).
+The signed build writes **`SuperiorBridge-beta18.apk`** with version name `2.7.54-beta18` and code 20. Windows and Linux run [the same final signing and verification step](installation/package.py). Public signing always requires an existing external keystore. Run `python3 installation/verify.py SuperiorBridge-beta18.apk` to repeat verification. [SDK decision](installation/SDK.md).
 
 For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
 
@@ -54,7 +54,7 @@ node quality/definitions-test.cjs
 With both local builds available, substitute their actual paths in the following command. This checks the code and editor package inside each archive and runs the real JSON worker and diagnostics suites against the extracted resources.
 
 ```sh
-python3 changes/test-packaged.py SuperiorBridge-beta17.1.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r8-portable.zip
+python3 changes/test-packaged.py SuperiorBridge-beta18.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r9-portable.zip
 ```
 
 See [verification results](quality/BLOCK-RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
@@ -63,7 +63,7 @@ See [verification results](quality/BLOCK-RESULTS.md), the [schema audit](bedrock
 
 Every public Android update, including a fix, gets a new numbered beta, its own Git tag and a new GitHub pre-release. Keep previous releases and downloads available.
 
-1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. Beta 14 used 15, Beta 15 used 16 and Beta 16 used 17. Beta 17 used 18. Beta 17.1 uses 19.
+1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. Beta 14 used 15, Beta 15 used 16 and Beta 16 used 17. Beta 17 used 18, Beta 17.1 used 19 and Beta 18 uses 20.
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
 3. Use the [installation gate](installation/MAINTAINERS.md) on the reviewed main revision. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
@@ -71,7 +71,7 @@ Every public Android update, including a fix, gets a new numbered beta, its own 
 
 ## Windows checks
 
-From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. Use --local for a separate development installation. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. The signed build is written to `SuperiorBridge-beta17.1.apk`. The GitHub asset is named `SuperiorBridge-2.7.54-beta17.1.apk`.
+From Git Bash on Windows, set JAVA_HOME to JDK 21 and put Python 3.10+, Node.js 20+, curl.exe and tar.exe on PATH. Use `bash build.sh --unsigned` to prepare and verify the inputs and build the APK. [The Windows helper](build-windows.py) downloads Google's Windows Build Tools 35.0.0 and checks its pinned digest. Use --local for a separate development installation. The release mode uses the original external keystore with alias mobile and verifies the expected signer, v2 and v3 signatures, alignment, package name and version. The signed build is written to `SuperiorBridge-beta18.apk`. The GitHub asset is named `SuperiorBridge-2.7.54-beta18.apk`.
 
 ## Source map
 
@@ -163,7 +163,7 @@ The tests use sample projects in Chromium. They inspect exported ZIP files, simu
 
 ## Upgrade tests
 
-Use `python3 upgrade10.py /path/to/SuperiorBridge-2.7.54-beta17.apk /path/to/SuperiorBridge-beta17.1.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
+Use `python3 upgrade10.py /path/to/SuperiorBridge-2.7.54-beta17.1.apk /path/to/SuperiorBridge-beta18.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
 
 To test moving between distinct installations, run `python3 transfer9.py BridgeMobile-beta9.apk BridgeMobile-beta8.apk`. It exports a project and a private template from Beta 8, restores both into a fresh browser profile using the new assets, reloads and compares the results. The Android file picker is simulated.
 

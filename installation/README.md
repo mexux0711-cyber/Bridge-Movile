@@ -1,10 +1,18 @@
 # Android installation and startup
 
-[Download the signed Beta 17.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17.1) · [SHA-256](RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
+[Download the signed Beta 18 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18) · [SHA-256](RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 18
+
+The signed universal APK is `SuperiorBridge-2.7.54-beta18.apk` (versionCode 20, 16,845,653 bytes). [Back up projects and templates](../GUIDE.md#install-or-update), then update over your official installation from Beta 9 or later. If installation fails, keep the existing app and check the [phone guide](PHONE.md).
+
+Open **Create → Entity** in a project with both packs. [Create Brisa](../quality/ENTITY-DESIGNER.md) or open her [.brproject backup](../examples/Brisa.brproject). On a low-memory device, let Android finish starting before opening the editor. If the native recovery screen appears, retry or start in safe mode. Keep your app data.
+
+[Release installation matrix](BETA18-RELEASE-MATRIX.md) · [Review matrix](BETA18-MATRIX.md) · [Startup results and limits](../quality/ENTITY-RESULTS.md) · [Memory study](MEMORY.md)
 
 ## Android Beta 17.1
 

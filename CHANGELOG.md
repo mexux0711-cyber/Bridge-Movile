@@ -1,6 +1,6 @@
 # Superior Bridge changelog
 
-## Android Beta 18 · Entity Designer · In review
+## Android Beta 18 · Entity Designer · Android `versionCode` 20 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18)
 
 - Start with one of nine presets, including the original small golem, or reopen an entity from the project. Configure its health, movement, combat, interactions and spawn egg.
 - Import Bedrock models, animations and PNGs. Paint a texture copy, turn the model with touch controls and compare its hitbox with the walking pose.
@@ -8,6 +8,8 @@
 - Check bone hierarchies and resource links in Project Diagnostics. Compare saved definitions with compiled output before export.
 
 [Create Brisa and transfer the project](quality/ENTITY-DESIGNER.md). The preview shows one clip at a time. Test behavior and animation transitions in Minecraft.
+
+[Verified APK](installation/RELEASE.md) · [Entity tests and limitations](quality/ENTITY-RESULTS.md) · [Installation matrix](installation/BETA18-RELEASE-MATRIX.md)
 
 ## 2.7.54-beta17.1 · Android `versionCode` 19 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17.1)
 

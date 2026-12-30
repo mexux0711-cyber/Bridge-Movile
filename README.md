@@ -6,23 +6,23 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-## Android Beta 17.1 · Stability and recovery
+## Android Beta 18 · Entity Designer
 
-**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta17.1/SuperiorBridge-2.7.54-beta17.1.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17.1) · [Windows x64 r8](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta18/SuperiorBridge-2.7.54-beta18.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta18) · [Windows x64 r9](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-`2.7.54-beta17.1` · `versionCode` 19 · 16,746,587 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta17.1/installation/RELEASE.md)
+`2.7.54-beta18` · `versionCode` 20 · 16,845,653 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta18/installation/RELEASE.md)
+
+[Release notes](installation/RELEASE.md) · [Verification and limitations](quality/ENTITY-RESULTS.md) · [Editable example](examples/Brisa.brproject)
+
+Open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
+
+Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r9, transfer the complete `.brproject` backup.
+
+## Stability and recovery
 
 Automatic exports and Quick Deploy share the last issued version for each pack on this device. Check individual faces, states and permutations before exporting. If a text save fails, keep the tab open and use **Save As** to keep a copy of the current edits.
 
-[Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA171-RELEASE-MATRIX.md) · [Device support](installation/BETA171-SUPPORT.md) · [Memory study](installation/BETA171-MEMORY.md) · [Build and test](BUILD.md)
-
-## Entity Designer · Android Beta 18 in review
-
-[Review notes](installation/RELEASE.md) · [Verification and limitations](quality/ENTITY-RESULTS.md) · [Editable example](examples/Brisa.brproject)
-
-The public APK above is still Beta 17.1. In the Beta 18 review build, open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
-
-Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r9, transfer the complete `.brproject` backup.
+[Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA18-RELEASE-MATRIX.md) · [Device support](installation/README.md) · [Memory study](installation/MEMORY.md) · [Build and test](BUILD.md)
 
 ## Custom blocks
 
@@ -32,7 +32,7 @@ Open **Create → Block** to draw a texture, choose a material for each face and
 
 ## UI Designer
 
-Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r8, transfer a complete `.brproject` backup.
+Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r9, transfer a complete `.brproject` backup.
 
 [Get started](quality/UI-DESIGNER.md) · [Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Open an example](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md)
 
@@ -44,7 +44,7 @@ Requires Android 8 or later and a compatible WebView to open the editor. If star
 
 **[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Download optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instructions](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA171-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
+The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA18-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory tests](installation/MEMORY.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -85,7 +85,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 17.1. Betas 9 through 17.1 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 18. Betas 9 through 18 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -138,8 +138,8 @@ Open **Create → Templates**. The [template library](GUIDE.md#template-library)
 | Item | Appearance, 16 × 16 pixel art, stack size, and enchantment glint |
 | Block | Material, texture, light level, and breaking time |
 | Recipe | Shaped or shapeless crafting, ingredients on a 3 × 3 grid, and output quantity |
-| Golem (Beta 17.1) | Six materials, health, movement speed, and walking animation |
-| [Entity Designer](quality/ENTITY-DESIGNER.md) (Beta 18 review) | Models, textures, animations, hitboxes, behavior and spawn eggs |
+| Golem template | Six materials, health, movement speed, and walking animation |
+| [Entity Designer](quality/ENTITY-DESIGNER.md) (Beta 18) | Models, textures, animations, hitboxes, behavior and spawn eggs |
 | Event | Seven triggers, conditions, effects, messages, rewards, variables, delays, and loops |
 | [UI Designer](quality/UI-DESIGNER.md) | HUD layouts, shops, per-player settings, forms and local previews |
 | Add-on settings | Behavior and resource controls, translations and a local preview |
@@ -152,7 +152,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Superior Bridge Beta 17.1**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 18**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |
@@ -167,9 +167,9 @@ Event drafts stay on the device, grouped by project. Tap **Done** to confirm pan
 
 - The workshop and bundled templates work offline. Gallery updates, online services, and some extensions need an internet connection.
 - New projects target Bedrock 1.26.70. Test new features in a separate world, especially those that require experiments.
-- The Beta 17.1 visual templates require a target of 1.21.130 or later. Material icons are approximate previews. The Beta 18 Entity Designer supports new behavior files for targets from 1.20.80 and preserves the format of existing files.
+- The original visual templates require a target of 1.21.130 or later. Material icons are approximate previews. The Beta 18 Entity Designer supports new behavior files for targets from 1.20.80 and preserves the format of existing files.
 - Events use stable `@minecraft/server` 2.12.0 and support up to 40 nodes. The editor includes [offline Script API types](script-update/SCRIPT-API.md) for supported stable 2.x versions of Server and Server UI.
-- Automated tests cover generators, event simulation, workshop controls, migration, and exports in Chromium. Gallery tests use simulated network responses. Testing on a physical Android device and in Minecraft is still pending.
+- Automated tests cover generators, event simulation, workshop controls, migration, and exports in Chromium. Gallery tests use simulated network responses. The dedicated server loaded Brisa. Physical Android and Minecraft client checks remain open.
 
 ## Development
 

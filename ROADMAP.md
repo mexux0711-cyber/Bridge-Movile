@@ -1,6 +1,6 @@
 # Superior Bridge roadmap
 
-## Android Beta 18 · Entity Designer in review
+## Android Beta 18 · Entity Designer released
 
 - [x] Connect nine presets and existing project entities to the model preview, texture editor and behavior controls.
 - [x] Check selective JSONC edits, malformed files, conflicting controllers and missing resources in compiled packs.
@@ -16,7 +16,7 @@
 - [ ] Verify import into a running Minecraft client with the signed-off packages.
 - [ ] Repeat long editing sessions and abrupt interruption tests on physical target devices.
 
-[Beta 17.1](installation/RELEASE.md) keeps the current creation tools and visual identity. [Package tests and remaining limits](quality/STABILITY-RESULTS.md).
+[Beta 17.1](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta17.1) keeps the current creation tools and visual identity. [Package tests and remaining limits](quality/STABILITY-RESULTS.md).
 
 ## Android Beta 17 · Custom blocks released
 
