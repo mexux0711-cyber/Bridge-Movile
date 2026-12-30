@@ -1,12 +1,12 @@
 name: Android Entity Designer
 on:
   push:
-    branches: ['review/block-components-beta191', 'main']
+    branches: ['review/animation-beta20', 'main']
     paths: ['installation/candidate.json']
 
 jobs:
   entity:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/block-components-beta191' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/animation-beta20' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     # The draft asset endpoint requires push access. Only the pinned input

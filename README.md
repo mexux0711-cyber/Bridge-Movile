@@ -6,6 +6,14 @@
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
+## Android Beta 20 · Animation editor in review
+
+Open the [editable Brisa example](examples/Brisa-Look.brproject) in the review build. In **Entity Designer → Animations**, tap **Edit** beside **Idle**. Tap the head in the model, move the cursor to the middle diamond and turn the green Y ring. Pinch to zoom. Use **Review & save** to check the changed files before writing.
+
+To start from scratch, choose **Make it look around** under **Start with**, then **Create animation**. The [first animation guide](v3/ANIMATION.md) walks you through a one-second loop. Save a clip on its own or assign it to an action. The preview plays one clip at a time. Test transitions and effects in a separate Minecraft world.
+
+The review build pairs with Windows Beta 1 r14. The public APK below is still Beta 19.1. It lets you import, preview and assign existing clips. Creating keys requires the review build.
+
 ## Android Beta 19.1 · Custom block components
 
 **[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19.1/SuperiorBridge-2.7.54-beta19.1.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) · [Windows x64 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)

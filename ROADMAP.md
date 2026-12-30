@@ -1,5 +1,14 @@
 # Superior Bridge roadmap
 
+## Android Beta 20 · Animation editor in review
+
+- [x] Create a [guided head turn](v3/ANIMATION.md), select bones in the viewport and edit numeric rotation, position and scale keys.
+- [x] Separate clip saving from action assignment. Review file changes and default to independent copies for shared or uncertain references.
+- [x] Exercise [Brisa](examples/Brisa-Look.brproject) in fresh Android and Windows browser profiles, including an edited import, cancellation and resource pack export.
+- [x] Check early returns and suspension before custom block registrations in source and deployment diagnostics.
+- [ ] Confirm touch, interruption and resume on a physical Android device. Check the transition from idle to walking and back in a Bedrock client.
+- [ ] Complete the [release checks](BUILD.md#animation-editor-verification) and obtain approval before publishing a new Android pre-release with Windows Beta 1 r14.
+
 ## Android Beta 19.1 · Custom block components released
 
 - [x] Distinguish source registration issues from compiled losses and preserve editable backups.
@@ -14,7 +23,7 @@
 - [x] Provide [Vigía](v3/VIGIA.md), Library transfer, graph validation, simulation scenarios and an isolated dedicated-server test.
 - [ ] Expand field tests on physical devices, multiplayer sessions, pathfinding obstacles and client effects.
 - [x] Publish the approved [Beta 19 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19) alongside Windows Beta 1 r12. See the [installation results](installation/BETA19-MATRIX.md).
-- [ ] Keep tracking intermittent startup on Android 15 with simulated 16 KiB pages and WebView 124. Keyframe authoring remains outside this release.
+- [ ] Keep tracking intermittent startup on Android 15 with simulated 16 KiB pages and WebView 124.
 
 ## Android Beta 18.2 · Library and measurements released
 

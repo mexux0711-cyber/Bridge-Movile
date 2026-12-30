@@ -1,13 +1,13 @@
 name: Android 2 GB project rescue
 on:
   push:
-    branches: ['review/block-components-beta191']
+    branches: ['review/animation-beta20']
     paths: ['installation/candidate.json', 'installation/ram182.py', '.github/workflows/android-recovery.yml']
   workflow_dispatch:
 
 jobs:
   recovery:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/block-components-beta191'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/animation-beta20'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

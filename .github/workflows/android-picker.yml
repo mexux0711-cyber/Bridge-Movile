@@ -1,7 +1,7 @@
 name: Android external file selection
 on:
   push:
-    branches: ['review/block-components-beta191', 'main']
+    branches: ['review/animation-beta20', 'main']
     paths:
       - 'installation/candidate.json'
       - 'installation/picker_test.py'
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 jobs:
   provider:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/block-components-beta191' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/animation-beta20' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 22
     # Only the candidate reader gets the draft token. Neither APK is signed

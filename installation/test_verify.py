@@ -43,6 +43,19 @@ class ReleaseChecks(TestCase):
         with patch.object(v, 'CERT', '1'*64), self.assertRaisesRegex(ValueError, 'certificate'):
             v.inspect(self.apk)
 
+    def test_upgrade_inputs_cover_previous_releases(self):
+        # The emulator uses public.json both for its upgrade matrix and for
+        # the previous installation in its project retention test.
+        current, _ = v.metadata()
+        published = [r for r in json.loads((v.HERE/'audit.json').read_text()) if r['code'] < current]
+        self.assertEqual([r['code'] for r in published], [r['code'] for r in v.HISTORY])
+        for audit, row in zip(published, v.HISTORY):
+            self.assertEqual(audit['name'], '2.7.54-beta'+str(row['beta']))
+            for key in ('size', 'sha256'):
+                self.assertEqual(audit[key], row[key])
+            self.assertEqual(audit['certificate'], v.CERT)
+            self.assertEqual(audit['package'], v.PACKAGE)
+
     def test_downgrade_and_reuse(self):
         for code in (v.metadata()[0], v.metadata()[0]+1):
             with patch.object(v, 'HISTORY', [{'code': code}]), self.assertRaisesRegex(ValueError, 'versionCode'):
@@ -64,6 +77,8 @@ class ReleaseChecks(TestCase):
                              [n for n in names if n != 'assets/quality-ui.js'],
                              [n for n in names if n != 'assets/ui-forms-worker.js'],
                              [n for n in names if n != 'assets/entity-view.js'],
+                             [n for n in names if n != 'assets/animation-editor.js'],
+                             [n for n in names if n != 'assets/animation-editor.css'],
                              [n for n in names if n != 'assets/ui-studio.css']):
                 with patch.object(z, 'namelist', return_value=mutation), self.assertRaises(ValueError):
                     v.inspect_archive(z, True)

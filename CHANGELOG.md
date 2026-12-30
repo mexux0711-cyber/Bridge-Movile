@@ -1,5 +1,13 @@
 # Superior Bridge changelog
 
+## Android Beta 20 · Animation editor · versionCode 25 · In review
+
+- Create a [one-second head turn](v3/ANIMATION.md) in Entity Designer or edit a clip from the project. Tap a visible part to select its bone. Use the tree for pivots without cubes.
+- Rotate, move or scale a bone at the cursor. Turn off **Auto key** to try a pose before saving it. The timeline supports frame stepping, multi-selection, zoom, undo and redo.
+- Save clips in the resource pack's `animations` folder and assign them separately. Check the real file differences, review shared references and keep unsupported channels in place. Preset edits create project copies.
+- Keep the [Brisa project](examples/Brisa-Look.brproject) editable across Android and Windows Beta 1 r14. The isolated preview cannot reproduce all Molang, controller and game conditions.
+- Follow early exits and nested `await` expressions in block registration checks. An uncertain path now requests review and stays out of the verified list without blocking export.
+
 ## Android Beta 19.1 · Custom block components · versionCode 24 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1)
 
 - Resolve block and item registrations separately, starting at the behavior pack manifest. Trace JavaScript and TypeScript imports in the offline worker. Keep uncertain results available for manual review.

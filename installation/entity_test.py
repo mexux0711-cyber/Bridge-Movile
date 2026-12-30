@@ -67,6 +67,19 @@ def exercise():
     require_uninterrupted()
     record('entity-saved', project=PROJECT, template='peaceful',
            displayName=NAME, identifier=IDENTIFIER, command='/summon '+IDENTIFIER)
+    # Start from the saved actor. Exercise the actual WebView controls and
+    # make an unassigned clip without disturbing the existing idle alias.
+    step('entity-again', r'^(?:Edit again|Seguir editando)$', click=True)
+    step('entity-animations', r'^(?:Animations|Animaciones)\s*›$', click=True, scrollable=True)
+    step('entity-motion-create', r'^(?:Create animation|Crear animación)$', click=True, scrollable=True)
+    step('entity-key', r'^(?:Add key|Añadir clave)$', scrollable=True, click=True)
+    step('entity-key-added', r'^(?:Replace key|Reemplazar clave)$', scrollable=True)
+    step('entity-clip-review', r'^(?:Review & save|Revisar y guardar)$', click=True)
+    step('entity-clip-path', r'brisa_look_around\.animation\.json', scrollable=True)
+    step('entity-clip-commit', r'^(?:Save files|Guardar archivos)$', click=True)
+    step('entity-clip-saved', r'^(?:Entity saved|Entidad guardada)$', attempts=12)
+    require_uninterrupted()
+    record('entity-clip-saved', identifier=IDENTIFIER, assigned=False)
 
 
 def run():

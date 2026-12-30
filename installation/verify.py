@@ -29,6 +29,14 @@ DESIGNER = tuple('assets/ui-'+name+'.js' for name in (
 
 ENTITY = tuple('assets/'+m+'.js' for m in ['entity-designer','entity-strings','entity-rules','entity-resources','entity-view','entity-project','entity-paint','entity-editor','entity-panels','entity-measure', 'library-core', 'library-core-graph', 'library-core-plan', 'library-store', 'library-ui', 'entity-ai-machine', 'entity-ai-model', 'entity-ai-output', 'entity-ai-runtime', 'entity-ai-ui', 'entity-ai-ui-canvas', 'entity-ai-ui-inspector', 'entity-ai-ui-test', 'entity-ai-ui-tools', 'library-ai']) + ('assets/entity-editor.css','assets/entity-view.css') + ('assets/entity-ai.css','assets/library.css', 'assets/library-index.json', 'assets/library-f3886c267fc46bc8f274b09fcbac7cd0ccbb5590e0f9079455aad696447f6d93.brresource.json')
 
+# The timeline is lazy. A successful editor launch cannot detect a missing
+# module or a stale copy in a signed APK.
+ANIMATION = tuple('assets/'+name for name in (
+    'animation-editor.js', 'animation-editor.css', 'animation-keys.js',
+    'entity-clips.js', 'animation-timeline.js'
+))
+
+
 def run(*cmd):
     return subprocess.check_output(list(map(str, cmd))).decode('utf8').replace('\r\n', '\n')
 
@@ -78,13 +86,13 @@ def inspect_archive(z, current):
         check('entity-designer.js' in links, 'Entity Designer launcher is not linked')
         check(b'SBEntities?.menu' in z.read('assets/assets/main-eeb31a7b.js'), 'Missing Entity Designer menu')
         check(b'SBLibrary?.menu' in z.read('assets/assets/main-eeb31a7b.js'), 'Missing Library menu')
-        expected.update(DESIGNER + ENTITY)
+        expected.update(DESIGNER + ENTITY + ANIMATION)
         for path in expected:
             check(path in names and z.getinfo(path).file_size, 'Missing editor dependency '+path)
         blocks = tuple('assets/'+name+'.js' for name in (
             'custom-block','custom-block-ui','custom-guide','custom-ast','script-diagnostics','script-worker','block-review','block-assist','block-visual','block-preview','blocks','quality-core','bedrock-rules',
             'code-rescue','live-compile','live-state','live-sync','live-ui','workshop','creator-ui','android'))
-        for path in DESIGNER + ENTITY + blocks:
+        for path in DESIGNER + ENTITY + ANIMATION + blocks:
             source = (ROOT/'app'/path).read_bytes()
             payload = z.read(path)
             if path.endswith(('.js', '.css')):
