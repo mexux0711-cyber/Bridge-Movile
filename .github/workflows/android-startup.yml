@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   upgrade-probe:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/ui-designer-beta16'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/blocks-beta17'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:

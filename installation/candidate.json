@@ -1,8 +1,8 @@
 {
-  "code": 17,
-  "asset": 968289847,
-  "sha256": "5b5752274c5081f96c6a7d7f4ac3675bcc3e7943e931b1672460d8d80622683f",
-  "size": 16668423,
+  "code": 18,
+  "asset": 968650740,
+  "sha256": "d9b346adbe1f8634b6c40be7a85e2dd39c6a8b446b9cb90caae1c2a926a8715c",
+  "size": 16734232,
   "observation": "Measure 120 seconds of 16 KB guest startup before installation, then track the initial app process before UI Automator",
   "images": [
     "37.0;default;x86_64",
