@@ -1,10 +1,22 @@
 # Android installation and startup
 
-[Download the signed Beta 19 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19/SuperiorBridge-2.7.54-beta19.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
+[Download the signed Beta 19.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19.1/SuperiorBridge-2.7.54-beta19.1.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19.1/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 19.1 · Custom block components
+
+The [universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19.1/SuperiorBridge-2.7.54-beta19.1.apk) is 17,056,307 bytes, versionCode 24. SHA-256 `96783bdb2d233c2dfe34e9cdc17d7bd25f4a9e1f605e5b4dd7b0ed203cf47bc1`.
+
+[Back up each project](../GUIDE.md#install-or-update) and export your Library and private templates separately. Install over your official copy. This build retains `app.ime.bridgemobile` and the original certificate. The editor requires Android 8 or later, a compatible WebView and at least **3 GB of physical RAM**. We recommend 4 GB. On devices below the threshold, use [project recovery](RAM182.md) to save copies without opening the editor.
+
+After updating, reopen an existing project and check its language and files. Read the [custom block guide](../quality/CUSTOM-BLOCKS.md) or transfer the complete `.brproject` to [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1).
+
+[Review tests](BETA191-MATRIX.md) · [Release tests](BETA191-RELEASE-MATRIX.md) · [Checksums and update notes](RELEASE.md)
+
+Keep Android 15 emulation with simulated 16 KiB pages and WebView 124 under observation. The first review run recorded both a startup exit and a Package Manager interruption. The full repeat passed on the same APK. Native recovery on older WebViews is recorded separately from successful editor launches.
 
 ## Android Beta 19 · Entity behavior
 
@@ -12,7 +24,7 @@ The [signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/rele
 
 Open **Create → Entity → Vigía → Behavior**. Follow the [illustrated guide](../v3/VIGIA.md) or move a project to [Windows Beta 1 r12](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). Keep the editable project when exporting a game pack.
 
-[Review tests](BETA19-MATRIX.md) · [Release tests](BETA19-RELEASE-MATRIX.md) · [Checksums and update notes](RELEASE.md)
+[Review tests](BETA19-MATRIX.md) · [Release tests](BETA19-RELEASE-MATRIX.md) · [Checksums and update notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19/installation/RELEASE.md)
 
 The Android 15 emulator with simulated 16 KiB pages and WebView 124 showed intermittent startup failures. The earlier reports are linked from the test records. Emulator checks do not confirm physical ARM or vendor-specific compatibility.
 

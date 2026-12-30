@@ -1,11 +1,13 @@
 # Superior Bridge changelog
 
-## Android Beta 19.1 · Custom block components · 30 December 2026
+## Android Beta 19.1 · Custom block components · versionCode 24 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1)
 
 - Resolve block and item registrations separately, starting at the behavior pack manifest. Trace JavaScript and TypeScript imports in the offline worker. Keep uncertain results available for manual review.
 - Preserve nested parameters and manually added permutations when reopening a supported block in the workshop. Review a link or test action before writing. Recover or undo the transaction.
 - Inspect the compiled behavior pack entry and script bytes during export and deployment. Stop delivery on confirmed loss and preserve the last delivered version.
 - Diagnose a missing block by stage. Use its identifier for commands and copy a limited support summary. [Guide and reproducible checks](quality/CUSTOM-BLOCKS.md).
+
+[Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta19.1/installation/RELEASE.md) · [Review matrix](installation/BETA191-MATRIX.md) · [Release matrix](installation/BETA191-RELEASE-MATRIX.md) · [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
 ## Android Beta 19 · versionCode 23 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19)
 

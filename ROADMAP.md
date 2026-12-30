@@ -1,10 +1,12 @@
 # Superior Bridge roadmap
 
-## Android Beta 19.1 · Custom block components
+## Android Beta 19.1 · Custom block components released
 
 - [x] Distinguish source registration issues from compiled losses and preserve editable backups.
 - [x] Share the [block registration checks](quality/CUSTOM-BLOCKS.md), guided edits and diagnostic stages between platforms.
-- [ ] Confirm the reported symptom with the creator's first relevant log or a minimal project. Check Creative, manual placement, rendering and visible chat independently in a Bedrock client.
+- [x] Check Creative inventory, commands, textures and the placement message with lab packs from both editors in Minecraft for Windows 26.71.
+- [x] Publish the approved [Beta 19.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1) with [Windows Beta 1 r13](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1). See the [review](installation/BETA191-MATRIX.md) and [release](installation/BETA191-RELEASE-MATRIX.md) results.
+- [ ] Confirm the original report with the creator's first relevant log or a minimal project. Repeat the client tests on a physical Android device.
 
 ## Android Beta 19 · Entity behavior released
 
