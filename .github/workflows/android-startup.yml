@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   upgrade-probe:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/animation-beta20'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/maintenance-beta201'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
@@ -51,7 +51,7 @@ jobs:
           - {variant: prior, ram: 4096, image: '35;google_apis_ps16k;x86_64'}
           - {variant: prior, ram: 4096, image: '36;google_apis_ps16k;x86_64'}
         image: ['35;google_apis_ps16k;x86_64', '36;google_apis_ps16k;x86_64']
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/animation-beta20' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/maintenance-beta201' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     # Required by the GitHub draft asset download endpoint.
