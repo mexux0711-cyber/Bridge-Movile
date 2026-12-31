@@ -6,7 +6,7 @@ on:
 
 jobs:
   memory:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/maintenance-beta202'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/compiler-beta21'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:

@@ -1,5 +1,9 @@
 # Superior Bridge roadmap
 
+## Android Beta 21 · versionCode 28 · Review
+
+Focus on compiler reliability. Keep shared tests and real package checks in sync. Recheck high-memory projects, devices and third-party document providers. Use an isolated Bedrock world to verify rendering and interaction separately from server registration and placement tests.
+
 ## Android Beta 20.2 · Maintenance release
 
 Beta 20.2 combines related placement repairs, reuses unchanged sample slabs and improves imported block previews. The animation editor checks occupied times and overlapping clip assignments. Review tests compare the saved keys in the editable Brisa project and the exported resource pack across Android and Windows.

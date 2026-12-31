@@ -1,5 +1,13 @@
 # Superior Bridge changelog
 
+## Android Beta 21 · versionCode 28 · Review
+
+- Keep script and manifest diagnostics in the export summary, including projects without custom components. Show incomplete coverage and separate source findings from output changes.
+- Check static entry paths, imports, registration callbacks and placement conditions. Keep dynamic and version-dependent results distinct from confirmed failures.
+- Compile into an isolated staging area. Require saved inputs and invalidate a review on changes to files, dependencies or project configuration.
+- Verify ZIP structure, checksums, file contents, manifests and pack links before writing. Keep project backups independent of the export gate.
+- Protect existing destinations and report unsuccessful handoffs without advancing the export version.
+
 ## Android Beta 20.2 · versionCode 27 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.2)
 
 - Combine selected placement repairs per file. Keep direction and position states in their respective traits and check the proposed file before applying changes.

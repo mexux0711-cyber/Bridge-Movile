@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   designer:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/maintenance-beta202' || github.ref == 'refs/heads/main')
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/compiler-beta21' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     # Required by the GitHub draft asset download endpoint.

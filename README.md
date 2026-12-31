@@ -2,6 +2,10 @@
 
 # Superior Bridge for Android
 
+## Android Beta 21 · versionCode 28 · Review
+
+[Compiler and export checks](quality/COMPILER-21.md) cover project diagnostics, Script API startup, block placement and the final archive. Download links below still point to the previous public release during review.
+
 **English** · [Español](README.es.md)
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.

@@ -31,6 +31,7 @@ final class MinecraftTarget {
  private long received;
  private JSONObject upload;
  private OutputStream output;
+ private java.security.MessageDigest digest;
  private File temp;
  private long left;
  MinecraftTarget(Main main){this.main=main;}
@@ -71,7 +72,7 @@ final class MinecraftTarget {
  private void reset(){
   try{if(input!=null)input.close();}catch(IOException ignored){}
   try{if(output!=null)output.close();}catch(IOException ignored){}
-  input=null;output=null;upload=null;
+  input=null;output=null;upload=null;digest=null;
   if(temp!=null){temp.delete();temp=null;}
  }
  private void fail(WebMessagePort origin,Exception failure){
@@ -179,7 +180,8 @@ final class MinecraftTarget {
     if(op.equals("write"))PackFiles.path(request.getString("path"));
     else if(!DeployProvider.game(main)){result=false;break;}
     temp=File.createTempFile("sync-",".tmp",main.getCacheDir());
-    output=new BufferedOutputStream(new FileOutputStream(temp));
+    digest=java.security.MessageDigest.getInstance("SHA-256");
+    output=new java.security.DigestOutputStream(new BufferedOutputStream(new FileOutputStream(temp)),digest);
     upload=request;result=true;break;
    }
    case "push":{
@@ -193,6 +195,7 @@ final class MinecraftTarget {
     require(upload!=null&&output!=null&&left==0,"unsafe");
     output.close();output=null;
     require(temp.length()==upload.getLong("size"),"permission");
+    require(PackFiles.hex(digest.digest()).equals(PackFiles.digest(temp)),"permission");
     if("deploy".equals(upload.getString("op"))){
      Uri uri=DeployProvider.prepare(main,temp,upload.getString("name"));
      reset();

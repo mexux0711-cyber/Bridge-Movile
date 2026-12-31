@@ -47,6 +47,30 @@ final class PackFiles {
   return hex(hash.digest());
  }
 
+ // A CREATE_DOCUMENT provider supplies a new, empty document. It may be a
+ // remote stream with no rename/replace API. Never truncate an existing file
+ // returned by a nonconforming provider. Independently read back the final
+ // bytes after close so a short or deferred write cannot consume a version.
+ interface NewDocument {
+  InputStream read()throws IOException;
+  OutputStream write()throws IOException;
+ }
+ static String digest(File file)throws Exception {
+  try(InputStream in=new FileInputStream(file)){return transfer(in,null,file.length());}
+ }
+ static void publishNew(File staged,String expected,NewDocument destination)throws Exception {
+  require(expected!=null&&expected.equals(digest(staged)),"conflict");
+  try(InputStream in=destination.read()){require(in!=null&&in.read()==-1,"conflict");}
+  try(InputStream in=new FileInputStream(staged);OutputStream out=destination.write()){
+   require(out!=null,"permission");
+   require(expected.equals(transfer(in,out,staged.length())),"conflict");
+   out.flush();
+  }
+  try(InputStream in=destination.read()){
+   require(in!=null&&expected.equals(transfer(in,null,staged.length())),"permission");
+  }
+ }
+
  // All names below refer to direct children of a single validated pack directory.
  interface Folder {
   String digest(String name)throws Exception; // null only when the file is absent

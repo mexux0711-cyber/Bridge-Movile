@@ -570,7 +570,7 @@ public class Main extends Activity {
  }
  private void startEditor(Bundle state){
   bar=new Bar(root);
-  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 20.2"))
+  action(bar,tr("Info"),()->show(dialog(this,dark).setTitle(tr("Superior Bridge · beta 21"))
    .setMessage(tr("Superior Bridge es una adaptación no oficial de bridge. v2.7.54 por IMe y hirxs. Licencia GPL v3.\n\nPulsa Crear para diseñar bloques, objetos, recetas, gólems y eventos. En Plantillas puedes adaptar ejemplos o guardar los tuyos. En Nodos puedes probar una habilidad. Confirma cada panel con Listo y guarda el evento para incluirlo en el add-on.\n\nEn Proyectos puedes importar scripts y guardar copias .brproject. Usa Revisar para comprobar los manifiestos y corregir la ubicación de los scripts. Antes de desinstalar la app, exporta una copia de tus proyectos.\n\nEl editor de texto trabaja por separado con archivos del teléfono.")+"\n\n"+ramRequirements())
    .setPositiveButton(tr("Cerrar"),null).setNeutralButton(tr("Código original"),(d,w)->external(Uri.parse("https://github.com/bridge-core/editor/tree/v2.7.54"))),dark));
   create=action(bar,tr("Crear"),()->web.evaluateJavascript("window.openWorkshop?.(\"Crear\")",null));
@@ -716,11 +716,17 @@ public class Main extends Activity {
   if(code==ScriptDocuments.PICK){scripts.result(result,data);return;}
   if(chooser!=null&&chooser.result(code,result,data))return;
   if(code==2){
-   if(result==RESULT_OK && data!=null && data.getData()!=null && export.file!=null){
+   if(result==RESULT_OK && data!=null && data.getData()!=null && export.file!=null && export.expected!=null){
+    final Uri target=data.getData();
+    final File staged=export.file;
+    final String expected=export.expected;
     new Thread(()->{
-     try(InputStream in=new FileInputStream(export.file);OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
-      byte[] buf=new byte[65536];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);
-      out.flush();
+     try{
+      PackFiles.require("content".equals(target.getScheme()),"unsafe");
+      PackFiles.publishNew(staged,expected,new PackFiles.NewDocument(){
+       public InputStream read()throws IOException{return getContentResolver().openInputStream(target);}
+       public OutputStream write()throws IOException{return getContentResolver().openOutputStream(target,"wt");}
+      });
      }catch(Exception e){export.complete(-1);note(tr("Error de guardado. Vuelve a exportar."));return;}
      export.complete(1);
      note(tr("Archivo exportado"));
@@ -730,6 +736,8 @@ public class Main extends Activity {
  }
  public class Export {
   File file;OutputStream stream;String name;long remaining;
+  private java.security.MessageDigest digest;
+  private String expected;
   synchronized boolean active(){return file!=null;}
   @JavascriptInterface public String preferredLanguage(){return language.preferred;}
   @JavascriptInterface public String systemLanguage(){return language.system;}
@@ -765,8 +773,10 @@ public class Main extends Activity {
    if(file!=null||chooser!=null||scripts.busy()||size<0||size>536870912L)return false;
    try{
     name=new File(title).getName();remaining=size;
-    file=File.createTempFile("bridge",".tmp",getCacheDir());stream=new FileOutputStream(file);return true;
-   }catch(IOException e){reset();return false;}
+    digest=java.security.MessageDigest.getInstance("SHA-256");
+    file=File.createTempFile("bridge",".tmp",getCacheDir());
+    stream=new java.security.DigestOutputStream(new FileOutputStream(file),digest);return true;
+   }catch(IOException|java.security.NoSuchAlgorithmException e){reset();return false;}
   }
   @JavascriptInterface public synchronized boolean write(String s){
    if(stream==null||s.length()>65536)return false;
@@ -777,6 +787,7 @@ public class Main extends Activity {
   @JavascriptInterface public synchronized void finish(){
    if(stream==null)return;
    try{stream.close();stream=null;if(remaining!=0)throw new IOException();
+    expected=PackFiles.hex(digest.digest());
     runOnUiThread(()->{
      try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE,name),2);}
      catch(Exception e){complete(-1);note(tr("No se pudo abrir el selector"));}
@@ -784,6 +795,6 @@ public class Main extends Activity {
    }catch(IOException e){complete(-1);note(tr("Exportación incompleta"));}
   }
   @JavascriptInterface public synchronized void cancel(){if(stream!=null)reset();}
-  synchronized void reset(){receipt=0;if(stream!=null)try{stream.close();}catch(IOException ignored){}stream=null;if(file!=null)file.delete();file=null;}
+  synchronized void reset(){receipt=0;if(stream!=null)try{stream.close();}catch(IOException ignored){}stream=null;digest=null;expected=null;if(file!=null)file.delete();file=null;}
  }
 }
