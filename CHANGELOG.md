@@ -1,5 +1,12 @@
 # Superior Bridge changelog
 
+## Android Beta 20.1 · versionCode 26 · Review candidate
+
+- Keep key identities when stepping at 12, 20, 24, 25, 30, 48 and 60 FPS. Inspect close keys before editing. Preserve imported timing and pre/post values.
+- Protect entity-relative rotations before writing. Check the final assignment graph for duplicate playback paths and retain manual controllers.
+- Configure native placement traits, model rotation, height variants and a sample slab. Preserve hand-edited block files with reviewed, reversible source edits.
+- Complete simple placement comparisons in Monaco and report invalid traits, conditions and geometry links during diagnostics and export review.
+
 ## Android Beta 20 · Animation editor · versionCode 25 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20)
 
 - Create a [one-second head turn](v3/ANIMATION.md) in Entity Designer or edit a clip from the project. Tap a visible part to select its bone. Use the tree for pivots without cubes.

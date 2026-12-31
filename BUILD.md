@@ -1,5 +1,18 @@
 # Build and test Superior Bridge for Android
 
+## Android Beta 20.1 · Review checks
+
+Use Python with assertions enabled, Node.js 22 or later, Playwright and a local Chromium executable in `CHROME`. From the Android checkout, pass the signed APK, portable ZIP and setup program. The old release filenames below are historical examples. [Placement tests](quality/PLACEMENT.md) and [animation support](v3/ANIMATION.md) describe expected outcomes.
+
+```sh
+python quality/shared.py --peer ../Bridge-PC
+python check_animation_20_1.py candidate.apk portable.zip
+python check_placement_20_1.py candidate.apk portable.zip --strict --addon placement.mcaddon
+python quality/placement-workshop.py candidate.apk portable.zip
+python v3/animation-maintenance.py candidate.apk portable.zip
+python quality/artifacts.py candidate.apk portable.zip setup.exe
+```
+
 Run the [import and cancellation checks](quality/IMPORT-RESULTS.md#repeat-the-checks) with the final APK, ZIP and installer. Playwright verifies the packaged editor. The separate Android emulator job checks actual URI grants and the external chooser.
 
 **Android Beta 20 · Animation editor** · `2.7.54-beta20` · Android `versionCode` 25. See [Entity Designer verification](quality/ENTITY-RESULTS.md#repeat-the-checks), [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).

@@ -2,6 +2,16 @@
 
 # Superior Bridge for Android
 
+## Android Beta 20.1 · In review
+
+Fix overlapping keys after frame stepping. Keep exact key labels, inspect nearby poses, and avoid assigning the same animation twice on simultaneous paths. Protect entity-relative rotation from the first edit.
+
+Choose four or sixteen directions and top or bottom placement independently. Try all 32 combinations without changing the card. Review an imported block before saving a placement change.
+
+[Animation recovery](v3/ANIMATION.md) · [Block placement](quality/PLACEMENT.md)
+
+The public downloads below are the previous release until approval.
+
 **English** · [Español](README.es.md)
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
