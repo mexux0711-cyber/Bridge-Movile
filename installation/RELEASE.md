@@ -1,6 +1,6 @@
 # Superior Bridge for Android · 2.7.54-beta21
 
-**Pre-release candidate** · Universal APK · versionCode 28 · IMe and Hirxs
+**Pre-release** · Universal APK · versionCode 28 · IMe and Hirxs
 
 Install over the official signed version. Back up your projects first. This build keeps `app.ime.bridgemobile`, the distribution certificate, project format and preferences. Editing requires Android 8 or later, at least 3 GB RAM and a compatible WebView. We recommend 4 GB.
 
@@ -12,6 +12,12 @@ Install over the official signed version. Back up your projects first. This buil
 - Build in isolation. Check the final ZIP, linked versions and file contents before saving. Choose a new empty document on Android to protect existing files. A provider may leave a partial new file if the transfer fails.
 
 Windows Beta 1 r17 uses the same editor. Local checks cannot confirm runtime behavior, physical device compatibility or visual appearance in Minecraft.
+
+## Known startup issue
+
+On an Android 15 emulator using WebView 124 and simulated 16 KiB pages, the editor sometimes closed during a cold start or after an update. The cause is still under investigation. This test does not establish the impact on physical devices. Keep a backup and consult the [startup and recovery guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md) if the editor fails to open.
+
+[Installation results and repeated launch tests](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/BETA21-MATRIX.md) · [Windows Beta 1 r17](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) · [Compiler guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta21/quality/COMPILER-21.md)
 
 ## Package
 

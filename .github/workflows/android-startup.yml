@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   upgrade-probe:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/compiler-beta21'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/compiler-beta21' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
