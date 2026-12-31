@@ -1,8 +1,12 @@
 # Superior Bridge roadmap
 
-## Android Beta 21 · versionCode 28 · Review
+## Android Beta 21 · Compiler and export reliability
 
-Focus on compiler reliability. Keep shared tests and real package checks in sync. Recheck high-memory projects, devices and third-party document providers. Use an isolated Bedrock world to verify rendering and interaction separately from server registration and placement tests.
+Beta 21 and Windows r17 check project files and generated output together. Keep the shared tests in sync and repeat the package checks on large projects and with third-party document providers. Verify rendering and player interaction in the Bedrock client separately from server registration and placement tests.
+
+Investigate the repeated cold start failures on Android 15 with WebView 124 and simulated 16 KiB pages. Compare WebView versions and repeat on physical devices.
+
+[Compiler guide](quality/COMPILER-21.md) · [Review tests](installation/BETA21-MATRIX.md) · [Release tests](installation/BETA21-RELEASE-MATRIX.md)
 
 ## Android Beta 20.2 · Maintenance release
 

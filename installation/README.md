@@ -1,10 +1,22 @@
 # Android installation and startup
 
-[Download the signed Beta 20.2 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20.2/SuperiorBridge-2.7.54-beta20.2.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.2) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.2/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
+[Download the signed Beta 21 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta21/SuperiorBridge-2.7.54-beta21.apk) · [GitHub release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta21) · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta21/installation/RELEASE.md) · [Recovery and export guide](../quality/STABILITY.md)
 
 [Help on a phone](PHONE.md) · [Español](PHONE.es.md) · [Manufacturers](OEM.md) · [Release notes](RELEASE.md) · [SDK decision](SDK.md) · [Release procedure](MAINTAINERS.md)
 
 **The Samsung Galaxy A17 5G report remains open.** The owner saw “No se instaló la aplicación” with Beta 14 after removing an earlier copy. No installer status or test on that handset was available. None of the virtual devices ran One UI. An ADB update on a development image cannot verify Samsung's interactive installer, work policies, Play Protect, developer verification or the settings of any other user.
+
+## Android Beta 21 · Compiler and export checks
+
+The [universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta21/SuperiorBridge-2.7.54-beta21.apk) is 17,167,398 bytes, versionCode 28. SHA-256 `72001db7d0aa6b6c90db2ddf213d06a4c26e43e033c9c6241149c6a9b49be39e`.
+
+[Back up your projects](../GUIDE.md#install-or-update), library and private templates before updating in place. The package ID `app.ime.bridgemobile` and certificate are unchanged. Editing requires Android 8 or later, a compatible WebView and at least **3 GB of physical RAM**. We recommend 4 GB. On a 2 GB device, use [project recovery](RAM182.md) to save backups.
+
+Reopen a project, check your files and language, then [review an export](../GUIDE.md#review-an-export). Use a new empty document to protect older exports. Transfer a complete `.brproject` backup to [Windows Beta 1 r17](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1) to continue there.
+
+**Startup issue under investigation.** The review reproduced intermittent exits during cold starts and after an update on an Android 15 emulator with WebView 124 and simulated 16 KiB pages. The underlying cause and impact on physical devices remain unknown. Read the installation result, editor start and native recovery status separately.
+
+[Review and startup tests](BETA21-MATRIX.md) · [Release tests](BETA21-RELEASE-MATRIX.md) · [Checksums and update notes](RELEASE.md)
 
 ## Android Beta 20.2 · Block repairs and animation timing
 
@@ -12,11 +24,11 @@ The [universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/do
 
 [Back up each project](../GUIDE.md#install-or-update), your library and private templates. Update the official app in place. The package ID `app.ime.bridgemobile` and certificate are unchanged. Editing requires Android 8 or later, a compatible WebView and at least **3 GB of physical RAM**. We recommend 4 GB. On a 2 GB device, use [project recovery](RAM182.md) to save backups.
 
-Reopen a project and check its files and language. Try the [placement and animation checks](../quality/MAINTENANCE-20.2.md#for-creators). To continue on [Windows Beta 1 r16](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1), transfer the full `.brproject` backup.
+Reopen a project and check its files and language. Try the [placement and animation checks](../quality/MAINTENANCE-20.2.md#for-creators). To continue on [Windows Beta 1 r16](https://github.com/mexux0711-cyber/Bridge-PC/commit/16f431fee2e5bf6c9ff848d9e14326d099f80540), transfer the full `.brproject` backup.
 
 **Startup issue under investigation.** The Android 15 emulator with WebView 124 and simulated 16 KiB pages showed intermittent process exits during review. A later start succeeded on the same APK. The underlying cause and impact on physical devices remain unknown. Review the installation result, editor start and native recovery screen separately.
 
-[Review tests](BETA20.2-MATRIX.md) · [Release tests](BETA20.2-RELEASE-MATRIX.md) · [Checksums and update notes](RELEASE.md)
+[Review tests](BETA20.2-MATRIX.md) · [Release tests](BETA20.2-RELEASE-MATRIX.md) · [Checksums and update notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.2/installation/RELEASE.md)
 
 ## Android Beta 20.1 · Animation timing and block placement
 

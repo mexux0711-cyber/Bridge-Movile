@@ -1,12 +1,16 @@
 # Superior Bridge changelog
 
-## Android Beta 21 · versionCode 28 · Review
+## Android Beta 21 · versionCode 28 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta21)
 
 - Keep script and manifest diagnostics in the export summary, including projects without custom components. Show incomplete coverage and separate source findings from output changes.
 - Check static entry paths, imports, registration callbacks and placement conditions. Keep dynamic and version-dependent results distinct from confirmed failures.
 - Compile into an isolated staging area. Require saved inputs and invalidate a review on changes to files, dependencies or project configuration.
 - Verify ZIP structure, checksums, file contents, manifests and pack links before writing. Keep project backups independent of the export gate.
 - Protect existing destinations and report unsuccessful handoffs without advancing the export version.
+
+The [startup comparison](installation/BETA21-MATRIX.md) reproduced intermittent exits on Android 15 with WebView 124 and simulated 16 KiB pages. The impact on physical phones remains unknown.
+
+[Compiler guide](quality/COMPILER-21.md) · [Release notes](installation/RELEASE.md) · [Release tests](installation/BETA21-RELEASE-MATRIX.md) · [Windows Beta 1 r17](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
 ## Android Beta 20.2 · versionCode 27 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.2)
 
@@ -20,7 +24,7 @@
 
 [Maintenance guide](quality/MAINTENANCE-20.2.md) · [Block placement](quality/PLACEMENT.md) · [Animation editing](v3/ANIMATION.md)
 
-[Release notes](installation/RELEASE.md) · [Review tests](installation/BETA20.2-MATRIX.md) · [Release tests](installation/BETA20.2-RELEASE-MATRIX.md) · [Windows Beta 1 r16](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+[Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.2/installation/RELEASE.md) · [Review tests](installation/BETA20.2-MATRIX.md) · [Release tests](installation/BETA20.2-RELEASE-MATRIX.md) · [Windows Beta 1 r16](https://github.com/mexux0711-cyber/Bridge-PC/commit/16f431fee2e5bf6c9ff848d9e14326d099f80540)
 
 ## Android Beta 20.1 · versionCode 26 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.1)
 

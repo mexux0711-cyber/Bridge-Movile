@@ -33,6 +33,8 @@ Only disposable x86 and x86_64 emulators were used. The 16 KB variants simulate 
 
 ## Evidence
 
+See the [main branch installation matrix and startup results](BETA21-RELEASE-MATRIX.md) for the published APK. The table above records the earlier review of the same signed file.
+
 [GitHub Actions matrix](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52902633093) on [the signed review build](https://github.com/mexux0711-cyber/Bridge-Movile/commit/588d33a15655b824c1634fd64d65c07fef5708dc). Each of 16 images performed 19 replacements. The editor started on 10 images. The other six opened native recovery. Offline status was unconfirmed on two images.
 
 The [first review build](BETA21-REVIEW-FIRST.md) and [repeat startup probes](https://github.com/mexux0711-cyber/Bridge-Movile/actions/runs/52902633079/attempts/1) showed intermittent startup exits on Android 15 with simulated 16 KiB pages and WebView 124. In the separate repeated update probe on this APK, the first replacement exited before readiness. The next two reached the editor. The previous build also showed a recovery result. Keep this issue open. A successful installation or subsequent start does not establish a fix.
