@@ -1,5 +1,14 @@
 # Build and test Superior Bridge for Android
 
+## Android Beta 20.2 · Maintenance review
+
+Follow the [combined verification guide](quality/MAINTENANCE-20.2.md) with Android version code 27 and Windows file version 0.1.0.16. Run the package tests against the exact files intended for distribution. The Windows update test requires the public r15 installer and uses a temporary profile. Keep previous releases as comparison inputs. Substitute the current filenames when repeating older procedures.
+
+```powershell
+python quality/shared.py --peer ../Bridge-PC
+python -B installation/verify.py build/SuperiorBridge-2.7.54-beta20.2.apk
+```
+
 ## Android Beta 20.1 · Release checks
 
 Use Python with assertions enabled, Node.js 22 or later, Playwright and a local Chromium executable in `CHROME`. From the Android checkout, pass the signed APK, portable ZIP and setup program. Use retained files only for the historical comparisons below. [Placement tests](quality/PLACEMENT.md) and [animation support](v3/ANIMATION.md) describe expected outcomes.

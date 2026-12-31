@@ -1,5 +1,13 @@
 # Superior Bridge roadmap
 
+## Android Beta 20.2 · Maintenance review
+
+Review combined placement repairs, slab reuse and imported block previews alongside frame timing and clip assignment. Compare the exact saved animation keys in the editable project and the exported resource pack after transferring Brisa between Android and Windows.
+
+Check upgrades from Beta 20.1, cold starts and recovery. Track the intermittent Android 15 startup report separately from editor tests. Keep in-game placement and animation checks separate from browser results.
+
+[Maintenance guide](quality/MAINTENANCE-20.2.md) · [Block placement](quality/PLACEMENT.md) · [Animation editing](v3/ANIMATION.md)
+
 ## Android Beta 20.1 · Maintenance release
 
 The update covers key timing, protected tracks, action conflicts and native block placement. Keep explicit review for high-precision keys and manual rules. The experimental 1.26.30 rotation path remains outside the supported generator until the matching client and schema can be verified.

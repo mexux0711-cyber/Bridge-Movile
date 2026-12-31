@@ -1,23 +1,24 @@
-name: Android 16 KB first launch investigation
+name: Android cold starts and page size comparison
 on:
   push:
     paths: ['installation/startup.py', 'installation/upgrade_probe.py']
   workflow_dispatch:
 jobs:
   upgrade-probe:
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/maintenance-beta201'
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && github.ref == 'refs/heads/review/maintenance-beta202'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
         variant: [prior, candidate]
+        image: ['35;default;x86_64', '35;google_apis_ps16k;x86_64']
     # Only the pinned download step needs to access the draft.
     permissions:
       contents: write
     env:
-      IMAGE: 35;google_apis_ps16k;x86_64
-      AVD_RAM_MIB: 3072
+      IMAGE: ${{ matrix.image }}
+      AVD_RAM_MIB: 4096
       VARIANT: ${{ matrix.variant }}
       ANDROID_SERIAL: emulator-5554
     steps:
@@ -34,7 +35,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: upgrade-${{ matrix.variant }}
+          name: upgrade-${{ matrix.variant }}-${{ strategy.job-index }}
           path: build/evidence/
           if-no-files-found: error
           overwrite: true
@@ -50,8 +51,8 @@ jobs:
           - {variant: candidate, ram: 8192, image: '36;google_apis_ps16k;x86_64'}
           - {variant: prior, ram: 4096, image: '35;google_apis_ps16k;x86_64'}
           - {variant: prior, ram: 4096, image: '36;google_apis_ps16k;x86_64'}
-        image: ['35;google_apis_ps16k;x86_64', '36;google_apis_ps16k;x86_64']
-    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/maintenance-beta201' || github.ref == 'refs/heads/main')
+        image: ['35;default;x86_64', '35;google_apis_ps16k;x86_64', '36;google_apis_ps16k;x86_64']
+    if: github.repository == 'mexux0711-cyber/Bridge-Movile' && (github.ref == 'refs/heads/review/maintenance-beta202' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     # Required by the GitHub draft asset download endpoint.

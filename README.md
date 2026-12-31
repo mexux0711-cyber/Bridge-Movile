@@ -2,6 +2,18 @@
 
 # Superior Bridge for Android
 
+## Android Beta 20.2 · In review
+
+`2.7.54-beta20.2` · `versionCode` 27
+
+Review placement repairs together before applying them. Recreate a sample slab after restoring the previous model. If the saved model has changed, you can keep it and create a separate one.
+
+When **Duplicate** lands on an occupied frame, compare the old and new poses before replacing the key. Cancelling keeps your selection and undo history.
+
+[Maintenance guide](quality/MAINTENANCE-20.2.md) · [Block placement](quality/PLACEMENT.md) · [Animation editing](v3/ANIMATION.md)
+
+**Previous release** · The public downloads below remain on Android Beta 20.1 until approval.
+
 **English** · [Español](README.es.md)
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.

@@ -5,7 +5,7 @@ import emulator as em
 
 
 def probe():
-    em.require(os.environ['IMAGE'] == '35;google_apis_ps16k;x86_64', 'Use the matched API 35 image')
+    em.require(os.environ['IMAGE'] in ('35;google_apis_ps16k;x86_64', '35;default;x86_64'), 'Use the matched API 35 image')
     em.guard()
     public = sorted(row['code'] for row in json.loads((em.HERE/'public.json').read_text()))
     pairs = {'prior': public[-2:], 'candidate': [public[-1], em.CODE]}
@@ -13,6 +13,10 @@ def probe():
     em.sample_boot()
     em.install(target)
     em.require(em.launch('clean'), 'Editor unavailable on a clean installation')
+    for restart in range(1, 3):
+        em.shell('am', 'force-stop', em.PACKAGE)
+        em.require(not em.shell('pidof', em.PACKAGE, check=False), 'Expected a cold process')
+        em.require(em.launch(f'cold-{restart}'), 'Editor unavailable after cold start')
     em.uninstall()
     for attempt in range(1, 4):
         before = em.install(previous)
