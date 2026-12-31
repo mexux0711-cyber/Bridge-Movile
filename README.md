@@ -6,6 +6,8 @@
 
 [Compiler and export checks](quality/COMPILER-21.md) cover project diagnostics, Script API startup, block placement and the final archive. Download links below still point to the previous public release during review.
 
+[Review evidence and SHA-256](quality/COMPILER-21-REVIEW.md) · [Installation results and startup issue](installation/BETA21-MATRIX.md)
+
 **English** · [Español](README.es.md)
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
