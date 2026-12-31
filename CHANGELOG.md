@@ -1,6 +1,6 @@
 # Superior Bridge changelog
 
-## Android Beta 20.2 · versionCode 27 · Review candidate
+## Android Beta 20.2 · versionCode 27 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.2)
 
 - Combine selected placement repairs per file. Keep direction and position states in their respective traits and check the proposed file before applying changes.
 - Reuse an unchanged sample slab at its original path. If a model conflicts, show its path and offer **Create separate model**.
@@ -12,6 +12,8 @@
 
 [Maintenance guide](quality/MAINTENANCE-20.2.md) · [Block placement](quality/PLACEMENT.md) · [Animation editing](v3/ANIMATION.md)
 
+[Release notes](installation/RELEASE.md) · [Review tests](installation/BETA20.2-MATRIX.md) · [Release tests](installation/BETA20.2-RELEASE-MATRIX.md) · [Windows Beta 1 r16](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+
 ## Android Beta 20.1 · versionCode 26 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.1)
 
 - Keep key identities when stepping at 12, 20, 24, 25, 30, 48 and 60 FPS. Inspect close keys before editing. Preserve imported timing and pre/post values.
@@ -19,7 +21,7 @@
 - Configure native placement traits, model rotation, height variants and a sample slab. Preserve hand-edited block files with reviewed, reversible source edits.
 - Complete simple placement comparisons in Monaco and report invalid traits, conditions and geometry links during diagnostics and export review.
 
-[Release notes](installation/RELEASE.md) · [Review tests](installation/BETA20.1-MATRIX.md) · [Release tests](installation/BETA20.1-RELEASE-MATRIX.md) · [Windows Beta 1 r15](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+[Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.1/installation/RELEASE.md) · [Review tests](installation/BETA20.1-MATRIX.md) · [Release tests](installation/BETA20.1-RELEASE-MATRIX.md) · [Windows Beta 1 r15](https://github.com/mexux0711-cyber/Bridge-PC/commit/be540fa97da24eb3d486d4f6b27a2d7c2c38cd4f)
 
 ## Android Beta 20 · Animation editor · versionCode 25 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20)
 

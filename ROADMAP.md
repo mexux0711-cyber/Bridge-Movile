@@ -1,10 +1,12 @@
 # Superior Bridge roadmap
 
-## Android Beta 20.2 · Maintenance review
+## Android Beta 20.2 · Maintenance release
 
-Review combined placement repairs, slab reuse and imported block previews alongside frame timing and clip assignment. Compare the exact saved animation keys in the editable project and the exported resource pack after transferring Brisa between Android and Windows.
+Beta 20.2 combines related placement repairs, reuses unchanged sample slabs and improves imported block previews. The animation editor checks occupied times and overlapping clip assignments. Review tests compare the saved keys in the editable Brisa project and the exported resource pack across Android and Windows.
 
-Check upgrades from Beta 20.1, cold starts and recovery. Track the intermittent Android 15 startup report separately from editor tests. Keep in-game placement and animation checks separate from browser results.
+Keep investigating intermittent exits on the Android 15 emulator with WebView 124 and simulated 16 KiB pages. Repeat cold starts, upgrades and recovery on physical ARM64 devices. Keep emulator, browser and Bedrock client results separate.
+
+[Review tests](installation/BETA20.2-MATRIX.md) · [Release tests](installation/BETA20.2-RELEASE-MATRIX.md)
 
 [Maintenance guide](quality/MAINTENANCE-20.2.md) · [Block placement](quality/PLACEMENT.md) · [Animation editing](v3/ANIMATION.md)
 
