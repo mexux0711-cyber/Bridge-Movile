@@ -1,7 +1,7 @@
 {
   "code": 27,
-  "asset": 975389318,
-  "sha256": "ec6ffe1935240d673649f1ad6ac1d3796693f6393e7e61b7494e59c1149dab47",
+  "asset": 975422742,
+  "sha256": "2d7c50e54e8d588589cce0dff44f1eeedb32010725f8190a9157bd4aba65f6d0",
   "size": 17142752,
   "observation": "Test upgrades through Beta 20.1, offline startup, recovery, animation authoring and provider permissions. Keep Android 15 simulated 16 KiB with WebView 124 under observation.",
   "images": [

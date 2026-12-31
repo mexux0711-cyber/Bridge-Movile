@@ -23,6 +23,6 @@ Check the final appearance in a separate Minecraft world. Based on bridge. v2. O
 
 `SuperiorBridge-2.7.54-beta20.2.apk` · 17,142,752 bytes
 
-SHA-256 `ec6ffe1935240d673649f1ad6ac1d3796693f6393e7e61b7494e59c1149dab47`
+SHA-256 `2d7c50e54e8d588589cce0dff44f1eeedb32010725f8190a9157bd4aba65f6d0`
 
 Certificate SHA-256 `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`

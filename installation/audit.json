@@ -400,7 +400,7 @@
     "name": "2.7.54-beta20.2",
     "code": 27,
     "size": 17142752,
-    "sha256": "ec6ffe1935240d673649f1ad6ac1d3796693f6393e7e61b7494e59c1149dab47",
+    "sha256": "2d7c50e54e8d588589cce0dff44f1eeedb32010725f8190a9157bd4aba65f6d0",
     "minSdk": 26,
     "targetSdk": 35,
     "compileSdk": 35,

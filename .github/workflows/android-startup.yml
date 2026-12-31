@@ -1,7 +1,7 @@
 name: Android cold starts and page size comparison
 on:
   push:
-    paths: ['installation/startup.py', 'installation/upgrade_probe.py']
+    paths: ['installation/candidate.json', 'installation/startup.py', 'installation/upgrade_probe.py']
   workflow_dispatch:
 jobs:
   upgrade-probe:
