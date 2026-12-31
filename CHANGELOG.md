@@ -1,11 +1,13 @@
 # Superior Bridge changelog
 
-## Android Beta 20.1 · versionCode 26 · Review candidate
+## Android Beta 20.1 · versionCode 26 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.1)
 
 - Keep key identities when stepping at 12, 20, 24, 25, 30, 48 and 60 FPS. Inspect close keys before editing. Preserve imported timing and pre/post values.
 - Protect entity-relative rotations before writing. Check the final assignment graph for duplicate playback paths and retain manual controllers.
 - Configure native placement traits, model rotation, height variants and a sample slab. Preserve hand-edited block files with reviewed, reversible source edits.
 - Complete simple placement comparisons in Monaco and report invalid traits, conditions and geometry links during diagnostics and export review.
+
+[Release notes](installation/RELEASE.md) · [Review tests](installation/BETA20.1-MATRIX.md) · [Release tests](installation/BETA20.1-RELEASE-MATRIX.md) · [Windows Beta 1 r15](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
 ## Android Beta 20 · Animation editor · versionCode 25 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20)
 
@@ -15,7 +17,7 @@
 - Keep the [Brisa project](examples/Brisa-Look.brproject) editable across Android and Windows Beta 1 r14. The isolated preview cannot reproduce all Molang, controller and game conditions.
 - Follow early exits and nested `await` expressions in block registration checks. An uncertain path now requests review and stays out of the verified list without blocking export.
 
-[First animation](v3/ANIMATION.md) · [Release notes](installation/RELEASE.md) · [Review matrix](installation/BETA20-MATRIX.md) · [Release matrix](installation/BETA20-RELEASE-MATRIX.md) · [Windows Beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/commit/cd0836936411c65d183491c920a4198ccf884e70)
+[First animation](v3/ANIMATION.md) · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20/installation/RELEASE.md) · [Review matrix](installation/BETA20-MATRIX.md) · [Release matrix](installation/BETA20-RELEASE-MATRIX.md) · [Windows Beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/commit/cd0836936411c65d183491c920a4198ccf884e70)
 
 ## Android Beta 19.1 · Custom block components · versionCode 24 · [Pre-release](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta19.1)
 

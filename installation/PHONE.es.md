@@ -16,9 +16,9 @@ Antes de cerrar el aviso, toca **Detalles** o **Más información** si aparece e
 2. Descarga la **APK** de la sección **Assets** de la [publicación oficial en GitHub](https://github.com/mexux0711-cyber/Bridge-Movile/releases). El mismo archivo sirve para todos los procesadores compatibles. Evita el ZIP del código fuente, las compilaciones de desarrollo y las copias reenviadas.
 3. Espera a que termine la descarga. Abre **Detalles** del archivo en Descargas o Mis archivos. Compara el tamaño exacto en bytes con el de la publicación si está disponible. El tamaño redondeado en MB no basta. Si el teléfono muestra el SHA-256, compara todos los caracteres. Si algún valor difiere, detente y vuelve a descargar la APK oficial. No necesitas instalar otra aplicación.
 
-La beta 20 requiere al menos 3 GB de RAM física para editar. Recomendamos 4 GB. La beta 18.1 fue la última con soporte para 2 GB. Si aparece el aviso al iniciar, pulsa **Guardar copia sin abrir el editor**. Guarda cada proyecto fuera de la aplicación y verifica los archivos en un dispositivo compatible antes de cambiar la instalación. [Guía de recuperación (EN)](RAM182.md).
+La beta 20.1 requiere al menos 3 GB de RAM física para editar. Recomendamos 4 GB. La beta 18.1 fue la última con soporte para 2 GB. Si aparece el aviso al iniciar, pulsa **Guardar copia sin abrir el editor**. Guarda cada proyecto fuera de la aplicación y verifica los archivos en un dispositivo compatible antes de cambiar la instalación. [Guía de recuperación (EN)](RAM182.md).
 
-La [APK de la beta 20](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20/SuperiorBridge-2.7.54-beta20.apk) pesa **17.109.912 bytes**. Consulta su [SHA-256 exacto](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20/installation/RELEASE.md). No utilices el tamaño redondeado para identificar la versión.
+La [APK de la beta 20.1](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20.1/SuperiorBridge-2.7.54-beta20.1.apk) pesa **17.134.560 bytes**. Consulta su [SHA-256 exacto](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.1/installation/RELEASE.md). No utilices el tamaño redondeado para identificar la versión.
 
 SHA-256
 

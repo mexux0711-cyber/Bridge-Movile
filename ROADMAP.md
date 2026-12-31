@@ -1,10 +1,10 @@
 # Superior Bridge roadmap
 
-## Android Beta 20.1 · Maintenance review
+## Android Beta 20.1 · Maintenance release
 
-The current work covers key timing, protected tracks, action conflicts and native block placement. Keep explicit review for high-precision keys and manual rules. The experimental 1.26.30 rotation path remains outside the supported generator until the matching client and schema can be verified.
+The update covers key timing, protected tracks, action conflicts and native block placement. Keep explicit review for high-precision keys and manual rules. The experimental 1.26.30 rotation path remains outside the supported generator until the matching client and schema can be verified.
 
-[Animation editing](v3/ANIMATION.md) · [Placement checks](quality/PLACEMENT.md)
+[Animation editing](v3/ANIMATION.md) · [Placement checks](quality/PLACEMENT.md) · [Release tests](installation/BETA20.1-RELEASE-MATRIX.md)
 
 ## Android Beta 20 · Animation editor released
 

@@ -1,8 +1,8 @@
 # Build and test Superior Bridge for Android
 
-## Android Beta 20.1 · Review checks
+## Android Beta 20.1 · Release checks
 
-Use Python with assertions enabled, Node.js 22 or later, Playwright and a local Chromium executable in `CHROME`. From the Android checkout, pass the signed APK, portable ZIP and setup program. The old release filenames below are historical examples. [Placement tests](quality/PLACEMENT.md) and [animation support](v3/ANIMATION.md) describe expected outcomes.
+Use Python with assertions enabled, Node.js 22 or later, Playwright and a local Chromium executable in `CHROME`. From the Android checkout, pass the signed APK, portable ZIP and setup program. Use retained files only for the historical comparisons below. [Placement tests](quality/PLACEMENT.md) and [animation support](v3/ANIMATION.md) describe expected outcomes.
 
 ```sh
 python quality/shared.py --peer ../Bridge-PC
@@ -15,26 +15,29 @@ python quality/artifacts.py candidate.apk portable.zip setup.exe
 
 Run the [import and cancellation checks](quality/IMPORT-RESULTS.md#repeat-the-checks) with the final APK, ZIP and installer. Playwright verifies the packaged editor. The separate Android emulator job checks actual URI grants and the external chooser.
 
-**Android Beta 20 · Animation editor** · `2.7.54-beta20` · Android `versionCode` 25. See [Entity Designer verification](quality/ENTITY-RESULTS.md#repeat-the-checks), [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
+**Android Beta 20.1 · Animation timing and block placement** · `2.7.54-beta20.1` · Android `versionCode` 26. See [Entity Designer verification](quality/ENTITY-RESULTS.md#repeat-the-checks), [UI Designer verification](#ui-designer-verification), [Live Sync notes](quality/LIVE-SYNC.md) and [shared editor verification](#shared-editor-verification).
 
 Run the [stability checks](quality/STABILITY.md) against the final APK, portable ZIP and setup executable after packaging.
 
 [Project home](README.md) · [Creator guide](GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Script API completions](script-update/SCRIPT-API.md) · [Visual identity](brand/README.md)
 
-Use the [published Beta 19.1 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta19.1/SuperiorBridge-2.7.54-beta19.1.apk) as the upgrade baseline for Beta 20. Check its digest in [public.json](installation/public.json). Keep the previous [review](installation/BETA191-MATRIX.md) and [release](installation/BETA191-RELEASE-MATRIX.md) reports separate from the new results. Copy the signed `SuperiorBridge-beta20.apk` to `build/SuperiorBridge-2.7.54-beta20.apk` for the package checks below. Verify both copies have identical SHA-256 digests.
+Use the [published Beta 20 APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20/SuperiorBridge-2.7.54-beta20.apk) as the upgrade baseline for Beta 20.1. Check its digest in [public.json](installation/public.json). Keep the [Beta 20 results](installation/BETA20-RELEASE-MATRIX.md) separate. Copy the signed `SuperiorBridge-beta20.1.apk` to `build/SuperiorBridge-2.7.54-beta20.1.apk` for the package checks below. Verify both copies have identical SHA-256 digests.
 
 ## Animation editor verification
 
-[Visual guide](v3/ANIMATION.md) · [Review results](installation/BETA20-MATRIX.md) · [Release results](installation/BETA20-RELEASE-MATRIX.md)
+[Visual guide](v3/ANIMATION.md) · [Review results](installation/BETA20.1-MATRIX.md) · [Release results](installation/BETA20.1-RELEASE-MATRIX.md)
 
-Use Python 3.10+, Playwright for Python and Node.js 22 or newer. Run from this repository root after preparing the assets. Set `CHROME` to a local Chromium executable. Use the retained Beta 19.1 and r13 files for the historical baseline. The single Windows release now serves r14. To check the older reference, use the archived hashes in the [r13 notes](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/desktop/BLOCK-COMPONENTS-RELEASE.md). Adapt the paths to your copies. Run with Python assertions enabled.
+Use Python 3.10+, Playwright for Python and Node.js 22 or newer. Set `CHROME` to a Chromium executable. The single Windows download now serves r15. Use retained [r14 packages](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/desktop/ANIMATION-RELEASE.md) with Beta 20 to reproduce the maintenance issues. The older registration baseline uses Beta 19.1 and [r13](https://github.com/mexux0711-cyber/Bridge-PC/blob/main/desktop/BLOCK-COMPONENTS-RELEASE.md). Adapt local paths and keep Python assertions enabled.
 
 ```sh
 export CHROME=/path/to/chromium
-APK=build/SuperiorBridge-2.7.54-beta20.apk
-ZIP=../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r14-portable.zip
-SETUP=../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r14-setup.exe
+APK=build/SuperiorBridge-2.7.54-beta20.1.apk
+ZIP=../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r15-portable.zip
+SETUP=../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r15-setup.exe
 python3 -B installation/verify.py build/SuperiorBridge-2.7.54-beta19.1.apk --mode history
+python3 -B installation/verify.py build/SuperiorBridge-2.7.54-beta20.apk --mode history
+python3 -B check_animation_20_1.py build/SuperiorBridge-2.7.54-beta20.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r14-portable.zip --baseline
+python3 -B check_placement_20_1.py build/SuperiorBridge-2.7.54-beta20.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r14-portable.zip
 python3 -B installation/verify.py "$APK"
 python3 -B check_registration_paths.py build/SuperiorBridge-2.7.54-beta19.1.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r13-portable.zip --baseline
 node v3/animation-keys-test.mjs
@@ -43,12 +46,12 @@ node v3/entity-clip-test.mjs
 python3 -B check_registration_paths.py "$APK" "$ZIP"
 python3 -B check_block_custom_components.py "$APK" "$ZIP"
 python3 -B quality/artifacts.py "$APK" "$ZIP" "$SETUP"
-python3 -B v3/animation-viewport.py "$APK" "$ZIP" --out build/qa20/viewport
-python3 -B v3/animation-browser.py "$APK" "$ZIP" --out build/qa20/browser
-python3 -B v3/animation-browser.py "$APK" "$ZIP" --interactions --out build/qa20/browser
+python3 -B v3/animation-viewport.py "$APK" "$ZIP" --out build/qa201/viewport
+python3 -B v3/animation-browser.py "$APK" "$ZIP" --out build/qa201/browser
+python3 -B v3/animation-browser.py "$APK" "$ZIP" --interactions --out build/qa201/browser
 ```
 
-Only the baseline command allows the four known control-flow gaps per profile. Run both registration suites without `--baseline` on the new pair. Require the original compiled component and registration loss checks to pass.
+The historical runs record known timing, placement and registration gaps. Use the strict placement check and run the animation and registration suites without `--baseline` on the new pair. Keep the original compiled component and registration loss checks.
 
 The [Brisa walkthrough](v3/ANIMATION.md) starts with [the original project](examples/Brisa.brproject). Keep [the editable result](examples/Brisa-Look.brproject) separate. Four browser trips use fresh profiles for each leg. Compare the files inside `.brproject`, `.mcaddon` and the RP `.mcpack` after both directions. The [import fixture](v3/fixtures/brisa_look.animation.json) has 39 keys. Only head Y at 0.80 s changes from 22° to 30°. The separate interaction run covers cancelled edits, key movement, undo, selection, keyboard shortcuts and saving without assignment.
 
@@ -58,11 +61,11 @@ The browser harness serves archived editor files offline. It simulates Android f
 
 ## Block registration and entity behavior checks
 
-The [Android Beta 20 source](https://github.com/mexux0711-cyber/Bridge-Movile/commit/0765322639ab6bc87f60ca7d2236d49ee7b5b6cb) pairs with [Windows Beta 1 r14](https://github.com/mexux0711-cyber/Bridge-PC/commit/cd0836936411c65d183491c920a4198ccf884e70). Set `CHROME` to a Chromium executable and install Python Playwright. Use the signed APK and portable ZIP, adjusting the paths below to match your copies. Use [the block component checks](quality/CUSTOM-BLOCKS.md#reproduce-the-checks) for both versions, including the compiled behavior pack and both deployment paths. The entity walkthrough generates both variants of Vigía. The Library test needs the resulting Windows project.
+The [Android Beta 20.1 source](https://github.com/mexux0711-cyber/Bridge-Movile/commit/10c313daf0947afc153df5133b8e774624c24a82) pairs with [Windows Beta 1 r15](https://github.com/mexux0711-cyber/Bridge-PC/commit/6ea1521f659743478e91474e82f1d7dd24cab9e4). Set `CHROME` to a Chromium executable and install Python Playwright. Use the signed APK and portable ZIP, adjusting the paths below to match your copies. Use [the block component checks](quality/CUSTOM-BLOCKS.md#reproduce-the-checks) for both versions, including the compiled behavior pack and both deployment paths. The entity walkthrough generates both variants of Vigía. The Library test needs the resulting Windows project.
 
 ```sh
-APK=build/SuperiorBridge-2.7.54-beta20.apk
-ZIP=../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r14-portable.zip
+APK=build/SuperiorBridge-2.7.54-beta20.1.apk
+ZIP=../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r15-portable.zip
 python3 check_block_custom_components.py "$APK" "$ZIP"
 python3 quality/custom-ast-test.py "$APK" "$ZIP"
 python3 quality/custom-dist-browser.py "$APK" "$ZIP"
@@ -71,9 +74,9 @@ python3 quality/custom-support-browser.py "$APK" "$ZIP"
 node v3/ai-model-test.mjs
 node v3/ai-output-test.mjs
 node v3/ai-library-test.mjs
-python3 v3/ai-browser.py "$APK" "$ZIP" --out build/qa20/walk
-python3 v3/ai-library-browser.py "$APK" "$ZIP" --project build/qa20/walk/pc-script.brproject
-python3 v3/ai-ui-test.py "$APK" "$ZIP" --out build/qa20/ai-view
+python3 v3/ai-browser.py "$APK" "$ZIP" --out build/qa201/walk
+python3 v3/ai-library-browser.py "$APK" "$ZIP" --project build/qa201/walk/pc-script.brproject
+python3 v3/ai-ui-test.py "$APK" "$ZIP" --out build/qa201/ai-view
 python3 v3/entity-measure-test.py "$APK" "$ZIP" --matrix
 python3 check_entity_dimensions.py "$APK" "$ZIP"
 python3 check_entity_import_order.py "$APK" "$ZIP"
@@ -83,7 +86,7 @@ Keep browser measurements separate from [dedicated server observations](v3/AI-MO
 
 ## Library and measurement checks
 
-Run the [packaged acceptance tests](v3/LIBRARY.md#packaged-acceptance) on the signed Beta 20 APK and the Windows r14 portable ZIP. The [measurement tests](v3/MEASURE.md#regression-checks) cover high and fractional dimensions, saving, reopening and export. The [Bedrock test](v3/MEASURE.md#bedrock-movement-box-check) records the difference between base and scaled collision sizes.
+Run the [packaged acceptance tests](v3/LIBRARY.md#packaged-acceptance) on the signed Beta 20.1 APK and the Windows r15 portable ZIP. The [measurement tests](v3/MEASURE.md#regression-checks) cover high and fractional dimensions, saving, reopening and export. The [Bedrock test](v3/MEASURE.md#bedrock-movement-box-check) records the difference between base and scaled collision sizes.
 
 The Android editor targets at least 3 GB of physical RAM, with 4 GB recommended. Check [project rescue on 2 GB and memory classification](installation/RAM182.md) separately. Keep the approved review commit intact when advancing both main branches. The memory and 2 GB recovery workflows run on the trusted review branch. The installation gate needs those results for the exact commit and a successful Package Manager run on main.
 
@@ -112,7 +115,7 @@ Run `bash build.sh --local` for a development installation. It uses `app.ime.bri
 
 Beta 9 and later use `app.ime.bridgemobile`. The public certificate SHA-256 is `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`. Keep the original key, app ID and storage origin for every release update. Never remove an installed release as an installation test. See [phone support](installation/PHONE.md).
 
-The signed build writes **`SuperiorBridge-beta20.apk`** with version name `2.7.54-beta20` and code 25. Windows and Linux run [the same final signing and verification step](installation/package.py). Public signing always requires an existing external keystore. Run `python3 installation/verify.py SuperiorBridge-beta20.apk` to repeat verification. [SDK decision](installation/SDK.md).
+The signed build writes **`SuperiorBridge-beta20.1.apk`** with version name `2.7.54-beta20.1` and code 26. Windows and Linux run [the same final signing and verification step](installation/package.py). Public signing always requires an existing external keystore. Run `python3 installation/verify.py SuperiorBridge-beta20.1.apk` to repeat verification. [SDK decision](installation/SDK.md).
 
 For unsigned checks run `bash build.sh --unsigned`. This creates `build/aligned.apk`, which Android cannot install until signed. For a public update, use `BRIDGE_KEYSTORE=/private/path/to/release.p12 bash build.sh --release`. The release path requires an existing keystore and compares the APK's signing certificate against the public release fingerprint. Keep an encrypted backup under the maintainer's control and verify restoration before publishing. Never put passwords or private keys in source control, release assets or chat.
 
@@ -133,7 +136,7 @@ node quality/definitions-test.cjs
 With both local builds available, substitute their actual paths in the following command. This checks the code and editor package inside each archive and runs the real JSON worker and diagnostics suites against the extracted resources.
 
 ```sh
-python3 changes/test-packaged.py build/SuperiorBridge-2.7.54-beta20.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r14-portable.zip
+python3 changes/test-packaged.py build/SuperiorBridge-2.7.54-beta20.1.apk ../Bridge-PC/build/desktop/SuperiorBridge-0.1.0-beta.1-win-x64-r15-portable.zip
 ```
 
 See [verification results](quality/BLOCK-RESULTS.md), the [schema audit](bedrock/AUDIT.md) and [how to review definition updates](quality/UPDATES.md). Keep signed definition data separate from application signing material. Never commit credentials or private keys.
@@ -142,7 +145,7 @@ See [verification results](quality/BLOCK-RESULTS.md), the [schema audit](bedrock
 
 Every public Android update, including a fix, gets a new numbered beta, its own Git tag and a new GitHub pre-release. Keep previous releases and downloads available.
 
-1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. Beta 14 used 15, Beta 15 used 16 and Beta 16 used 17. Beta 17 used 18, Beta 17.1 used 19, Beta 18 used 20, Beta 18.1 used 21, Beta 18.2 used 22, Beta 19 used 23, Beta 19.1 used 24 and Beta 20 uses 25.
+1. Check the highest published beta and the version codes of all its APKs. Increment the beta number and use a version code higher than every published build. Beta 10 used codes 10 and 11, Beta 11 used 12, Beta 12 used 13 and Beta 13 used 14. Beta 14 used 15, Beta 15 used 16 and Beta 16 used 17. Beta 17 used 18, Beta 17.1 used 19, Beta 18 used 20, Beta 18.1 used 21, Beta 18.2 used 22, Beta 19 used 23, Beta 19.1 used 24, Beta 20 used 25 and Beta 20.1 uses 26.
 2. Update the manifest, launcher label, localized Info title, build filenames and metadata checks. Keep the package ID and original signing identity. Test the upgrade using the latest previous APK.
 3. Use the [installation gate](installation/MAINTAINERS.md) on the reviewed main revision. Publish the signed APK from the tested commit under the new tag. Include English and Spanish notes, a checksum and upgrade instructions. Check the public download against the verified file.
 
@@ -242,7 +245,7 @@ The tests use sample projects in Chromium. They inspect exported ZIP files, simu
 
 ## Upgrade tests
 
-Use `python3 upgrade10.py build/SuperiorBridge-2.7.54-beta19.1.apk build/SuperiorBridge-2.7.54-beta20.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
+Use `python3 upgrade10.py build/SuperiorBridge-2.7.54-beta20.apk build/SuperiorBridge-2.7.54-beta20.1.apk` to exercise both sets of editor assets in a single Chromium profile, then import the migrated backup in a fresh profile and reverse it. This simulates the Android picker and WebView origin. It cannot establish Android package upgrade behavior. Set CHROME to your browser executable for these checks.
 
 To test moving between distinct installations, run `python3 transfer9.py BridgeMobile-beta9.apk BridgeMobile-beta8.apk`. It exports a project and a private template from Beta 8, restores both into a fresh browser profile using the new assets, reloads and compares the results. The Android file picker is simulated.
 

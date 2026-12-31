@@ -2,25 +2,23 @@
 
 # Superior Bridge for Android
 
-## Android Beta 20.1 · In review
-
-Fix overlapping keys after frame stepping. Keep exact key labels, inspect nearby poses, and avoid assigning the same animation twice on simultaneous paths. Protect entity-relative rotation from the first edit.
-
-Choose four or sixteen directions and top or bottom placement independently. Try all 32 combinations without changing the card. Review an imported block before saving a placement change.
-
-[Animation recovery](v3/ANIMATION.md) · [Block placement](quality/PLACEMENT.md)
-
-The public downloads below are the previous release until approval.
-
 **English** · [Español](README.es.md)
 
 Build Minecraft Bedrock add-ons on Android. Draw an item, give it a crafting recipe, and connect it to an event without writing code. Open the generated files in the editor whenever you want to change the code.
 
-## Android Beta 20 · Animation editor
+## Android Beta 20.1 · Animation timing and block placement
 
-**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20/SuperiorBridge-2.7.54-beta20.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20) · [Windows x64 r14](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+**[Download the signed universal APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20.1/SuperiorBridge-2.7.54-beta20.1.apk)** · [Release notes](https://github.com/mexux0711-cyber/Bridge-Movile/releases/tag/v2.7.54-beta20.1) · [Windows x64 r15](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
 
-`2.7.54-beta20` · `versionCode` 25 · 17,109,912 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20/installation/RELEASE.md)
+`2.7.54-beta20.1` · `versionCode` 26 · 17,134,560 bytes · [SHA-256](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.1/installation/RELEASE.md) · [Source](https://github.com/mexux0711-cyber/Bridge-Movile/commit/10c313daf0947afc153df5133b8e774624c24a82)
+
+Step through frames without creating overlapping keys. If two diamonds already overlap, open **Pose** to compare their exact times and values before editing. The editor protects entity-relative rotation and flags assignments that could play a clip twice.
+
+Choose fixed orientation, four directions or sixteen directions. Enable top and bottom placement independently. Preview all 32 combinations without changing the card. Stable sixteen-way rotation requires format 1.26.40 or later.
+
+[Animation recovery](v3/ANIMATION.md) · [Block placement](quality/PLACEMENT.md)
+
+### Animation editor
 
 Open the [editable Brisa example](examples/Brisa-Look.brproject). In **Entity Designer → Animations**, tap **Edit** beside **Idle**. Tap the head in the model, move the cursor to the middle diamond and turn the green Y ring. Pinch to zoom. Use **Review & save** to check the changed files before writing.
 
@@ -30,7 +28,7 @@ To start from scratch, choose **Make it look around** under **Start with**, then
 
 Find the block script that a component needs. Open **Custom components** in the block editor, check its status and review the proposed files before linking or adding a test message. For a missing block, start with **Project Diagnostics → My block is missing**.
 
-[Guide and checks](quality/CUSTOM-BLOCKS.md) · [Review tests](installation/BETA20-MATRIX.md) · [Release tests](installation/BETA20-RELEASE-MATRIX.md)
+[Guide and checks](quality/CUSTOM-BLOCKS.md) · [Review tests](installation/BETA20.1-MATRIX.md) · [Release tests](installation/BETA20.1-RELEASE-MATRIX.md)
 
 ## Entity behavior
 
@@ -56,13 +54,13 @@ Choose Android documents, a compatible app or a gallery for images. Set a prefer
 
 Open a project with a behavior pack and a resource pack. Tap **Create → Entity → Peaceful creature**. Follow the [Brisa walkthrough](quality/ENTITY-DESIGNER.md) to paint a spot on her forehead, preview her walk and set her to follow a player holding an apple.
 
-Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r14, transfer the complete `.brproject` backup.
+Drag to turn the model and pinch to zoom. The preview shows one animation at a time. Check movement, collisions and interaction in a separate Bedrock world. To continue editing on Windows Beta 1 r15, transfer the complete `.brproject` backup.
 
 ## Stability and recovery
 
 Automatic exports and Quick Deploy share the last issued version for each pack on this device. Check individual faces, states and permutations before exporting. If a text save fails, keep the tab open and use **Save As** to keep a copy of the current edits.
 
-[Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA20-RELEASE-MATRIX.md) · [Device support](installation/README.md) · [Memory study](installation/MEMORY.md) · [Build and test](BUILD.md)
+[Recovery and export guide](quality/STABILITY.md) · [Package tests](quality/STABILITY-RESULTS.md) · [Release matrix](installation/BETA20.1-RELEASE-MATRIX.md) · [Device support](installation/README.md) · [Memory study](installation/MEMORY.md) · [Build and test](BUILD.md)
 
 ## Custom blocks
 
@@ -72,7 +70,7 @@ Open **Create → Block** to draw a texture, choose a material for each face and
 
 ## UI Designer
 
-Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r14, transfer a complete `.brproject` backup.
+Choose **Create → UI Designer** to build an experience bar, a shop or a settings menu for each player. Try the controls in **Preview** and compare the files before saving. To keep editing on Windows Beta 1 r15, transfer a complete `.brproject` backup.
 
 [Get started](quality/UI-DESIGNER.md) · [Download five examples (ZIP)](https://github.com/mexux0711-cyber/Bridge-Movile/raw/refs/heads/main/examples/SuperiorBridge-UI-Designer-examples.zip) · [Open an example](quality/UI-EXCHANGE.md) · [Checks and limits](quality/UI-RESULTS.md)
 
@@ -80,11 +78,11 @@ Choose **Create → UI Designer** to build an experience bar, a shop or a settin
 
 If startup fails, check the error, retry or use safe mode. Phones with limited memory can reduce effects. The APK keeps the package ID `app.ime.bridgemobile`, signing certificate and project storage.
 
-**Updating from Beta 9 through Beta 19?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
+**Updating from Beta 9 through Beta 20?** Back up your projects and export private templates before you install the signed APK over your existing app. [Installation and transfer instructions](GUIDE.md#install-or-update).
 
 **[Can't install? Start here on your phone](installation/PHONE.md)** · [Español](installation/PHONE.es.md) · [Download optional Windows diagnostics](https://github.com/mexux0711-cyber/Bridge-PC/releases/download/v0.1.0-beta.1/SuperiorBridge-Android-Diagnostics.zip) · [Instructions](https://github.com/mexux0711-cyber/Bridge-PC/tree/bd8e6184788945dfe31ea5184812d67e999c571e/android-diagnostics)
 
-The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA20-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory and backup checks](installation/RAM182.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
+The Galaxy A17 5G installation report remains open. [Emulator results](installation/BETA20.1-RELEASE-MATRIX.md) · [Compatibility and screenshots](installation/README.md) · [Memory and backup checks](installation/RAM182.md) · [Device notes](installation/OEM.md) · [Native recovery](android-recovery/README.md)
 
 ## Minecraft Live Sync
 
@@ -125,7 +123,7 @@ For a first example, add a toggle called **Enable abilities**. Save it in the be
 
 ## Beta 9 · Component suggestions
 
-**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 20. Betas 9 through 20 share a signing identity and package ID (`app.ime.bridgemobile`).
+**Moving from Beta 8 or earlier?** Keep the old installation until you have transferred your backups to Superior Bridge Beta 20.1. Betas 9 through 20.1 share a signing identity and package ID (`app.ime.bridgemobile`).
 
 Open a behavior pack file, select `components` in the tree editor or type a property in the JSON editor. Both editors now offer suggestions through Bedrock 1.26.70, including the previously empty 1.26.30–1.26.70 range. Items also work in 1.26.20.
 
@@ -192,7 +190,7 @@ Switch between **Guided** and **Nodes** to edit the same event. Search by step n
 
 1. In Beta 8, save open files and finish any draft events. For each project, use **Create → Projects → Save .brproject backup** and choose a folder outside the app.
 2. Export each private template as a separate `.brtemplate.json` file. Unsaved drafts and app preferences stay on the old installation.
-3. In **Superior Bridge Beta 20**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
+3. In **Superior Bridge Beta 20.1**, choose **Create → Projects → Open .brproject backup**. Import templates from **My templates**. Reopen the project and check your files and events before removing any older installation.
 
 | File | Use it for |
 | --- | --- |
