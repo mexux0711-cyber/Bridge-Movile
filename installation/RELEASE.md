@@ -1,35 +1,28 @@
-# Superior Bridge for Android · 2.7.54-beta20.1
+# Superior Bridge for Android · 2.7.54-beta20.2
 
-**[Download the signed APK](https://github.com/mexux0711-cyber/Bridge-Movile/releases/download/v2.7.54-beta20.1/SuperiorBridge-2.7.54-beta20.1.apk)** · [Windows Beta 1 r15](https://github.com/mexux0711-cyber/Bridge-PC/releases/tag/v0.1.0-beta.1)
+**Pre-release** · Universal APK · versionCode 27 · IMe and Hirxs
 
-**Pre-release** · Universal APK · versionCode 26 · IMe and Hirxs
+Back up your projects, then install over your official copy. This update keeps the package ID `app.ime.bridgemobile`, the signing certificate and local data. Editing requires Android 8 or later, at least 3 GB of physical RAM and a compatible WebView. We recommend 4 GB. On lower-memory devices, use the recovery panel to export backups.
 
-Back up your projects and install over the official app. This update keeps the package ID `app.ime.bridgemobile`, the signing certificate and local data. Editing requires Android 8 or later, at least 3 GB of physical RAM and a compatible WebView. We recommend 4 GB. Project recovery remains available on lower-memory devices.
+## Animation keys
 
-[Animation guide and key recovery](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.1/v3/ANIMATION.md) · [Block placement guide](https://github.com/mexux0711-cyber/Bridge-Movile/blob/v2.7.54-beta20.1/quality/PLACEMENT.md) · [Installation help](https://github.com/mexux0711-cyber/Bridge-Movile/blob/main/installation/PHONE.md)
+- Duplicating a key after stepping at 12 FPS now reaches the occupied time at 0.375 s. Review the two values and choose whether to replace or cancel. The original key stays in its source slot.
+- Existing close keys are never merged on import. In Pose, choose a nearby key by its full time and values. Keep a project backup before removing an unwanted key.
+- The editor checks overlapping conditions before assigning the same clip to simultaneous actions. For an unfamiliar controller, review it in code or save without assigning.
 
-## Animation editing
+## Blocks and diagnostics
 
-- Step forward and backward without accumulating rounding errors. Keep off-grid timing and existing key labels. For a project with overlapping diamonds, use the nearby key selector in Pose to inspect exact times and values before editing. No keys are merged on import.
-- Entity-relative rotation stays protected from the first edit. Compatible position and scale channels remain editable. Use code for the protected transform.
-- Avoid playing the same animation twice through a motion state and a simultaneous overlay. Keep the old assignment, choose another clip or save without assigning it. Check external controllers in code when activation cannot be determined.
+- Review related placement repairs together. They now share a single proposal for each file. If changes conflict, narrow the selection or cancel. Save a backup before applying.
+- Reuse an unchanged sample slab after restoring its previous model. If another model occupies the identifier or path, keep it or create a separate geometry without changing the block ID.
+- Imported blocks preview matching textures, light and transformations in permutation order. Complex rules can require a code review. The editor counts native states when checking the 65,536 combination limit.
+- The editor recognizes reversed and parenthesized comparisons and more than one incorrect placement value per expression. It checks actual uses of a state when you remove it.
 
-## Block placement
-
-- Choose a fixed orientation, four directions or sixteen directions. Enable top and bottom variants independently. Keep native states for logic or link the model. The sample slab includes an eight-unit model and matching boxes.
-- Stable sixteen-way rotation needs 1.26.40 or later. The visual rotation alone does not turn the boxes. Test directions and heights in preview without changing the saved state.
-- Check placement rules in Diagnostics and export review. Inspect imported files before applying a change. Use the code editor for unsupported conditions.
-
-The preview cannot simulate all custom expressions or controller combinations. Check the result in a test world. Based on bridge. v2. Original licenses and attributions apply.
-
-## Compatibility
-
-During review, one Android 15 emulator with WebView 124 and simulated 16 KiB pages closed during initial startup. The same signed APK passed a repeat test. This intermittent behavior remains under observation. No physical Android phone was used.
+Check the final appearance in a separate Minecraft world. Based on bridge. v2. Original credits and licenses apply.
 
 ## Package
 
-`SuperiorBridge-2.7.54-beta20.1.apk` · 17,134,560 bytes
+`SuperiorBridge-2.7.54-beta20.2.apk` · 17,142,752 bytes
 
-SHA-256 `c08a2a046c39d50f43d5ec58294b84d658d5558c4f6fbc1d3cb5fe79f9571447`
+SHA-256 `ec6ffe1935240d673649f1ad6ac1d3796693f6393e7e61b7494e59c1149dab47`
 
 Certificate SHA-256 `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`
