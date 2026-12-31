@@ -17,6 +17,6 @@ Windows Beta 1 r17 uses the same editor. Local checks cannot confirm runtime beh
 
 `SuperiorBridge-2.7.54-beta21.apk` · 17,167,398 bytes
 
-SHA-256 `d56400152de583d27e82f503a268dc2e622ed4e26efaab02da67ea120495e588`
+SHA-256 `72001db7d0aa6b6c90db2ddf213d06a4c26e43e033c9c6241149c6a9b49be39e`
 
 Certificate SHA-256 `2260a257037a121715295a7964a1ec986c4c5f9a0858c5d70dbba3b488ba9a4b`
